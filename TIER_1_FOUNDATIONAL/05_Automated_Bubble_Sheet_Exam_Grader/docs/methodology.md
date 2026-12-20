@@ -68,8 +68,12 @@ multiple-mark flag recall, review rate, sheet score error and runtime. Seeds 100
 the captured set and 200–211 for the clean set; the thresholds were calibrated on seeds 0–9 and
 the calibration block is disjoint from both.
 
-**Third-party photographs.** The public OMRChecker sample images (MIT licence) use several other
-answer-sheet layouts and have no answer key, so only detection and rectification are measured.
+**Third-party photographs.** The public sample images from the OMRChecker project use several
+other answer-sheet layouts and have no answer key, so only detection and rectification are
+measured. OMRChecker carries a single repository licence, the MIT licence (Copyright (c)
+2024-present Udayraj Deshmukh and other contributors), and no separate licence for the sample
+photographs, which are community-contributed scans. `evaluation/fetch_real_photos.py` downloads
+them at run time; they are not committed to this repository.
 Rectification correctness cannot be computed without a reference, so each rectified output was
 inspected against its original and the verdict recorded in `evaluation/real_photo_labels.json`
 (whole sheet captured, upright, no skew; and separately whether the text reads the right way up).

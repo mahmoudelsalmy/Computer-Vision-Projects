@@ -122,8 +122,15 @@ On the generated sets, every sheet was detected from its markers, every orientat
 resolved, the refined grid matched in every sheet, all 47 blank questions were reported blank,
 and all 38 deliberately double-marked questions were flagged for review.
 
-Third-party photographs are the public OMRChecker sample images (MIT licence), which use other
-answer-sheet layouts. They are used only for detection and rectification, because no answer key
+Third-party photographs are the public sample images from the
+[OMRChecker project](https://github.com/Udayraj123/OMRChecker), which use other
+answer-sheet layouts. They are not committed here: `evaluation/fetch_real_photos.py` downloads
+them from the OMRChecker repository at run time, and the per-image source URL is recorded in
+`evaluation/real_photo_sources.json`. OMRChecker publishes one licence for the whole repository,
+the MIT licence (Copyright (c) 2024-present Udayraj Deshmukh and other contributors, see
+`LICENSE` in that repository); it has no separate licence for the sample photographs, which are
+community-contributed scans of real answer sheets. That repository licence is the only grant the
+photographs carry. They are used only for detection and rectification, because no answer key
 exists for them. All 30 were located and rectified; inspecting each rectified image against its
 original, 26 of 30 are correctly rectified (whole sheet, upright in frame, no skew) and 25 of 30
 also have the text the right way up. The seven failures are recorded per image in
@@ -147,7 +154,10 @@ python evaluation/run_evaluation.py --only calibration
 
 Each phase merges into `docs/results/metrics.json` and rewrites `docs/results/summary.md`.
 `docs/results/example_input.png`, `example_rectified.png` and `example_scored.png` show one
-captured sheet, its rectified form, and the scoring overlay.
+captured sheet, its rectified form, and the scoring overlay. Those three come from a sheet the
+project renders itself. The photograph pair `real_input.png` and `real_rectified.png` is written
+by `--only real` after `fetch_real_photos.py` has downloaded the OMRChecker samples; it is not
+committed, because the photographs are third-party files.
 
 ## Test
 
