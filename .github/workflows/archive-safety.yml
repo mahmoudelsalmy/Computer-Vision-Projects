@@ -1,0 +1,26 @@
+name: Project archive safety tests
+
+on:
+  push:
+    branches: ["feat/13-crop-leaf-classifier"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  archive-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test runner
+        run: python -m pip install --upgrade pip pytest
+      - name: Compile project Python sources
+        working-directory: TIER_3_ADVANCED/13_Egyptian_Crop_Leaf_Disease_Classifier
+        run: python -m compileall -q src scripts tests
+      - name: Test archive extraction safety
+        working-directory: TIER_3_ADVANCED/13_Egyptian_Crop_Leaf_Disease_Classifier
+        run: python -m pytest -q tests/test_archive_extraction.py
