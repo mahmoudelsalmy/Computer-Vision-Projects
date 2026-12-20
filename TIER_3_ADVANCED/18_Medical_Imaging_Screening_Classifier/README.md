@@ -18,10 +18,14 @@ threshold chosen before the test set was touched?
 
 ## Dataset
 
-Chest X-Ray Images (Pneumonia), Kermany et al., *Cell* 2018/2020, distributed on
-Kaggle as `paultimothymooney/chest-xray-pneumonia` under CC BY 4.0. The download
-endpoint used here is the public Kaggle HTTP API and needs no account, API token
-or data-use agreement.
+Chest X-Ray Images (Pneumonia), Kermany et al., *Cell* 2018/2020. The dataset's
+own release, on Mendeley Data (doi:10.17632/rscbjbr9sj), is licensed CC BY 4.0:
+DataCite records the rights as "Creative Commons Attribution 4.0 International"
+(`cc-by-4.0`). This project downloads the Kaggle mirror
+`paultimothymooney/chest-xray-pneumonia`, whose listing records the licence as
+"Other (specified in description)" rather than CC BY 4.0, so the Mendeley release
+is the licence this README relies on. The download endpoint is the public Kaggle
+HTTP API and needs no account, API token or data-use agreement.
 
 ```bash
 python src/fetch_data.py --dest data/input --inspect --report docs/results/dataset_report.json
@@ -134,7 +138,7 @@ Single CPU core, 2 GB RAM, no GPU, Python 3.10.12, torch 2.14.1+cpu.
 | Dataset download and extraction | 35 s |
 | Training, 4 epochs over 4102 images | 27.2 min |
 | Inference on validation plus test (1754 images) | 57 s |
-| Test suite (47 tests) | 4 s |
+| Test suite (53 tests) | 4 s |
 
 Training was split across several invocations with the same command; the total
 training time above is the sum of the steps actually spent training.
@@ -233,7 +237,7 @@ On a slower machine, replace `--max-seconds 0` with a budget such as
 
 ## Tests
 
-47 tests, no dataset required (synthetic images and synthetic splits):
+53 tests (49 test functions, four parametrised), no dataset required (synthetic images and synthetic splits):
 
 - split determinism for a fixed seed, sensitivity to the seed, no patient group in
   two splits, every image assigned exactly once, ratio and stratification bounds,
