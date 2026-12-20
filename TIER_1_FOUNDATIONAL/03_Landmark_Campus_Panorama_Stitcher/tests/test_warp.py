@@ -120,3 +120,29 @@ def test_to_uint8_clips_out_of_range_values():
     result = to_uint8(np.array([[-5.0, 0.0, 127.6, 300.0]]))
     assert result.tolist() == [[0, 0, 127, 255]]
     assert result.dtype == np.uint8
+
+
+
+def test_canvas_rejects_extreme_translation_before_allocation():
+    from src.errors import StitchingError
+
+    with pytest.raises(StitchingError, match="safety limit"):
+        compute_canvas(
+            [np.eye(3), translation_matrix(1_000_000, 0)],
+            [(200, 100), (200, 100)],
+        )
+
+
+def test_canvas_rejects_non_finite_transform():
+    from src.errors import StitchingError
+
+    invalid = np.eye(3)
+    invalid[0, 2] = np.inf
+    with pytest.raises(StitchingError, match="invalid homography"):
+        compute_canvas([invalid], [(100, 80)])
+
+
+@pytest.mark.parametrize("size", [(0, 100), (100, 0), (-1, 20)])
+def test_canvas_rejects_non_positive_image_dimensions(size):
+    with pytest.raises(ValueError, match="positive"):
+        compute_canvas([np.eye(3)], [size])
