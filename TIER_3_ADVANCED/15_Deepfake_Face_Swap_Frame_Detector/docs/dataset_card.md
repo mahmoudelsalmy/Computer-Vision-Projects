@@ -8,7 +8,7 @@
 | Reference | Zhang, Song, Qi and Liu, "Age Progression / Regression by Conditional Adversarial Autoencoder", CVPR 2017 |
 | Distribution used | Kaggle public dataset `jangedoo/utkface-new`, unauthenticated HTTP download |
 | Form | 200x200 JPEG face chips produced by a dlib face-chip extractor |
-| Terms | Released by the dataset authors for non-commercial research use. The Kaggle listing records the licence as "Data files (c) Original Authors". |
+| Terms | No open licence. The dataset's own repository (`https://github.com/aicip/UTKFace`) has no `LICENSE` file, and its README section "License Claim" states: "The UTKFace dataset is avaiable for non-commercial research purposes only", that the images were collected from the Internet and are "not property of AICIP", and that "the copyright belongs to the original owners". That is a permission for non-commercial research, not a licence that grants redistribution or commercial use. The Kaggle mirror `jangedoo/utkface-new` records "Data files (c) Original Authors", which says the same thing: copyright in the images stays with their original owners. |
 | Redistribution | Not redistributed. No image from this dataset is committed to this repository. `data/` is ignored. |
 | Attribution | UTKFace is cited in the project README and in `src/build_dataset.py`. |
 

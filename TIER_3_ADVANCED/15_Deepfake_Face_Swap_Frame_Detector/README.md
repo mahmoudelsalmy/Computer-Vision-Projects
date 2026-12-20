@@ -22,9 +22,13 @@ video frame -> Haar face detection -> face crop -> resize to 64x64
 FaceForensics++ and Celeb-DF require a signed request and manual approval, so
 neither is used. Unlicensed re-uploads of them are not used either. The
 manipulation set in this repository is generated locally from UTKFace face
-chips, which the dataset authors release for non-commercial research use.
-Face images are never committed; see `docs/dataset_card.md` for the terms, the
-licence record and the split policy.
+chips. UTKFace carries no open licence: its own repository states, under
+"License Claim", that the dataset is available for non-commercial research
+purposes only, that the images were collected from the Internet and are not the
+property of AICIP, and that copyright belongs to the original owners. That
+permission does not cover redistribution or commercial use, so face images are
+never committed here. See `docs/dataset_card.md` for the exact wording, the
+source and the split policy.
 
 Three manipulation families are generated:
 
@@ -213,8 +217,10 @@ docs/results/           metrics.json and figures
 ## Responsible use
 
 Face imagery is not redistributed with this repository. Base faces come from
-UTKFace, which is released for non-commercial research use only, so no face
-image is committed here: the example detection strips, the manipulation
+UTKFace, whose authors permit non-commercial research use only and state that
+copyright in the images belongs to their original owners (see
+`docs/dataset_card.md` for the exact wording), so no face image is committed
+here: the example detection strips, the manipulation
 comparison and the Grad-CAM grid are generated locally by the evaluation
 script and left out of the repository on purpose. The committed figures are
 the confusion matrices, the ROC curves and the training curve, which contain
