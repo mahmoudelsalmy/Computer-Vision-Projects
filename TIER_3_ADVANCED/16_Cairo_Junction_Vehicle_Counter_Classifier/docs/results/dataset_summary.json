@@ -1,0 +1,68 @@
+{
+  "source": "Kaggle aryashah2k/highway-traffic-videos-dataset (UCSD traffic database)",
+  "location": "I-5 southbound, 188th St, Seattle, WA, USA",
+  "capture_date": "2004-08-05 to 2004-08-06",
+  "clip_count": 254,
+  "resolutions": [
+    [
+      320,
+      240
+    ]
+  ],
+  "fps_values": [
+    10.0
+  ],
+  "frames_min": 47,
+  "frames_max": 54,
+  "frames_mean": 52.9,
+  "duration_s_mean": 5.29,
+  "traffic_class_counts": {
+    "medium": 45,
+    "light": 165,
+    "heavy": 44
+  },
+  "weather_counts": {
+    "overcast": 125,
+    "clear": 51,
+    "rain": 78
+  },
+  "total_bytes": 32105888,
+  "other_files": [
+    "EvalSet.mat",
+    "EvalSet_test",
+    "EvalSet_train",
+    "ImageMaster",
+    "ImageMaster.mat",
+    "README_TRAFFICDB",
+    "traffic_patches.mat",
+    "traffic_patches_reg.mat"
+  ],
+  "vehicle_annotations": false,
+  "annotation_note": "The archive ships per-clip traffic-state labels (light/medium/heavy) in info.txt. It contains no per-vehicle bounding boxes, tracks or vehicle-type labels, and traffic_patches.mat holds 48x48 road-texture patches rather than vehicle crops. Counting and classification ground truth therefore had to be annotated by hand (see data/annotations/).",
+  "clip_sample": [
+    {
+      "name": "cctv052x2004080516x01638",
+      "width": 320,
+      "height": 240,
+      "fps": 10.0,
+      "frames": 53,
+      "bytes": 125272
+    },
+    {
+      "name": "cctv052x2004080516x01639",
+      "width": 320,
+      "height": 240,
+      "fps": 10.0,
+      "frames": 53,
+      "bytes": 129368
+    },
+    {
+      "name": "cctv052x2004080516x01640",
+      "width": 320,
+      "height": 240,
+      "fps": 10.0,
+      "frames": 53,
+      "bytes": 117592
+    }
+  ]
+}

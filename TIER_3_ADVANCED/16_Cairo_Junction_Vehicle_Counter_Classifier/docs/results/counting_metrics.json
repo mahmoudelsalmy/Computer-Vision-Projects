@@ -1,0 +1,165 @@
+{
+  "tolerance_frames": 5,
+  "tolerance_sensitivity": {
+    "3": {
+      "clips": [
+        {
+          "clip": "01640",
+          "true_positives": 5,
+          "false_positives": 1,
+          "missed": 5
+        },
+        {
+          "clip": "01673",
+          "true_positives": 0,
+          "false_positives": 2,
+          "missed": 6
+        }
+      ],
+      "true_positives": 5,
+      "false_positives": 3,
+      "missed": 11
+    },
+    "5": {
+      "clips": [
+        {
+          "clip": "01640",
+          "true_positives": 5,
+          "false_positives": 1,
+          "missed": 5
+        },
+        {
+          "clip": "01673",
+          "true_positives": 1,
+          "false_positives": 1,
+          "missed": 5
+        }
+      ],
+      "true_positives": 6,
+      "false_positives": 2,
+      "missed": 10
+    },
+    "8": {
+      "clips": [
+        {
+          "clip": "01640",
+          "true_positives": 5,
+          "false_positives": 1,
+          "missed": 5
+        },
+        {
+          "clip": "01673",
+          "true_positives": 2,
+          "false_positives": 0,
+          "missed": 4
+        }
+      ],
+      "true_positives": 7,
+      "false_positives": 1,
+      "missed": 9
+    }
+  },
+  "line_fraction": 0.7,
+  "direction": "up",
+  "skip_frames": 1,
+  "clips": [
+    {
+      "clip": "01640",
+      "video": "cctv052x2004080516x01640.avi",
+      "frames_processed": 47,
+      "annotated": 10,
+      "counted": 6,
+      "true_positives": 5,
+      "false_positives": 1,
+      "missed": 5,
+      "absolute_error": -4,
+      "percentage_error": -40.0,
+      "precision": 0.833,
+      "recall": 0.5,
+      "baseline_counted": 6,
+      "baseline_absolute_error": -4,
+      "counted_frames": [
+        14,
+        16,
+        23,
+        36,
+        39,
+        45
+      ],
+      "annotated_frames": [
+        5,
+        8,
+        10,
+        14,
+        18,
+        22,
+        26,
+        31,
+        39,
+        43
+      ],
+      "false_positive_frames": [
+        45
+      ],
+      "missed_frames": [
+        5,
+        8,
+        10,
+        26,
+        31
+      ]
+    },
+    {
+      "clip": "01673",
+      "video": "cctv052x2004080518x01673.avi",
+      "frames_processed": 51,
+      "annotated": 6,
+      "counted": 2,
+      "true_positives": 1,
+      "false_positives": 1,
+      "missed": 5,
+      "absolute_error": -4,
+      "percentage_error": -66.7,
+      "precision": 0.5,
+      "recall": 0.167,
+      "baseline_counted": 1,
+      "baseline_absolute_error": -5,
+      "counted_frames": [
+        17,
+        17
+      ],
+      "annotated_frames": [
+        3,
+        6,
+        9,
+        13,
+        47,
+        49
+      ],
+      "false_positive_frames": [
+        17
+      ],
+      "missed_frames": [
+        3,
+        6,
+        9,
+        47,
+        49
+      ]
+    }
+  ],
+  "overall": {
+    "annotated": 16,
+    "counted": 8,
+    "true_positives": 6,
+    "false_positives": 2,
+    "missed": 10,
+    "absolute_error": -8,
+    "percentage_error": -50.0,
+    "precision": 0.75,
+    "recall": 0.375,
+    "baseline_counted": 7,
+    "baseline_absolute_error": -9,
+    "baseline_percentage_error": -56.2
+  }
+}

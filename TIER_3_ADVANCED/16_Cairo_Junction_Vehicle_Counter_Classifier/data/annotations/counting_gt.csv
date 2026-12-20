@@ -1,0 +1,17 @@
+clip,event_id,frame_crossed,lane,description
+01640,1,5,centre,dark car
+01640,2,8,left,dark car
+01640,3,10,right,dark car
+01640,4,14,right-centre,dark car
+01640,5,18,right-centre,dark car
+01640,6,22,right-centre,dark car
+01640,7,26,centre,white car with roof rack
+01640,8,31,right,dark car
+01640,9,39,right-centre,dark car
+01640,10,43,right,white car
+01673,1,3,right,white car
+01673,2,6,right-centre,yellow-green car
+01673,3,9,centre,dark car
+01673,4,13,left,dark car
+01673,5,47,right-centre,white car
+01673,6,49,right-centre,white car
