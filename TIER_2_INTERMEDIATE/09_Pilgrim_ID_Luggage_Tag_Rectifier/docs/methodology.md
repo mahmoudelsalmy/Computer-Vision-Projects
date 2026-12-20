@@ -113,3 +113,48 @@ that a user would not notice when the rectified card is displayed.
 python scripts/benchmark.py --cases 120 --seed 20261220 --out docs/results
 python -m pytest tests -q
 ```
+
+## Real-data evaluation: CORD v2 (2026-12-21)
+
+The synthetic benchmark can measure corner error because it knows the true
+corners. It cannot say anything about real photographs. CORD v2 supplies real
+receipt photographs with per-line and per-word quads, which is enough to measure
+the rectification and enhancement stages on real imagery without inventing ground
+truth.
+
+Protocol:
+
+- Bounded subset: 40 receipts from the validation split (100 receipts), fetched
+  by `scripts/fetch_cord.py`; 370 lines survive the filters.
+- Filters: line height (mean of the left and right sides of the quad) at least
+  10 px, and at least three characters of annotated text after normalisation.
+  Lines whose quad fails `rectification.validate_quad` (area below 400 px^2,
+  side below 8 px, non-convex) are skipped, and the skip is silent by design -
+  they are too small to carry text.
+- Geometry: the annotated quad is warped with `warp_to_canonical` at the aspect
+  the quad itself implies, so the warp is a pure de-skew with no forced ID-1
+  aspect. Skew is the angle of the best-fit line through the word centres,
+  measured in the original image and again after mapping the same centres through
+  the homography.
+- Text: Tesseract 4.1.1, `eng`, `--psm 7`, input upscaled to a 42 px line height
+  (factor clamped to 4). Three states: raw axis-aligned crop of the quad,
+  rectified crop, rectified plus the default enhancement chain (shades-of-gray,
+  flatten, CLAHE). CER is Levenshtein distance over the normalised reference
+  length; normalisation upper-cases and removes everything that is not A-Z, 0-9
+  or a space.
+
+Results (reproduce with `python scripts/evaluate_real_rectification.py`):
+
+- mean absolute tilt 1.415 deg -> 0.267 deg, median 0.90 -> 0.06, 90th percentile
+  3.59 -> 0.53, share within 1 deg 0.53 -> 0.97; 277 lines improved, 8 worsened.
+- CER: raw 0.1493, rectified 0.1281, rectified + enhancement 0.1518; exact
+  matches 223, 224, 210 of 370.
+
+Reading: rectification helps real OCR by about 14% relative, and CLAHE costs
+accuracy here exactly as it did on the synthetic cards. The eight worsened lines
+are the ones where the quad is slightly loose around a short line, so the warp
+adds a little shear; with 370 lines that is within the noise of a per-line
+measurement, and it is reported rather than dropped.
+
+What this does not measure: corner detection on receipts (the annotated quad is
+the input), identity-document imagery, and price tags. CORD is receipts.

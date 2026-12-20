@@ -28,10 +28,12 @@ and cast are still present.
 
 ## Results
 
-Measured on a reproducible synthetic benchmark: 120 rendered scenes of
+Two benchmarks are reported. The first is synthetic: 120 rendered scenes of
 1000x760 px, cards rendered at 640 px wide, randomised colour casts,
 directional and blob shadows, specular highlights, vignetting, optional
-defocus, perspective, in-plane rotation and sensor noise.
+defocus, perspective, in-plane rotation and sensor noise. The second is real:
+370 annotated lines from 40 photographed receipts in CORD v2 (see
+[Real photographs](#real-photographs-cord-v2)).
 
 Seed `20261220`. Reproduce with:
 
@@ -115,6 +117,80 @@ default because the project's enhancement objective is the measured contrast
 and entropy gain, and it is exposed as `--no-clahe` for OCR-oriented use, where
 that variant is the more accurate one. No OCR-specific stage was added.
 
+### Real photographs: CORD v2
+
+The synthetic benchmark above has known corners and known text, which is what
+makes corner error measurable, but it is not a photograph. This section adds a
+real-data evaluation on **CORD v2**: 1,000 real photographed receipts with
+four-point quadrilateral annotations for every line and word.
+
+- **Dataset:** https://huggingface.co/datasets/naver-clova-ix/cord-v2
+- **Licence:** CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- **Attribution:** CORD v2 (Consolidated Receipt Dataset for Post-OCR Parsing) by
+  Seunghyun Park, Seung Shin, Bado Lee, Junyeop Lee, Jaeheung Surh, Minjoon Seo
+  and Hwalsuk Lee, NeurIPS 2019 Workshop on Document Intelligence, licensed
+  CC BY 4.0.
+
+**What these images are.** CORD v2 is photographed **receipts**, not store price
+tags. A receipt line is the same geometric problem as a printed tag - a
+perspective-distorted rectangle that has to be flattened before it can be read -
+but the material, the lighting and the layout are different, and none of the
+numbers below are a claim about price tags.
+
+**How it is measured.** A bounded subset of 40 receipts (370 lines) is used,
+filtered to lines at least 10 px high whose annotated text has at least three
+characters. Each line's quad is the ground truth: the project's own homography
+(`rectification.warp_to_canonical`) warps it, and two things are measured.
+
+*Geometry.* The skew of a line is the angle of the best-fit line through its word
+centres. After the warp the same word centres are measured again, so the residual
+tilt is direct evidence of what the homography did, with no invented ground
+truth beyond the annotation the dataset already provides.
+
+| measure | before | after |
+| ------- | ------ | ----- |
+| mean absolute tilt | 1.415 deg | 0.267 deg |
+| median absolute tilt | 0.90 deg | 0.06 deg |
+| 90th percentile | 3.59 deg | 0.53 deg |
+| share of lines within 1 deg | 0.53 | 0.97 |
+
+277 of 370 lines improved, 8 got worse, mean reduction 1.148 deg.
+
+*Text.* Tesseract 4.1.1 (`eng`, `--psm 7`) reads the same line in three states,
+scored as character error rate against the annotated line text after
+normalisation (upper case, punctuation removed).
+
+| state | mean CER | median CER | 90th percentile | exact matches |
+|---|---|---|---|---|
+| raw axis-aligned crop | 0.1493 | 0.0000 | 0.5294 | 223 / 370 |
+| rectified | **0.1281** | 0.0000 | 0.4167 | 224 / 370 |
+| rectified + default enhancement | 0.1518 | 0.0000 | 0.5000 | 210 / 370 |
+
+Rectification improves real OCR by about 14% relative (0.1493 to 0.1281) and the
+default enhancement chain makes it worse (0.1518), which is the same direction
+the synthetic benchmark measured: CLAHE buys contrast and costs character
+accuracy. Nothing here was tuned on these receipts; the settings are the ones the
+synthetic benchmark chose.
+
+![Receipt with annotated line quads](docs/results/cord_real/receipt_000_quads.jpg)
+![Rectified receipt lines](docs/results/cord_real/receipt_000_rectified_lines.jpg)
+
+Full output, including per-line records with every raw and recognised string, is
+in `docs/results/cord_real.json` and `docs/results/cord_real.md`; the subset
+manifest and dataset summary are in `docs/results/cord_dataset_summary.json`.
+Reproduce with:
+
+```bash
+python scripts/fetch_cord.py --receipts 40
+python scripts/evaluate_real_rectification.py --receipts 40 --max-lines 400
+```
+
+The receipt images are not committed; `data/input/` is ignored. What this
+evaluation does **not** cover: corner detection on receipts (the annotated quad
+is used as input, so the detector is not exercised here), identity-document
+imagery of any kind, or a price-tag dataset, which does not exist publicly with
+this kind of annotation.
+
 ## Usage
 
 ```bash
@@ -147,9 +223,12 @@ src/tagrect/pipeline.py  end-to-end processing of one image
 src/tagrect/synthetic.py seeded tag renderer used by the benchmark and tests
 src/tagrect/cli.py       argument parsing and reporting
 scripts/benchmark.py     reproducible benchmark and report writer
+scripts/cord.py          CORD v2 constants, licence, line quads and CER helpers
+scripts/fetch_cord.py    downloads the bounded CORD v2 subset and dataset summary
+scripts/evaluate_real_rectification.py  real-data geometry and OCR evaluation
 tests/                   pytest suite (no external image files needed)
 docs/methodology.md      method notes and experiment log
-docs/results/            benchmark report, records and example images
+docs/results/            benchmark report, records, CORD evaluation and figures
 ```
 
 ## Tests
@@ -158,21 +237,32 @@ docs/results/            benchmark report, records and example images
 python -m pytest tests -q
 ```
 
-62 tests: corner ordering and geometry, detection on a rendered card,
+68 tests: corner ordering and geometry, detection on a rendered card,
 rectification geometry, white-balance and flattening behaviour on a known cast,
 the OCR hook, input validation (missing file, non-image file, directory),
-behaviour when no card is detectable, and the CLI including its exit codes.
+behaviour when no card is detectable, the CORD helpers (line quads from word
+quads, text normalisation, character error rate, tilt from word centres), and the
+CLI including its exit codes.
 
-## Evaluation is synthetic
+Three of them exercise the OCR stage and run only when Tesseract and
+`pytesseract` are both present; with the engine installed all 68 run.
 
-Every number above comes from images rendered by `src/tagrect/synthetic.py`.
-No real identity document or tag photograph was used, in the benchmark or in
-the tests: that imagery is sensitive and cannot be published. The generator
-draws invented names, serial numbers and group labels, and the degradations
-are modelled (colour gains, gradient and blob shadows, Gaussian specular
-blobs, radial vignetting, defocus, noise) rather than sampled from a camera
-response. Absolute corner errors and character error rates therefore describe
-this generator, not a specific phone or dataset.
+## What is synthetic and what is real
+
+The synthetic benchmark's numbers come from images rendered by
+`src/tagrect/synthetic.py`. No real identity document or tag photograph was used
+there, in the benchmark or in the tests: that imagery is sensitive and cannot be
+published. The generator draws invented names, serial numbers and group labels,
+and the degradations are modelled (colour gains, gradient and blob shadows,
+Gaussian specular blobs, radial vignetting, defocus, noise) rather than sampled
+from a camera response. Absolute corner errors and character error rates from
+that benchmark therefore describe the generator, not a specific phone or dataset.
+
+The CORD v2 evaluation in [Real photographs](#real-photographs-cord-v2) is real
+imagery under real lighting, but it measures the rectification and enhancement
+stages against annotated line quads, not corner detection, and it is receipts
+rather than price tags. Neither benchmark covers the other's gap, which is why
+both are reported.
 
 ## Limitations
 

@@ -1,0 +1,55 @@
+{
+  "dataset": "naver-clova-ix/cord-v2",
+  "dataset_url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "CORD v2 (Consolidated Receipt Dataset for Post-OCR Parsing) by Seunghyun Park, Seung Shin, Bado Lee, Junyeop Lee, Jaeheung Surh, Minjoon Seo and Hwalsuk Lee (NeurIPS 2019 Workshop on Document Intelligence), licensed CC BY 4.0",
+  "retrieved": "2026-12-21",
+  "split": "validation",
+  "receipts": 40,
+  "lines": 459,
+  "words": 825,
+  "image_sizes": [
+    [
+      418,
+      740
+    ],
+    [
+      576,
+      864
+    ],
+    [
+      605,
+      1280
+    ],
+    [
+      864,
+      1296
+    ],
+    [
+      907,
+      1280
+    ],
+    [
+      960,
+      1280
+    ],
+    [
+      1080,
+      1920
+    ],
+    [
+      1108,
+      1478
+    ],
+    [
+      1152,
+      1728
+    ],
+    [
+      1836,
+      3264
+    ]
+  ],
+  "note": "CORD v2 is photographed receipts with per-line and per-word quadrilateral annotations. It is not a dataset of store price tags."
+}
