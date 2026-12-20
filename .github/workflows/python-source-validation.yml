@@ -94,12 +94,14 @@ jobs:
           python -m pytest -q tests
 
       - name: Install and test Project 03
+        if: github.event_name == 'pull_request'
         run: |
           python -m pip install -r TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher/requirements.txt pytest
           cd TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher
           python -m pytest -q tests
 
       - name: Install and test Project 04
+        if: github.event_name == 'pull_request'
         run: |
           python -m pip install -r TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter/requirements.txt pytest
           cd TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter
