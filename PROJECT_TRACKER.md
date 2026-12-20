@@ -1,8 +1,8 @@
 # Project Tracker: Computer Vision Projects Portfolio
 
 Repository: https://github.com/mahmoudelsalmy/Computer-Vision-Projects
-Tracker date: 21 December 2026
-State reflected: current open project PRs #1, #4–#6, #8–#12, #14–#22; repository hygiene PR #13 has been merged as `68cbf092109ee7c6d3644e179e27087bfdf64a6f`.
+Tracker date: 21 December 2026 (refreshed after PR #23)
+State reflected: current open project PRs #1, #4–#6, #8–#12, #14–#22; repository hygiene PR #13 and requirements/CI PR #23 are merged.
 
 This tracker records the actual state of each project. A project is marked Completed only when its implementation is functional, its tests have actually passed, evaluation results exist, its documentation is complete, the technical review is approved, and the merge is approved. Nothing in this repository meets that bar today, so no row is Completed.
 
@@ -25,8 +25,8 @@ Reading the columns:
 | Project ID | Project Name | Tier | Branch | Pull Request | Implementation Status | Dataset Status | Testing Status | Evaluation Status | Documentation Status | ChatGPT Review Status | Remaining Tasks | Blockers | Last Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 01 | Automatic Document ID Scanner | 1 | `feat/01-document-scanner-codex` | #1 (draft, open) | Under Review | Research | Testing | Not Started | In Development | Under Review | Real document image set; detection success, corner accuracy and runtime metrics; committed output images; resolve open review findings | No dataset selected; candidate licences unverified | 2026-12-20 |
-| 02 | Ring-Road Lane and Vehicle-Edge Detector | 1 | `feat/02-lane-vehicle-edge-detector` | #4 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Tests for lane fit and ROI; day and night evaluation; temporal smoothing; lane-departure warning | No dashcam footage | 2026-12-20 |
-| 03 | Landmark Campus Panorama Stitcher | 1 | `feat/03-panorama-stitcher` | #5 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Seam blending; support for more than two inputs; tests; sample photo series | No overlapping photo series | 2026-12-20 |
+| 02 | Ring-Road Lane-Markings Detector (vehicle detection not implemented) | 1 | `feat/02-lane-vehicle-edge-detector` | #4 (open) | In Development | Research | In Development | Not Started | In Development | Revision Required | Added slope filtering and synthetic regression tests for horizontal, vertical and noisy segments; run fresh CI; validate on day/night road footage | No real dashcam footage; no vehicle detector or temporal smoothing | 2026-12-21 |
+| 03 | Landmark Campus Panorama Stitcher | 1 | `feat/03-panorama-stitcher` | #5 (open) | In Development | Research | In Development | Synthetic only | In Development | Revision Required | Canvas allocation limits and pathological-transform tests added; run fresh CI; test real overlapping photo series and improve low-overlap rejection | No real overlapping photo series; synthetic stress suite still records silent geometric failures | 2026-12-21 |
 | 04 | Egyptian Currency Coin Counter and Sorter | 1 | `feat/04-coin-counter` | #6 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Add `data/coin_sizes.json`; verified coin diameters and tolerances; automatic scale calibration; tests | Run fails on missing `data/coin_sizes.json` | 2026-12-20 |
 | 05 | Automated Bubble Sheet Exam Grader | 1 | `feat/05-bubble-sheet-grader` | #14 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Perspective rectification; automatic grid detection; tests; 10 to 20 filled sample sheets | No template or filled sheets; grid is hand-measured | 2026-12-20 |
 | 06 | Sports Court Line Detector and Top-Down Tactical View | 1 | `feat/06-court-line-detector` | #12 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Automatic corner detection; call the existing line overlay from the entry point; tests | Court corners supplied manually; no court images | 2026-12-20 |
@@ -68,8 +68,17 @@ No project in this repository has produced a single accuracy, precision, recall,
 The following items are not owned by any single project but block progress across the tracker:
 
 1. The merged root `.gitignore` and `LICENSE` now exist; the MIT license applies to repository-authored code only, not third-party datasets or assets.
-2. A Python 3.11 source-compilation workflow is active and has passed once on the repository-hygiene change. It is a syntax gate, not a project test suite or runtime validation.
-3. The earlier audit found 17 malformed `requirements.txt` files on `main`; the project branches have not all been reconciled and clean-install verified. This remains a repository-wide blocker.
-4. Project 04 still requires a verified `data/coin_sizes.json` calibration/configuration file before its default command can run.
+2. A Python 3.11 workflow is active. After PR #23 it compiles all Python sources, validates all 18 dependency files, installs dependencies and runs the Project 01 tests. Run `50686575183` passed. This is not runtime validation of Projects 02–18.
+3. PR #23 repaired all 18 `requirements.txt` files on `main` and added automated format validation. Feature branches still require reconciliation with current `main` before merge; a passing requirements-format check does not prove every project's dependencies or runtime are correct.
+4. Project 04 still requires verified coin-diameter calibration/configuration before its default command and denomination results can be trusted.
 
 These are tracked as Phase 0 of the roadmap in `AUDIT_REPORT.md`.
+
+
+## Update after repository CI repair and current project revisions (21 December 2026)
+
+- PR #23 merged requirements-file repairs for all 18 projects and extended CI. The passing run is [50686575183](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50686575183).
+- The CI run compiled Python sources, validated dependency-file formatting, installed the Project 01 dependencies and passed its tests. It did not execute the other 17 project pipelines.
+- Project 02 PR #4 now explicitly scopes the implementation to lane-marking detection. It rejects near-horizontal and near-vertical Hough segments and adds synthetic regression cases. No real-road evaluation has been performed.
+- Project 03 PR #5 now bounds panorama canvas allocation (100 million pixels and 30,000 pixels per side) and adds tests for extreme translations, invalid transforms and non-positive dimensions. Its benchmark remains synthetic; the documented low-overlap stress suite includes silent geometric failures.
+- The PR branches are not automatically considered integrated with the latest main merely because repository-level PR #23 passed. Each branch still needs its own CI result and review before merge.
