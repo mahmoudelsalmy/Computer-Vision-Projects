@@ -2,7 +2,7 @@
 
 ## Pipeline
 
-1. **Acquire.** `src/fetch_data.py` downloads the PlantVillage mirror over the public Kaggle HTTP API, indexes the archive without unpacking it, and extracts only the files named in the split manifest. Both the `color` and the matching `segmented` renderings are extracted, because the background experiments need the leaf mask.
+1. **Acquire.** `src/fetch_data.py` downloads the PlantVillage mirror over the public Kaggle HTTP API, indexes the archive without unpacking it, and extracts only the files named in the split manifest. Both the `color` and the matching `segmented` renderings are extracted, because the background experiments need the leaf mask. PlantVillage is licensed CC BY-SA 3.0 by its authors: the dataset card shipped in `spMohanty/PlantVillage-Dataset` (`README_HF.md`) and republished at <https://huggingface.co/datasets/mohanty/PlantVillage> declares `license: cc-by-sa-3.0`. The README's licence table carries the attribution and the figure derived from it.
 2. **Split once, store it.** `src/splits.py` builds a stratified train / validation / test split, seeded per class, and writes it to `data/raw/split_manifest.csv`. Every later stage reads that file. The split is disjoint by construction and verified by `splits.verify_split`.
 3. **Describe.** `src/features.py` computes a 312-value descriptor: an HSV histogram with 16 bins per channel, a 256-bin local-binary-pattern histogram, and eight summary statistics. `extract_features` accepts a boolean region mask, which is how leaf-only and background-only descriptors are produced.
 4. **Baseline.** `src/classical.py` standardises the descriptors and fits k-nearest neighbours (k=5, distance weighted) and multinomial logistic regression.

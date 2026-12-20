@@ -17,6 +17,19 @@ Compare hand-crafted colour/texture features with transfer learning for crop lea
 
 PlantVillage, obtained from the public Kaggle mirror `abdallahalidev/plantvillage-dataset` over the plain HTTP API (no credentials). `src/fetch_data.py` downloads the archive and extracts only the files named in the split manifest.
 
+**Licence: CC BY-SA 3.0.** That is the licence the dataset's authors declare on the
+dataset card they ship with it: `README_HF.md` in
+[`spMohanty/PlantVillage-Dataset`](https://github.com/spMohanty/PlantVillage-Dataset)
+carries `license: cc-by-sa-3.0` in its front matter, and the same card is published
+on the Hugging Face Hub at
+<https://huggingface.co/datasets/mohanty/PlantVillage>, where the dataset is tagged
+`license: cc-by-sa-3.0`. The GitHub repository has no separate `LICENSE` file, so
+the card is the authoritative statement of terms. The dataset was introduced by
+Mohanty, Hughes and Salathé (2016), doi:10.3389/fpls.2016.01419. CC BY-SA 3.0
+permits redistribution with attribution and share-alike, so the one committed
+figure derived from a PlantVillage photograph is kept and labelled in
+[Licences and figure credits](#licences-and-figure-credits).
+
 The archive (2.18 GB, 162,916 files) holds three renderings of the same 38 classes:
 
 | rendering | images | contents |
@@ -160,7 +173,7 @@ docs/results/       measured numbers, tables and figures
 
 ## Tests
 
-36 tests, all passing, no dataset required. They build a three-class synthetic image folder in a temporary directory and cover:
+43 tests (39 test functions, four parametrised), all passing, no dataset required. They build a three-class synthetic image folder in a temporary directory and cover:
 
 * splitting is stratified, deterministic, disjoint and bounded by the caps;
 * an empty class directory is reported and an image-less tree raises;
@@ -185,6 +198,19 @@ $ python -m pytest tests -q
 * **Labels were taken as given.** Class names come from the dataset. No label audit was performed, and the dataset's own label noise is not estimated.
 * **The stress tests are synthetic.** The background patches are sampled from other PlantVillage photographs, not from Egyptian fields, so the background stress test bounds the problem rather than reproducing it.
 
+## Licences and figure credits
+
+The project's code is MIT licensed (repository `LICENSE`). PlantVillage keeps its
+own licence, and so does the one committed figure derived from it.
+
+| Item | Licence | Credit |
+|---|---|---|
+| PlantVillage dataset | CC BY-SA 3.0, declared on the authors' dataset card (`README_HF.md` in `spMohanty/PlantVillage-Dataset`; tagged `license: cc-by-sa-3.0` on <https://huggingface.co/datasets/mohanty/PlantVillage>) | Mohanty, Hughes and Salathé, "Using Deep Learning for Image-Based Plant Disease Detection", Frontiers in Plant Science 7:1419, 2016, doi:10.3389/fpls.2016.01419 |
+| `docs/results/region_example.png` | CC BY-SA 3.0, as a derivative of a PlantVillage photograph | Same credit. Changes made: `src/figures.py` composites the leaf region, the background region and the mask panels into one figure and adds the region labels. |
+
+The dataset itself is downloaded at run time and never committed. The figure is
+the only committed image derived from PlantVillage.
+
 ## Responsible use and limitations
 
-Use consented or appropriately licensed data. PlantVillage is a public research dataset; check its current licence before redistribution. The images are leaves, not people, so no personal data is involved. A leaf-disease classifier is an advisory tool: it should not be used as the sole basis for a pesticide or fungicide decision, and a wrong prediction carries a cost to a farmer's crop and money.
+Use consented or appropriately licensed data. PlantVillage is licensed CC BY-SA 3.0 by its authors, so attribution and share-alike apply to any redistributed copy or derivative of it (see [Licences and figure credits](#licences-and-figure-credits)). The images are leaves, not people, so no personal data is involved. A leaf-disease classifier is an advisory tool: it should not be used as the sole basis for a pesticide or fungicide decision, and a wrong prediction carries a cost to a farmer's crop and money.
