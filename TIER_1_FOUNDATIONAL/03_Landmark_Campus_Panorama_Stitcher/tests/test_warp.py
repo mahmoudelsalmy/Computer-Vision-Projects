@@ -146,3 +146,15 @@ def test_canvas_rejects_non_finite_transform():
 def test_canvas_rejects_non_positive_image_dimensions(size):
     with pytest.raises(ValueError, match="positive"):
         compute_canvas([np.eye(3)], [size])
+
+
+def test_canvas_rejects_homography_with_projective_pole_inside_image():
+    from src.errors import StitchingError
+
+    # The denominator is 1 - 0.02*x, which crosses zero inside a 100 px image.
+    pole_crossing = np.array(
+        [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [-0.02, 0.0, 1.0]],
+        dtype=np.float64,
+    )
+    with pytest.raises(StitchingError, match="through infinity"):
+        compute_canvas([pole_crossing], [(100, 80)])
