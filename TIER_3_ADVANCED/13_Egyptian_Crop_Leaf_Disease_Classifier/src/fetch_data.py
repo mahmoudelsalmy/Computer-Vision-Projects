@@ -21,6 +21,7 @@ import argparse
 import json
 import os
 import shutil
+import stat
 import sys
 import urllib.request
 import zipfile
@@ -71,6 +72,22 @@ def index_archive(archive: zipfile.ZipFile) -> Dict[str, Dict[str, List[str]]]:
     return {variant: dict(classes) for variant, classes in index.items()}
 
 
+def _safe_extract_target(destination: str, relative_member: str, mode: int) -> str:
+    """Resolve a ZIP member beneath destination and reject traversal/symlinks."""
+    if "\\" in relative_member or relative_member.startswith("/"):
+        raise ValueError(f"unsafe path in PlantVillage archive: {relative_member!r}")
+    parts = relative_member.split("/")
+    if any(part in ("", ".", "..") for part in parts) or (parts and ":" in parts[0]):
+        raise ValueError(f"unsafe path in PlantVillage archive: {relative_member!r}")
+    if stat.S_ISLNK(mode):
+        raise ValueError(f"symbolic links are not allowed in dataset archives: {relative_member!r}")
+    root = os.path.realpath(destination)
+    target = os.path.realpath(os.path.join(root, *parts))
+    if os.path.commonpath((root, target)) != root:
+        raise ValueError(f"archive member escapes extraction directory: {relative_member!r}")
+    return target
+
+
 def extract_members(
     archive: zipfile.ZipFile,
     members: List[str],
@@ -78,9 +95,11 @@ def extract_members(
 ) -> int:
     written = 0
     for member in members:
-        target = os.path.join(destination, member.split("/", 1)[1])
+        info = archive.getinfo(member)
+        relative_member = member.split("/", 1)[1]
+        target = _safe_extract_target(destination, relative_member, info.external_attr >> 16)
         os.makedirs(os.path.dirname(target), exist_ok=True)
-        with archive.open(member) as source, open(target, "wb") as sink:
+        with archive.open(info) as source, open(target, "wb") as sink:
             shutil.copyfileobj(source, sink, length=1 << 20)
         written += 1
     return written
