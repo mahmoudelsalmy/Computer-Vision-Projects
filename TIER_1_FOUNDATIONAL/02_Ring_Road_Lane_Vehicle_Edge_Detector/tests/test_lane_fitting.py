@@ -98,3 +98,39 @@ def test_draw_lanes_marks_single_channel_frames():
     overlay = draw_lanes(frame, [(500, FRAME_HEIGHT, 400, 216)])
     assert np.count_nonzero(frame) == 0
     assert np.count_nonzero(overlay) > 0
+
+
+def test_classify_segments_rejects_near_horizontal_false_positives():
+    left, right = classify_segments([
+        [10, 100, 200, 105],
+        [10, 105, 200, 100],
+    ])
+    assert left == []
+    assert right == []
+
+
+def test_classify_segments_rejects_near_vertical_segments():
+    left, right = classify_segments([
+        [100, 300, 101, 100],
+        [500, 300, 499, 100],
+    ])
+    assert left == []
+    assert right == []
+
+
+def test_classify_segments_keeps_plausible_lane_slopes():
+    left, right = classify_segments([
+        [100, 300, 200, 100],
+        [500, 300, 400, 100],
+    ])
+    assert left == [[100, 300, 200, 100]]
+    assert right == [[500, 300, 400, 100]]
+
+
+def test_noisy_horizontal_segments_do_not_create_lane_lines():
+    noise = [
+        [20, 200, 180, 202],
+        [220, 210, 380, 209],
+        [410, 190, 600, 193],
+    ]
+    assert fit_lane_lines(noise, FRAME_HEIGHT) == (None, None)
