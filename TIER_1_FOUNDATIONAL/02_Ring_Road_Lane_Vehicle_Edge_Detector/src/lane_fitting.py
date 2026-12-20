@@ -17,6 +17,8 @@ HOUGH_MAX_LINE_GAP = 100
 LANE_TOP_Y_RATIO = 0.60
 LANE_COLOR = (0, 255, 0)
 LANE_THICKNESS = 6
+MIN_ABS_LANE_SLOPE = 0.3
+MAX_ABS_LANE_SLOPE = 10.0
 
 
 def find_segments(
@@ -64,7 +66,7 @@ def classify_segments(segments) -> tuple[list, list]:
     right: list = []
     for segment in segments:
         slope = segment_slope(segment)
-        if slope is None:
+        if slope is None or not (MIN_ABS_LANE_SLOPE <= abs(slope) <= MAX_ABS_LANE_SLOPE):
             continue
         segment = [int(v) for v in segment[:4]]
         if slope < 0:
