@@ -1,8 +1,12 @@
-# 02. Ring-Road Lane & Vehicle-Edge Detector
+# 02. Ring-Road Lane-Markings Detector
 
-Classical lane-marking detection for road footage: grayscale, Gaussian blur,
+This project implements classical lane-marking detection for road footage. It does not detect or classify vehicles; the historical folder name is retained for repository compatibility. The implemented pipeline is: grayscale, Gaussian blur,
 Canny edges, a trapezoidal region of interest, a probabilistic Hough transform,
-slope-based left/right grouping and a least-squares line fit.
+slope-based left/right grouping (rejecting near-horizontal and near-vertical segments) and a least-squares line fit.
+
+## Scope
+
+The output contains left/right lane-boundary estimates only. Vehicle detection, vehicle-edge extraction, object tracking and lane-departure warnings are not implemented.
 
 ## Pipeline
 
@@ -61,7 +65,7 @@ be opened.
 pytest -q
 ```
 
-The suite covers ROI masking, slope-based left/right classification, `fitLine`
+The suite covers ROI masking, plausible-slope filtering (including near-horizontal, near-vertical and noisy false positives), `fitLine`
 behaviour when only one side is present, frames with no lines, invalid and empty
 frame input, the command-line path, and end-to-end detection on a synthetic
 scene. No video file is needed.
