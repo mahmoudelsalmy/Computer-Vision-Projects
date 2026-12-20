@@ -134,3 +134,13 @@ def test_noisy_horizontal_segments_do_not_create_lane_lines():
         [410, 190, 600, 193],
     ]
     assert fit_lane_lines(noise, FRAME_HEIGHT) == (None, None)
+
+
+def test_classify_segments_includes_configured_slope_boundaries():
+    # abs(slope) == 0.3 and abs(slope) == 10.0 are accepted by the documented gate.
+    left, right = classify_segments([
+        [0, 30, 100, 0],       # slope -0.3
+        [0, 0, 10, 100],       # slope 10.0
+    ])
+    assert left == [[0, 30, 100, 0]]
+    assert right == [[0, 0, 10, 100]]
