@@ -1,34 +1,86 @@
-# 01. Automatic Document & ID Scanner
+# Automatic Document & ID Scanner
 
-## Objective
-Rectify an angled phone photo of a page or ID into a clean scan.
+A classical-computer-vision scanner that converts a perspective-distorted phone photo of a page into a flattened, enhanced scan.
 
-## Required pipeline
-Canny edges → contour/corner detection → four-point homography → warpPerspective → adaptive threshold.
+## Features
+- Automatic page-boundary detection with blur, Canny edges, contour approximation and convex-quadrilateral filtering.
+- Four-point perspective correction using a homography and `cv2.warpPerspective`.
+- Contrast enhancement with LAB/CLAHE.
+- Adaptive-threshold black-and-white output for document readability.
+- Manual four-corner fallback for difficult backgrounds.
+- Optional debug previews to inspect edge and corner detection.
 
-## Data
-Capture 30–50 document/page photos at varied angles and lighting.
-
-## Implementation status
-This repository includes an initial code baseline for the core classical-vision stage or data preparation workflow. It is a starting implementation, not a claim of validated performance. Dataset-dependent training, calibration, thresholds and quantitative evaluation must be completed and reported using real data.
-
-## Stretch goal
-Automatic Hough-line corner detection and batch searchable-PDF export.
+## Pipeline
+1. Read the original image.
+2. Resize a copy for detection while preserving the scale factor.
+3. Convert to grayscale, blur, detect edges and find contours.
+4. Select the largest plausible convex four-corner contour.
+5. Map the four corners to a rectangular output plane.
+6. Enhance local contrast and generate an adaptive-threshold scan.
 
 ## Setup
-Python 3.10+. From this directory:
+Python 3.10+ is recommended.
+
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
+# Windows PowerShell
+.venv\\Scripts\\Activate.ps1
+# Linux/macOS
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Layout
-- `src/main.py`: project entry point / baseline.
-- `data/input/`: place original inputs here (not committed).
-- `data/output/`: generated results (not committed).
-- `docs/`: methodology and experiment notes.
+## Run
 
-## Responsible use and limitations
-Use consented or appropriately licensed data. Do not upload private identity documents or identifiable faces. The crowd-density proxy is not a safety instrument; the medical-image model is not for diagnosis or clinical decisions.
+From this project directory:
+
+```bash
+python src/main.py data/input/sample.jpg
+```
+
+Outputs are written to `data/output/`:
+- `scan_color.png` — flattened, contrast-enhanced color image.
+- `scan_bw.png` — adaptive-threshold black-and-white image.
+
+Save intermediate detection previews:
+
+```bash
+python src/main.py data/input/sample.jpg --debug
+```
+
+If automatic detection fails, pass four points from the **original image**. Point order is flexible:
+
+```bash
+python src/main.py data/input/sample.jpg --corners "120,80;900,100;880,1200;100,1180"
+```
+
+Coordinates are pixel positions in the original image. The scanner sorts the four points automatically.
+
+## Test
+Install dependencies and run:
+
+```bash
+pytest -q
+```
+
+## Dataset plan
+Collect 30–50 consented document-like images with variation in:
+- Perspective angle and camera distance.
+- Bright, dim and uneven illumination.
+- Light and dark backgrounds.
+- Clean pages, textured paper and mild shadows.
+
+Do not upload real identity documents or sensitive personal information to this public repository. Use synthetic documents or documents with fictional details.
+
+## Evaluation plan
+For each image, record:
+- Whether a page was detected correctly.
+- Whether all four corners lie on the page boundary.
+- Whether the output is rectangular without visible clipping.
+- OCR character error rate (optional stretch metric).
+- Runtime per image and failure cases.
+
+No accuracy or runtime result is claimed until the test set has actually been run.
+
+## Limitations
+The automatic detector is contour-based and may fail when the page boundary is occluded, blends into the background, is heavily folded, or has strong shadows. The manual-corner mode is provided as a fallback. This project is an educational scanner, not a secure identity-document verification system.
