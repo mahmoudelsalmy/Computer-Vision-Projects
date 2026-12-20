@@ -1,22 +1,25 @@
-# 02. Ring-Road Lane & Vehicle-Edge Detector
+# Ring-Road Lane & Vehicle-Edge Detector
 
 ## Objective
-Explainable lane-marking detection for road footage.
 
-## Required pipeline
-Grayscale/blur → Canny → trapezoidal ROI → HoughLinesP → slope-based left/right line fit.
+Detect lane-marking candidates in forward-facing road footage and expose the edge map inside the road region. The implementation uses classical computer vision so that each processing stage and its parameters can be inspected.
 
-## Data
-Dashcam clips; evaluate day/night and road-condition variation.
+## Processing pipeline
 
-## Implementation status
-This repository includes an initial code baseline for the core classical-vision stage or data preparation workflow. It is a starting implementation, not a claim of validated performance. Dataset-dependent training, calibration, thresholds and quantitative evaluation must be completed and reported using real data.
+1. Convert each BGR frame to grayscale.
+2. Apply Gaussian smoothing to reduce high-frequency noise.
+3. Detect edges with Canny.
+4. Restrict edge processing to a trapezoidal road region of interest (ROI).
+5. Extract line segments with the probabilistic Hough transform.
+6. Separate left- and right-sloping candidates and fit one representative line per side.
+7. Render lane candidates over the input frame and optionally save the ROI edge stream.
 
-## Stretch goal
-Lane-departure warning and temporal smoothing.
+The edge stream is a road-region edge representation; it is **not** a vehicle detector or vehicle classifier. Vehicle-level detection would require a separate validated detection stage.
 
 ## Setup
-Python 3.10+. From this directory:
+
+Python 3.10 or newer is recommended.
+
 ```bash
 python -m venv .venv
 # Windows: .venv\\Scripts\\activate
@@ -24,11 +27,37 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Layout
-- `src/main.py`: project entry point / baseline.
-- `data/input/`: place original inputs here (not committed).
-- `data/output/`: generated results (not committed).
-- `docs/`: methodology and experiment notes.
+## Run
 
-## Responsible use and limitations
-Use consented or appropriately licensed data. Do not upload private identity documents or identifiable faces. The crowd-density proxy is not a safety instrument; the medical-image model is not for diagnosis or clinical decisions.
+From this project directory:
+
+```bash
+python src/main.py path/to/dashcam_video.mp4 --output data/output/lanes.mp4
+```
+
+To save the ROI edge stream as well:
+
+```bash
+python src/main.py path/to/dashcam_video.mp4 --output data/output/lanes.mp4 --edges-output data/output/road_edges.mp4
+```
+
+The input video must be readable by the installed OpenCV video backend. Output directories are created automatically.
+
+## Tests
+
+```bash
+pytest -q
+```
+
+The tests cover ROI geometry, output shapes and types, invalid inputs, and threshold validation. They do not establish lane-detection accuracy on real road footage.
+
+## Evaluation plan
+
+Evaluate on a documented, held-out set of dashcam frames or clips covering daylight, night, shadows, worn markings, curves, and occlusion. Record the source and license, sampling protocol, resolution, and parameter values. If lane annotations are available, report lane detection rate and a defined geometric error (for example, mean lateral pixel error at fixed image rows). Also report processing time per frame and failure cases. Do not report benchmark values until the selected data has actually been processed.
+
+## Limitations
+
+- Fixed ROI geometry assumes a forward-facing camera with a broadly similar mounting position.
+- Hough-line fitting is sensitive to curves, faded markings, strong shadows, and dense traffic.
+- This baseline does not perform object detection, vehicle tracking, lane topology estimation, or calibrated metric-distance measurement.
+- The output is a visualization aid, not a driver-assistance or safety system.
