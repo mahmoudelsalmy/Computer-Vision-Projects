@@ -12,6 +12,7 @@ from main import (  # noqa: E402
     parse_manual_corners,
     perspective_warp,
     scan_document,
+    _write_image,
 )
 
 
@@ -134,3 +135,10 @@ def test_blurred_document_input_does_not_crash():
         return
     assert color.size > 0
     assert binary.ndim == 2
+
+
+def test_write_image_raises_when_opencv_write_fails(tmp_path, monkeypatch):
+    image = np.zeros((10, 10, 3), dtype=np.uint8)
+    monkeypatch.setattr(cv2, "imwrite", lambda *_args, **_kwargs: False)
+    with pytest.raises(OSError, match="Could not write output image"):
+        _write_image(tmp_path / "failed.png", image)
