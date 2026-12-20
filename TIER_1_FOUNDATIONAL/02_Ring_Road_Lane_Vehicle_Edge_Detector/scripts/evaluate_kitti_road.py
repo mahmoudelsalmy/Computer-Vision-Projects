@@ -74,6 +74,16 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from lane_fitting import draw_lanes  # noqa: E402  (path set up above)
 from main import detect_lanes  # noqa: E402
+from hog_vehicle import (  # noqa: E402
+    build_training_set,
+    crop_box,
+    detect as hog_detect,
+    detect_from_scores,
+    draw_boxes as hog_draw_boxes,
+    features as hog_features,
+    sliding_window_scores,
+    train_linear_svm,
+)
 from vehicle_edges import (  # noqa: E402
     VEHICLE_WIDTH_M,
     box_iou,
@@ -84,6 +94,15 @@ from vehicle_edges import (  # noqa: E402
 RESULTS_DIR = PROJECT_ROOT / "docs" / "results" / "kitti"
 VEHICLE_FRAME_LIST = RESULTS_DIR / "vehicle_frames.txt"
 EMPTY_FRAME_LIST = RESULTS_DIR / "vehicle_empty_frames.txt"
+DEV_FRAME_LIST = RESULTS_DIR / "vehicle_dev_frames.txt"
+HOG_TRAIN_FRAME_LIST = RESULTS_DIR / "hog_train_frames.txt"
+
+# Operating point of the learned baseline, chosen on the dev frames only. Scores
+# are distances from the SVM hyperplane in margin units, so these thresholds are
+# comparable across models.
+HOG_THRESHOLD_CANDIDATES = (0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.7, 0.9, 1.2)
+HOG_HARD_NEGATIVES_PER_FRAME = 10
+HOG_MINING_THRESHOLD = 0.5
 
 VEHICLE_CLASSES = ("Car", "Van", "Truck")
 MATCH_IOU = 0.5
@@ -464,17 +483,229 @@ def evaluate_lanes(road_dir: Path, out_dir: Path | None = None, save_examples: i
 
 
 # ---------------------------------------------------------------------------
+# Learned baseline: HOG + linear SVM
+# ---------------------------------------------------------------------------
+
+
+def load_labelled_frames(
+    images_dir: Path, labels_dir: Path, frame_list: Path
+) -> tuple[list[np.ndarray], list[list[dict]]]:
+    """Read the frames of ``frame_list`` and their KITTI labels."""
+    frame_ids = [
+        line.strip()
+        for line in Path(frame_list).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    frames: list[np.ndarray] = []
+    labels: list[list[dict]] = []
+    for frame_id in frame_ids:
+        frame = cv2.imread(str(Path(images_dir) / f"{frame_id}.png"))
+        if frame is None:
+            raise ValueError(f"cannot read KITTI frame {frame_id}")
+        frames.append(frame)
+        labels.append(parse_kitti_labels(Path(labels_dir) / f"{frame_id}.txt"))
+    return frames, labels
+
+
+def train_hog_detector(
+    images_dir: Path,
+    labels_dir: Path,
+    train_list: Path,
+    negatives_per_frame: int = 8,
+    hard_negative_rounds: int = 1,
+    seed: int = 7,
+):
+    """Train the HOG + linear SVM baseline on the training frame list.
+
+    One round of hard-negative mining: windows that the first model scores highly
+    on the training frames, and that overlap no vehicle by more than 0.3 IoU, are
+    added as negatives and the model is retrained. The training frames are
+    disjoint from the dev and evaluation lists, so no evaluation frame influences
+    the weights.
+    """
+    rng = np.random.default_rng(seed)
+    frames, labels = load_labelled_frames(images_dir, labels_dir, train_list)
+    features, targets = build_training_set(
+        frames, labels, rng, negatives_per_frame=negatives_per_frame
+    )
+    svm = train_linear_svm(features, targets)
+
+    stats = {
+        "training_frames": len(frames),
+        "positives": int((targets == 1).sum()),
+        "negatives": int((targets == -1).sum()),
+        "hard_negatives": 0,
+        "hard_negative_rounds": hard_negative_rounds,
+    }
+
+    for _ in range(hard_negative_rounds):
+        extra_features: list[np.ndarray] = []
+        for frame, frame_labels in zip(frames, labels):
+            vehicles = [
+                label
+                for label in frame_labels
+                if label["type"] in VEHICLE_CLASSES and label["truncation"] <= 0.4
+            ]
+            boxes, scores = hog_detect(frame, svm, threshold=HOG_MINING_THRESHOLD)
+            taken = 0
+            for box, score in zip(boxes, scores):
+                if taken >= HOG_HARD_NEGATIVES_PER_FRAME:
+                    break
+                if any(box_iou(box, label["box"]) > 0.3 for label in vehicles):
+                    continue
+                crop = crop_box(frame, box)
+                if crop is None:
+                    continue
+                extra_features.append(hog_features(crop))
+                taken += 1
+        if not extra_features:
+            break
+        stats["hard_negatives"] += len(extra_features)
+        features = np.vstack([features, np.vstack(extra_features)])
+        targets = np.concatenate(
+            [targets, -np.ones(len(extra_features), dtype=np.float32)]
+        )
+        svm = train_linear_svm(features, targets)
+
+    stats["training_samples"] = int(features.shape[0])
+    return svm, stats
+
+
+def evaluate_hog(
+    images_dir: Path,
+    labels_dir: Path,
+    frame_list: Path,
+    svm,
+    threshold: float,
+    out_dir: Path | None = None,
+    save_examples: int = 0,
+) -> dict:
+    """Evaluate the HOG baseline with the protocol the handcrafted stage uses."""
+    frames, labels_per_frame = load_labelled_frames(images_dir, labels_dir, frame_list)
+    rows: list[dict] = []
+    runtimes_ms: list[float] = []
+    saved: list[str] = []
+
+    for frame, labels in zip(frames, labels_per_frame):
+        ignored = dont_care_boxes(labels)
+        start = time.perf_counter()
+        boxes, scores = hog_detect(frame, svm, threshold=threshold)
+        runtimes_ms.append((time.perf_counter() - start) * 1000.0)
+
+        pairs = [
+            (box, score)
+            for box, score in zip(boxes, scores)
+            if not any(centre_inside(box, region) for region in ignored)
+        ]
+        keep = [box for box, _ in pairs]
+        kept_scores = [score for _, score in pairs]
+
+        ground_truth = [label["box"] for label in qualifying_vehicles(labels)]
+        matches = match_boxes(ground_truth, keep, kept_scores)
+        rows.append(
+            {
+                "gt": len(ground_truth),
+                "predictions": len(keep),
+                "tp": len(matches),
+                "ious": [iou for _, _, iou in matches],
+            }
+        )
+
+        if out_dir is not None and len(saved) < save_examples and len(matches) < len(ground_truth):
+            overlay = hog_draw_boxes(frame, keep, kept_scores)
+            for label in qualifying_vehicles(labels):
+                x1, y1, x2, y2 = (int(round(v)) for v in label["box"])
+                cv2.rectangle(overlay, (x1, y1), (x2, y2), (255, 0, 0), 2)
+            path = Path(out_dir) / f"kitti_hog_{len(saved):02d}.jpg"
+            cv2.imwrite(str(path), overlay, [cv2.IMWRITE_JPEG_QUALITY, 88])
+            saved.append(str(path))
+
+    summary = summarise(rows, runtimes_ms)
+    summary["threshold"] = threshold
+    summary["examples"] = saved
+    return summary
+
+
+def select_hog_threshold(
+    images_dir: Path,
+    labels_dir: Path,
+    dev_list: Path,
+    svm,
+    candidates=HOG_THRESHOLD_CANDIDATES,
+) -> dict:
+    """Choose the SVM decision threshold on the dev frames by F1.
+
+    Window scores are computed once per dev frame and then thresholded, so the
+    sweep costs one scan per frame rather than one per candidate threshold.
+    """
+    frames, labels_per_frame = load_labelled_frames(images_dir, labels_dir, dev_list)
+    scored: list[tuple[list, np.ndarray, list[dict], list[dict]]] = []
+    for frame, labels in zip(frames, labels_per_frame):
+        boxes, scores = sliding_window_scores(frame, svm)
+        scored.append((boxes, scores, labels, dont_care_boxes(labels)))
+
+    table = []
+    best = None
+    for threshold in candidates:
+        ground_truth = 0
+        predictions = 0
+        true_positives = 0
+        for boxes, scores, labels, ignored in scored:
+            keep, kept_scores = detect_from_scores(boxes, scores, threshold)
+            pairs = [
+                (box, score)
+                for box, score in zip(keep, kept_scores)
+                if not any(centre_inside(box, region) for region in ignored)
+            ]
+            keep = [box for box, _ in pairs]
+            kept_scores = [score for _, score in pairs]
+            gt = [label["box"] for label in qualifying_vehicles(labels)]
+            matches = match_boxes(gt, keep, kept_scores)
+            ground_truth += len(gt)
+            predictions += len(keep)
+            true_positives += len(matches)
+        precision = (true_positives / predictions) if predictions else None
+        recall = (true_positives / ground_truth) if ground_truth else None
+        f1 = (
+            2 * precision * recall / (precision + recall)
+            if precision is not None and recall is not None and (precision + recall) > 0
+            else None
+        )
+        row = {
+            "threshold": threshold,
+            "precision": precision,
+            "recall": recall,
+            "f1": f1,
+            "predictions": predictions,
+            "ground_truth": ground_truth,
+            "true_positives": true_positives,
+        }
+        table.append(row)
+        if f1 is not None and (best is None or f1 > best["f1"]):
+            best = row
+    if best is None:
+        best = {"threshold": candidates[0], "f1": None}
+    return {
+        "selected_threshold": best["threshold"],
+        "dev_frames": len(frames),
+        "sweep": table,
+    }
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Real-footage evaluation of the lane and vehicle-edge detectors on KITTI.")
-    parser.add_argument("--part", choices=("vehicles", "lanes", "both"), default="vehicles")
+    parser.add_argument("--part", choices=("vehicles", "lanes", "hog", "both", "all"), default="vehicles")
     parser.add_argument("--images-dir", default="data/input/kitti/object/training/image_2")
     parser.add_argument("--labels-dir", default="data/input/kitti/object/training/label_2")
     parser.add_argument("--frame-list", default=str(VEHICLE_FRAME_LIST))
     parser.add_argument("--empty-frame-list", default=str(EMPTY_FRAME_LIST))
+    parser.add_argument("--dev-frame-list", default=str(DEV_FRAME_LIST))
+    parser.add_argument("--hog-train-list", default=str(HOG_TRAIN_FRAME_LIST))
     parser.add_argument("--road-dir", default="data/input/kitti/road/training")
     parser.add_argument("--report-path", default=str(PROJECT_ROOT / "docs" / "results" / "kitti_road_report.json"))
     parser.add_argument("--out-dir", default=str(RESULTS_DIR))
@@ -496,7 +727,7 @@ def main(argv: list[str] | None = None) -> int:
     if out_dir is not None:
         out_dir.mkdir(parents=True, exist_ok=True)
 
-    if args.part in ("vehicles", "both"):
+    if args.part in ("vehicles", "both", "all"):
         report["vehicles"] = evaluate_vehicles(
             Path(args.images_dir),
             Path(args.labels_dir),
@@ -509,7 +740,31 @@ def main(argv: list[str] | None = None) -> int:
             report["vehicles_empty"] = evaluate_empty_frames(
                 Path(args.images_dir), Path(args.labels_dir), empty_path
             )
-    if args.part in ("lanes", "both"):
+    if args.part in ("hog", "both", "all"):
+        svm, training_stats = train_hog_detector(
+            Path(args.images_dir), Path(args.labels_dir), Path(args.hog_train_list)
+        )
+        selection = select_hog_threshold(
+            Path(args.images_dir), Path(args.labels_dir), Path(args.dev_frame_list), svm
+        )
+        threshold = selection["selected_threshold"]
+        report["hog_vehicles"] = evaluate_hog(
+            Path(args.images_dir),
+            Path(args.labels_dir),
+            Path(args.frame_list),
+            svm,
+            threshold,
+            out_dir=out_dir,
+            save_examples=args.examples,
+        )
+        empty_path = Path(args.empty_frame_list)
+        if empty_path.exists():
+            report["hog_vehicles_empty"] = evaluate_hog(
+                Path(args.images_dir), Path(args.labels_dir), empty_path, svm, threshold
+            )
+        report["hog_training"] = training_stats
+        report["hog_threshold_selection"] = selection
+    if args.part in ("lanes", "both", "all"):
         report["lanes"] = evaluate_lanes(Path(args.road_dir), out_dir=out_dir, save_examples=args.examples)
 
     report["command"] = "python scripts/evaluate_kitti_road.py " + " ".join(sys.argv[1:] if argv is None else argv)
@@ -518,7 +773,22 @@ def main(argv: list[str] | None = None) -> int:
 
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({key: value for key, value in report.items() if key in ("vehicles", "vehicles_empty", "lanes")}, indent=2))
+    print(
+        json.dumps(
+            {
+                key: value
+                for key, value in report.items()
+                if key in (
+                    "vehicles",
+                    "vehicles_empty",
+                    "hog_vehicles",
+                    "hog_vehicles_empty",
+                    "lanes",
+                )
+            },
+            indent=2,
+        )
+    )
     print(f"\nreport written to {report_path}")
     return 0
 

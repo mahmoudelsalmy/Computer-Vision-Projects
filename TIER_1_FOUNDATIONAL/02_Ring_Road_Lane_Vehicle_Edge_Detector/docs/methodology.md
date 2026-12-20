@@ -94,6 +94,37 @@ Pixel parameters are defined for a 640-pixel-wide frame and multiplied by
 `width / 640`, so a 1242-pixel-wide KITTI frame is handled with the same physical
 assumptions rather than a second set of constants.
 
+## Learned baseline (HOG + linear SVM)
+
+The handcrafted stage is judged against a standard learned detector on the same
+frames. It is deliberately the classic pre-deep-learning pipeline, so the
+comparison isolates "handcrafted geometry" against "learned appearance" and
+nothing else.
+
+- **Features.** A HOG descriptor over a 64x48 window: 8x8 cells, 2x2 blocks, 8 px
+  block stride, 9 orientation bins, 1260 values. A crop is resized to the window,
+  so a vehicle at any range maps to the same feature space.
+- **Classifier.** A linear SVM (OpenCV's SMO solver, C = 0.01, linear kernel). The
+  weight vector is recovered exactly by reading the raw decision value of every
+  unit vector, then divided by its norm so a decision value is a distance from the
+  hyperplane in margin units. That normalisation is what makes one threshold
+  meaningful across models and training sets.
+- **Proposals.** A sliding window over nine scales from 1.0 to 3.05, scored for
+  every window position in a single matrix multiply per scale, then greedy NMS at
+  0.4 IoU with at most the 2000 strongest windows suppressed per frame.
+- **Training data.** 120 KITTI training frames that are disjoint from the dev and
+  evaluation lists. Positives are `Car`/`Van`/`Truck` boxes with truncation at most
+  0.4, cropped at three context margins (0, 8%, 16%) and each crop mirrored: 2748
+  positives from 458 boxes. Negatives are 8 random crops per frame that overlap no
+  vehicle by more than 0.2 IoU, plus one round of hard-negative mining: the 10
+  strongest non-vehicle windows per training frame from the first model, retrained
+  once. The final training set is 4905 crops.
+- **Operating point.** The decision threshold is chosen on the 30 dev frames by
+  F1 over a fixed grid (0 to 1.2 in margin units) and then fixed; the evaluation
+  frames never influence it. The selected threshold is 0.5.
+- **No checkpoint is committed.** The model is rebuilt from the frame list by
+  `scripts/evaluate_kitti_road.py --part hog`, which takes about 25 s.
+
 ## Vehicle benchmark design
 
 Vehicles are rendered as 1.8 x 1.5 x 4.2 m boxes on the same road plane as the lane
@@ -170,6 +201,10 @@ measured 2026-12-21.
 | E | synthetic, seed 20261220 | no vehicles, lane clutter | 0 boxes in 200 frames, 5.6 ms/frame | The opaque patch does not produce boxes. |
 | F | KITTI object, 70 frames | road-plane tolerance 0.10 | P 0.37, R 0.076, mean IoU 0.73, 0.39 FP/frame, 27 ms/frame | 16 of 210 qualifying vehicles; 0.95 FP/frame on 20 vehicle-free frames. |
 | G | KITTI Road, 24 frames | unchanged lane pipeline | 22/24 both boundaries, median 32 px, 31% of rows within 10 px | The mask boundary is the edge of the ego lane, so a small bias is expected. |
+| H | KITTI object, 70 frames | HOG + linear SVM, threshold 0.5 | P 0.35, R 0.238, mean IoU 0.67, 1.31 FP/frame, 122 ms/frame | 50 of 210 vehicles: 3.1x the handcrafted recall at the same precision, 4.5x the runtime. |
+| I | KITTI object, 20 vehicle-free frames | HOG + linear SVM, threshold 0.5 | 1.30 FP/frame | The handcrafted stage produces 0.95 on the same frames. |
+| J | KITTI Road, 24 frames | Hough lengths scaled by width/640 | 21/24 both boundaries, median 36.1 px | Rejected: worse than G. |
+| K | KITTI Road, 24 frames | comparison restricted to rows 0.75-0.95 | median 66 px | Rejected: the error is not a far-field artefact. |
 
 Reproduce:
 
@@ -219,5 +254,8 @@ Vehicle stage — three causes, each visible in the saved examples:
 - For vehicles, the two changes the data asks for are a road mask (so that facade
   edges are never candidates) and a symmetry term inside the box (which is what
   distinguishes a vehicle from a window). Neither is implemented here.
+- The baseline shows what the handcrafted stage gives up: 24% recall against 8%,
+  at 4.5x the runtime and three times the false positives per frame. The next
+  honest step for either is more labelled data, not more constants.
 - Add temporal smoothing and a lane-departure warning, which requires the tracked
   offset over time rather than per-frame fits.

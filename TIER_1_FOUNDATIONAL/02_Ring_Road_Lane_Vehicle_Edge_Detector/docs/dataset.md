@@ -27,15 +27,17 @@ Chicago (A. Geiger, P. Lenz, C. Stiller, R. Urtasun).
 
 ### What is used
 
-- 90 object-detection training frames (`000001`-`000193`), split into three
-  disjoint lists:
+- 240 object-detection training frames, split into four disjoint lists:
+  - `docs/results/kitti/hog_train_frames.txt`: 120 frames used to train the HOG +
+    linear SVM baseline;
   - `docs/results/kitti/vehicle_frames.txt`: 70 frames used for the reported
-    precision/recall numbers;
+    precision/recall numbers of both detectors;
   - `docs/results/kitti/vehicle_empty_frames.txt`: 20 frames with no vehicle label
     at all, used for the false-positive rate;
   - `docs/results/kitti/vehicle_dev_frames.txt`: 30 frames used only to choose the
-    road-plane tolerance (10%) before the reported run. No reported number comes
-    from these frames.
+    two operating points (the handcrafted road-plane tolerance, 10%, and the SVM
+    threshold, 0.5) before the reported run. No reported number comes from these
+    frames.
 - 73 KITTI Road training images, of which the 24 `um_*` sequences also ship an
   ego-lane mask. Only those 24 enter the lane measurement; the others carry a road
   mask only.
@@ -43,10 +45,14 @@ Chicago (A. Geiger, P. Lenz, C. Stiller, R. Urtasun).
 ### What is committed
 
 - The three frame lists above, which are identifiers only.
-- `docs/results/kitti_road_report.json`, the measured results.
-- Six derived overlay figures in `docs/results/kitti/`, which are annotated
+- `docs/results/kitti_road_report.json`, the measured results for both detectors.
+- Eight derived overlay figures in `docs/results/kitti/`, which are annotated
   versions of KITTI frames. Under the ShareAlike term they are redistributed under
   the same CC BY-NC-SA 3.0 licence, with the attribution above.
+
+No trained model is committed. The baseline's SVM is rebuilt from the training
+frame list by the evaluation script (about 25 s), so the repository carries no
+checkpoint and no derived weights.
 
 ### What is not committed
 

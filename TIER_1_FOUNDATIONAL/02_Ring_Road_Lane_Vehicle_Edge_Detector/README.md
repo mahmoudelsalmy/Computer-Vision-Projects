@@ -1,6 +1,6 @@
 # 02. Ring-Road Lane & Vehicle-Edge Detector
 
-This project implements two classical stages on road footage, without any learned
+This project implements three classical stages on road footage, without any deep
 model:
 
 - **lane-marking detection**: grayscale, Gaussian blur, Canny edges, a
@@ -8,12 +8,15 @@ model:
   left/right grouping and a least-squares line fit;
 - **vehicle-edge detection**: oriented Sobel edge maps, tall vertical edge runs
   as candidate vehicle sides, geometric pairing on the road plane, and a
-  three-term box score.
+  three-term box score;
+- **a learned baseline for comparison**: HOG features with a linear SVM, trained
+  on labelled KITTI frames, evaluated on the same held-out frames as the
+  handcrafted vehicle stage so the two are directly comparable.
 
 It does not classify vehicles, track them over time, estimate their range or warn
-about lane departure. Both halves are measured on synthetic scenes with exact
-ground truth and on real KITTI footage; the real-footage numbers are much worse
-than the synthetic ones and are reported as they are.
+about lane departure. Both vehicle detectors are measured on synthetic scenes with
+exact ground truth and on real KITTI footage; the real-footage numbers are much
+worse than the synthetic ones and are reported as they are.
 
 ## Scope
 
@@ -55,12 +58,28 @@ Pixel parameters are defined for a 640-pixel-wide frame and scaled with the fram
 width, so the 1242x375 KITTI frames are handled with the same physical
 assumptions.
 
+Learned baseline (HOG + linear SVM):
+
+1. A HOG descriptor over a 64x48 window (8x8 cells, 2x2 blocks, 8 px block
+   stride, 9 orientation bins): 1260 values per window, computed on the crop
+   resized to the window.
+2. A linear SVM trained on those features (OpenCV's SMO solver, C = 0.01), with
+   the weight vector read back exactly and normalised so a decision value is a
+   distance from the hyperplane in margin units.
+3. A sliding window over nine scales from 1.0 to 3.05, scored for every window
+   position in one matrix multiply per scale, then greedy non-maximum
+   suppression at 0.4 IoU.
+4. The decision threshold (0.5) is chosen on the dev frames by F1 and then fixed;
+   the model is trained on 120 KITTI training frames that are disjoint from the
+   dev and evaluation frames, with one round of hard-negative mining.
+
 ## Layout
 
 ```
 src/preprocessing.py       grayscale, blur, Canny, ROI mask, input validation
 src/lane_fitting.py        Hough segments, slope classification, line fit, overlay drawing
 src/vehicle_edges.py       oriented edge maps, side edges, candidate boxes, scoring, NMS
+src/hog_vehicle.py         HOG features, linear SVM, sliding window, NMS (learned baseline)
 src/main.py                detection entry points and command-line interface
 scripts/benchmark.py       synthetic ground-truth benchmark for the lane stage
 scripts/benchmark_vehicles.py  synthetic ground-truth benchmark for the vehicle stage
@@ -111,7 +130,7 @@ be opened.
 pytest -q
 ```
 
-90 tests, no video file needed. The lane suite covers ROI masking,
+108 tests, no video file needed. The lane suite covers ROI masking,
 plausible-slope filtering (including near-horizontal, near-vertical and noisy
 false positives), `fitLine` behaviour when only one side is present, frames with
 no lines, invalid and empty frame input, the command-line path, and end-to-end
@@ -121,12 +140,16 @@ extraction, side-edge selection (short runs and runs reaching the bottom of the
 frame are rejected), candidate geometry including the road-plane check, IoU and
 containment, suppression, the three scoring terms, detection on rendered scenes
 with and without vehicles, drawing, the entry point, and the `--lanes-only` flag.
+The baseline suite covers the descriptor size, feature extraction, crop clipping,
+SVM sign and determinism on separable data, non-maximum suppression, thresholding
+and the window cap, the sliding window, and drawing.
 
 ## Evaluation
 
 ### What is measured and how
 
-Two benchmarks, both with ground truth that does not come from the detector:
+Three kinds of measurement, all with ground truth that does not come from the
+detector:
 
 - **Synthetic lane benchmark** (`scripts/benchmark.py`): scenes rendered from an
   analytic road model, so the true boundary parameters are exact.
@@ -135,8 +158,14 @@ Two benchmarks, both with ground truth that does not come from the detector:
   vehicle's true image box is exact.
 - **Real-footage evaluation** (`scripts/evaluate_kitti_road.py`): KITTI object
   frames with their published 2D vehicle boxes, and KITTI Road frames with their
-  published ego-lane masks. See `docs/dataset.md` for the source, the licence and
-  exactly what is and is not committed.
+  published ego-lane masks. The same script trains the HOG + linear SVM baseline
+  on a separate list of KITTI training frames and evaluates it on the same
+  held-out frames. See `docs/dataset.md` for the source, the licence and exactly
+  what is and is not committed.
+
+The frame lists are disjoint by construction: 120 training frames, 30 dev frames
+(used only to choose operating points: the road-plane tolerance and the SVM
+threshold), 70 evaluation frames and 20 vehicle-free frames.
 
 Synthetic lane benchmark, in detail. Each frame is rendered from a pinhole camera
 model with a known height and focal length over a flat road plane. A lane boundary
@@ -270,6 +299,50 @@ ego lane well on the frame shown in `docs/results/kitti/` but the median error o
 finds fewer than one vehicle in ten. Neither half is validated for real-world use
 and nothing here should be read as a real-world performance claim.
 
+#### C2. Learned baseline on the same real frames
+
+A handcrafted detector that finds 8% of vehicles says little on its own: the
+question is whether the geometry is the problem or the task is simply hard at this
+size. The HOG + linear SVM baseline answers it on exactly the same frames, the
+same ground-truth rule and the same IoU 0.5 matching, with its decision threshold
+(0.5) chosen on the 30 dev frames by F1 and then fixed.
+
+| Detector | Training data | Predictions | TP | FP | FN | Precision | Recall | F1 | Mean IoU | FP/frame | FP/frame, vehicle-free frames | Runtime |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Handcrafted edge pairing | none, fixed constants | 43 | 16 | 27 | 194 | 0.37 | 0.076 | 0.13 | 0.73 | 0.39 | 0.95 | 27 ms |
+| HOG + linear SVM | 120 KITTI frames, 4905 crops | 142 | 50 | 92 | 160 | 0.35 | 0.238 | 0.28 | 0.67 | 1.31 | 1.30 | 122 ms |
+
+The learned baseline finds 3.1 times as many of the 210 qualifying vehicles at the
+same precision (0.35 against 0.37), so what the geometric approach costs is
+recall: 0.076 against 0.238. What it buys is speed and restraint: 27 ms against
+122 ms per frame, and a third of the false positives per frame (0.39 against
+1.31). Both are far from usable on a road; the honest reading is that the
+handcrafted stage is a cheap geometric prior that misses most real vehicles, and
+that even a standard learned baseline at this data scale reaches only 24% recall.
+The baseline's own failures are the ordinary ones: it fires on road furniture and
+on the back of trucks, and it misses the small, distant and heavily occluded cars
+that make up most of the remaining 160 misses.
+
+The two figures `kitti_hog_hit.jpg` and `kitti_hog_miss.jpg` show the baseline's
+detections (yellow) against the published boxes (blue) on two evaluation frames:
+two of six qualifying vehicles found with two false positives in the first, one of
+four with seven false positives in the second.
+
+#### D. Lane accuracy: what was tried
+
+The 32 px median lane error invited two cheap fixes, both measured on the same 24
+frames and both rejected:
+
+- scaling the Hough pixel lengths with the frame width, as the vehicle stage does,
+  made it worse (median 32.0 to 36.1 px, 22 to 21 frames with both boundaries);
+- comparing only the near field (rows 0.75-0.95 of the height) made it worse still
+  (median 66 px), so the error is not a far-field or curvature artefact: the fitted
+  slope is already wrong at the bottom of the frame.
+
+The lane stage is therefore left exactly as it was, and the limitation is recorded
+rather than papered over: a single straight line per side cannot follow a curved
+ego lane, which is what the 95th percentile of 229 px is made of.
+
 ### Reproduce
 
 ```bash
@@ -287,16 +360,22 @@ The real-footage numbers come from a local KITTI download (see
 without redistributing the images:
 
 ```bash
-python scripts/evaluate_kitti_road.py --part both \
+python scripts/evaluate_kitti_road.py --part all \
     --images-dir data/input/kitti/object/training/image_2 \
     --labels-dir data/input/kitti/object/training/label_2 \
     --road-dir data/input/kitti/road/training \
     --examples 3
 ```
 
-The road-plane tolerance used on real frames (10%) was chosen on a separate set of
-30 KITTI frames, listed in `docs/results/kitti/vehicle_dev_frames.txt`; the score
-threshold was left at its synthetic default rather than tuned on real frames.
+`--part all` runs the handcrafted stage, the baseline (which retrains its SVM from
+`docs/results/kitti/hog_train_frames.txt`, about 25 s) and the lane comparison, and
+writes everything to `docs/results/kitti_road_report.json`. No trained model is
+committed; it is rebuilt from the frame list each run.
+
+The road-plane tolerance used on real frames (10%) and the baseline's SVM
+threshold (0.5) were chosen on a separate set of 30 KITTI frames, listed in
+`docs/results/kitti/vehicle_dev_frames.txt`; the handcrafted score threshold was
+left at its synthetic default rather than tuned on real frames.
 
 ### Output examples
 
@@ -316,13 +395,15 @@ the detected boxes in red with their scores:
 - `vehicles_two_hit_005_*.jpg`: two vehicles at different ranges, both found;
 - `vehicles_mixed_miss_001_*.jpg`: a frame where at least one vehicle was missed.
 
-`docs/results/kitti/` holds six derived figures from the real-footage run: three
-KITTI object frames with the ground-truth boxes in blue and the detections in red
-(the car ahead found next to a guardrail false positive; the car ahead found among
-three false positives on garage doors and windows; a frame where a qualifying
-vehicle was missed), and three KITTI Road frames with the fitted lane boundaries
-drawn over the published ego-lane mask. They are derived figures redistributed
-under KITTI's CC BY-NC-SA 3.0 licence; see `docs/dataset.md`.
+`docs/results/kitti/` holds eight derived figures from the real-footage run:
+three KITTI object frames with the ground-truth boxes in blue and the handcrafted
+detections in red (the car ahead found next to a guardrail false positive; the car
+ahead found among three false positives on garage doors and windows; a frame where
+a qualifying vehicle was missed), two with the baseline's detections in yellow
+(`kitti_hog_hit.jpg`, `kitti_hog_miss.jpg`), and three KITTI Road frames with the
+fitted lane boundaries drawn over the published ego-lane mask. They are derived
+figures redistributed under KITTI's CC BY-NC-SA 3.0 licence; see
+`docs/dataset.md`.
 
 ## Failure modes
 
@@ -374,7 +455,12 @@ The vehicle stage fails in three different ways:
   numbers show how much harder.
 - The real-footage sample is small: 70 object frames and 20 vehicle-free frames
   from one city sequence, and 24 road frames. It is a transfer check, not a
-  benchmark result.
+  benchmark result. The baseline is trained on 120 frames from the same sequence,
+  so it shares that limitation.
+- The learned baseline is a standard HOG + linear SVM at a small data scale (2748
+  augmented positives from 120 frames). Its 24% recall at 35% precision is a
+  property of that scale as much as of the method; a deeper model or ten times the
+  data would change the comparison, and neither is in scope here.
 - Only straight boundaries are modelled. Curves, lane merges, forks and worn or
   absent markings are outside both benchmarks.
 - The vehicle stage is not a detector in the usual sense: it finds box-shaped edge

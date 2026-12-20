@@ -13,7 +13,7 @@
       "max_truncation": 0.3,
       "match_iou": 0.5,
       "dont_care_ignored": true,
-      "rear_facing_max_yaw_deg": 25.0
+      "rear_facing_max_yaw_deg": 25
     },
     "primary": {
       "frames": 70,
@@ -76,9 +76,9 @@
     "true_positives": 0,
     "false_positives": 19,
     "false_negatives": 0,
-    "precision": 0.0,
+    "precision": 0,
     "recall": null,
-    "f1": 0.0,
+    "f1": 0,
     "mean_matched_iou": null,
     "median_matched_iou": null,
     "false_positives_per_frame": 0.95,
@@ -94,7 +94,7 @@
         0.62,
         0.95
       ],
-      "tolerance_px": 10.0,
+      "tolerance_px": 10,
       "reference": "leftmost and rightmost ego-lane pixel of the published mask"
     },
     "frames": 24,
@@ -114,7 +114,168 @@
       "/workspace/repo/TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/docs/results/kitti/kitti_lane_um_000008.jpg"
     ]
   },
-  "command": "python scripts/evaluate_kitti_road.py --part both --examples 3",
+  "command": "python scripts/evaluate_kitti_road.py --part hog --examples 2",
   "opencv_version": "5.1.0",
-  "numpy_version": "2.2.6"
+  "numpy_version": "2.2.6",
+  "hog_vehicles": {
+    "frames": 70,
+    "ground_truth": 210,
+    "predictions": 142,
+    "true_positives": 50,
+    "false_positives": 92,
+    "false_negatives": 160,
+    "precision": 0.352112676056338,
+    "recall": 0.23809523809523808,
+    "f1": 0.2840909090909091,
+    "mean_matched_iou": 0.6689436574962555,
+    "median_matched_iou": 0.6731921143485415,
+    "false_positives_per_frame": 1.3142857142857143,
+    "runtime_mean_ms": 122.40501572857092,
+    "runtime_p95_ms": 127.45706514999142,
+    "threshold": 0.5,
+    "examples": [
+      "docs/results/kitti/kitti_hog_hit.jpg",
+      "docs/results/kitti/kitti_hog_miss.jpg"
+    ]
+  },
+  "hog_vehicles_empty": {
+    "frames": 20,
+    "ground_truth": 0,
+    "predictions": 26,
+    "true_positives": 0,
+    "false_positives": 26,
+    "false_negatives": 0,
+    "precision": 0,
+    "recall": null,
+    "f1": 0,
+    "mean_matched_iou": null,
+    "median_matched_iou": null,
+    "false_positives_per_frame": 1.3,
+    "runtime_mean_ms": 118.8617475999763,
+    "runtime_p95_ms": 122.22339570003555,
+    "threshold": 0.5,
+    "examples": []
+  },
+  "hog_training": {
+    "training_frames": 120,
+    "positives": 2748,
+    "negatives": 960,
+    "hard_negatives": 1197,
+    "hard_negative_rounds": 1,
+    "training_samples": 4905
+  },
+  "hog_threshold_selection": {
+    "selected_threshold": 0.5,
+    "dev_frames": 30,
+    "sweep": [
+      {
+        "threshold": 0,
+        "precision": 0.011531638083973979,
+        "recall": 0.6046511627906976,
+        "f1": 0.022631655302480777,
+        "predictions": 6764,
+        "ground_truth": 129,
+        "true_positives": 78
+      },
+      {
+        "threshold": 0.05,
+        "precision": 0.011463450945362512,
+        "recall": 0.5968992248062015,
+        "f1": 0.022494887525562373,
+        "predictions": 6717,
+        "ground_truth": 129,
+        "true_positives": 77
+      },
+      {
+        "threshold": 0.1,
+        "precision": 0.013471691243400691,
+        "recall": 0.5736434108527132,
+        "f1": 0.02632515119174671,
+        "predictions": 5493,
+        "ground_truth": 129,
+        "true_positives": 74
+      },
+      {
+        "threshold": 0.15,
+        "precision": 0.01925722145804677,
+        "recall": 0.5426356589147286,
+        "f1": 0.03719447396386823,
+        "predictions": 3635,
+        "ground_truth": 129,
+        "true_positives": 70
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.028751123090745734,
+        "recall": 0.49612403100775193,
+        "f1": 0.05435244161358811,
+        "predictions": 2226,
+        "ground_truth": 129,
+        "true_positives": 64
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.04338070306656694,
+        "recall": 0.4496124031007752,
+        "f1": 0.0791268758526603,
+        "predictions": 1337,
+        "ground_truth": 129,
+        "true_positives": 58
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.06982872200263504,
+        "recall": 0.4108527131782946,
+        "f1": 0.11936936936936936,
+        "predictions": 759,
+        "ground_truth": 129,
+        "true_positives": 53
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.16964285714285715,
+        "recall": 0.29457364341085274,
+        "f1": 0.21529745042492918,
+        "predictions": 224,
+        "ground_truth": 129,
+        "true_positives": 38
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.40298507462686567,
+        "recall": 0.20930232558139536,
+        "f1": 0.2755102040816327,
+        "predictions": 67,
+        "ground_truth": 129,
+        "true_positives": 27
+      },
+      {
+        "threshold": 0.7,
+        "precision": 1,
+        "recall": 0.03875968992248062,
+        "f1": 0.07462686567164178,
+        "predictions": 5,
+        "ground_truth": 129,
+        "true_positives": 5
+      },
+      {
+        "threshold": 0.9,
+        "precision": 1,
+        "recall": 0.007751937984496124,
+        "f1": 0.015384615384615384,
+        "predictions": 1,
+        "ground_truth": 129,
+        "true_positives": 1
+      },
+      {
+        "threshold": 1.2,
+        "precision": null,
+        "recall": 0,
+        "f1": null,
+        "predictions": 0,
+        "ground_truth": 129,
+        "true_positives": 0
+      }
+    ]
+  }
 }
