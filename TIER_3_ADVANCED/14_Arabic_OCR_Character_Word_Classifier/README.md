@@ -36,6 +36,17 @@ recognition is out of scope; see [Limitations](#limitations).
 AHCD, fetched by `scripts/fetch_ahcd.py` from the credential-free Kaggle mirror
 `https://www.kaggle.com/api/v1/datasets/download/mloey1/ahcd1` (24 MB zip).
 
+**Licence: ODbL 1.0 for the database, DbCL 1.0 for the contents.** That is what the
+dataset's author, Mohamed Loey, declares on the dataset's own Kaggle page
+(<https://www.kaggle.com/datasets/mloey1/ahcd1>): Kaggle records the licence as
+"Database: Open Database, Contents: Database Contents", which is the Open Database
+License 1.0 for the database together with the Database Contents License 1.0 for
+the contents. The licence is not a bespoke research-only term and the page states
+no access agreement. The dataset is downloaded at run time and never committed
+here; the ODbL attribution requirement applies to any redistributed database or
+derivative of it. Please also cite the dataset papers listed on that page
+(El-Sawy, Loey and El-Bakry, 2016/2017).
+
 Inspected contents:
 
 | Property | Value |
@@ -157,7 +168,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 python scripts/fetch_ahcd.py                    # data/ahcd/
-python -m src.train --epochs 10                 # ~5 min on one CPU core
+python -m src.train --epochs 10                 # ~5 min on one CPU core, writes models/arabic_char_cnn.pt
 python -m src.evaluate                          # writes docs/results/
 python -m src.main path/to/image.png            # segment and classify an image
 python -m pytest tests -q                       # unit tests, no dataset needed
@@ -180,7 +191,8 @@ src/pipeline.py    image -> character units -> predictions
 src/main.py        command-line entry point
 scripts/fetch_ahcd.py  dataset download and verification
 tests/             pytest suite (label parsing, crops, model round-trip, pipeline edges)
-models/            trained checkpoint and class_mapping.json
+models/            class_mapping.json and train_history.json; the .pt checkpoint is
+                   git-ignored and written by src/train.py
 docs/results/      measured metrics and figures
 ```
 
@@ -203,7 +215,9 @@ docs/results/      measured metrics and figures
 
 ## Responsible use and limitations
 
-Use consented or appropriately licensed data. AHCD is a public research dataset
-of handwritten characters and contains no identity documents or faces. Do not
+Use consented or appropriately licensed data. AHCD is published under the Open
+Database License 1.0 with the Database Contents License 1.0 for the contents, so
+attribution and share-alike apply to any redistributed copy or derivative. It is a
+dataset of handwritten characters and contains no identity documents or faces. Do not
 deploy this model on private documents, and do not treat its output as a
 transcription without human review.

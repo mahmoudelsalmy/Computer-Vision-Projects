@@ -10,7 +10,6 @@ venv/
 !**/data/output/.gitkeep
 *.pth
 *.pt
-!**/models/*.pt
 *.onnx
 *.mp4
 *.avi
