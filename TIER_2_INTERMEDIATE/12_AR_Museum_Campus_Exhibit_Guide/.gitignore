@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Inputs and generated outputs stay out of the repository.
+data/input/*
+data/output/*
+!data/input/.gitkeep
+!data/output/.gitkeep
+data/calibration/views/
+
+*.mp4
+*.avi
