@@ -13,6 +13,8 @@ from src.homography import translation_matrix
 BLEND_METHODS = ("feather", "multiband")
 DEFAULT_MULTIBAND_LEVELS = 4
 FEATHER_EPSILON = 1e-6
+MAX_CANVAS_PIXELS = 100_000_000
+MAX_CANVAS_DIMENSION = 30_000
 
 
 @dataclass(frozen=True)
@@ -38,6 +40,11 @@ def compute_canvas(homographies: list[np.ndarray], sizes: list[tuple[int, int]])
 
     corners = []
     for matrix, (width, height) in zip(homographies, sizes):
+        if width <= 0 or height <= 0:
+            raise ValueError("image dimensions must be positive")
+        matrix = np.asarray(matrix, dtype=np.float64)
+        if matrix.shape != (3, 3) or not np.all(np.isfinite(matrix)):
+            raise StitchingError("Cannot size a canvas from an invalid homography")
         box = np.float32([[0, 0], [width, 0], [width, height], [0, height]])
         corners.append(cv2.perspectiveTransform(box.reshape(-1, 1, 2), np.asarray(matrix, np.float64)).reshape(-1, 2))
     stacked = np.vstack(corners)
@@ -50,6 +57,12 @@ def compute_canvas(homographies: list[np.ndarray], sizes: list[tuple[int, int]])
     height = int(round(max_y - min_y))
     if width <= 0 or height <= 0:
         raise StitchingError(f"Degenerate panorama canvas of {width}x{height} pixels")
+    if width > MAX_CANVAS_DIMENSION or height > MAX_CANVAS_DIMENSION or width * height > MAX_CANVAS_PIXELS:
+        raise StitchingError(
+            f"Panorama canvas {width}x{height} exceeds the safety limit "
+            f"({MAX_CANVAS_PIXELS:,} pixels, {MAX_CANVAS_DIMENSION:,} px per side); "
+            "check the estimated transforms and input overlap"
+        )
     return Canvas(width=width, height=height, offset_x=int(min_x), offset_y=int(min_y))
 
 
