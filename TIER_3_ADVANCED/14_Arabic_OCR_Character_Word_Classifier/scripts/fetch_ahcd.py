@@ -52,7 +52,7 @@ def _safe_target(destination: Path, member: str, mode: int) -> Path:
     if "\\" in member or member.startswith("/"):
         raise ValueError(f"unsafe path in AHCD archive: {member!r}")
     parts = Path(member).parts
-    if any(part in ("", ".", "..") for part in parts) or (parts and ":" in parts[0]):
+    if any(part in ("", ".", "..") for part in parts) or any(":" in part for part in parts):
         raise ValueError(f"unsafe path in AHCD archive: {member!r}")
     if stat.S_ISLNK(mode):
         raise ValueError(f"symbolic links are not allowed in AHCD archives: {member!r}")
