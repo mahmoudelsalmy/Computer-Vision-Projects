@@ -18,8 +18,10 @@ import argparse
 import hashlib
 import json
 import os
+import stat
 import sys
 import zipfile
+from pathlib import PurePosixPath
 from collections import Counter, defaultdict
 from typing import Dict, List, Tuple
 
@@ -55,6 +57,27 @@ def download(url: str = DATASET_URL, dest_zip: str = ARCHIVE_NAME) -> str:
     return dest_zip
 
 
+def _safe_archive_target(destination: str, member: str, mode: int) -> str:
+    """Resolve a ZIP member beneath destination; reject traversal and symlinks."""
+    name = member.replace("\\\\", "/")
+    relative = PurePosixPath(name)
+    if (
+        "\\\\" in member
+        or relative.is_absolute()
+        or any(part in ("", ".", "..") for part in relative.parts)
+        or (relative.parts and ":" in relative.parts[0])
+    ):
+        raise ValueError(f"unsafe path in dataset archive: {member!r}")
+    if stat.S_ISLNK(mode):
+        raise ValueError(f"symbolic links are not allowed in dataset archives: {member!r}")
+
+    root = os.path.realpath(destination)
+    target = os.path.realpath(os.path.join(root, *relative.parts))
+    if os.path.commonpath((root, target)) != root:
+        raise ValueError(f"archive member escapes extraction directory: {member!r}")
+    return target
+
+
 def extract(archive: str, dest: str) -> str:
     """Extract the inner image tree as <dest>/chest_xray/{train,val,test}/<class>.
 
@@ -71,7 +94,9 @@ def extract(archive: str, dest: str) -> str:
         for info in zf.infolist():
             if info.is_dir() or not info.filename.startswith(prefix):
                 continue
-            target = os.path.join(dest, info.filename[len(strip):])
+            relative = info.filename[len(strip):]
+            mode = info.external_attr >> 16
+            target = _safe_archive_target(dest, relative, mode)
             os.makedirs(os.path.dirname(target), exist_ok=True)
             with zf.open(info) as source, open(target, "wb") as handle:
                 shutil.copyfileobj(source, handle)
