@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  project-smoke-checks:
+    name: CV project smoke checks (Python 3.11)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install combined smoke-check dependencies
+        run: python -m pip install opencv-contrib-python-headless numpy pytest matplotlib
+      - name: Compile and smoke-check projects
+        shell: bash
+        run: |
+          set -euo pipefail
+          for project_dir in TIER_1_FOUNDATIONAL/* TIER_2_INTERMEDIATE/* TIER_3_ADVANCED/*; do
+            [[ -d "$project_dir" ]] || continue
+            project_id="${project_dir##*/}"
+            echo "Checking $project_id"
+
+            mapfile -d '' source_files < <(find "$project_dir/src" -type f -name '*.py' -print0)
+            if ((${#source_files[@]})); then
+              python -m py_compile "${source_files[@]}"
+            fi
+
+            # Projects 13 and 18 import torch, which is intentionally not installed in this fast, dataset-free CI job.
+            # They are compile-checked only; importing them or running their tests would require the large torch dependency.
+            case "$project_id" in
+              13_*|18_*)
+                echo "Compile-only for $project_id (torch intentionally omitted)"
+                continue
+                ;;
+            esac
+
+            PYTHONPATH="$project_dir/src${PYTHONPATH:+:$PYTHONPATH}" python -c 'import main'
+            if [[ -d "$project_dir/tests" ]]; then
+              python -m pytest "$project_dir/tests"
+            fi
+          done
