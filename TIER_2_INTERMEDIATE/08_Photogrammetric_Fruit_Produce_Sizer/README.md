@@ -208,11 +208,13 @@ specular highlights, motion blur or a real cloth background.
 ### Real-image check (one image, qualitative)
 
 One real photograph was used as a sanity check on the scale path, not as a
-performance measurement. The image is a public-domain photograph of two
-passionfruit on a grey card with a stainless steel rule and a colour reference
-chart, by Marc Kupper, from Wikimedia Commons
-(`Passionfruit with ruler and color reference.jpg`, CC BY-SA 3.0), copied to
-`docs/results/real_case_passionfruit_input.jpg`.
+performance measurement. The image is a photograph of two passionfruit on a grey
+card with a stainless steel rule and a colour reference chart, by Ross Berteig
+(Monrovia, California, USA), from Wikimedia Commons
+(`Passionfruit with ruler and color reference.jpg`), licensed CC BY 2.0. It is
+copied unmodified to `docs/results/real_case_passionfruit_input.jpg`. The
+credits and licence section below carries the author, the licence link and the
+change made in the annotated copy.
 
 The rule is graduated in sixteenths of an inch on its upper edge; the tick
 spacing measured 208 px per inch, giving a scale of 0.1221 mm per pixel. That is
@@ -230,6 +232,21 @@ millimetres, while segmentation fails on this particular image. No accuracy
 figure is claimed from this image; it is one failure case, and it is the same
 failure mode listed in the limitations above. The annotated output is
 `docs/results/real_case_passionfruit_annotated.png`.
+
+### Image credits and licences
+
+This project's code is MIT licensed (repository `LICENSE`). The two photograph
+files under `docs/results/` are third-party material and keep their own licence:
+
+| File | What it is | Credit and licence |
+|---|---|---|
+| `real_case_passionfruit_input.jpg` | Unmodified copy of the Commons original (same bytes, SHA-1 `27384dfc9b25a8db0c6a5431573d8d04fbe7a603`) | "Passionfruit with ruler and color reference" by Ross Berteig, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Passionfruit_with_ruler_and_color_reference.jpg), licensed [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Originally posted to Flickr at <https://www.flickr.com/photos/51035786238@N01/23334404>. |
+| `real_case_passionfruit_annotated.png` | Derivative work: the same photograph, scaled and with this project's measurement overlay drawn on it by `src/measurement.py` | Same work by Ross Berteig, **changes made** (rescaled to 960 x 690 and annotated), distributed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). |
+
+CC BY 2.0 asks for credit to the author, a link to the licence, and an indication
+of changes. Both files carry that in this table; the annotated file is the one
+with changes. The rule and the colour chart are part of the photograph, not
+separate assets.
 
 ## Tests
 
