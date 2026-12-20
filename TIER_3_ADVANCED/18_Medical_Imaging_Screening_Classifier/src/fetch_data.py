@@ -59,10 +59,10 @@ def download(url: str = DATASET_URL, dest_zip: str = ARCHIVE_NAME) -> str:
 
 def _safe_archive_target(destination: str, member: str, mode: int) -> str:
     """Resolve a ZIP member beneath destination; reject traversal and symlinks."""
-    name = member.replace("\\\\", "/")
+    name = member.replace("\\", "/")
     relative = PurePosixPath(name)
     if (
-        "\\\\" in member
+        "\\" in member
         or relative.is_absolute()
         or any(part in ("", ".", "..") for part in relative.parts)
         or (relative.parts and ":" in relative.parts[0])
