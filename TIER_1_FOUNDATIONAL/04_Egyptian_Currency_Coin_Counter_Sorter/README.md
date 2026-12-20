@@ -1,34 +1,297 @@
 # 04. Egyptian Currency Coin Counter & Sorter
 
-## Objective
-Detect scattered coins and estimate denomination from calibrated size.
+Detect scattered Egyptian coins in an overhead photograph, measure each coin's
+diameter against a calibrated scale, assign a denomination from a configured
+table of coin sizes, and total the value.
 
-## Required pipeline
-Blur → HoughCircles → radius calibration → denomination bins → total.
+The project reports measured results on public coin photos and on a synthetic
+ground-truth benchmark. On the public photos it detects coins reliably but
+assigns denominations poorly; the [Results](#results) section states both and
+explains why.
 
-## Data
-Overhead coin photos with known reference object and verified coin radii.
+## Pipeline
 
-## Implementation status
-This repository includes an initial code baseline for the core classical-vision stage or data preparation workflow. It is a starting implementation, not a claim of validated performance. Dataset-dependent training, calibration, thresholds and quantitative evaluation must be completed and reported using real data.
+1. Convert to grey and apply a median blur.
+2. Detect circles with the gradient Hough transform (`cv2.HoughCircles`).
+3. Convert each radius to a diameter in millimetres using a scale factor.
+4. Assign the nearest configured denomination, accepted only within a tolerance.
+5. Sum the accepted values and write an annotated image.
 
-## Stretch goal
-Color/texture checks for similar-sized denominations.
+The detection algorithm is unchanged from the project baseline. What changed is
+that it is now split into modules, validated, and measured.
 
 ## Setup
-Python 3.10+. From this directory:
+
+Python 3.10 or newer. From this directory:
+
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
+# Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Layout
-- `src/main.py`: project entry point / baseline.
-- `data/input/`: place original inputs here (not committed).
-- `data/output/`: generated results (not committed).
-- `docs/`: methodology and experiment notes.
+## Denomination data
 
-## Responsible use and limitations
-Use consented or appropriately licensed data. Do not upload private identity documents or identifiable faces. The crowd-density proxy is not a safety instrument; the medical-image model is not for diagnosis or clinical decisions.
+`data/coin_sizes.json` holds the circulating Egyptian pound coins. Diameters are
+the only physical quantity the pipeline uses.
+
+| Label | Coin | Value (EGP) | Diameter (mm) | Tolerance (mm) | Source |
+|---|---|---|---|---|---|
+| `5piastres` | 5 piastres | 0.05 | 18.0 | 0.9 | Numista N# 1827, N# 15646 |
+| `10piastres` | 10 piastres | 0.10 | 19.0 | 0.9 | Numista N# 11709 |
+| `25piastres` | 25 piastres | 0.25 | 21.0 | 0.9 | Numista N# 13799 |
+| `50piastres` | 50 piastres | 0.50 | 23.0 | 0.9 | Numista N# 9329 |
+| `1pound` | 1 pound | 1.00 | 25.0 | 0.9 | Numista N# 9330 |
+
+Sources are the Numista catalogue entries, which give the diameter, mass and
+composition of each type:
+
+- 5 piastres: <https://en.numista.com/1827> (2004, aluminium bronze, 18 mm) and
+  <https://en.numista.com/15646> (2008, copper plated steel, 18.0 mm).
+- 10 piastres: <https://en.numista.com/11709> (2008, nickel plated steel, 19 mm).
+- 25 piastres: <https://en.numista.com/13799> (2008-2025, nickel plated steel, 21 mm).
+- 50 piastres: <https://en.numista.com/9329> (2007-2025, brass plated steel, 23 mm).
+- 1 pound: <https://en.numista.com/9330> (2005-2022, bimetallic, 25 mm).
+
+Verification status per entry:
+
+- 25, 50 piastres and 1 pound are confirmed by the Numista entry and by the
+  composition table in the Wikipedia article on the Egyptian pound.
+- 10 piastres is confirmed by Numista; it is rarely seen in circulation.
+- 5 piastres is **less certain**: Numista gives 18.0 mm for both the 2004 and the
+  2008 types, while the Wikipedia table gives 17 mm for the 2004-2008 type. The
+  file records 18.0 mm and marks the entry `"verification": "verified with
+  caveat"`. Treat it as uncertain by about half a millimetre.
+
+Two further points are recorded in the file rather than hidden:
+
+- The 2005 brass 50 piastre type is also 25 mm (Numista N# 22584), the same as
+  the 1 pound coin, so those two cannot be separated by diameter at all. Only the
+  2007-onward 23 mm type is modelled.
+- The 1993 25 piastre type is 25 mm; only the 2008-onward 21 mm type is modelled.
+
+### Tolerance
+
+`tolerance_mm` is the largest accepted difference between a measured diameter and
+the nominal one. Adjacent denominations here are 1-2 mm apart, so the tolerance
+must stay below half that gap: above it, one measurement could satisfy two
+denominations. The configuration loader rejects such a file, and also rejects two
+denominations with the same diameter.
+
+The value 0.9 mm is the largest setting that keeps every measurement between two
+classes rejected rather than arbitrarily assigned to one of them. Raising it
+accepts more worn or partially occluded coins but starts assigning coins to the
+wrong neighbour; lowering it rejects more coins as unassigned. Rejected coins are
+reported, never added to the total, so the failure is visible rather than silent.
+
+## Getting the evaluation data
+
+The datasets are not committed. `scripts/fetch_data.py` downloads them from the
+Kaggle public API, which serves these two without credentials:
+
+```bash
+python scripts/fetch_data.py          # both datasets
+python scripts/fetch_data.py --name osama
+```
+
+| Dataset | Contents |
+|---|---|
+| `osamaomargaweesh/egyptian-coins` | 99 images, 42 distinct source photos each augmented three times (flip, brightness). 640x640, scattered piles of 5-8 coins on a wooden table, COCO boxes for 3 classes: `quarter` (0.25 EGP), `half` (0.50), `one` (1.00). 633 boxes. CC BY 4.0. |
+| `amrable/egyptian-coins` | 14 JPEG photographs, no labels, no annotations, no metadata. Not used for measurement; only inspected. |
+
+`scripts/fetch_data.py` unpacks them under `data/raw/`, which is git-ignored.
+`docs/dataset.md` describes what each one actually contains and what it can and
+cannot measure.
+
+## Usage
+
+```bash
+# known scale, 0.2 mm per pixel
+python src/main.py photo.jpg --mm-per-pixel 0.2
+
+# scale from a reference object 120 px across that is really 25 mm
+python src/main.py photo.jpg --reference-px 120 --reference-mm 25
+
+# full per-coin JSON and a custom output path
+python src/main.py photo.jpg --mm-per-pixel 0.2 --json -o data/output/annotated.jpg
+```
+
+The annotated image is written to `data/output/coins.jpg` unless `-o` is given.
+Coins that are detected but not accepted by any denomination are drawn in red and
+reported as `"unassigned"`; they do not contribute to the total.
+
+Detection parameters can be overridden with `--param2`, `--param1`, `--dp`,
+`--min-dist`, `--blur`, `--min-radius` and `--max-radius`. They matter: see the
+tuning note in [Results](#results). `--min-dist` should sit near the smallest coin
+diameter in pixels, otherwise a single coin yields several detections.
+
+## Results
+
+All numbers below were produced by the scripts in this repository on the data
+described above. Nothing here is estimated.
+
+### Public photos
+
+Setup: the `valid` and `test` splits of the Roboflow export, 13 images and 84
+labelled coins, which the parameter tuning never saw. Detection parameters
+`param2=35, min_dist=110, blur=5, dp=1.5, radius 35-110 px`, chosen on the
+training split. A detection counts as correct when its centre falls inside the
+coin's annotated box, which measures localisation separately from size.
+
+| Metric | Value |
+|---|---|
+| Coins | 84 |
+| True positives / false positives / false negatives | 83 / 0 / 1 |
+| Precision | 1.000 |
+| Recall | 0.988 |
+| F1 | 0.994 |
+
+Size and denomination, under two scale protocols:
+
+| Metric | Box scale | Fitted scale |
+|---|---|---|
+| Diameter mean absolute error | 5.30 mm | 2.92 mm |
+| Diameter median absolute error | 5.33 mm | 1.84 mm |
+| Diameter 90th percentile absolute error | 7.98 mm | 8.41 mm |
+| Diameter bias | +3.04 mm | -0.70 mm |
+| Denomination accuracy | 1.2% | 20.5% |
+| Coins left unassigned | 69.9% | 44.6% |
+| Total-value mean absolute error per image | 2.60 EGP | 2.07 EGP |
+
+The two protocols differ only in where the millimetres-per-pixel factor comes
+from, because no image in this dataset carries a scale reference:
+
+- **Box scale**: per image, the median of (box size / nominal diameter). This is
+  what a reference object would give if the annotations were the reference, so it
+  carries any bias between a drawn box and the coin inside it. The boxes here are
+  systematically smaller than the coins, which is why this protocol reports a
+  +3 mm bias and a 1.2% accuracy.
+- **Fitted scale**: per image, the least-squares scale over the matched pairs.
+  This removes the absolute scale from the measurement and leaves the noise in
+  the measured diameters, which is what denomination assignment depends on.
+
+For comparison, the inherited default parameters (`param2=35, min_dist=35,
+radius 12-180 px`) on the same images give precision 0.322, recall 0.988, F1
+0.485 and 9.6% denomination accuracy: 175 false positives, several per coin. The
+tuned setting removes them. Full sweep in `docs/results/param_sweep.json`.
+
+### Synthetic benchmark
+
+The public photos are labelled for only three denominations and carry no scale
+reference, so they cannot measure absolute value error. `scripts/synthetic.py`
+renders scenes where every coin's diameter, position and denomination are exact:
+fronto-parallel discs with metal colour, a lighting gradient, embossed marks, a
+wood-grain background, blur, sensor noise and vignetting, at 0.2 mm per pixel.
+Coins are 0.05 to 1.00 EGP, 6 per scene, diameters jittered by up to 0.25 mm.
+
+20 scenes, 120 coins, same detection parameters as above:
+
+| Metric | Value |
+|---|---|
+| True positives / false positives / false negatives | 120 / 0 / 0 |
+| Precision / recall / F1 | 1.000 / 1.000 / 1.000 |
+| Diameter mean absolute error | 0.405 mm |
+| Diameter median / 90th percentile absolute error | 0.20 mm / 0.80 mm |
+| Diameter bias | -0.32 mm |
+| Denomination accuracy | 87.5% |
+| Coins left unassigned | 5.8% |
+| Total-value mean absolute error per scene | 0.25 EGP |
+| Total-value mean absolute relative error | 10.1% |
+
+With the scale deliberately 2% wrong, as a calibration-error probe: denomination
+accuracy 86.7%, diameter MAE 0.426 mm, value MAE 0.222 EGP per scene. The method
+tolerates a few percent of scale error because the tolerance band is wider than
+that.
+
+### Why the two differ
+
+The same code reaches 87.5% denomination accuracy on controlled geometry and
+20.5% on the public photos. The measured reasons:
+
+- **The coins are seen at an angle.** The median aspect ratio of the annotated
+  boxes, after undoing the flip augmentation, is 0.76: one axis of each coin is
+  about 24% shorter than the other. A circle fitted to an ellipse has no single
+  correct radius.
+- **The measured radius is therefore noisy.** Under the fitted scale, 77% of
+  matched coins have a diameter error above 1 mm, 43% above 2 mm and 25% above
+  4 mm.
+- **The classes are only 2 mm apart.** A 2 mm error is a whole denomination.
+- **The annotations are biased.** The boxes are consistently smaller than the
+  coins, which is what the +3 mm bias of the box-scale protocol measures. Part of
+  the apparent error is the reference, not the detector.
+
+A diameter-only method needs fronto-parallel coins, a scale reference and a
+detector whose radius is accurate to well under 1 mm. The Hough stage here is not
+that accurate on hand-held photos, which is why the project reports it rather
+than tuning the tolerance until the number looks better.
+
+### Reproduce
+
+```bash
+python scripts/fetch_data.py
+python scripts/tune_params.py                       # parameter sweep, train split
+python scripts/evaluate_public.py --split valid --split test \
+    --param2 35 --min-dist 110 --blur 5 --dp 1.5 --min-radius 35 --max-radius 110
+python scripts/evaluate_synthetic.py --scenes 20
+```
+
+Outputs are written to `docs/results/`: `metrics_public.json`,
+`metrics_public_baseline.json`, `metrics_synthetic.json`, `param_sweep.json` and
+nine annotated example images (six public, three synthetic).
+
+## Tests
+
+```bash
+pytest -q
+```
+
+The suite covers circle detection on synthetic coins of known radius, nearest
+denomination assignment including the tolerance boundary, empty images, images
+with no circles, invalid and missing configuration, unreadable input, and the
+command line. It does not need the downloaded datasets: every image is built in
+the test.
+
+## Layout
+
+```
+src/main.py                  entry point
+src/coin_counter/detection.py    grey conversion, blur, Hough circles
+src/coin_counter/calibration.py  pixel-to-millimetre scale
+src/coin_counter/assignment.py   diameter to denomination
+src/coin_counter/counter.py      pipeline, totals, annotation
+src/coin_counter/config.py       configuration loading and validation
+src/coin_counter/cli.py          command line
+data/coin_sizes.json         denomination table (committed)
+data/raw/                    downloaded datasets (git-ignored)
+scripts/                     data fetch, evaluation, synthetic renderer
+tests/                       pytest suite
+docs/                        methodology, dataset notes, results
+```
+
+## Limitations
+
+- **Diameter alone cannot separate similar-sized denominations.** The 2005 brass
+  50 piastre coin and the 1 pound coin are both 25 mm; no diameter method can
+  tell them apart. The 5, 10, 25 and 50 piastre and 1 pound types are 1-2 mm
+  apart, which is within the measurement error measured above.
+- **Coin photographs vary in lighting and wear.** Specular highlights, shadows,
+  tarnish and worn rims move the edge that the Hough transform locks onto. The
+  measured radius error on hand-held photos is far larger than the class spacing.
+- **Oblique photographs.** Coins seen at an angle are ellipses. A circle fit
+  cannot recover the true diameter without rectifying the image first.
+- **Calibration.** The scale must come from a reference object in the same plane
+  as the coins, or from a fixed camera setup. A reference object at a different
+  height gives a wrong scale for every coin.
+- **Overlapping coins.** Coins that overlap hide part of their edge; the Hough
+  stage may merge or miss them.
+- **Colour and texture are not used.** The stretch goal, using colour or texture
+  to separate similar-sized denominations, is not implemented. A bimetallic
+  check would separate the 1 pound coin from the 2005 50 piastre coin.
+
+## Responsible use
+
+Coin photographs are not personal data, but use images you have the right to use.
+Do not use this project for banknote counting, vending machines, or any purpose
+where a wrong total matters: the measured accuracy above is not sufficient for
+that. It is an educational classical-vision project, not a counting instrument.

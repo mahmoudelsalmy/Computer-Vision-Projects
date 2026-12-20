@@ -1,0 +1,744 @@
+{
+  "dataset": "osamaomargaweesh/egyptian-coins (Roboflow COCO export)",
+  "dataset_path": "/workspace/cv/TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter/data/raw/osama",
+  "matching": "detected centre inside the ground-truth box",
+  "params": {
+    "param1": 100.0,
+    "param2": 35.0,
+    "dp": 1.5,
+    "min_dist": 110.0,
+    "min_radius": 35,
+    "max_radius": 110,
+    "blur_ksize": 5
+  },
+  "splits": {
+    "valid": {
+      "split": "valid",
+      "detection": {
+        "images": 9,
+        "gt_coins": 59,
+        "detected": 58,
+        "tp": 58,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9831,
+        "f1": 0.9915,
+        "gt_total_value": 34.5,
+        "predicted_total_value": 13.35,
+        "value_mae_per_image": 2.35,
+        "value_mean_abs_relative_error": 0.5809,
+        "value_mean_signed_relative_error": -0.5809
+      },
+      "box_scale": {
+        "evaluated": 58,
+        "diameter_mae_mm": 5.326,
+        "diameter_median_abs_mm": 5.327,
+        "diameter_p90_abs_mm": 8.385,
+        "diameter_bias_mm": 3.29,
+        "denomination_correct": 1,
+        "denomination_accuracy": 0.0172,
+        "denomination_accuracy_all_gt": 0.0169,
+        "unassigned": 39,
+        "unassigned_fraction": 0.6724,
+        "images": 9,
+        "gt_coins": 59,
+        "detected": 58,
+        "tp": 58,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9831,
+        "f1": 0.9915,
+        "gt_total_value": 34.5,
+        "predicted_total_value": 13.35,
+        "value_mae_per_image": 2.35,
+        "value_mean_abs_relative_error": 0.5809,
+        "value_mean_signed_relative_error": -0.5809
+      },
+      "fitted_scale": {
+        "evaluated": 58,
+        "diameter_mae_mm": 2.854,
+        "diameter_median_abs_mm": 1.837,
+        "diameter_p90_abs_mm": 8.493,
+        "diameter_bias_mm": -0.646,
+        "denomination_correct": 10,
+        "denomination_accuracy": 0.1724,
+        "denomination_accuracy_all_gt": 0.1695,
+        "unassigned": 25,
+        "unassigned_fraction": 0.431,
+        "images": 9,
+        "gt_coins": 59,
+        "detected": 58,
+        "tp": 58,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9831,
+        "f1": 0.9915,
+        "gt_total_value": 34.5,
+        "predicted_total_value": 16.65,
+        "value_mae_per_image": 1.983,
+        "value_mean_abs_relative_error": 0.5276,
+        "value_mean_signed_relative_error": -0.5276
+      },
+      "records": [
+        {
+          "image": "IMG-20231112-WA0008_jpg.rf.3d0c66bc6c87d9551ccd93039894e587.jpg",
+          "gt_coins": 7,
+          "detected": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 4.5,
+          "box_scale_mm_per_px": 0.19913,
+          "fitted_scale_mm_per_px": 0.18133,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -7.078,
+              -7.069,
+              2.1,
+              4.472,
+              6.082,
+              3.684,
+              6.065
+            ],
+            "label_correct": 0,
+            "label_evaluated": 7,
+            "unassigned": 5,
+            "predicted_value": 0.55,
+            "value_error": -3.95,
+            "value_relative_error": -0.8778
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -8.68,
+              -8.493,
+              0.034,
+              1.837,
+              3.661,
+              1.298,
+              3.288
+            ],
+            "label_correct": 1,
+            "label_evaluated": 7,
+            "unassigned": 4,
+            "predicted_value": 2.25,
+            "value_error": -2.25,
+            "value_relative_error": -0.5
+          },
+          "split": "valid"
+        },
+        {
+          "image": "IMG-20231112-WA0011_jpg.rf.3ad5a752bc0cf1919136ad774692fd83.jpg",
+          "gt_coins": 7,
+          "detected": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 4.5,
+          "box_scale_mm_per_px": 0.19342,
+          "fitted_scale_mm_per_px": 0.16303,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -7.979,
+              2.919,
+              3.758,
+              5.174,
+              4.014,
+              5.24,
+              11.108
+            ],
+            "label_correct": 0,
+            "label_evaluated": 7,
+            "unassigned": 6,
+            "predicted_value": 1.0,
+            "value_error": -3.5,
+            "value_relative_error": -0.7778
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -10.654,
+              -1.154,
+              -0.132,
+              0.432,
+              -0.546,
+              0.802,
+              6.063
+            ],
+            "label_correct": 4,
+            "label_evaluated": 7,
+            "unassigned": 2,
+            "predicted_value": 3.0,
+            "value_error": -1.5,
+            "value_relative_error": -0.3333
+          },
+          "split": "valid"
+        },
+        {
+          "image": "IMG-20231112-WA0031_jpg.rf.53406d382ac11af56c954dd9290ed274.jpg",
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 3.5,
+          "box_scale_mm_per_px": 0.1923,
+          "fitted_scale_mm_per_px": 0.17121,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -2.693,
+              2.768,
+              -8.385,
+              4.768,
+              6.306,
+              7.306
+            ],
+            "label_correct": 0,
+            "label_evaluated": 6,
+            "unassigned": 3,
+            "predicted_value": 2.5,
+            "value_error": -1.0,
+            "value_relative_error": -0.2857
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -5.139,
+              -0.057,
+              -9.988,
+              1.943,
+              3.312,
+              3.764
+            ],
+            "label_correct": 1,
+            "label_evaluated": 6,
+            "unassigned": 2,
+            "predicted_value": 2.1,
+            "value_error": -1.4,
+            "value_relative_error": -0.4
+          },
+          "split": "valid"
+        },
+        {
+          "image": "IMG-20231112-WA0033_jpg.rf.5ec25dddf121a80e4199e7ec28283d94.jpg",
+          "gt_coins": 5,
+          "detected": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.5,
+          "box_scale_mm_per_px": 0.18891,
+          "fitted_scale_mm_per_px": 0.15426,
+          "box_scale": {
+            "diameter_errors_mm": [
+              3.448,
+              3.825,
+              3.559,
+              6.737,
+              7.337
+            ],
+            "label_correct": 0,
+            "label_evaluated": 5,
+            "unassigned": 4,
+            "predicted_value": 1.0,
+            "value_error": -1.5,
+            "value_relative_error": -0.6
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -1.403,
+              -1.095,
+              -0.946,
+              0.916,
+              2.139
+            ],
+            "label_correct": 0,
+            "label_evaluated": 5,
+            "unassigned": 3,
+            "predicted_value": 0.75,
+            "value_error": -1.75,
+            "value_relative_error": -0.7
+          },
+          "split": "valid"
+        },
+        {
+          "image": "IMG-20231112-WA0025_jpg.rf.dc6d80701485ee27fc08631f8f3635dd.jpg",
+          "gt_coins": 6,
+          "detected": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "gt_value": 3.5,
+          "box_scale_mm_per_px": 0.19194,
+          "fitted_scale_mm_per_px": 0.15658,
+          "box_scale": {
+            "diameter_errors_mm": [
+              1.569,
+              2.417,
+              6.559,
+              7.246,
+              7.246
+            ],
+            "label_correct": 0,
+            "label_evaluated": 5,
+            "unassigned": 3,
+            "predicted_value": 1.5,
+            "value_error": -2.0,
+            "value_relative_error": -0.5714
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -2.958,
+              -1.897,
+              1.113,
+              1.305,
+              1.305
+            ],
+            "label_correct": 0,
+            "label_evaluated": 5,
+            "unassigned": 3,
+            "predicted_value": 1.1,
+            "value_error": -2.4,
+            "value_relative_error": -0.6857
+          },
+          "split": "valid"
+        },
+        {
+          "image": "IMG-20231112-WA0012_jpg.rf.7fdb02a3e563f7e09f003bfabdb28e07.jpg",
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 3.0,
+          "box_scale_mm_per_px": 0.1914,
+          "fitted_scale_mm_per_px": 0.18475,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -1.563,
+              1.117,
+              1.968,
+              2.734,
+              -8.922,
+              5.327
+            ],
+            "label_correct": 0,
+            "label_evaluated": 6,
+            "unassigned": 2,
+            "predicted_value": 2.25,
+            "value_error": -0.75,
+            "value_relative_error": -0.25
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -2.308,
+              0.278,
+              1.17,
+              1.909,
+              -9.481,
+              4.343
+            ],
+            "label_correct": 1,
+            "label_evaluated": 6,
+            "unassigned": 2,
+            "predicted_value": 1.75,
+            "value_error": -1.25,
+            "value_relative_error": -0.4167
+          },
+          "split": "valid"
+        },
+        {
+          "image": "IMG-20231112-WA0021_jpg.rf.6b20d1dc44e87bdaec7aeb0f73d65b1d.jpg",
+          "gt_coins": 7,
+          "detected": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 4.0,
+          "box_scale_mm_per_px": 0.19881,
+          "fitted_scale_mm_per_px": 0.16565,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.336,
+              2.05,
+              2.447,
+              3.254,
+              7.604,
+              7.628,
+              7.207
+            ],
+            "label_correct": 1,
+            "label_evaluated": 7,
+            "unassigned": 3,
+            "predicted_value": 3.5,
+            "value_error": -0.5,
+            "value_relative_error": -0.125
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -4.116,
+              -2.128,
+              -1.797,
+              -0.79,
+              2.167,
+              2.854,
+              1.836
+            ],
+            "label_correct": 1,
+            "label_evaluated": 7,
+            "unassigned": 2,
+            "predicted_value": 1.35,
+            "value_error": -2.65,
+            "value_relative_error": -0.6625
+          },
+          "split": "valid"
+        },
+        {
+          "image": "IMG-20231112-WA0041_jpg.rf.fa1a0fa542b640a3ce127c2980e96a65.jpg",
+          "gt_coins": 8,
+          "detected": 8,
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 5.0,
+          "box_scale_mm_per_px": 0.19633,
+          "fitted_scale_mm_per_px": 0.16662,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -6.545,
+              2.952,
+              -8.472,
+              5.701,
+              6.057,
+              6.805,
+              5.664,
+              9.554
+            ],
+            "label_correct": 0,
+            "label_evaluated": 8,
+            "unassigned": 7,
+            "predicted_value": 0.05,
+            "value_error": -4.95,
+            "value_relative_error": -0.99
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -9.338,
+              -0.672,
+              -10.67,
+              1.661,
+              1.66,
+              1.993,
+              1.327,
+              4.325
+            ],
+            "label_correct": 1,
+            "label_evaluated": 8,
+            "unassigned": 4,
+            "predicted_value": 2.75,
+            "value_error": -2.25,
+            "value_relative_error": -0.45
+          },
+          "split": "valid"
+        },
+        {
+          "image": "IMG-20231112-WA0024_jpg.rf.e3e0290f488ad36c5295ffe3dd62d3ab.jpg",
+          "gt_coins": 7,
+          "detected": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 4.0,
+          "box_scale_mm_per_px": 0.20264,
+          "fitted_scale_mm_per_px": 0.15581,
+          "box_scale": {
+            "diameter_errors_mm": [
+              3.722,
+              3.344,
+              4.938,
+              5.37,
+              7.423,
+              9.044,
+              12.26
+            ],
+            "label_correct": 0,
+            "label_evaluated": 7,
+            "unassigned": 6,
+            "predicted_value": 1.0,
+            "value_error": -3.0,
+            "value_relative_error": -0.75
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -1.992,
+              -2.745,
+              -1.057,
+              -1.187,
+              -0.071,
+              1.175,
+              4.11
+            ],
+            "label_correct": 1,
+            "label_evaluated": 7,
+            "unassigned": 3,
+            "predicted_value": 1.6,
+            "value_error": -2.4,
+            "value_relative_error": -0.6
+          },
+          "split": "valid"
+        }
+      ]
+    },
+    "test": {
+      "split": "test",
+      "detection": {
+        "images": 4,
+        "gt_coins": 25,
+        "detected": 25,
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_total_value": 15.75,
+        "predicted_total_value": 3.1,
+        "value_mae_per_image": 3.163,
+        "value_mean_abs_relative_error": 0.8034,
+        "value_mean_signed_relative_error": -0.8034
+      },
+      "box_scale": {
+        "evaluated": 25,
+        "diameter_mae_mm": 5.246,
+        "diameter_median_abs_mm": 5.081,
+        "diameter_p90_abs_mm": 7.891,
+        "diameter_bias_mm": 2.458,
+        "denomination_correct": 0,
+        "denomination_accuracy": 0.0,
+        "denomination_accuracy_all_gt": 0.0,
+        "unassigned": 19,
+        "unassigned_fraction": 0.76,
+        "images": 4,
+        "gt_coins": 25,
+        "detected": 25,
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_total_value": 15.75,
+        "predicted_total_value": 3.1,
+        "value_mae_per_image": 3.163,
+        "value_mean_abs_relative_error": 0.8034,
+        "value_mean_signed_relative_error": -0.8034
+      },
+      "fitted_scale": {
+        "evaluated": 25,
+        "diameter_mae_mm": 3.066,
+        "diameter_median_abs_mm": 1.518,
+        "diameter_p90_abs_mm": 8.412,
+        "diameter_bias_mm": -0.827,
+        "denomination_correct": 7,
+        "denomination_accuracy": 0.28,
+        "denomination_accuracy_all_gt": 0.28,
+        "unassigned": 12,
+        "unassigned_fraction": 0.48,
+        "images": 4,
+        "gt_coins": 25,
+        "detected": 25,
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_total_value": 15.75,
+        "predicted_total_value": 6.65,
+        "value_mae_per_image": 2.275,
+        "value_mean_abs_relative_error": 0.5996,
+        "value_mean_signed_relative_error": -0.5996
+      },
+      "records": [
+        {
+          "image": "IMG-20231112-WA0004_jpg.rf.aebe44d33ebc5be34cb0e4c93c7cf2b8.jpg",
+          "gt_coins": 7,
+          "detected": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 4.5,
+          "box_scale_mm_per_px": 0.18182,
+          "fitted_scale_mm_per_px": 0.15414,
+          "box_scale": {
+            "diameter_errors_mm": [
+              2.273,
+              1.545,
+              -7.182,
+              5.364,
+              5.545,
+              6.273,
+              9.727
+            ],
+            "label_correct": 0,
+            "label_evaluated": 7,
+            "unassigned": 5,
+            "predicted_value": 0.55,
+            "value_error": -3.95,
+            "value_relative_error": -0.8778
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -1.27,
+              -2.496,
+              -9.895,
+              1.045,
+              1.504,
+              1.512,
+              4.745
+            ],
+            "label_correct": 0,
+            "label_evaluated": 7,
+            "unassigned": 4,
+            "predicted_value": 1.1,
+            "value_error": -3.4,
+            "value_relative_error": -0.7556
+          },
+          "split": "test"
+        },
+        {
+          "image": "IMG-20231112-WA0028_jpg.rf.972d7996d8d2d1a0e75cd07c77e09f28.jpg",
+          "gt_coins": 5,
+          "detected": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.5,
+          "box_scale_mm_per_px": 0.16807,
+          "fitted_scale_mm_per_px": 0.16783,
+          "box_scale": {
+            "diameter_errors_mm": [
+              2.193,
+              -7.891,
+              1.555,
+              -5.857,
+              4.227
+            ],
+            "label_correct": 0,
+            "label_evaluated": 5,
+            "unassigned": 3,
+            "predicted_value": 0.55,
+            "value_error": -1.95,
+            "value_relative_error": -0.78
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              2.161,
+              -7.909,
+              1.518,
+              -5.881,
+              4.189
+            ],
+            "label_correct": 0,
+            "label_evaluated": 5,
+            "unassigned": 3,
+            "predicted_value": 0.55,
+            "value_error": -1.95,
+            "value_relative_error": -0.78
+          },
+          "split": "test"
+        },
+        {
+          "image": "IMG-20231112-WA0040_jpg.rf.5b6e68c124f5141d2a16f9471f57c08d.jpg",
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 4.25,
+          "box_scale_mm_per_px": 0.20325,
+          "fitted_scale_mm_per_px": 0.17483,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -6.366,
+              5.081,
+              -7.553,
+              5.081,
+              6.707,
+              9.114
+            ],
+            "label_correct": 0,
+            "label_evaluated": 6,
+            "unassigned": 6,
+            "predicted_value": 0.0,
+            "value_error": -4.25,
+            "value_relative_error": -1.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -8.412,
+              0.875,
+              -9.713,
+              0.875,
+              2.273,
+              4.623
+            ],
+            "label_correct": 2,
+            "label_evaluated": 6,
+            "unassigned": 4,
+            "predicted_value": 2.0,
+            "value_error": -2.25,
+            "value_relative_error": -0.5294
+          },
+          "split": "test"
+        },
+        {
+          "image": "IMG-20231112-WA0005_jpg.rf.dad45e6c08e1cb5d15aea66b6583fe8c.jpg",
+          "gt_coins": 7,
+          "detected": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 4.5,
+          "box_scale_mm_per_px": 0.19858,
+          "fitted_scale_mm_per_px": 0.1659,
+          "box_scale": {
+            "diameter_errors_mm": [
+              3.227,
+              4.418,
+              4.007,
+              3.199,
+              4.39,
+              4.801,
+              7.567
+            ],
+            "label_correct": 0,
+            "label_evaluated": 7,
+            "unassigned": 5,
+            "predicted_value": 2.0,
+            "value_error": -2.5,
+            "value_relative_error": -0.5556
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.761,
+              0.235,
+              -0.438,
+              -1.443,
+              -0.447,
+              0.225,
+              2.207
+            ],
+            "label_correct": 5,
+            "label_evaluated": 7,
+            "unassigned": 1,
+            "predicted_value": 3.0,
+            "value_error": -1.5,
+            "value_relative_error": -0.3333
+          },
+          "split": "test"
+        }
+      ]
+    }
+  }
+}
