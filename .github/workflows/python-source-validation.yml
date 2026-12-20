@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
 
 jobs:
   compile:
@@ -94,7 +94,7 @@ jobs:
           python -m pytest -q tests
 
       - name: Install and test Project 02
-        if: github.event_name == 'pull_request'
+        if: github.ref != 'refs/heads/main'
         run: |
           python -m pip install -r TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/requirements.txt
           cd TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector
