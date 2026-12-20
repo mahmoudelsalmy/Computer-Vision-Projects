@@ -19,6 +19,7 @@ import argparse
 import collections
 import io
 import re
+import stat
 import sys
 import urllib.request
 import zipfile
@@ -46,6 +47,22 @@ def download(url: str, destination: Path) -> Path:
     return destination
 
 
+def _safe_target(destination: Path, member: str, mode: int) -> Path:
+    """Resolve an archive member beneath destination and reject unsafe entries."""
+    if "\\" in member or member.startswith("/"):
+        raise ValueError(f"unsafe path in AHCD archive: {member!r}")
+    parts = Path(member).parts
+    if any(part in ("", ".", "..") for part in parts) or (parts and ":" in parts[0]):
+        raise ValueError(f"unsafe path in AHCD archive: {member!r}")
+    if stat.S_ISLNK(mode):
+        raise ValueError(f"symbolic links are not allowed in AHCD archives: {member!r}")
+    root = destination.resolve()
+    target = root.joinpath(*parts).resolve()
+    if not target.is_relative_to(root):
+        raise ValueError(f"archive member escapes extraction directory: {member!r}")
+    return target
+
+
 def extract(archive: Path, destination: Path) -> None:
     with zipfile.ZipFile(archive) as bundle:
         names = bundle.namelist()
@@ -56,9 +73,10 @@ def extract(archive: Path, destination: Path) -> None:
                 + ", ".join(sorted({n.split('/')[0] for n in names})[:6])
             )
         for member in members:
-            target = destination / member
+            info = bundle.getinfo(member)
+            target = _safe_target(destination, member, info.external_attr >> 16)
             target.parent.mkdir(parents=True, exist_ok=True)
-            with bundle.open(member) as source, target.open("wb") as sink:
+            with bundle.open(info) as source, target.open("wb") as sink:
                 sink.write(source.read())
 
 
