@@ -93,6 +93,13 @@ jobs:
           cd TIER_1_FOUNDATIONAL/01_Automatic_Document_ID_Scanner
           python -m pytest -q tests
 
+      - name: Install and test Project 02
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m pip install -r TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/requirements.txt
+          cd TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector
+          python -m pytest -q tests
+
       - name: Install and test Project 03
         if: github.event_name == 'pull_request'
         run: |
