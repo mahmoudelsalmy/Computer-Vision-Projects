@@ -5,20 +5,25 @@ that crosses the counting line in the annotated clips, with the frame at which
 its centroid left the band around the line. See ``docs/methodology.md`` for how
 it was produced.
 
-This script runs the pipeline over each annotated clip and matches the counted
-events to the annotations by frame. A counted event is a true positive when an
-annotation falls within ``--tolerance`` frames of it; otherwise it is a false
-positive. An annotation with no counted event nearby is a missed crossing.
+Two configurations are measured on the same annotations:
 
-It also runs a naive baseline on the same clips: consecutive frames are linked
-by nearest-centre matching with no track identity at all, and every link that
-straddles the line is counted. That is the behaviour a plain centroid set
-produces on this footage, and it shows what the tracking stage buys.
+* ``plain``  - a fragment that reappears above the line is a new track and is
+  not counted.
+* ``stitched`` - a fragment that reappears above the line is stitched to a track
+  retired below it within ``--stitch-window`` frames, and the crossing is
+  counted once.
+
+Both are matched to the annotations by frame: a counted event is a true positive
+when an annotation falls within ``--tolerance`` frames of it, otherwise it is a
+false positive. An annotation with no counted event nearby is a missed crossing.
+
+A naive baseline runs on the same clips: consecutive frames are linked by
+nearest-centre matching with no track identity at all, and every link that
+straddles the line is counted.
 
 Usage::
 
     python scripts/evaluate_counting.py
-    python scripts/evaluate_counting.py --tolerance 3 --json docs/results/counting_metrics.json
 """
 from __future__ import annotations
 
@@ -129,6 +134,58 @@ def naive_baseline(video: str, skip_frames: int, line_y: float, gate: float = 25
     return counted
 
 
+def run_config(video: str, line: float, skip_frames: int, stitch_window: int):
+    config = PipelineConfig(
+        line_fraction=line,
+        direction="up",
+        skip_frames=skip_frames,
+        draw=False,
+        stitch_window=stitch_window,
+    )
+    summary = VideoProcessor(config).process(video)
+    return summary, [int(event["frame"]) for event in summary["events"]]
+
+
+def score(predicted: Sequence[int], expected: Sequence[int], tolerance: int) -> Dict[str, object]:
+    tp, fps, missed = match_events(predicted, expected, tolerance)
+    counted = len(predicted)
+    return {
+        "annotated": len(expected),
+        "counted": counted,
+        "true_positives": tp,
+        "false_positives": len(fps),
+        "missed": len(missed),
+        "absolute_error": counted - len(expected),
+        "percentage_error": round(100.0 * (counted - len(expected)) / len(expected), 1)
+        if expected
+        else 0.0,
+        "precision": round(tp / counted, 3) if counted else 0.0,
+        "recall": round(tp / len(expected), 3) if expected else 0.0,
+        "counted_frames": list(predicted),
+        "false_positive_frames": fps,
+        "missed_frames": missed,
+    }
+
+
+def summarise(rows: List[Dict[str, object]], key: str) -> Dict[str, object]:
+    annotated = sum(row[key]["annotated"] for row in rows)
+    counted = sum(row[key]["counted"] for row in rows)
+    tp = sum(row[key]["true_positives"] for row in rows)
+    fp = sum(row[key]["false_positives"] for row in rows)
+    missed = sum(row[key]["missed"] for row in rows)
+    return {
+        "annotated": annotated,
+        "counted": counted,
+        "true_positives": tp,
+        "false_positives": fp,
+        "missed": missed,
+        "absolute_error": counted - annotated,
+        "percentage_error": round(100.0 * (counted - annotated) / annotated, 1) if annotated else 0.0,
+        "precision": round(tp / counted, 3) if counted else 0.0,
+        "recall": round(tp / annotated, 3) if annotated else 0.0,
+    }
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -142,7 +199,9 @@ def main(argv=None) -> int:
     )
     parser.add_argument("--line", type=float, default=0.70, help="line as a fraction of height")
     parser.add_argument("--skip-frames", type=int, default=1)
-    parser.add_argument("--baseline", action="store_true", help="also run the naive baseline")
+    parser.add_argument(
+        "--stitch-window", type=int, default=10, help="frames for fragment stitching"
+    )
     parser.add_argument(
         "--json", default=os.path.join(ROOT, "docs", "results", "counting_metrics.json")
     )
@@ -150,112 +209,63 @@ def main(argv=None) -> int:
 
     ground_truth = load_gt(args.gt)
     rows: List[Dict[str, object]] = []
-    totals = {
-        "annotated": 0,
-        "counted": 0,
-        "true_positives": 0,
-        "false_positives": 0,
-        "missed": 0,
-        "baseline": 0,
-    }
 
     for clip_id in sorted(ground_truth):
         video = find_clip(clip_id)
-        config = PipelineConfig(
-            line_fraction=args.line,
-            direction="up",
-            skip_frames=args.skip_frames,
-            draw=False,
-        )
-        summary = VideoProcessor(config).process(video)
-        predicted = [int(event["frame"]) for event in summary["events"]]
         expected = ground_truth[clip_id]
-        tp, fps, missed = match_events(predicted, expected, args.tolerance)
-        baseline = naive_baseline(video, args.skip_frames, float(summary["line_y"]))
-        counted = len(predicted)
-        row = {
-            "clip": clip_id,
-            "video": os.path.basename(video),
-            "frames_processed": summary["frames_processed"],
-            "annotated": len(expected),
-            "counted": counted,
-            "true_positives": tp,
-            "false_positives": len(fps),
-            "missed": len(missed),
-            "absolute_error": counted - len(expected),
-            "percentage_error": round(
-                100.0 * (counted - len(expected)) / len(expected), 1
-            ),
-            "precision": round(tp / counted, 3) if counted else 0.0,
-            "recall": round(tp / len(expected), 3) if expected else 0.0,
-            "baseline_counted": baseline,
-            "baseline_absolute_error": baseline - len(expected),
-            "counted_frames": predicted,
-            "annotated_frames": expected,
-            "false_positive_frames": fps,
-            "missed_frames": missed,
-        }
-        rows.append(row)
-        totals["annotated"] += len(expected)
-        totals["counted"] += counted
-        totals["true_positives"] += tp
-        totals["false_positives"] += len(fps)
-        totals["missed"] += len(missed)
-        totals["baseline"] += baseline
+        plain_summary, plain_frames = run_config(video, args.line, args.skip_frames, 0)
+        stitched_summary, stitched_frames = run_config(
+            video, args.line, args.skip_frames, args.stitch_window
+        )
+        baseline = naive_baseline(video, args.skip_frames, float(plain_summary["line_y"]))
+        rows.append(
+            {
+                "clip": clip_id,
+                "video": os.path.basename(video),
+                "frames_processed": plain_summary["frames_processed"],
+                "annotated_frames": expected,
+                "plain": score(plain_frames, expected, args.tolerance),
+                "stitched": score(stitched_frames, expected, args.tolerance),
+                "stitched_events": sum(
+                    1 for event in stitched_summary["events"] if event["stitched"]
+                ),
+                "naive_counted": baseline,
+                "naive_absolute_error": baseline - len(expected),
+            }
+        )
 
-    overall = {
-        "annotated": totals["annotated"],
-        "counted": totals["counted"],
-        "true_positives": totals["true_positives"],
-        "false_positives": totals["false_positives"],
-        "missed": totals["missed"],
-        "absolute_error": totals["counted"] - totals["annotated"],
-        "percentage_error": round(
-            100.0 * (totals["counted"] - totals["annotated"]) / totals["annotated"], 1
-        ),
-        "precision": round(totals["true_positives"] / totals["counted"], 3)
-        if totals["counted"]
-        else 0.0,
-        "recall": round(totals["true_positives"] / totals["annotated"], 3)
-        if totals["annotated"]
-        else 0.0,
-        "baseline_counted": totals["baseline"],
-        "baseline_absolute_error": totals["baseline"] - totals["annotated"],
-        "baseline_percentage_error": round(
-            100.0 * (totals["baseline"] - totals["annotated"]) / totals["annotated"], 1
-        ),
-    }
+    plain_total = summarise(rows, "plain")
+    stitched_total = summarise(rows, "stitched")
+    naive_total = sum(row["naive_counted"] for row in rows)
 
     sensitivity = {}
     for tolerance in (3, 5, 8):
-        per_clip = []
-        for row in rows:
-            tp, fps, missed = match_events(
-                row["counted_frames"], row["annotated_frames"], tolerance
-            )
-            per_clip.append(
-                {
-                    "clip": row["clip"],
-                    "true_positives": tp,
-                    "false_positives": len(fps),
-                    "missed": len(missed),
-                }
-            )
         sensitivity[str(tolerance)] = {
-            "clips": per_clip,
-            "true_positives": sum(c["true_positives"] for c in per_clip),
-            "false_positives": sum(c["false_positives"] for c in per_clip),
-            "missed": sum(c["missed"] for c in per_clip),
+            key: summarise(
+                [
+                    {
+                        key: score(
+                            row[key]["counted_frames"], row["annotated_frames"], tolerance
+                        )
+                    }
+                    for row in rows
+                ],
+                key,
+            )
+            for key in ("plain", "stitched")
         }
 
     payload = {
         "tolerance_frames": args.tolerance,
-        "tolerance_sensitivity": sensitivity,
         "line_fraction": args.line,
         "direction": "up",
         "skip_frames": args.skip_frames,
+        "stitch_window": args.stitch_window,
         "clips": rows,
-        "overall": overall,
+        "plain_total": plain_total,
+        "stitched_total": stitched_total,
+        "naive_total": naive_total,
+        "tolerance_sensitivity": sensitivity,
     }
     if args.json:
         os.makedirs(os.path.dirname(args.json), exist_ok=True)
@@ -264,28 +274,30 @@ def main(argv=None) -> int:
             handle.write("\n")
 
     header = (
-        f"{'clip':>8} {'frames':>6} {'gt':>4} {'counted':>7} {'TP':>3} {'FP':>3} "
-        f"{'FN':>3} {'err':>5} {'err%':>6} {'P':>5} {'R':>5} {'naive':>6}"
+        f"{'clip':>8} {'frames':>6} {'gt':>4} | {'plain':>5} {'TP':>3} {'FP':>3} {'FN':>3} "
+        f"{'err':>4} | {'stitch':>6} {'TP':>3} {'FP':>3} {'FN':>3} {'err':>4} | {'naive':>5}"
     )
     print(header)
     for row in rows:
+        plain, stitched = row["plain"], row["stitched"]
         print(
-            f"{row['clip']:>8} {row['frames_processed']:>6} {row['annotated']:>4} "
-            f"{row['counted']:>7} {row['true_positives']:>3} {row['false_positives']:>3} "
-            f"{row['missed']:>3} {row['absolute_error']:>5} {row['percentage_error']:>6} "
-            f"{row['precision']:>5} {row['recall']:>5} {row['baseline_counted']:>6}"
+            f"{row['clip']:>8} {row['frames_processed']:>6} {plain['annotated']:>4} | "
+            f"{plain['counted']:>5} {plain['true_positives']:>3} {plain['false_positives']:>3} "
+            f"{plain['missed']:>3} {plain['absolute_error']:>4} | "
+            f"{stitched['counted']:>6} {stitched['true_positives']:>3} "
+            f"{stitched['false_positives']:>3} {stitched['missed']:>3} "
+            f"{stitched['absolute_error']:>4} | {row['naive_counted']:>5}"
+        )
+    for label, total in (("plain", plain_total), ("stitched", stitched_total)):
+        print(
+            f"{label:>8} {'':>6} {total['annotated']:>4} | {total['counted']:>5} "
+            f"{total['true_positives']:>3} {total['false_positives']:>3} {total['missed']:>3} "
+            f"{total['absolute_error']:>4} | precision {total['precision']:.3f} "
+            f"recall {total['recall']:.3f} error {total['percentage_error']:+.1f}%"
         )
     print(
-        f"{'total':>8} {'':>6} {overall['annotated']:>4} {overall['counted']:>7} "
-        f"{overall['true_positives']:>3} {overall['false_positives']:>3} "
-        f"{overall['missed']:>3} {overall['absolute_error']:>5} "
-        f"{overall['percentage_error']:>6} {overall['precision']:>5} "
-        f"{overall['recall']:>5} {overall['baseline_counted']:>6}"
-    )
-    print(
-        f"naive baseline: {overall['baseline_counted']} counted vs {overall['annotated']} "
-        f"annotated ({overall['baseline_absolute_error']:+d}, "
-        f"{overall['baseline_percentage_error']:+.1f}%)"
+        f"naive baseline: {naive_total} counted vs {plain_total['annotated']} annotated "
+        f"({naive_total - plain_total['annotated']:+d})"
     )
     return 0
 

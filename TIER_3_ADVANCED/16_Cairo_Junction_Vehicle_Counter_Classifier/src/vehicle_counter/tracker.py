@@ -146,6 +146,12 @@ class Tracker:
         self._next_id = 1
         #: Frame size used to retire tracks that have left the image.
         self.frame_size: Optional[Tuple[int, int]] = None
+        #: ``(track, frame_index)`` of tracks retired recently, most recent last.
+        #: The counter uses it to stitch a fragment that reappears above the
+        #: counting line to the track that vanished below it.
+        self.recently_retired: List[Tuple[Track, int]] = []
+        #: Frames a retired track stays available for stitching.
+        self.retired_memory: int = 15
 
     def set_frame_size(self, width: int, height: int) -> None:
         """Tell the tracker the image size so off-screen tracks can be retired.
@@ -219,6 +225,7 @@ class Tracker:
                     matches[ti] = di
 
         survivors: List[Track] = []
+        dropped: List[Track] = []
         for ti, track in enumerate(self.tracks):
             track.age += 1
             if ti in matches:
@@ -248,6 +255,8 @@ class Tracker:
                 track.bbox = track.predict()
             if track.time_since_update <= self.config.max_missed:
                 survivors.append(track)
+            else:
+                dropped.append(track)
 
         matched_detections = set(matches.values())
         for di, box in enumerate(boxes):
@@ -255,7 +264,20 @@ class Tracker:
                 continue
             survivors.append(self._new_track(box, frame_index))
 
-        self.tracks = [t for t in survivors if not self._outside_frame(t)]
+        kept: List[Track] = []
+        for track in survivors:
+            if self._outside_frame(track):
+                dropped.append(track)
+            else:
+                kept.append(track)
+        self.tracks = kept
+        if dropped:
+            self.recently_retired.extend((track, frame_index) for track in dropped)
+        if self.recently_retired:
+            horizon = frame_index - self.retired_memory
+            self.recently_retired = [
+                (track, seen) for track, seen in self.recently_retired if seen >= horizon
+            ]
         return list(self.tracks)
 
     # -- reporting ----------------------------------------------------------

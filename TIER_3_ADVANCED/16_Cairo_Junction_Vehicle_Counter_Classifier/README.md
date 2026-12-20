@@ -17,29 +17,40 @@ dataset described in the next section. Nothing is estimated.
 
 ### Counting accuracy
 
-Two clips were annotated by hand (see `docs/methodology.md` for the protocol):
-`cctv052x2004080516x01640` (light traffic) and `cctv052x2004080518x01673`
-(light traffic). The counting line sits at 70% of the frame height and the
-counting direction is `up`, because this camera looks down the road and traffic
-moves away from it.
+Six clips were annotated by hand (see `docs/methodology.md` for the protocol),
+all light traffic: 01640, 01673, 01675, 01676, 01677 and 01680. The counting
+line sits at 70% of the frame height and the counting direction is `up`, because
+this camera looks down the road and traffic moves away from it.
 
-| clip | frames | annotated | counted | TP | FP | missed | error | error % | precision | recall |
-| ---- | ------ | --------- | ------- | -- | -- | ------ | ----- | ------- | --------- | ------ |
-| 01640 | 47 | 10 | 6 | 5 | 1 | 5 | -4 | -40.0 | 0.833 | 0.500 |
-| 01673 | 51 | 6 | 2 | 1 | 1 | 5 | -4 | -66.7 | 0.500 | 0.167 |
-| total | 98 | 16 | 8 | 6 | 2 | 10 | -8 | -50.0 | 0.750 | 0.375 |
+| clip | frames | annotated | counted | TP | FP | missed | error | error % |
+| ---- | ------ | --------- | ------- | -- | -- | ------ | ----- | ------- |
+| 01640 | 47 | 10 | 6 | 5 | 1 | 5 | -4 | -40.0 |
+| 01673 | 51 | 6 | 2 | 1 | 1 | 5 | -4 | -66.7 |
+| 01675 | 52 | 10 | 5 | 5 | 0 | 5 | -5 | -50.0 |
+| 01676 | 52 | 8 | 7 | 5 | 2 | 3 | -1 | -12.5 |
+| 01677 | 52 | 8 | 4 | 3 | 1 | 5 | -4 | -50.0 |
+| 01680 | 52 | 15 | 3 | 3 | 0 | 12 | -12 | -80.0 |
+| total | 306 | 57 | 27 | 22 | 5 | 35 | -30 | -52.6 |
+
+Precision 0.815, recall 0.386.
 
 A counted event is matched to an annotation when the two frames are within 5
-frames (0.5 s at 10 fps); the sensitivity to that window is recorded in
-`docs/results/counting_metrics.json` (at +/-3 frames: 5 TP, 3 FP, 11 missed; at
-+/-8 frames: 7 TP, 1 FP, 9 missed).
+frames (0.5 s at 10 fps). At +/-3 frames the same run gives 19 TP, 8 FP and 38
+missed; at +/-8 frames 24 TP, 3 FP and 33 missed (`docs/results/counting_metrics.json`).
+
+Fragment stitching (a vehicle whose track is retired below the line and
+reappears above it) was measured on the same six clips. It adds one true
+positive and removes one miss (28 counted, 23 TP, 5 FP, 34 missed, -50.9%,
+recall 0.404). The mechanism rarely fires, because an interrupted detection on
+this footage usually leaves the track coasting rather than retiring it, so the
+identity is kept and the crossing is counted anyway. Stitching is therefore off
+by default and reported as measured, not as an improvement.
 
 For comparison, a naive counter that links detections between consecutive
-frames by nearest centre, with no track identity at all, counts 7 crossings on
-the same two clips (16 annotated, -56.2%). On this footage the tracking stage
-therefore recovers one more vehicle than the naive method and removes about
-half of its false events, but it does not fix the dominant failure: vehicles
-that are never detected consistently enough to form one track.
+frames by nearest centre, with no track identity at all, counts 29 crossings on
+the same six clips (57 annotated, -28). The tracking stage removes false events
+but does not fix the dominant failure: vehicles that are never detected
+consistently enough to form one track.
 
 ### Vehicle classification
 
@@ -53,11 +64,25 @@ a test clip appears in training).
 | bus/truck | 7 | 0.500 | 0.714 | 0.588 |
 | motorcycle | 0 | - | - | - |
 
-Overall accuracy is 0.825 (33/40) against a majority-class baseline of 0.825
-(always "car"). In other words the model is exactly at the trivial baseline for
-overall accuracy: it gains truck recall (0.714) at the cost of car precision,
-and it trades 5 cars for trucks and 2 trucks for cars in the confusion matrix
+Overall accuracy is 0.825 (33/40), which **equals** the majority-class baseline
+of 0.825 (always "car"). On balanced accuracy, the measure that matters when
+one class holds 33 of 40 samples, the model scores 0.781 against the baseline's
+0.500, because it finds 5 of the 7 trucks (recall 0.714) that the baseline
+misses entirely, at the cost of 5 cars reported as trucks
 (`docs/results/classification_metrics.json`).
+
+A one-feature control shows the appearance features are carrying that signal:
+predicting "bus/truck" from the perspective-normalised box height alone, with
+the threshold fitted on the training split, scores 0.500 on the held-out split
+(`docs/results/classification_ceiling.json`). Box size by itself is not enough,
+and the learned model does better than both that rule and the majority class on
+balanced accuracy.
+
+Read these numbers with the sample size in mind: 40 test crops means one crop is
+worth 2.5 accuracy points, so the 95% confidence interval on 33/40 is roughly
++/-12 points. The claim the data supports is that vehicle type is only weakly
+separable at 320x240 with 20x14 pixel cars, not that this model has a measured
+edge in overall accuracy.
 
 **The motorcycle class is not validated.** No motorcycle appears in the
 annotated crops at all, so the class exists in the label set and in the model
@@ -102,7 +127,10 @@ Counting and classification ground truth therefore had to be annotated here.
    of the box height (minimum 3 px) on the far side, at most once per track, and
    only in the configured direction. A track first seen already past the line
    never counts, which is what stops a vehicle that was lost and re-acquired
-   from being counted twice.
+   from being counted twice. Fragment stitching (`--stitch-window`) can attach
+   such a fragment to a track retired below the line within a few frames; it is
+   implemented, tested and measured, and it is off by default because it gained
+   one crossing in six clips.
 4. **Classification** (`src/vehicle_counter/classifier.py`). 100 features per
    crop: an 8x8 mean/std-normalised grayscale thumbnail, a coarse HOG on a
    16x16 copy, and geometry including box size divided by the expected size of
@@ -151,6 +179,7 @@ python scripts/make_contact_sheet.py --crop-dirs data/crops --out data/crops/she
 # label the numbered crops in data/annotations/crop_labels.csv, then:
 python scripts/train_classifier.py
 python scripts/evaluate_classification.py
+python scripts/classification_ceiling.py
 ```
 
 Run the tests:
@@ -161,16 +190,16 @@ python -m pytest tests -q
 
 ## Tests
 
-37 tests, all on synthetic frames, so they need neither the dataset nor a
+43 tests, all on synthetic frames, so they need neither the dataset nor a
 network connection. They cover track association across frames, identity
 survival across a detection gap, retirement of lost and off-screen tracks,
 exactly-once crossing, jitter inside the dead band, direction filtering, tracks
-first seen past the line, contour filtering by area/aspect/size, invalid and
-empty frames, unreadable input, missing files, stills, and the CLI including its
-exit codes.
+first seen past the line, fragment stitching and its guards, contour filtering
+by area/aspect/size, invalid and empty frames, unreadable input, missing files,
+stills, and the CLI including its exit codes.
 
 ```
-37 passed in 1.72s
+43 passed in 1.66s
 ```
 
 ## Output examples
@@ -181,12 +210,12 @@ trail, the running count panel, and one still per counted crossing.
 
 ## Limitations
 
-- **Recall is the weak point.** 10 of 16 annotated crossings were missed. The
+- **Recall is the weak point.** 35 of 57 annotated crossings were missed. The
   main causes are vehicles in the far lanes, which are only a few pixels across
   and are detected intermittently, so a track fragments and the fragment that
   continues above the line is a new track that by design does not count; and
   vehicles that cross in the last frames of a 5-second clip, before their track
-  has cleared the dead band.
+  has cleared the dead band. Stitching recovered one of those 35.
 - **Occlusion and shadows.** A vehicle hidden behind another, or merged with its
   neighbour by the foreground mask, loses its track. Shadows are deliberately
   ignored, which costs contrast on overcast and rainy clips.

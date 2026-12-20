@@ -41,6 +41,11 @@ class PipelineConfig:
     direction: str = "down"
     margin_scale: float = 0.15
     min_margin: float = 3.0
+    #: Frames within which a fragment reappearing above the line is stitched to
+    #: the track that vanished below it (0 disables stitching).
+    stitch_window: int = 0
+    #: Maximum horizontal distance, in pixels, for a stitch.
+    stitch_distance: float = 25.0
     #: Frames dropped from the start of the stream (corrupt first frame etc.).
     skip_frames: int = 0
     #: Boxes smaller than this are not classified (too few pixels to be useful).
@@ -220,6 +225,8 @@ class VideoProcessor:
             direction=self.config.direction,
             margin_scale=self.config.margin_scale,
             min_margin=self.config.min_margin,
+            stitch_window=self.config.stitch_window,
+            stitch_distance=self.config.stitch_distance,
         )
 
         writer = None
@@ -257,7 +264,10 @@ class VideoProcessor:
                 self._classify_track(frame, track, frame_index)
 
             events = counter.update(
-                active, frame_index=frame_index, timestamp=frame_index / fps if fps else 0.0
+                active,
+                frame_index=frame_index,
+                timestamp=frame_index / fps if fps else 0.0,
+                retired=self.tracker.recently_retired,
             )
             for event in events:
                 track = next((t for t in active if t.track_id == event.track_id), None)

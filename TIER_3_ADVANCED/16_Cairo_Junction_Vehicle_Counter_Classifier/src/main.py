@@ -53,6 +53,11 @@ def build_parser() -> argparse.ArgumentParser:
                         help="drop this many frames at the start (default 0)")
     parser.add_argument("--max-frames", type=int, default=None, help="stop after N processed frames")
     parser.add_argument("--min-area", type=int, default=None, help="minimum contour area in pixels")
+    parser.add_argument("--stitch-window", type=int, default=0,
+                        help="stitch a fragment reappearing above the line to a track "
+                             "retired within N frames (0 disables, default 0)")
+    parser.add_argument("--stitch-distance", type=float, default=25.0,
+                        help="maximum horizontal distance in pixels for a stitch (default 25)")
     parser.add_argument("--max-area", type=int, default=None, help="maximum contour area in pixels")
     parser.add_argument("--var-threshold", type=float, default=None,
                         help="MOG2 variance threshold")
@@ -124,6 +129,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         direction=args.direction,
         skip_frames=args.skip_frames,
         max_frames=args.max_frames,
+        stitch_window=args.stitch_window,
+        stitch_distance=args.stitch_distance,
     )
 
     classifier = None

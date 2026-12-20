@@ -7,8 +7,8 @@ data/input/*
 !data/input/.gitkeep
 data/output/*
 !data/output/.gitkeep
-data/crops*/
-data/annotation_cards/
+crops*/
+annotation_cards/
 *.zip
 *.pth
 *.pt
