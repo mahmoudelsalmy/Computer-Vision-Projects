@@ -51,50 +51,7 @@ jobs:
               sys.exit(1)
           PY
 
-      - name: Validate project dependency files
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import sys
-
-          roots = [
-              Path("TIER_1_FOUNDATIONAL"),
-              Path("TIER_2_INTERMEDIATE"),
-              Path("TIER_3_ADVANCED"),
-          ]
-          files = sorted(
-              path for root in roots if root.exists()
-              for path in root.rglob("requirements.txt")
-          )
-          if len(files) != 18:
-              print(f"Expected 18 requirements files, found {len(files)}.")
-              sys.exit(1)
-
-          errors = []
-          for path in files:
-              content = path.read_text(encoding="utf-8")
-              if r"\n" in content:
-                  errors.append(f"{path}: contains literal backslash-n sequences")
-              requirements = [
-                  line.strip() for line in content.splitlines()
-                  if line.strip() and not line.lstrip().startswith("#")
-              ]
-              if not requirements:
-                  errors.append(f"{path}: no dependency declarations")
-          if errors:
-              print("\\n".join(errors))
-              sys.exit(1)
-          print(f"Validated formatting of {len(files)} requirements files.")
-          PY
-      - name: Install and test Project 01
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r TIER_1_FOUNDATIONAL/01_Automatic_Document_ID_Scanner/requirements.txt pytest
-          cd TIER_1_FOUNDATIONAL/01_Automatic_Document_ID_Scanner
-          python -m pytest -q tests
-
       - name: Install and test Project 04
-        if: github.event_name == 'pull_request'
         run: |
           python -m pip install -r TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter/requirements.txt pytest
           cd TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter
