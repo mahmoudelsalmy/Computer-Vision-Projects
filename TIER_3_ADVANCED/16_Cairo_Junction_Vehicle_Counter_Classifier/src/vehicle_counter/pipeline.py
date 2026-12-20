@@ -46,6 +46,13 @@ class PipelineConfig:
     stitch_window: int = 0
     #: Maximum horizontal distance, in pixels, for a stitch.
     stitch_distance: float = 25.0
+    #: Frames a track may fall short of the line and still be counted, using its
+    #: constant-velocity prediction (0 disables extrapolated crossings).
+    extrapolate_frames: int = 12
+    #: Minimum speed, in pixels per frame, for an extrapolated crossing.
+    extrapolate_min_speed: float = 1.5
+    #: Hits a track needs before its crossing may be extrapolated.
+    extrapolate_min_hits: int = 3
     #: Frames dropped from the start of the stream (corrupt first frame etc.).
     skip_frames: int = 0
     #: Boxes smaller than this are not classified (too few pixels to be useful).
@@ -227,6 +234,9 @@ class VideoProcessor:
             min_margin=self.config.min_margin,
             stitch_window=self.config.stitch_window,
             stitch_distance=self.config.stitch_distance,
+            extrapolate_frames=self.config.extrapolate_frames,
+            extrapolate_min_speed=self.config.extrapolate_min_speed,
+            extrapolate_min_hits=self.config.extrapolate_min_hits,
         )
 
         writer = None
@@ -240,6 +250,8 @@ class VideoProcessor:
         started = time.perf_counter()
 
         primed = False
+        last_live: List = []
+        last_frame_index = 0
         while True:
             ok, frame = capture.read()
             if not ok or frame is None:
@@ -259,6 +271,8 @@ class VideoProcessor:
                 detections = []
             tracks = self.tracker.update(detections, frame_index=frame_index)
             active = [t for t in tracks if t.confirmed and t.time_since_update == 0]
+            last_live = [t for t in tracks if t.confirmed]
+            last_frame_index = frame_index
 
             for track in active:
                 self._classify_track(frame, track, frame_index)
@@ -323,6 +337,13 @@ class VideoProcessor:
         capture.release()
         if writer is not None:
             writer.release()
+
+        if frames_processed and self.config.extrapolate_frames:
+            counter.finalize(
+                last_live,
+                frame_index=last_frame_index,
+                timestamp=last_frame_index / fps if fps else 0.0,
+            )
 
         if frames_processed == 0:
             raise IOError(f"no frames could be read from {path}")

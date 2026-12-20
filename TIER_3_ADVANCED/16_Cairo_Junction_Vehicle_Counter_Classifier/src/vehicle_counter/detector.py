@@ -47,14 +47,14 @@ class DetectorConfig:
 
     history: int = 500
     var_threshold: float = 16.0
-    #: Shadow suppression is off by default: on this footage the vehicles are
-    #: dark and MOG2 labels many of them as shadows, losing most detections.
+    #: Shadow suppression is off by default: the vehicles are dark and MOG2
+    #: labels many of them as shadows, which loses most detections.
     detect_shadows: bool = False
     learning_rate: float = -1.0
     open_kernel: int = 3
     close_kernel: int = 5
     dilate_iterations: int = 0
-    min_area: int = 60
+    min_area: int = 45
     max_area: int = 20000
     min_fill_ratio: float = 0.30
     min_aspect: float = 0.25

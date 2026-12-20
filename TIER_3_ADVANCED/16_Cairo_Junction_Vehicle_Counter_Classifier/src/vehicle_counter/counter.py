@@ -32,7 +32,7 @@ explicit:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 DIRECTIONS = ("down", "up", "both")
 
@@ -49,6 +49,7 @@ class CrossingEvent:
     bbox: Tuple[float, float, float, float]
     label: str = "unclassified"
     stitched: bool = False
+    extrapolated: bool = False
 
     def as_dict(self) -> Dict[str, object]:
         return {
@@ -60,6 +61,7 @@ class CrossingEvent:
             "bbox": [round(float(v), 1) for v in self.bbox],
             "class": self.label,
             "stitched": self.stitched,
+            "extrapolated": self.extrapolated,
         }
 
 
@@ -74,6 +76,9 @@ class LineCrossingCounter:
         min_margin: float = 3.0,
         stitch_window: int = 0,
         stitch_distance: float = 25.0,
+        extrapolate_frames: int = 0,
+        extrapolate_min_speed: float = 1.5,
+        extrapolate_min_hits: int = 3,
     ) -> None:
         if direction not in DIRECTIONS:
             raise ValueError(f"direction must be one of {DIRECTIONS}")
@@ -85,12 +90,20 @@ class LineCrossingCounter:
             raise ValueError("stitch_window must be non-negative")
         if stitch_distance <= 0:
             raise ValueError("stitch_distance must be positive")
+        if extrapolate_frames < 0:
+            raise ValueError("extrapolate_frames must be non-negative")
+        if extrapolate_min_hits < 1:
+            raise ValueError("extrapolate_min_hits must be at least 1")
         self.margin_scale = float(margin_scale)
         self.min_margin = float(min_margin)
         self.stitch_window = int(stitch_window)
         self.stitch_distance = float(stitch_distance)
+        self.extrapolate_frames = int(extrapolate_frames)
+        self.extrapolate_min_speed = float(extrapolate_min_speed)
+        self.extrapolate_min_hits = int(extrapolate_min_hits)
         self.events: List[CrossingEvent] = []
         self._counted_ids: set = set()
+        self._extrapolated_ids: set = set()
 
     # -- helpers ------------------------------------------------------------
     def band(self, box_height: float) -> float:
@@ -132,6 +145,72 @@ class LineCrossingCounter:
             if distance < best_distance:
                 best, best_distance = old, distance
         return best
+
+    def _record(
+        self,
+        track: object,
+        frame_index: int,
+        timestamp: float,
+        direction: str,
+        extrapolated: bool = False,
+    ) -> CrossingEvent:
+        """Append a crossing event for ``track`` and return it."""
+        track_id = int(getattr(track, "track_id", -1))
+        self._counted_ids.add(track_id)
+        centroid = getattr(track, "centroid")
+        event = CrossingEvent(
+            track_id=track_id,
+            frame_index=int(frame_index),
+            timestamp=float(timestamp),
+            direction=direction,
+            centroid=(float(centroid[0]), float(centroid[1])),
+            bbox=tuple(float(v) for v in getattr(track, "bbox")),
+            label=str(getattr(track, "meta", {}).get("label", "unclassified")),
+            extrapolated=extrapolated,
+        )
+        self.events.append(event)
+        return event
+
+    def _extrapolate(
+        self, track: object, last_frame: int, timestamp: float
+    ) -> Optional[CrossingEvent]:
+        """Count a crossing the track was heading for but never reached.
+
+        A vehicle whose track ends a few frames short of the line - because the
+        clip ends, or because the detection broke up and the tracker retired the
+        identity - is still a vehicle that crossed. The constant-velocity model
+        already predicts where it was going, so the crossing is projected
+        forward: if the projected crossing falls within ``extrapolate_frames``
+        and the track is moving towards the line at least ``extrapolate_min_speed``
+        pixels per frame, one crossing is recorded.
+        """
+        if self.extrapolate_frames <= 0:
+            return None
+        track_id = int(getattr(track, "track_id", -1))
+        if track_id in self._counted_ids or track_id in self._extrapolated_ids:
+            return None
+        if int(getattr(track, "hits", 0)) < self.extrapolate_min_hits:
+            return None
+        meta = getattr(track, "meta", {}) or {}
+        if meta.get("line", {}).get("counted"):
+            return None
+        bbox = tuple(float(v) for v in getattr(track, "bbox"))
+        band = self.band(bbox[3])
+        cx, cy = getattr(track, "centroid")
+        vx, vy = getattr(track, "velocity", (0.0, 0.0))
+        direction = "up" if vy < 0 else "down"
+        if self.direction not in ("both", direction):
+            return None
+        if abs(vy) < self.extrapolate_min_speed:
+            return None
+        target = self.line_y - band if direction == "up" else self.line_y + band
+        frames_needed = (cy - target) / -vy if direction == "up" else (target - cy) / vy
+        if frames_needed < 0 or frames_needed > self.extrapolate_frames:
+            return None
+        frame = int(last_frame + round(frames_needed))
+        self._extrapolated_ids.add(track_id)
+        meta.setdefault("line", {})["counted"] = True
+        return self._record(track, frame, timestamp, direction, extrapolated=True)
 
     def update(
         self,
@@ -202,8 +281,31 @@ class LineCrossingCounter:
             )
             self.events.append(event)
             new_events.append(event)
+
+        for entry in retired:
+            track, seen = entry
+            event = self._extrapolate(track, int(seen), timestamp)
+            if event is not None:
+                new_events.append(event)
+        return new_events
+
+    def finalize(
+        self, tracks: Sequence[object], frame_index: int, timestamp: float = 0.0
+    ) -> List[CrossingEvent]:
+        """Close the stream: project crossings for tracks still short of the line.
+
+        Without this, every vehicle that is still approaching the line when the
+        clip ends is silently dropped, which biases the count downwards on short
+        clips.
+        """
+        new_events: List[CrossingEvent] = []
+        for track in tracks:
+            event = self._extrapolate(track, frame_index, timestamp)
+            if event is not None:
+                new_events.append(event)
         return new_events
 
     def reset(self) -> None:
         self.events = []
         self._counted_ids = set()
+        self._extrapolated_ids = set()

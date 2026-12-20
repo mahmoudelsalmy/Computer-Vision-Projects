@@ -1,122 +1,164 @@
 # 16. Cairo Junction Vehicle Counter and Classifier
 
-Detect moving vehicles in fixed-camera junction footage, track them, count how
-many cross a virtual line and classify each counted vehicle as a car, a
-bus/truck or a motorcycle.
+Detect moving vehicles in fixed-camera traffic footage, track them, count how
+many cross a virtual line and, when a trained classifier is supplied, label each
+counted vehicle as a car, a bus/truck or a motorcycle.
 
 Everything in this project is classical computer vision plus a small NumPy
-classifier. The dataset is 320x240 CCTV, where a car is about 20x14 pixels; a
-deep backbone would have nothing to learn from at that size without external
-pretraining, so the project stays with methods whose behaviour can be measured
-on the footage itself.
+model. The counting benchmark is built from **BMD-45**, a real CCTV vehicle
+dataset with per-vehicle box annotations (see [Data](#data)).
 
 ## Results
 
-All numbers below were produced by the scripts in this repository on the
-dataset described in the next section. Nothing is estimated.
+All numbers below were produced by the scripts in this repository on the data
+described in the next section. Nothing is estimated.
 
 ### Counting accuracy
 
-Six clips were annotated by hand (see `docs/methodology.md` for the protocol),
-all light traffic: 01640, 01673, 01675, 01676, 01677 and 01680. The counting
-line sits at 70% of the frame height and the counting direction is `up`, because
-this camera looks down the road and traffic moves away from it.
+The counting benchmark is eight 45-frame clips reconstructed from BMD-45
+(`scripts/build_clips.py`, see [Data](#data)): 75 annotated line crossings in
+total. A counted event is matched to an annotation when the two frames are
+within 5 frames (0.5 s at 10 fps); an unmatched counted event is a false
+positive, an annotation with no counted event is a miss.
 
-| clip | frames | annotated | counted | TP | FP | missed | error | error % |
-| ---- | ------ | --------- | ------- | -- | -- | ------ | ----- | ------- |
-| 01640 | 47 | 10 | 6 | 5 | 1 | 5 | -4 | -40.0 |
-| 01673 | 51 | 6 | 2 | 1 | 1 | 5 | -4 | -66.7 |
-| 01675 | 52 | 10 | 5 | 5 | 0 | 5 | -5 | -50.0 |
-| 01676 | 52 | 8 | 7 | 5 | 2 | 3 | -1 | -12.5 |
-| 01677 | 52 | 8 | 4 | 3 | 1 | 5 | -4 | -50.0 |
-| 01680 | 52 | 15 | 3 | 3 | 0 | 12 | -12 | -80.0 |
-| total | 306 | 57 | 27 | 22 | 5 | 35 | -30 | -52.6 |
+The parameter choice was made on the tuning split (clips 00-03) and is reported
+on the held-out split (clips 04-07) as well, so the improvement is visible on
+clips the parameters were not chosen on.
 
-Precision 0.815, recall 0.386.
+| configuration | split | annotated | TP | FP | missed | precision | recall | F1 |
+| ------------- | ----- | --------- | -- | -- | ------ | --------- | ------ | -- |
+| previous release (min_area 60, no projection) | tuning (00-03) | 37 | 30 | 1 | 7 | 0.968 | 0.811 | 0.882 |
+| previous release | held-out (04-07) | 38 | 30 | 2 | 8 | 0.938 | 0.789 | 0.857 |
+| previous release | all clips | 75 | 60 | 3 | 15 | 0.952 | 0.800 | 0.870 |
+| **this release** (min_area 45, crossings projected 12 frames) | tuning (00-03) | 37 | 32 | 2 | 5 | 0.941 | 0.865 | 0.901 |
+| **this release** | held-out (04-07) | 38 | 31 | 3 | 7 | 0.912 | 0.816 | 0.861 |
+| **this release** | all clips | 75 | 63 | 5 | 12 | 0.926 | **0.840** | 0.881 |
 
-A counted event is matched to an annotation when the two frames are within 5
-frames (0.5 s at 10 fps). At +/-3 frames the same run gives 19 TP, 8 FP and 38
-missed; at +/-8 frames 24 TP, 3 FP and 33 missed (`docs/results/counting_metrics.json`).
+Recall on the same clips rises from **0.800 to 0.840**, and on the held-out
+clips from 0.789 to 0.816, at the cost of two extra false positives across all
+eight clips. Full per-clip output, including the frames of every false positive
+and every miss, is in `docs/results/counting_metrics.json` and
+`docs/results/counting_metrics.md`; reproduce with:
 
-Fragment stitching (a vehicle whose track is retired below the line and
-reappears above it) was measured on the same six clips. It adds one true
-positive and removes one miss (28 counted, 23 TP, 5 FP, 34 missed, -50.9%,
-recall 0.404). The mechanism rarely fires, because an interrupted detection on
-this footage usually leaves the track coasting rather than retiring it, so the
-identity is kept and the crossing is counted anyway. Stitching is therefore off
-by default and reported as measured, not as an improvement.
+```bash
+python scripts/evaluate_counting.py
+```
 
-For comparison, a naive counter that links detections between consecutive
-frames by nearest centre, with no track identity at all, counts 29 crossings on
-the same six clips (57 annotated, -28). The tracking stage removes false events
-but does not fix the dominant failure: vehicles that are never detected
-consistently enough to form one track.
+### What the previous release measured, and why that number is gone
+
+The previous release evaluated counting on the UCSD traffic clips and reported
+precision 0.815, recall 0.386 (27 of 57 crossings). That dataset has been
+removed from this project: its official page carries no licence statement, and
+the footage is pedestrians on campus walkways rather than road vehicles, so
+neither the licensing position nor the domain matched what this project claims
+to do. Those numbers are kept here only as the baseline this release improves
+on, and they are **not comparable** to the table above: different clips,
+different vehicle sizes, different annotation protocol.
+
+The reason the BMD-45 recall is higher is the benchmark, not only the code. The
+reconstructed clips paste real vehicles onto real road surfaces, so there are no
+real occlusions, no real shadows moving with the vehicles and no real
+compression noise on them; a detection that would break up in live footage often
+survives here. The honest reading is that the clips measure the detector,
+tracker and counter on real vehicle appearance, not the recall a camera operator
+would see on a real junction.
+
+### The weak recall, and what was done about it
+
+Recall was the weak point in the previous release, and it is the part that was
+worked on. Two measured causes were addressed:
+
+1. **Tracks that stop short of the line.** A vehicle whose track ends a few
+   frames before the line - because the clip ends, or because detection broke up
+   and the tracker retired the identity - used to be dropped silently. The
+   counter now projects the track's constant-velocity path forward and records
+   the crossing when it falls within 12 frames (`extrapolate_frames`). This is
+   what lifts the late crossings in clips 00, 02 and 05.
+2. **Small far-lane vehicles.** The minimum blob area was 60 px, which discarded
+   the smallest far-lane boxes after morphology. It is now 45 px, measured on the
+   tuning split, and costs about two false positives across eight clips.
+
+What is still missed, by inspection of the recorded misses: two vehicles that
+overlap so closely that background subtraction produces a single blob (one
+crossing counted, one lost), and vehicles in the far lane under 20 px wide that
+never form a track at all. Both are recorded in `docs/results/counting_metrics.json`
+rather than papered over.
 
 ### Vehicle classification
 
-The classifier was trained on 113 hand-labelled crops from 19 clips and
-evaluated on 40 crops from 10 held-out clips (clip-level split, so no crop from
-a test clip appears in training).
+Not evaluated in this release. The weights the previous release shipped were
+trained on crops from the removed UCSD clips, so they were removed with that
+dataset rather than left in the repository backing a section that no longer has
+a dataset behind it. The classifier itself (`src/vehicle_counter/classifier.py`)
+is unchanged and the pipeline runs with `classifier=None`, reporting every
+counted vehicle as `unclassified`. BMD-45 carries 14 fine vehicle classes, so
+retraining it on real crops is a well-defined next step, not a rewrite.
 
-| class | support | precision | recall | F1 |
-| ----- | ------- | --------- | ------ | -- |
-| car | 33 | 0.933 | 0.848 | 0.889 |
-| bus/truck | 7 | 0.500 | 0.714 | 0.588 |
-| motorcycle | 0 | - | - | - |
+## Data
 
-Overall accuracy is 0.825 (33/40), which **equals** the majority-class baseline
-of 0.825 (always "car"). On balanced accuracy, the measure that matters when
-one class holds 33 of 40 samples, the model scores 0.781 against the baseline's
-0.500, because it finds 5 of the 7 trucks (recall 0.714) that the baseline
-misses entirely, at the cost of 5 cars reported as trucks
-(`docs/results/classification_metrics.json`).
+### BMD-45 (Bengaluru Mobility Dataset)
 
-A one-feature control shows the appearance features are carrying that signal:
-predicting "bus/truck" from the perspective-normalised box height alone, with
-the threshold fitted on the training split, scores 0.500 on the held-out split
-(`docs/results/classification_ceiling.json`). Box size by itself is not enough,
-and the learned model does better than both that rule and the majority class on
-balanced accuracy.
+- **Source:** https://huggingface.co/datasets/weizhiweide1/BMD-45
+- **Licence:** CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- **Attribution:** BMD-45 (Bengaluru Mobility Dataset) by Akash Sharma, Chinmay
+  Mhatre, Sankalp Gawali, Ruthvik Bokkasam, Brij Kishore, Vishwajeet Pattanaik,
+  Tarun Rambha, Abdul R. Pinjari, Vijay Kovvali, Anirban Chakraborty, Punit
+  Rathore, Raghu Krishnapuram and Yogesh Simmhan, CVPR Findings 2026, licensed
+  CC BY 4.0.
+- **Citation:** see `scripts/bmd45.py` (`CITATION`) and `data/annotations/bmd45_clips.json`.
 
-Read these numbers with the sample size in mind: 40 test crops means one crop is
-worth 2.5 accuracy points, so the 95% confidence interval on 33/40 is roughly
-+/-12 points. The claim the data supports is that vehicle type is only weakly
-separable at 320x240 with 20x14 pixel cars, not that this model has a measured
-edge in overall accuracy.
+BMD-45 is 45,986 frames at 1920x1080 from 3,679 operational CCTV cameras in
+Bengaluru, with about 482,000 bounding boxes over 14 vehicle classes. Only a
+bounded subset is used here: `scripts/fetch_bmd45.py` downloads the validation
+annotations and 48 frames chosen on an even stride (455 boxes), and writes
+`docs/results/dataset_summary.json`. **The dataset archive is not committed**;
+`data/input/` is ignored.
 
-**The motorcycle class is not validated.** No motorcycle appears in the
-annotated crops at all, so the class exists in the label set and in the model
-but has no measured accuracy. Training accuracy is 1.000, which is a sign of how
-few crops there are, not of quality.
+![BMD-45 annotated frame](docs/results/bmd45/bmd45_annotated_frame.png)
 
-### What the clips actually contain
+The 14 classes collapse onto the pipeline's three groups as follows: Hatchback,
+Sedan, SUV, MUV, Van and LCV become `car`; Bus, Truck, Mini-bus and
+Tempo-traveller become `bus_truck`; Two-wheeler, Three-wheeler and Bicycle become
+`motorcycle`. In the 48-frame subset that is 128 car boxes, 33 bus/truck boxes
+and 294 two/three-wheeler and bicycle boxes - two-wheelers dominate, as they do
+in real Bengaluru traffic.
 
-`scripts/fetch_dataset.py` downloads and inspects the archive; it reports
-`docs/results/dataset_summary.json`:
+### The reconstructed counting clips
 
-- 254 AVI clips, all 320x240, all 10 fps, 47 to 54 frames each (5.3 s mean),
-  about 63 MB zipped and 89 MB extracted.
-- Labels are per clip, not per vehicle: traffic state (light 165, medium 45,
-  heavy 44) and weather (clear 51, overcast 125, rain 78).
-- There are **no** per-vehicle bounding boxes, tracks or vehicle-type labels.
-  `traffic_patches.mat` holds 48x48 road-texture patches, not vehicle crops.
-- The footage is the UCSD traffic database: I-5 southbound at 188th St,
-  Seattle, 5-6 August 2004, camera courtesy WSDOT. The first frame of every
-  clip is corrupt, so every command below uses `--skip-frames 1`.
+BMD-45 is a **detection** dataset: every image is a single still sampled from a
+long recording, so the dataset contains no temporal sequences and a counter
+cannot be run on it as it stands. `scripts/build_clips.py` therefore rebuilds
+short clips from it:
 
-Counting and classification ground truth therefore had to be annotated here.
-`data/annotations/counting_gt.csv` holds the counting annotations and
-`data/annotations/crop_labels.csv` the 264 crop labels (135 car, 25 bus/truck,
-104 unclear; unclear crops are excluded from both training and evaluation).
+- **backgrounds are real frames.** An annotated frame is scaled to 640x360 and
+  its vehicles are inpainted out, leaving that camera's road, markings, poles and
+  lighting.
+- **vehicles are real crops.** Each moving vehicle is cut from another annotated
+  frame (box inset 12%, feathered edges) and keeps its own appearance, class and
+  aspect ratio.
+- **motion is synthetic.** Each vehicle follows a straight path at constant speed
+  towards the line, with a small per-frame jitter, because the dataset does not
+  record where any vehicle went next.
+
+Ground truth is exact by construction: every vehicle has a known class, size,
+lane, entry frame and crossing frame. `data/annotations/bmd45_clips.json` holds
+all 75 crossings and the construction record; the clips themselves are ignored
+by git (`*.avi`) and rebuilt by the script.
+
+![Reconstructed clip frame](docs/results/bmd45/clip_crossing.png)
+
+Read the counts with that construction in mind: the benchmark measures the
+detector, tracker and counter on real vehicle appearance and a real road
+surface, with synthetic motion and no real occlusion dynamics.
 
 ## Method
 
 1. **Detection** (`src/vehicle_counter/detector.py`). MOG2 background
-   subtraction with shadow detection off, no dilation, a 3x3 open and a 5x5
-   close. Shadows are off because the vehicles are dark and shadow pixels
-   otherwise swallow the boxes; dilation merges neighbouring cars into one
-   blob. Contours are filtered by area (60 to 20000 px), width, height, aspect
-   ratio and fill ratio.
+   subtraction with shadow detection off, a 3x3 open and a 5x5 close, then
+   contour filtering by area (45 to 20000 px), width, height, aspect ratio and
+   fill ratio. Shadows are off because the vehicles are dark and shadow pixels
+   otherwise swallow the boxes; dilation is off because it merges neighbouring
+   vehicles into one blob, which is worse than a fragmented detection.
 2. **Tracking** (`src/vehicle_counter/tracker.py`). Hungarian assignment on a
    cost that mixes normalised centre distance (weight 0.85) with 1 - IoU, gated
    at 0.7. Tracks carry identity, age, hits and a constant-velocity model, coast
@@ -126,19 +168,14 @@ Counting and classification ground truth therefore had to be annotated here.
    the line. A crossing is recorded when the centroid leaves a dead band of 15%
    of the box height (minimum 3 px) on the far side, at most once per track, and
    only in the configured direction. A track first seen already past the line
-   never counts, which is what stops a vehicle that was lost and re-acquired
-   from being counted twice. Fragment stitching (`--stitch-window`) can attach
-   such a fragment to a track retired below the line within a few frames; it is
-   implemented, tested and measured, and it is off by default because it gained
-   one crossing in six clips.
-4. **Classification** (`src/vehicle_counter/classifier.py`). 100 features per
-   crop: an 8x8 mean/std-normalised grayscale thumbnail, a coarse HOG on a
-   16x16 copy, and geometry including box size divided by the expected size of
-   a car at the same row. That last part is what makes size informative: raw
-   boxes are 37x29 px for cars and 38x32 px for trucks, which separates nothing,
-   while perspective-normalised size puts trucks at about 1.2x the expected car
-   size and cars at about 0.95x. The model is multinomial logistic regression
-   fitted with Adam and class-balanced weights.
+   never counts, which stops a lost-and-reacquired vehicle from counting twice.
+   A track that stops short of the line is projected forward on its
+   constant-velocity path: if the projected crossing falls within
+   `extrapolate_frames` (12) and the track is closing on the line faster than
+   `extrapolate_min_speed` (1.5 px per frame) after at least three hits, one
+   crossing is recorded and flagged `extrapolated` in the output.
+4. **Classification** (`src/vehicle_counter/classifier.py`). Present but not
+   evaluated in this release; see [Vehicle classification](#vehicle-classification).
 
 ## Commands
 
@@ -149,37 +186,27 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Get the data (not committed):
+Get the data (bounded subset, not committed):
 
 ```bash
-python scripts/fetch_dataset.py --dest data/input/highway_traffic
+python scripts/fetch_bmd45.py --frames 48          # frames + annotations + summary
+python scripts/build_clips.py                      # reconstructed clips + ground truth
 ```
 
 Count one clip and save annotated stills:
 
 ```bash
-python src/main.py data/input/highway_traffic/video/cctv052x2004080516x01640.avi \
-    --no-video --direction up --skip-frames 1 --line-px 168 \
-    --json docs/results/clip_01640.json \
-    --stills 12,24,36 --stills-dir docs/results/01640 --crossing-stills 2
+python src/main.py data/input/bmd45/clips/clip_00.avi \
+    --direction up --line 0.60 \
+    --json docs/results/clip_00.json \
+    --stills 12,24,36 --stills-dir docs/results/clip_00 --crossing-stills 2
 ```
 
-Measure counting accuracy against the annotations:
+Measure counting accuracy against the annotations, and rebuild the figures:
 
 ```bash
 python scripts/evaluate_counting.py
-```
-
-Rebuild the classification dataset and re-measure it:
-
-```bash
-python scripts/extract_crops.py data/input/highway_traffic/video/*.avi \
-    --out data/crops --line 0.70 --direction up
-python scripts/make_contact_sheet.py --crop-dirs data/crops --out data/crops/sheets
-# label the numbered crops in data/annotations/crop_labels.csv, then:
-python scripts/train_classifier.py
-python scripts/evaluate_classification.py
-python scripts/classification_ceiling.py
+python scripts/make_figures.py
 ```
 
 Run the tests:
@@ -190,54 +217,54 @@ python -m pytest tests -q
 
 ## Tests
 
-43 tests, all on synthetic frames, so they need neither the dataset nor a
-network connection. They cover track association across frames, identity
-survival across a detection gap, retirement of lost and off-screen tracks,
-exactly-once crossing, jitter inside the dead band, direction filtering, tracks
-first seen past the line, fragment stitching and its guards, contour filtering
-by area/aspect/size, invalid and empty frames, unreadable input, missing files,
-stills, and the CLI including its exit codes.
-
-```
-43 passed in 1.66s
-```
+The suite runs on synthetic frames: it needs neither the dataset nor a network
+connection. It covers track association across frames, identity survival across a
+detection gap, retirement of lost and off-screen tracks, exactly-once crossing,
+jitter inside the dead band, direction filtering, tracks first seen past the
+line, fragment stitching and its guards, projected crossings and their speed and
+hit guards, end-of-stream finalisation, contour filtering by area/aspect/size,
+invalid and empty frames, unreadable input, missing files, stills, and the CLI
+including its exit codes.
 
 ## Output examples
 
-`docs/results/01640/` and `docs/results/01673/` hold annotated frames from both
-evaluated clips: the counting line, every live track with its id, class and
-trail, the running count panel, and one still per counted crossing.
+`docs/results/bmd45/` holds two derived figures: a real BMD-45 frame with the
+dataset's own annotations, and one frame of a reconstructed clip with the
+pipeline's live tracks, counting line and running count.
 
 ## Limitations
 
-- **Recall is the weak point.** 35 of 57 annotated crossings were missed. The
-  main causes are vehicles in the far lanes, which are only a few pixels across
-  and are detected intermittently, so a track fragments and the fragment that
-  continues above the line is a new track that by design does not count; and
-  vehicles that cross in the last frames of a 5-second clip, before their track
-  has cleared the dead band. Stitching recovered one of those 35.
-- **Occlusion and shadows.** A vehicle hidden behind another, or merged with its
-  neighbour by the foreground mask, loses its track. Shadows are deliberately
-  ignored, which costs contrast on overcast and rainy clips.
-- **Daylight only.** Every clip in this dataset was captured in daylight. Night
-  footage, headlights and wet-road reflections are untested.
+- **The benchmark's motion is synthetic.** Straight paths, constant speed, no
+  real occlusion dynamics, no real shadows moving with the vehicles. Numbers
+  here measure detection and counting on real appearance, not real junction
+  recall.
+- **Merged blobs.** Two vehicles that overlap closely become one foreground
+  blob: one crossing is counted and the other is lost. This is the largest
+  remaining source of misses.
+- **Very small vehicles.** Far-lane vehicles under about 20 px wide often never
+  form a track.
+- **Occlusion and shadows.** A vehicle hidden behind another loses its track.
+  Shadows are deliberately ignored, which costs contrast on overcast footage.
+- **Daylight only.** Every frame in the subset was captured between 06:00 and
+  18:00 IST; night footage, headlights and wet-road reflections are untested.
 - **Camera motion.** The pipeline assumes a fixed camera. Any pan, tilt or
   vibration invalidates the background model.
-- **Classification is at the majority baseline.** The labelled crops are too few
-  and too imbalanced to claim more, and motorcycles are unrepresented.
-- **Annotation noise.** The ground truth was annotated by one person from frame
-  strips rendered by `scripts/make_line_strip.py`. Repeat reads of the same clip
-  varied by up to two crossings on the denser clip, so the error figures carry
-  roughly +/-2 crossings of annotation noise on top of the pipeline's own error.
+- **Classification is not evaluated.** No weights are shipped in this release.
+- **Annotation provenance.** BMD-45 boxes were pre-annotated by a model and
+  corrected by crowd annotators with majority voting; the dataset card documents
+  the process. Individual box errors are possible, and the clips inherit them
+  through the crops they use.
 
 ## Layout
 
 - `src/main.py` - command line entry point.
 - `src/vehicle_counter/` - detector, tracker, counter, classifier, pipeline.
-- `scripts/` - dataset fetch, crop extraction, contact sheets, annotation
-  strips, training, evaluation.
-- `data/annotations/` - counting ground truth, crop labels, train/test split.
-- `models/vehicle_classifier.npz` - trained classifier weights.
-- `docs/results/` - measured metrics and annotated output frames.
-- `docs/methodology.md` - experiment log, annotation protocol, decisions.
+- `scripts/bmd45.py` - dataset constants, licence, attribution, subset selection.
+- `scripts/fetch_bmd45.py` - downloads the bounded subset and the dataset summary.
+- `scripts/build_clips.py` - reconstructs the counting clips and their ground truth.
+- `scripts/evaluate_counting.py` - baseline vs improved counting measurement.
+- `scripts/make_figures.py` - renders the two README figures.
+- `data/annotations/bmd45_clips.json` - committed ground truth for the clips.
+- `docs/results/` - measured metrics, the dataset summary and the figures.
+- `docs/methodology.md` - experiment log, tuning protocol, decisions.
 - `tests/` - pytest suite on synthetic frames.

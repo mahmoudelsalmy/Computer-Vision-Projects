@@ -58,6 +58,9 @@ def build_parser() -> argparse.ArgumentParser:
                              "retired within N frames (0 disables, default 0)")
     parser.add_argument("--stitch-distance", type=float, default=25.0,
                         help="maximum horizontal distance in pixels for a stitch (default 25)")
+    parser.add_argument("--extrapolate-frames", type=int, default=12,
+                        help="project a crossing forward for tracks that stop short of the "
+                             "line, up to N frames (0 disables, default 12)")
     parser.add_argument("--max-area", type=int, default=None, help="maximum contour area in pixels")
     parser.add_argument("--var-threshold", type=float, default=None,
                         help="MOG2 variance threshold")
@@ -131,6 +134,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         max_frames=args.max_frames,
         stitch_window=args.stitch_window,
         stitch_distance=args.stitch_distance,
+        extrapolate_frames=args.extrapolate_frames,
     )
 
     classifier = None
@@ -141,7 +145,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         else:
             print(
                 f"warning: classifier model not found at {model_path}; "
-                "running counting only (train it with scripts/train_classifier.py)",
+                "running counting only, every counted vehicle is unclassified",
                 file=sys.stderr,
             )
 

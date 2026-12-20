@@ -1,25 +1,25 @@
-"""Measure counting accuracy against the hand-annotated ground truth.
+"""Measure counting accuracy on the reconstructed BMD-45 clips.
 
-The ground truth in ``data/annotations/counting_gt.csv`` records every vehicle
-that crosses the counting line in the annotated clips, with the frame at which
-its centroid left the band around the line. See ``docs/methodology.md`` for how
-it was produced.
+The clips come from ``scripts/build_clips.py``: real BMD-45 frames as
+backgrounds, real BMD-45 vehicle crops as the moving vehicles, synthetic
+straight-line motion. ``data/annotations/bmd45_clips.json`` records every
+vehicle's class, size and the frame at which its centroid crosses the line, so
+ground truth is exact by construction.
 
-Two configurations are measured on the same annotations:
+Two configurations are measured on the same clips:
 
-* ``plain``  - a fragment that reappears above the line is a new track and is
-  not counted.
-* ``stitched`` - a fragment that reappears above the line is stitched to a track
-  retired below it within ``--stitch-window`` frames, and the crossing is
-  counted once.
+* ``baseline`` - the detector, tracker and counter settings of the previous
+  release (min_area 60, no extrapolated crossings).
+* ``improved`` - the settings this release ships (min_area 45, crossings
+  projected forward up to 12 frames for tracks that stop short of the line).
 
-Both are matched to the annotations by frame: a counted event is a true positive
-when an annotation falls within ``--tolerance`` frames of it, otherwise it is a
-false positive. An annotation with no counted event nearby is a missed crossing.
+The parameter choice was made on the tuning split (clips 00-03); the held-out
+split (clips 04-07) and the pooled result are reported separately, so the
+improvement is visible on clips the parameters were not chosen on.
 
-A naive baseline runs on the same clips: consecutive frames are linked by
-nearest-centre matching with no track identity at all, and every link that
-straddles the line is counted.
+A counted event is a true positive when a ground-truth crossing falls within
+``--tolerance`` frames of it, otherwise a false positive; an annotation with no
+counted event nearby is a missed crossing.
 
 Usage::
 
@@ -28,43 +28,36 @@ Usage::
 from __future__ import annotations
 
 import argparse
-import csv
 import json
-import os
 import sys
+from pathlib import Path
 from typing import Dict, List, Sequence, Tuple
 
-import cv2
-import numpy as np
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "src"))
-
-from vehicle_counter.detector import DetectorConfig, ForegroundDetector  # noqa: E402
+from vehicle_counter.detector import DetectorConfig  # noqa: E402
 from vehicle_counter.pipeline import PipelineConfig, VideoProcessor  # noqa: E402
+from vehicle_counter.tracker import TrackerConfig  # noqa: E402
 
-CLIP_DIR = os.path.join(ROOT, "data", "input", "highway_traffic", "video")
+GT_PATH = PROJECT_ROOT / "data" / "annotations" / "bmd45_clips.json"
+CLIP_DIR = PROJECT_ROOT / "data" / "input" / "bmd45" / "clips"
+RESULTS_JSON = PROJECT_ROOT / "docs" / "results" / "counting_metrics.json"
+RESULTS_MD = PROJECT_ROOT / "docs" / "results" / "counting_metrics.md"
+TUNING_CLIPS = ("clip_00", "clip_01", "clip_02", "clip_03")
 
-
-def load_gt(path: str) -> Dict[str, List[int]]:
-    ground_truth: Dict[str, List[int]] = {}
-    with open(path, newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            clip = row["clip"].strip()
-            ground_truth.setdefault(clip, []).append(int(row["frame_crossed"]))
-    for frames in ground_truth.values():
-        frames.sort()
-    return ground_truth
-
-
-def find_clip(clip_id: str) -> str:
-    if not os.path.isdir(CLIP_DIR):
-        raise SystemExit(f"clip directory not found: {CLIP_DIR}")
-    for name in sorted(os.listdir(CLIP_DIR)):
-        if clip_id in name and name.lower().endswith(".avi"):
-            return os.path.join(CLIP_DIR, name)
-    raise SystemExit(f"no clip matching {clip_id!r} in {CLIP_DIR}")
+CONFIGURATIONS: Dict[str, Dict[str, object]] = {
+    "baseline": {
+        "detector": {"min_area": 60},
+        "pipeline": {"extrapolate_frames": 0},
+        "description": "previous release: min_area 60, no extrapolated crossings",
+    },
+    "improved": {
+        "detector": {"min_area": 45},
+        "pipeline": {"extrapolate_frames": 12},
+        "description": "this release: min_area 45, crossings projected up to 12 frames",
+    },
+}
 
 
 def match_events(
@@ -92,215 +85,141 @@ def match_events(
     return true_positives, false_positives, missed
 
 
-def naive_baseline(video: str, skip_frames: int, line_y: float, gate: float = 25.0) -> int:
-    """Count line crossings with nearest-centre links and no track identity."""
-    detector = ForegroundDetector(DetectorConfig())
-    capture = cv2.VideoCapture(video)
-    if not capture.isOpened():
-        raise SystemExit(f"cannot open {video}")
-    previous: List[Tuple[float, float]] = []
-    counted = 0
-    primed = False
-    index = -1
-    while True:
-        ok, frame = capture.read()
-        if not ok or frame is None:
-            break
-        index += 1
-        if index < skip_frames:
-            continue
-        if not primed:
-            detector.prime(frame)
-            primed = True
-        detections = detector.detect(frame)
-        current = [d.centroid for d in detections]
-        if previous and current:
-            costs = np.array(
-                [
-                    [np.hypot(px - cx, py - cy) for (cx, cy) in current]
-                    for (px, py) in previous
-                ]
-            )
-            taken = set()
-            for row in np.argsort(costs, axis=None):
-                r, c = divmod(int(row), costs.shape[1])
-                if c in taken or costs[r, c] > gate:
-                    continue
-                taken.add(c)
-                if previous[r][1] > line_y >= current[c][1]:
-                    counted += 1
-        previous = current
-    capture.release()
-    return counted
-
-
-def run_config(video: str, line: float, skip_frames: int, stitch_window: int):
-    config = PipelineConfig(
-        line_fraction=line,
-        direction="up",
-        skip_frames=skip_frames,
+def run_clip(clip: Dict[str, object], config: Dict[str, object], tolerance: int) -> Dict[str, object]:
+    pipeline_config = PipelineConfig(
         draw=False,
-        stitch_window=stitch_window,
+        direction="up",
+        line_fraction=float(clip["line_fraction"]),
+        detector=DetectorConfig(**config["detector"]),
+        tracker=TrackerConfig(),
+        **config["pipeline"],
     )
-    summary = VideoProcessor(config).process(video)
-    return summary, [int(event["frame"]) for event in summary["events"]]
-
-
-def score(predicted: Sequence[int], expected: Sequence[int], tolerance: int) -> Dict[str, object]:
-    tp, fps, missed = match_events(predicted, expected, tolerance)
-    counted = len(predicted)
+    summary = VideoProcessor(pipeline_config).process(str(CLIP_DIR / str(clip["file"])))
+    predicted = [int(event["frame"]) for event in summary["events"]]
+    tp, fp, missed = match_events(predicted, clip["crossing_frames"], tolerance)
     return {
-        "annotated": len(expected),
-        "counted": counted,
+        "clip": clip["name"],
+        "background": clip["background"],
+        "frames": None,
+        "annotated": int(clip["annotated"]),
+        "counted": int(summary["total_crossings"]),
         "true_positives": tp,
-        "false_positives": len(fps),
+        "false_positives": len(fp),
         "missed": len(missed),
-        "absolute_error": counted - len(expected),
-        "percentage_error": round(100.0 * (counted - len(expected)) / len(expected), 1)
-        if expected
-        else 0.0,
-        "precision": round(tp / counted, 3) if counted else 0.0,
-        "recall": round(tp / len(expected), 3) if expected else 0.0,
-        "counted_frames": list(predicted),
-        "false_positive_frames": fps,
+        "false_positive_frames": fp,
         "missed_frames": missed,
+        "extrapolated": sum(1 for event in summary["events"] if event.get("extrapolated")),
     }
 
 
-def summarise(rows: List[Dict[str, object]], key: str) -> Dict[str, object]:
-    annotated = sum(row[key]["annotated"] for row in rows)
-    counted = sum(row[key]["counted"] for row in rows)
-    tp = sum(row[key]["true_positives"] for row in rows)
-    fp = sum(row[key]["false_positives"] for row in rows)
-    missed = sum(row[key]["missed"] for row in rows)
+def summarise(rows: Sequence[Dict[str, object]], tolerance: int) -> Dict[str, object]:
+    tp = sum(row["true_positives"] for row in rows)
+    fp = sum(row["false_positives"] for row in rows)
+    missed = sum(row["missed"] for row in rows)
+    annotated = sum(row["annotated"] for row in rows)
+    counted = sum(row["counted"] for row in rows)
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / annotated if annotated else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
     return {
+        "clips": len(rows),
         "annotated": annotated,
         "counted": counted,
         "true_positives": tp,
         "false_positives": fp,
         "missed": missed,
-        "absolute_error": counted - annotated,
-        "percentage_error": round(100.0 * (counted - annotated) / annotated, 1) if annotated else 0.0,
-        "precision": round(tp / counted, 3) if counted else 0.0,
-        "recall": round(tp / annotated, 3) if annotated else 0.0,
+        "precision": round(precision, 3),
+        "recall": round(recall, 3),
+        "f1": round(f1, 3),
+        "tolerance_frames": tolerance,
     }
 
 
-def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--gt", default=os.path.join(ROOT, "data", "annotations", "counting_gt.csv")
+def write_markdown(payload: Dict[str, object]) -> None:
+    lines: List[str] = []
+    lines.append("# Counting accuracy on the reconstructed BMD-45 clips")
+    lines.append("")
+    lines.append(
+        "Generated by `scripts/evaluate_counting.py`. Every number here is produced by "
+        "that script from `data/annotations/bmd45_clips.json`."
     )
-    parser.add_argument(
-        "--tolerance",
-        type=int,
-        default=5,
-        help="frame tolerance for a match (5 frames = 0.5 s at this camera's 10 fps)",
-    )
-    parser.add_argument("--line", type=float, default=0.70, help="line as a fraction of height")
-    parser.add_argument("--skip-frames", type=int, default=1)
-    parser.add_argument(
-        "--stitch-window", type=int, default=10, help="frames for fragment stitching"
-    )
-    parser.add_argument(
-        "--json", default=os.path.join(ROOT, "docs", "results", "counting_metrics.json")
-    )
-    args = parser.parse_args(argv)
-
-    ground_truth = load_gt(args.gt)
-    rows: List[Dict[str, object]] = []
-
-    for clip_id in sorted(ground_truth):
-        video = find_clip(clip_id)
-        expected = ground_truth[clip_id]
-        plain_summary, plain_frames = run_config(video, args.line, args.skip_frames, 0)
-        stitched_summary, stitched_frames = run_config(
-            video, args.line, args.skip_frames, args.stitch_window
-        )
-        baseline = naive_baseline(video, args.skip_frames, float(plain_summary["line_y"]))
-        rows.append(
-            {
-                "clip": clip_id,
-                "video": os.path.basename(video),
-                "frames_processed": plain_summary["frames_processed"],
-                "annotated_frames": expected,
-                "plain": score(plain_frames, expected, args.tolerance),
-                "stitched": score(stitched_frames, expected, args.tolerance),
-                "stitched_events": sum(
-                    1 for event in stitched_summary["events"] if event["stitched"]
-                ),
-                "naive_counted": baseline,
-                "naive_absolute_error": baseline - len(expected),
-            }
-        )
-
-    plain_total = summarise(rows, "plain")
-    stitched_total = summarise(rows, "stitched")
-    naive_total = sum(row["naive_counted"] for row in rows)
-
-    sensitivity = {}
-    for tolerance in (3, 5, 8):
-        sensitivity[str(tolerance)] = {
-            key: summarise(
-                [
-                    {
-                        key: score(
-                            row[key]["counted_frames"], row["annotated_frames"], tolerance
-                        )
-                    }
-                    for row in rows
-                ],
-                key,
+    lines.append("")
+    for name, result in payload["configurations"].items():
+        lines.append(f"## {name}")
+        lines.append("")
+        lines.append(result["description"])
+        lines.append("")
+        lines.append("| clip | annotated | counted | TP | FP | missed |")
+        lines.append("| ---- | --------- | ------- | -- | -- | ------ |")
+        for row in result["clips"]:
+            lines.append(
+                f"| {row['clip']} | {row['annotated']} | {row['counted']} | "
+                f"{row['true_positives']} | {row['false_positives']} | {row['missed']} |"
             )
-            for key in ("plain", "stitched")
-        }
+        lines.append("")
+        lines.append("| split | clips | annotated | TP | FP | missed | precision | recall | F1 |")
+        lines.append("| ----- | ----- | --------- | -- | -- | ------ | --------- | ------ | -- |")
+        for split, summary in result["splits"].items():
+            lines.append(
+                f"| {split} | {summary['clips']} | {summary['annotated']} | "
+                f"{summary['true_positives']} | {summary['false_positives']} | {summary['missed']} | "
+                f"{summary['precision']:.3f} | {summary['recall']:.3f} | {summary['f1']:.3f} |"
+            )
+        lines.append("")
+    RESULTS_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    payload = {
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tolerance", type=int, default=5)
+    args = parser.parse_args()
+
+    if not GT_PATH.exists():
+        raise SystemExit(f"ground truth missing: {GT_PATH} (run scripts/build_clips.py)")
+    ground_truth = json.loads(GT_PATH.read_text(encoding="utf-8"))
+    clips = ground_truth["clips"]
+
+    payload: Dict[str, object] = {
+        "benchmark": ground_truth["benchmark"],
+        "dataset": ground_truth["dataset"],
+        "dataset_url": ground_truth["dataset_url"],
+        "licence": ground_truth["licence"],
+        "licence_url": ground_truth["licence_url"],
+        "attribution": ground_truth["attribution"],
+        "construction": ground_truth["construction"],
         "tolerance_frames": args.tolerance,
-        "line_fraction": args.line,
-        "direction": "up",
-        "skip_frames": args.skip_frames,
-        "stitch_window": args.stitch_window,
-        "clips": rows,
-        "plain_total": plain_total,
-        "stitched_total": stitched_total,
-        "naive_total": naive_total,
-        "tolerance_sensitivity": sensitivity,
+        "tuning_clips": list(TUNING_CLIPS),
+        "configurations": {},
     }
-    if args.json:
-        os.makedirs(os.path.dirname(args.json), exist_ok=True)
-        with open(args.json, "w", encoding="utf-8") as handle:
-            json.dump(payload, handle, indent=2)
-            handle.write("\n")
 
-    header = (
-        f"{'clip':>8} {'frames':>6} {'gt':>4} | {'plain':>5} {'TP':>3} {'FP':>3} {'FN':>3} "
-        f"{'err':>4} | {'stitch':>6} {'TP':>3} {'FP':>3} {'FN':>3} {'err':>4} | {'naive':>5}"
-    )
-    print(header)
-    for row in rows:
-        plain, stitched = row["plain"], row["stitched"]
+    for name, config in CONFIGURATIONS.items():
+        rows = [run_clip(clip, config, args.tolerance) for clip in clips]
+        tuning = [row for row in rows if row["clip"] in TUNING_CLIPS]
+        held_out = [row for row in rows if row["clip"] not in TUNING_CLIPS]
+        payload["configurations"][name] = {
+            "description": config["description"],
+            "settings": {"detector": config["detector"], "pipeline": config["pipeline"]},
+            "clips": rows,
+            "splits": {
+                "tuning (clips 00-03)": summarise(tuning, args.tolerance),
+                "held-out (clips 04-07)": summarise(held_out, args.tolerance),
+                "all clips": summarise(rows, args.tolerance),
+            },
+        }
+        all_clips = payload["configurations"][name]["splits"]["all clips"]
         print(
-            f"{row['clip']:>8} {row['frames_processed']:>6} {plain['annotated']:>4} | "
-            f"{plain['counted']:>5} {plain['true_positives']:>3} {plain['false_positives']:>3} "
-            f"{plain['missed']:>3} {plain['absolute_error']:>4} | "
-            f"{stitched['counted']:>6} {stitched['true_positives']:>3} "
-            f"{stitched['false_positives']:>3} {stitched['missed']:>3} "
-            f"{stitched['absolute_error']:>4} | {row['naive_counted']:>5}"
+            f"{name}: TP {all_clips['true_positives']} FP {all_clips['false_positives']} "
+            f"missed {all_clips['missed']} of {all_clips['annotated']} "
+            f"-> precision {all_clips['precision']:.3f} recall {all_clips['recall']:.3f}"
         )
-    for label, total in (("plain", plain_total), ("stitched", stitched_total)):
-        print(
-            f"{label:>8} {'':>6} {total['annotated']:>4} | {total['counted']:>5} "
-            f"{total['true_positives']:>3} {total['false_positives']:>3} {total['missed']:>3} "
-            f"{total['absolute_error']:>4} | precision {total['precision']:.3f} "
-            f"recall {total['recall']:.3f} error {total['percentage_error']:+.1f}%"
-        )
-    print(
-        f"naive baseline: {naive_total} counted vs {plain_total['annotated']} annotated "
-        f"({naive_total - plain_total['annotated']:+d})"
-    )
+
+    RESULTS_JSON.parent.mkdir(parents=True, exist_ok=True)
+    RESULTS_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    write_markdown(payload)
+    print(f"wrote {RESULTS_JSON.relative_to(PROJECT_ROOT)}")
+    print(f"wrote {RESULTS_MD.relative_to(PROJECT_ROOT)}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

@@ -1,556 +1,384 @@
 {
+  "benchmark": "BMD-45 reconstructed counting clips",
+  "dataset": "weizhiweide1/BMD-45",
+  "dataset_url": "https://huggingface.co/datasets/weizhiweide1/BMD-45",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "BMD-45 (Bengaluru Mobility Dataset) by Akash Sharma, Chinmay Mhatre, Sankalp Gawali, Ruthvik Bokkasam, Brij Kishore, Vishwajeet Pattanaik, Tarun Rambha, Abdul R. Pinjari, Vijay Kovvali, Anirban Chakraborty, Punit Rathore, Raghu Krishnapuram and Yogesh Simmhan (CVPR Findings 2026), licensed CC BY 4.0",
+  "construction": "Backgrounds and vehicle crops are real BMD-45 validation frames; motion is synthetic (straight paths at constant speed) because the dataset has no temporal sequences. See scripts/build_clips.py.",
   "tolerance_frames": 5,
-  "line_fraction": 0.7,
-  "direction": "up",
-  "skip_frames": 1,
-  "stitch_window": 10,
-  "clips": [
-    {
-      "clip": "01640",
-      "video": "cctv052x2004080516x01640.avi",
-      "frames_processed": 47,
-      "annotated_frames": [
-        5,
-        8,
-        10,
-        14,
-        18,
-        22,
-        26,
-        31,
-        39,
-        43
-      ],
-      "plain": {
-        "annotated": 10,
-        "counted": 6,
-        "true_positives": 5,
-        "false_positives": 1,
-        "missed": 5,
-        "absolute_error": -4,
-        "percentage_error": -40.0,
-        "precision": 0.833,
-        "recall": 0.5,
-        "counted_frames": [
-          14,
-          16,
-          23,
-          36,
-          39,
-          45
-        ],
-        "false_positive_frames": [
-          45
-        ],
-        "missed_frames": [
-          5,
-          8,
-          10,
-          26,
-          31
-        ]
-      },
-      "stitched": {
-        "annotated": 10,
-        "counted": 6,
-        "true_positives": 5,
-        "false_positives": 1,
-        "missed": 5,
-        "absolute_error": -4,
-        "percentage_error": -40.0,
-        "precision": 0.833,
-        "recall": 0.5,
-        "counted_frames": [
-          14,
-          16,
-          23,
-          36,
-          39,
-          45
-        ],
-        "false_positive_frames": [
-          45
-        ],
-        "missed_frames": [
-          5,
-          8,
-          10,
-          26,
-          31
-        ]
-      },
-      "stitched_events": 0,
-      "naive_counted": 6,
-      "naive_absolute_error": -4
-    },
-    {
-      "clip": "01673",
-      "video": "cctv052x2004080518x01673.avi",
-      "frames_processed": 51,
-      "annotated_frames": [
-        3,
-        6,
-        9,
-        13,
-        47,
-        49
-      ],
-      "plain": {
-        "annotated": 6,
-        "counted": 2,
-        "true_positives": 1,
-        "false_positives": 1,
-        "missed": 5,
-        "absolute_error": -4,
-        "percentage_error": -66.7,
-        "precision": 0.5,
-        "recall": 0.167,
-        "counted_frames": [
-          17,
-          17
-        ],
-        "false_positive_frames": [
-          17
-        ],
-        "missed_frames": [
-          3,
-          6,
-          9,
-          47,
-          49
-        ]
-      },
-      "stitched": {
-        "annotated": 6,
-        "counted": 2,
-        "true_positives": 1,
-        "false_positives": 1,
-        "missed": 5,
-        "absolute_error": -4,
-        "percentage_error": -66.7,
-        "precision": 0.5,
-        "recall": 0.167,
-        "counted_frames": [
-          17,
-          17
-        ],
-        "false_positive_frames": [
-          17
-        ],
-        "missed_frames": [
-          3,
-          6,
-          9,
-          47,
-          49
-        ]
-      },
-      "stitched_events": 0,
-      "naive_counted": 1,
-      "naive_absolute_error": -5
-    },
-    {
-      "clip": "01675",
-      "video": "cctv052x2004080518x01675.avi",
-      "frames_processed": 52,
-      "annotated_frames": [
-        2,
-        8,
-        11,
-        12,
-        14,
-        15,
-        21,
-        41,
-        48,
-        50
-      ],
-      "plain": {
-        "annotated": 10,
-        "counted": 5,
-        "true_positives": 5,
-        "false_positives": 0,
-        "missed": 5,
-        "absolute_error": -5,
-        "percentage_error": -50.0,
-        "precision": 1.0,
-        "recall": 0.5,
-        "counted_frames": [
-          13,
-          15,
-          25,
-          43,
-          52
-        ],
-        "false_positive_frames": [],
-        "missed_frames": [
-          2,
-          8,
-          11,
-          14,
-          48
-        ]
-      },
-      "stitched": {
-        "annotated": 10,
-        "counted": 5,
-        "true_positives": 5,
-        "false_positives": 0,
-        "missed": 5,
-        "absolute_error": -5,
-        "percentage_error": -50.0,
-        "precision": 1.0,
-        "recall": 0.5,
-        "counted_frames": [
-          13,
-          15,
-          25,
-          43,
-          52
-        ],
-        "false_positive_frames": [],
-        "missed_frames": [
-          2,
-          8,
-          11,
-          14,
-          48
-        ]
-      },
-      "stitched_events": 0,
-      "naive_counted": 7,
-      "naive_absolute_error": -3
-    },
-    {
-      "clip": "01676",
-      "video": "cctv052x2004080518x01676.avi",
-      "frames_processed": 52,
-      "annotated_frames": [
-        2,
-        6,
-        19,
-        20,
-        26,
-        35,
-        47,
-        51
-      ],
-      "plain": {
-        "annotated": 8,
-        "counted": 7,
-        "true_positives": 5,
-        "false_positives": 2,
-        "missed": 3,
-        "absolute_error": -1,
-        "percentage_error": -12.5,
-        "precision": 0.714,
-        "recall": 0.625,
-        "counted_frames": [
-          7,
-          20,
-          23,
-          30,
-          35,
-          41,
-          50
-        ],
-        "false_positive_frames": [
-          35,
-          41
-        ],
-        "missed_frames": [
-          2,
-          19,
-          47
-        ]
-      },
-      "stitched": {
-        "annotated": 8,
-        "counted": 8,
-        "true_positives": 6,
-        "false_positives": 2,
-        "missed": 2,
-        "absolute_error": 0,
-        "percentage_error": 0.0,
-        "precision": 0.75,
-        "recall": 0.75,
-        "counted_frames": [
-          7,
-          20,
-          20,
-          23,
-          30,
-          35,
-          41,
-          50
-        ],
-        "false_positive_frames": [
-          35,
-          41
-        ],
-        "missed_frames": [
-          2,
-          47
-        ]
-      },
-      "stitched_events": 1,
-      "naive_counted": 7,
-      "naive_absolute_error": -1
-    },
-    {
-      "clip": "01677",
-      "video": "cctv052x2004080518x01677.avi",
-      "frames_processed": 52,
-      "annotated_frames": [
-        3,
-        7,
-        8,
-        9,
-        21,
-        23,
-        27,
-        33
-      ],
-      "plain": {
-        "annotated": 8,
-        "counted": 4,
-        "true_positives": 3,
-        "false_positives": 1,
-        "missed": 5,
-        "absolute_error": -4,
-        "percentage_error": -50.0,
-        "precision": 0.75,
-        "recall": 0.375,
-        "counted_frames": [
-          20,
-          25,
-          37,
-          41
-        ],
-        "false_positive_frames": [
-          41
-        ],
-        "missed_frames": [
-          3,
-          7,
-          8,
-          9,
-          27
-        ]
-      },
-      "stitched": {
-        "annotated": 8,
-        "counted": 4,
-        "true_positives": 3,
-        "false_positives": 1,
-        "missed": 5,
-        "absolute_error": -4,
-        "percentage_error": -50.0,
-        "precision": 0.75,
-        "recall": 0.375,
-        "counted_frames": [
-          20,
-          25,
-          37,
-          41
-        ],
-        "false_positive_frames": [
-          41
-        ],
-        "missed_frames": [
-          3,
-          7,
-          8,
-          9,
-          27
-        ]
-      },
-      "stitched_events": 0,
-      "naive_counted": 4,
-      "naive_absolute_error": -4
-    },
-    {
-      "clip": "01680",
-      "video": "cctv052x2004080519x01680.avi",
-      "frames_processed": 52,
-      "annotated_frames": [
-        2,
-        3,
-        5,
-        7,
-        21,
-        25,
-        27,
-        28,
-        30,
-        31,
-        37,
-        39,
-        41,
-        42,
-        49
-      ],
-      "plain": {
-        "annotated": 15,
-        "counted": 3,
-        "true_positives": 3,
-        "false_positives": 0,
-        "missed": 12,
-        "absolute_error": -12,
-        "percentage_error": -80.0,
-        "precision": 1.0,
-        "recall": 0.2,
-        "counted_frames": [
-          22,
-          32,
-          42
-        ],
-        "false_positive_frames": [],
-        "missed_frames": [
-          2,
-          3,
-          5,
-          7,
-          25,
-          27,
-          28,
-          30,
-          37,
-          39,
-          41,
-          49
-        ]
-      },
-      "stitched": {
-        "annotated": 15,
-        "counted": 3,
-        "true_positives": 3,
-        "false_positives": 0,
-        "missed": 12,
-        "absolute_error": -12,
-        "percentage_error": -80.0,
-        "precision": 1.0,
-        "recall": 0.2,
-        "counted_frames": [
-          22,
-          32,
-          42
-        ],
-        "false_positive_frames": [],
-        "missed_frames": [
-          2,
-          3,
-          5,
-          7,
-          25,
-          27,
-          28,
-          30,
-          37,
-          39,
-          41,
-          49
-        ]
-      },
-      "stitched_events": 0,
-      "naive_counted": 4,
-      "naive_absolute_error": -11
-    }
+  "tuning_clips": [
+    "clip_00",
+    "clip_01",
+    "clip_02",
+    "clip_03"
   ],
-  "plain_total": {
-    "annotated": 57,
-    "counted": 27,
-    "true_positives": 22,
-    "false_positives": 5,
-    "missed": 35,
-    "absolute_error": -30,
-    "percentage_error": -52.6,
-    "precision": 0.815,
-    "recall": 0.386
-  },
-  "stitched_total": {
-    "annotated": 57,
-    "counted": 28,
-    "true_positives": 23,
-    "false_positives": 5,
-    "missed": 34,
-    "absolute_error": -29,
-    "percentage_error": -50.9,
-    "precision": 0.821,
-    "recall": 0.404
-  },
-  "naive_total": 29,
-  "tolerance_sensitivity": {
-    "3": {
-      "plain": {
-        "annotated": 57,
-        "counted": 27,
-        "true_positives": 19,
-        "false_positives": 8,
-        "missed": 38,
-        "absolute_error": -30,
-        "percentage_error": -52.6,
-        "precision": 0.704,
-        "recall": 0.333
+  "configurations": {
+    "baseline": {
+      "description": "previous release: min_area 60, no extrapolated crossings",
+      "settings": {
+        "detector": {
+          "min_area": 60
+        },
+        "pipeline": {
+          "extrapolate_frames": 0
+        }
       },
-      "stitched": {
-        "annotated": 57,
-        "counted": 28,
-        "true_positives": 20,
-        "false_positives": 8,
-        "missed": 37,
-        "absolute_error": -29,
-        "percentage_error": -50.9,
-        "precision": 0.714,
-        "recall": 0.351
+      "clips": [
+        {
+          "clip": "clip_00",
+          "background": "57.png",
+          "frames": null,
+          "annotated": 10,
+          "counted": 8,
+          "true_positives": 8,
+          "false_positives": 0,
+          "missed": 2,
+          "false_positive_frames": [],
+          "missed_frames": [
+            29,
+            34
+          ],
+          "extrapolated": 0
+        },
+        {
+          "clip": "clip_01",
+          "background": "755568.png",
+          "frames": null,
+          "annotated": 8,
+          "counted": 8,
+          "true_positives": 8,
+          "false_positives": 0,
+          "missed": 0,
+          "false_positive_frames": [],
+          "missed_frames": [],
+          "extrapolated": 0
+        },
+        {
+          "clip": "clip_02",
+          "background": "319271.png",
+          "frames": null,
+          "annotated": 9,
+          "counted": 6,
+          "true_positives": 6,
+          "false_positives": 0,
+          "missed": 3,
+          "false_positive_frames": [],
+          "missed_frames": [
+            21,
+            28,
+            43
+          ],
+          "extrapolated": 0
+        },
+        {
+          "clip": "clip_03",
+          "background": "294504.png",
+          "frames": null,
+          "annotated": 10,
+          "counted": 9,
+          "true_positives": 8,
+          "false_positives": 1,
+          "missed": 2,
+          "false_positive_frames": [
+            35
+          ],
+          "missed_frames": [
+            25,
+            25
+          ],
+          "extrapolated": 0
+        },
+        {
+          "clip": "clip_04",
+          "background": "231537.png",
+          "frames": null,
+          "annotated": 9,
+          "counted": 8,
+          "true_positives": 8,
+          "false_positives": 0,
+          "missed": 1,
+          "false_positive_frames": [],
+          "missed_frames": [
+            34
+          ],
+          "extrapolated": 0
+        },
+        {
+          "clip": "clip_05",
+          "background": "796099.png",
+          "frames": null,
+          "annotated": 9,
+          "counted": 7,
+          "true_positives": 7,
+          "false_positives": 0,
+          "missed": 2,
+          "false_positive_frames": [],
+          "missed_frames": [
+            22,
+            43
+          ],
+          "extrapolated": 0
+        },
+        {
+          "clip": "clip_06",
+          "background": "342456.png",
+          "frames": null,
+          "annotated": 10,
+          "counted": 8,
+          "true_positives": 7,
+          "false_positives": 1,
+          "missed": 3,
+          "false_positive_frames": [
+            44
+          ],
+          "missed_frames": [
+            24,
+            24,
+            36
+          ],
+          "extrapolated": 0
+        },
+        {
+          "clip": "clip_07",
+          "background": "608088.png",
+          "frames": null,
+          "annotated": 10,
+          "counted": 9,
+          "true_positives": 8,
+          "false_positives": 1,
+          "missed": 2,
+          "false_positive_frames": [
+            44
+          ],
+          "missed_frames": [
+            26,
+            38
+          ],
+          "extrapolated": 0
+        }
+      ],
+      "splits": {
+        "tuning (clips 00-03)": {
+          "clips": 4,
+          "annotated": 37,
+          "counted": 31,
+          "true_positives": 30,
+          "false_positives": 1,
+          "missed": 7,
+          "precision": 0.968,
+          "recall": 0.811,
+          "f1": 0.882,
+          "tolerance_frames": 5
+        },
+        "held-out (clips 04-07)": {
+          "clips": 4,
+          "annotated": 38,
+          "counted": 32,
+          "true_positives": 30,
+          "false_positives": 2,
+          "missed": 8,
+          "precision": 0.938,
+          "recall": 0.789,
+          "f1": 0.857,
+          "tolerance_frames": 5
+        },
+        "all clips": {
+          "clips": 8,
+          "annotated": 75,
+          "counted": 63,
+          "true_positives": 60,
+          "false_positives": 3,
+          "missed": 15,
+          "precision": 0.952,
+          "recall": 0.8,
+          "f1": 0.87,
+          "tolerance_frames": 5
+        }
       }
     },
-    "5": {
-      "plain": {
-        "annotated": 57,
-        "counted": 27,
-        "true_positives": 22,
-        "false_positives": 5,
-        "missed": 35,
-        "absolute_error": -30,
-        "percentage_error": -52.6,
-        "precision": 0.815,
-        "recall": 0.386
+    "improved": {
+      "description": "this release: min_area 45, crossings projected up to 12 frames",
+      "settings": {
+        "detector": {
+          "min_area": 45
+        },
+        "pipeline": {
+          "extrapolate_frames": 12
+        }
       },
-      "stitched": {
-        "annotated": 57,
-        "counted": 28,
-        "true_positives": 23,
-        "false_positives": 5,
-        "missed": 34,
-        "absolute_error": -29,
-        "percentage_error": -50.9,
-        "precision": 0.821,
-        "recall": 0.404
-      }
-    },
-    "8": {
-      "plain": {
-        "annotated": 57,
-        "counted": 27,
-        "true_positives": 24,
-        "false_positives": 3,
-        "missed": 33,
-        "absolute_error": -30,
-        "percentage_error": -52.6,
-        "precision": 0.889,
-        "recall": 0.421
-      },
-      "stitched": {
-        "annotated": 57,
-        "counted": 28,
-        "true_positives": 25,
-        "false_positives": 3,
-        "missed": 32,
-        "absolute_error": -29,
-        "percentage_error": -50.9,
-        "precision": 0.893,
-        "recall": 0.439
+      "clips": [
+        {
+          "clip": "clip_00",
+          "background": "57.png",
+          "frames": null,
+          "annotated": 10,
+          "counted": 9,
+          "true_positives": 8,
+          "false_positives": 1,
+          "missed": 2,
+          "false_positive_frames": [
+            45
+          ],
+          "missed_frames": [
+            29,
+            34
+          ],
+          "extrapolated": 1
+        },
+        {
+          "clip": "clip_01",
+          "background": "755568.png",
+          "frames": null,
+          "annotated": 8,
+          "counted": 8,
+          "true_positives": 8,
+          "false_positives": 0,
+          "missed": 0,
+          "false_positive_frames": [],
+          "missed_frames": [],
+          "extrapolated": 0
+        },
+        {
+          "clip": "clip_02",
+          "background": "319271.png",
+          "frames": null,
+          "annotated": 9,
+          "counted": 8,
+          "true_positives": 8,
+          "false_positives": 0,
+          "missed": 1,
+          "false_positive_frames": [],
+          "missed_frames": [
+            21
+          ],
+          "extrapolated": 2
+        },
+        {
+          "clip": "clip_03",
+          "background": "294504.png",
+          "frames": null,
+          "annotated": 10,
+          "counted": 9,
+          "true_positives": 8,
+          "false_positives": 1,
+          "missed": 2,
+          "false_positive_frames": [
+            35
+          ],
+          "missed_frames": [
+            25,
+            25
+          ],
+          "extrapolated": 0
+        },
+        {
+          "clip": "clip_04",
+          "background": "231537.png",
+          "frames": null,
+          "annotated": 9,
+          "counted": 9,
+          "true_positives": 8,
+          "false_positives": 1,
+          "missed": 1,
+          "false_positive_frames": [
+            44
+          ],
+          "missed_frames": [
+            34
+          ],
+          "extrapolated": 1
+        },
+        {
+          "clip": "clip_05",
+          "background": "796099.png",
+          "frames": null,
+          "annotated": 9,
+          "counted": 8,
+          "true_positives": 8,
+          "false_positives": 0,
+          "missed": 1,
+          "false_positive_frames": [],
+          "missed_frames": [
+            22
+          ],
+          "extrapolated": 1
+        },
+        {
+          "clip": "clip_06",
+          "background": "342456.png",
+          "frames": null,
+          "annotated": 10,
+          "counted": 8,
+          "true_positives": 7,
+          "false_positives": 1,
+          "missed": 3,
+          "false_positive_frames": [
+            44
+          ],
+          "missed_frames": [
+            24,
+            24,
+            36
+          ],
+          "extrapolated": 0
+        },
+        {
+          "clip": "clip_07",
+          "background": "608088.png",
+          "frames": null,
+          "annotated": 10,
+          "counted": 9,
+          "true_positives": 8,
+          "false_positives": 1,
+          "missed": 2,
+          "false_positive_frames": [
+            44
+          ],
+          "missed_frames": [
+            26,
+            38
+          ],
+          "extrapolated": 0
+        }
+      ],
+      "splits": {
+        "tuning (clips 00-03)": {
+          "clips": 4,
+          "annotated": 37,
+          "counted": 34,
+          "true_positives": 32,
+          "false_positives": 2,
+          "missed": 5,
+          "precision": 0.941,
+          "recall": 0.865,
+          "f1": 0.901,
+          "tolerance_frames": 5
+        },
+        "held-out (clips 04-07)": {
+          "clips": 4,
+          "annotated": 38,
+          "counted": 34,
+          "true_positives": 31,
+          "false_positives": 3,
+          "missed": 7,
+          "precision": 0.912,
+          "recall": 0.816,
+          "f1": 0.861,
+          "tolerance_frames": 5
+        },
+        "all clips": {
+          "clips": 8,
+          "annotated": 75,
+          "counted": 68,
+          "true_positives": 63,
+          "false_positives": 5,
+          "missed": 12,
+          "precision": 0.926,
+          "recall": 0.84,
+          "f1": 0.881,
+          "tolerance_frames": 5
+        }
       }
     }
   }

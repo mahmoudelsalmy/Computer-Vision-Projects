@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/input/
+data/output/
+crops*/
+*.avi
+*.mp4

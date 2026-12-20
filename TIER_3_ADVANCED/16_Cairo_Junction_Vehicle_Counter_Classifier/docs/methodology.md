@@ -6,23 +6,39 @@ the committed scripts on the dataset described in the README.
 
 ## 1. Data
 
-Source: Kaggle `aryashah2k/highway-traffic-videos-dataset`, which is the UCSD
-traffic database (I-5 southbound at 188th St, Seattle, 5-6 August 2004, camera
-courtesy WSDOT). `scripts/fetch_dataset.py` downloads it with the public Kaggle
-HTTP API, extracts it and writes `docs/results/dataset_summary.json`.
+**BMD-45 (Bengaluru Mobility Dataset).** https://huggingface.co/datasets/weizhiweide1/BMD-45,
+CC BY 4.0. 45,986 frames at 1920x1080 from 3,679 operational CCTV cameras in
+Bengaluru, ~482,000 boxes over 14 vehicle classes. `scripts/fetch_bmd45.py`
+downloads the validation annotations and a deterministic 48-frame subset (even
+stride over the split, 3-22 boxes per frame) and writes
+`docs/results/dataset_summary.json`. The archive is never committed.
 
-What it contains (measured, not assumed):
+Measured on the subset: 455 boxes, 9.5 boxes per frame, class histogram
+Two-wheeler 212, Three-wheeler 76, Hatchback 35, LCV 30, Sedan 25, SUV 24, Bus
+16, Truck 12, MUV 12, Bicycle 6, Tempo-traveller 4, Van 2, Mini-bus 1.
 
-- 254 AVI clips, all 320x240 at 10 fps, 47-54 frames each, 5.3 s mean.
-- Per-clip traffic state: light 165, medium 45, heavy 44.
-- Per-clip weather: clear 51, overcast 125, rain 78.
-- No per-vehicle bounding boxes, tracks or vehicle-type labels.
-  `traffic_patches.mat` is 48x48 road-texture patches.
-- The first frame of every clip is corrupt (the archive README warns about it),
-  which is why every command uses `--skip-frames 1`.
+**Why the previous dataset was removed.** The previous release used the UCSD
+traffic clips (I-5 at 188th St, Seattle). Two problems: the official page carries
+no licence statement anywhere, and the footage is pedestrians on campus walkways
+rather than vehicles on a road, so the domain did not match the project. The
+clips, the frames committed as output examples, the hand-labelled crop CSV and
+the classifier weights trained on them were removed with it. The old counting
+figures (precision 0.815, recall 0.386) are recorded in the README as the
+baseline this release improved on, and are not comparable to the new numbers.
 
-Consequence: both the counting and the classification ground truth had to be
-created here. The dataset is not committed; `data/input/` is ignored.
+**Reconstructed counting clips.** BMD-45 has no temporal sequences - every image
+is a still sampled from a long recording - so `scripts/build_clips.py` rebuilds
+clips from it: real frames as backgrounds with their vehicles inpainted out, real
+annotated crops as the moving vehicles (box inset 12%, feathered paste, aspect
+preserved), straight-line motion at 4-8.5 px per frame with per-frame jitter,
+640x360 at 10 fps, 45 frames per clip, 8 clips, line at 60% height, direction
+`up`. Ground truth is exact by construction and committed in
+`data/annotations/bmd45_clips.json`: 75 crossings.
+
+What this measures and what it does not: real vehicle appearance, real road
+surfaces, real box sizes; synthetic motion, no real occlusion dynamics, no real
+shadows moving with the vehicles. It is a harder test of the detector than
+synthetic rectangles and an easier one than live footage.
 
 ## 2. Detection
 
@@ -37,8 +53,12 @@ that were measured rather than guessed:
   because it creates a phantom wide vehicle.
 - **Opening 3x3, closing 5x5.** Removes lane-marking noise without eroding a
   20x14 px car.
-- **Contour filters.** Area 60-20000 px, minimum width and height, aspect ratio
-  0.7-2.8 and a fill ratio, which rejects thin streaks from lane markings.
+- **Contour filters.** Area 45-20000 px, minimum width and height, aspect ratio
+  0.7-2.8 and a fill ratio, which rejects thin streaks from lane markings. The
+  minimum area was 60 px in the previous release; 45 px was measured on the
+  tuning split of the reconstructed clips (clips 00-03) and recovers far-lane
+  vehicles that morphology had shrunk below 60 px, at the cost of about two false
+  positives across eight clips.
 
 ## 3. Tracking
 
@@ -205,3 +225,31 @@ segmented reliably - the same behaviour that shows up on the real footage.
 - A motorcycle example set, without which that class cannot be reported.
 - Speed estimation from the same tracks, which needs a camera calibration that
   this dataset does not provide.
+
+## 8. Counting recall: what was changed and what it bought
+
+The previous release's weak point was recall. Two measured causes were addressed.
+
+**Tracks that stop short of the line.** A track that ends a few frames before the
+line (clip end, or detection break-up retiring the identity) was dropped
+silently. `LineCrossingCounter` now projects the constant-velocity path forward:
+if the projected crossing falls within `extrapolate_frames` (12), the track is
+closing on the line faster than `extrapolate_min_speed` (1.5 px/frame) and it has
+at least `extrapolate_min_hits` (3) hits, one crossing is recorded and flagged
+`extrapolated`. `VideoProcessor` also calls `counter.finalize()` at end of
+stream, so vehicles still approaching when the clip ends are not lost.
+
+**Minimum blob area.** 60 px to 45 px, as above.
+
+Protocol: parameters were chosen on clips 00-03 and reported on clips 04-07 and
+on all eight, so the gain is visible on clips the choice was not made on.
+
+| configuration | tuning recall | held-out recall | all-clip recall | all-clip precision |
+| ------------- | ------------- | --------------- | --------------- | ------------------ |
+| previous release | 0.811 | 0.789 | 0.800 | 0.952 |
+| this release | 0.865 | 0.816 | 0.840 | 0.926 |
+
+What is still missed, from the recorded miss list: two vehicles overlapping so
+closely that background subtraction yields one blob (one counted, one lost), and
+far-lane vehicles under ~20 px wide that never form a track. Those are the next
+targets, and they are recorded rather than smoothed over.
