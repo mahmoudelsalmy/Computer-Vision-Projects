@@ -13,7 +13,7 @@ Combine overlapping photos of a wide scene into a single panorama.
 
 ## Results
 
-Evaluation is **synthetic and has known ground truth**. A scene is rendered once, overlapping views are cropped from it with a known rotation and translation, the real stitcher runs on those views, and the result is compared with the exact geometry and the exact scene content. **No real photo series has been used yet**, so these numbers describe behaviour on synthetic images only.
+Two evaluations are reported. The first is **synthetic and has exact ground truth**: a scene is rendered once, overlapping views are cropped from it with a known rotation and translation, the real stitcher runs on those views, and the result is compared with the exact geometry and the exact scene content. The second runs the same code on **real photographs from HPatches** (MIT licence), where the recorded homographies give the ground truth; it is reported further down.
 
 Suite: 24 scenes, 2-4 views each (9 two-view, 10 three-view, 5 four-view), overlap 30-55%, view rotation up to +/-5 degrees, 720x540 px views, fixed seed **2026**.
 
@@ -59,8 +59,41 @@ The full per-scene records are in `docs/results/benchmark.json` and `docs/result
 | scene_b | 2 | 0.40 | 772x374 | 0.76 | 24.32 | 0.889 |
 | scene_c | 4 | 0.50 | 1202x401 | 0.53 | 26.19 | 0.913 |
 
+### Real photographs: HPatches
+
+HPatches (Balntas et al., CVPR 2017, MIT licence) provides 59 `v_*` sequences: six real photographs of the same scene from different viewpoints, with a recorded homography `H_1_i` that maps image 1 onto image `i`. Eight sequences were evaluated, 48 photographs in total, each 1380x914 px. They were chosen for the kind of textured facade, street and interior surfaces this tool is meant for: `v_bricks`, `v_courses`, `v_graffiti`, `v_london`, `v_posters`, `v_underground`, `v_wall`, `v_yard`. The dataset itself is not committed.
+
+Two things are measured. **Pairwise alignment** compares the stitcher's own ORB plus RANSAC homography against the recorded truth for every image-`i`-to-image-1 pair. **Panorama alignment** stitches all six views and compares the chained transforms against the transforms implied by the truth; a second panorama is then built by placing the same photographs at the ground-truth geometry on the stitcher's canvas, and the stitched panorama is scored against it. The PSNR and SSIM figures below therefore measure how far the estimate drifts from the true geometry (ghosting and misalignment), not photometric accuracy.
+
+| Sequence | Stitched | Mean reproj. (px) | Max view error (px) | PSNR overlap (dB) | SSIM overlap | Coverage |
+|---|---|---|---|---|---|---|
+| v_bricks | 2059x1061 | 9.07 | 274.47 | 25.59 | 0.870 | 99.9% |
+| v_courses | 2018x1550 | 2.62 | 87.29 | 29.42 | 0.943 | 97.6% |
+| v_london | 1777x1267 | 0.62 | 5.09 | 38.57 | 0.984 | 99.9% |
+| v_underground | 2064x1224 | 0.53 | 7.74 | 40.74 | 0.993 | 99.9% |
+| v_yard | 2756x2011 | 9.09 | 44.62 | 22.04 | 0.681 | 98.7% |
+| v_posters | failed | - | - | - | - | - |
+| v_wall | failed | - | - | - | - | - |
+| v_graffiti | not evaluated | - | - | - | - | - |
+
+- **8 sequences attempted, 5 stitched, 3 within 5 px** of the ground-truth geometry.
+- Mean reprojection error **4.39 px**, median **2.62 px**, worst view **274 px**. Mean PSNR **31.27 +/- 7.26 dB**, SSIM **0.894 +/- 0.115**, coverage **99.2%**. Mean runtime **0.92 s** per six-view sequence.
+- **Pairwise homographies: 32 of 35 pairs estimated.** Of those, **16** put every sampled point within 3 px of the truth. The median pair error is **1.05 px** and the mean is **48.2 px**, because a handful of pairs are catastrophically wrong: the worst is 54,655 px, on `v_underground` view 5, while that sequence's panorama still lands within 0.53 px of the truth. Mean inlier ratio 0.854.
+- **`v_posters` and `v_wall` failed** with "Estimated homography is degenerate or implausibly scaled": one wrong pair in the chain is rejected, and the whole stitch stops rather than returning a panorama.
+- **`v_graffiti` was not evaluated.** Its evaluation process was killed by the operating system before writing a record: six full-resolution views do not fit in the 1 GB of memory this machine had. It is counted as a failure above rather than dropped.
+
+The real-data result is the same shape as the synthetic one, and worse: typical alignment is good, and the failure mode is silent geometric error rather than a clean rejection. On real photographs the tail is heavier, because a wrong homography can still be RANSAC-consistent on a textured facade.
+
+Reproduce (the dataset is not committed; download `hpatches-sequences-release.zip` from the HPatches repository or the Hugging Face mirror, extract the eight sequences above, and point `--data-root` at them):
+
+```bash
+python scripts/evaluate_hpatches.py --data-root /path/to/hpatches-sequences-release --max-dim 0 --figure-sequences v_london v_underground
+```
+
+Records are in `docs/results/hpatches.json`; example panoramas and two of their input views are in `docs/results/hpatches/`. Each sequence is evaluated in its own process so a six-view canvas only has to fit in memory once.
+
 ### Limitations
-- **Synthetic only.** Scenes are rendered images and views are crops of one plane with a known rotation and translation. There is no parallax, no lens distortion, no real lighting and no handheld camera motion, so real photographs will behave differently.
+- **Near-planar scenes only.** The synthetic scenes are crops of one plane, and HPatches viewpoint sequences are real photographs of surfaces that a single homography describes well. Neither exercises parallax: a foreground object closer than the plane it is stitched against will ghost or tear, and nothing here measures that.
 - **Error accumulates along the chain.** Each pairwise homography carries a small error and composing them multiplies it. There is no global refinement or bundle adjustment, so the last view of a four-view panorama is the least accurate: the worst standard scene reaches 23 px at its far edge while the median scene stays at 0.99 px.
 - **Low overlap fails silently** (see the stress suite). Overlap below roughly 30% is not rejected and can produce a confidently wrong panorama.
 - **Blending choice barely matters here.** Feather and multi-band differ by 0.05 dB in this suite because the views have nearly identical exposure; multi-band costs about 12% more time.
@@ -102,6 +135,7 @@ The suite needs no external image files: every test image is generated in-proces
 - `src/stitch.py` - the N-image pipeline and image loading.
 - `src/cli.py`, `src/main.py` - command line entry point.
 - `scripts/benchmark.py` - synthetic benchmark with ground truth.
+- `scripts/evaluate_hpatches.py` - real-photograph evaluation against HPatches ground truth.
 - `scripts/synthetic_scene.py` - scene renderer and known view geometry.
 - `scripts/metrics.py` - PSNR and SSIM.
 - `scripts/export_examples.py` - writes the example images.
