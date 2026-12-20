@@ -111,10 +111,10 @@ report MAE around 70 on part A with a GPU and hundreds of epochs.
 ```bash
 python scripts/fetch_dataset.py
 
-python src/train.py --data-root data/input --part part_A --out docs/results \
+python src/train.py --data-root data/input --part part_A --out models \
     --width 16 --crop 256 --steps 8000 --lr 3e-3 --sigma 12 --seed 0 \
     --val-images 40 --val-every 500 --log-every 200 --save-every 200 \
-    --resume docs/results/snapshot_part_A.pt
+    --resume models/snapshot_part_A.pt
 
 python src/evaluate.py --data-root data/input --part part_A \
     --checkpoint models/densitynet_part_A.pt --out docs/results \
@@ -123,6 +123,8 @@ python src/evaluate.py --data-root data/input --part part_A \
 
 The `--resume` flag continues from the last snapshot; omit it for a fresh run.
 `--steps` is the total step count, so a resumed run keeps the same schedule.
+Training writes the checkpoint and its snapshots into `models/`, which is
+gitignored, so the evaluation command reads the file that training produced.
 
 
 ## Method
@@ -208,7 +210,7 @@ All commands run from this project directory.
 python scripts/fetch_dataset.py
 
 # 2. train the density model on part A
-python src/train.py --data-root data/input --part part_A --out docs/results \
+python src/train.py --data-root data/input --part part_A --out models \
     --width 24 --crop 256 --steps 700 --lr 2e-3 --sigma 4 --seed 0 \
     --val-images 40 --val-every 175 --log-every 50
 
