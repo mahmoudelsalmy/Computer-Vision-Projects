@@ -44,7 +44,7 @@ Chicago (A. Geiger, P. Lenz, C. Stiller, R. Urtasun).
 
 ### What is committed
 
-- The three frame lists above, which are identifiers only.
+- The four frame lists above, which are identifiers only.
 - `docs/results/kitti_road_report.json`, the measured results for both detectors.
 - Eight derived overlay figures in `docs/results/kitti/`, which are annotated
   versions of KITTI frames. Under the ShareAlike term they are redistributed under

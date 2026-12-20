@@ -195,10 +195,10 @@ measured 2026-12-21.
 | Run | Dataset/version | Parameters | Metric | Notes |
 |---|---|---|---|---|
 | A | synthetic, seed 20261220 | 0-3 vehicles, 8-30 m | P 0.68, R 0.53, F1 0.59, mean IoU 0.93, 5.7 ms/frame | Recall 45-63% across range bins; 78 false positives in 200 frames. |
-| B | synthetic, seed 20261220 | no vehicles | 0 boxes in 200 frames, 6.3 ms/frame | The score threshold leaves nothing behind on empty road. |
-| C | synthetic, seed 20261220 | one vehicle, 8-14 m | P 0.72, R 0.60, F1 0.66, mean IoU 0.96, 6.6 ms/frame | The easiest run; the misses are low-contrast bodies. |
-| D | synthetic, seed 20261220 | two vehicles, 10-25 m | P 0.59, R 0.51, F1 0.55, mean IoU 0.94, 6.1 ms/frame | Weakest run: one vehicle's edge pair is often broken by the other. |
-| E | synthetic, seed 20261220 | no vehicles, lane clutter | 0 boxes in 200 frames, 5.6 ms/frame | The opaque patch does not produce boxes. |
+| B | synthetic, seed 20261220 | no vehicles | 0 boxes in 200 frames, 6.4 ms/frame | The score threshold leaves nothing behind on empty road. |
+| C | synthetic, seed 20261220 | one vehicle, 8-14 m | P 0.72, R 0.60, F1 0.66, mean IoU 0.96, 6.5 ms/frame | The easiest run; the misses are low-contrast bodies. |
+| D | synthetic, seed 20261220 | two vehicles, 10-25 m | P 0.59, R 0.51, F1 0.55, mean IoU 0.94, 6.2 ms/frame | Weakest run: one vehicle's edge pair is often broken by the other. |
+| E | synthetic, seed 20261220 | no vehicles, lane clutter | 0 boxes in 200 frames, 5.8 ms/frame | The opaque patch does not produce boxes. |
 | F | KITTI object, 70 frames | road-plane tolerance 0.10 | P 0.37, R 0.076, mean IoU 0.73, 0.39 FP/frame, 27 ms/frame | 16 of 210 qualifying vehicles; 0.95 FP/frame on 20 vehicle-free frames. |
 | G | KITTI Road, 24 frames | unchanged lane pipeline | 22/24 both boundaries, median 32 px, 31% of rows within 10 px | The mask boundary is the edge of the ego lane, so a small bias is expected. |
 | H | KITTI object, 70 frames | HOG + linear SVM, threshold 0.5 | P 0.35, R 0.238, mean IoU 0.67, 1.31 FP/frame, 122 ms/frame | 50 of 210 vehicles: 3.1x the handcrafted recall at the same precision, 4.5x the runtime. |

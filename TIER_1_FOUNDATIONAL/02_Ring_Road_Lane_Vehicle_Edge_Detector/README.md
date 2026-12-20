@@ -251,10 +251,10 @@ time of one `detect_vehicle_edges` call per frame and excludes scene rendering.
 | Run | Vehicles | Predictions | TP | FP | FN | Precision | Recall | F1 | Mean IoU | Mean runtime |
 |---|---|---|---|---|---|---|---|---|---|---|
 | A: mixed, 0-3 vehicles, 8-30 m | 313 | 243 | 165 | 78 | 148 | 0.68 | 0.53 | 0.59 | 0.93 | 5.7 ms |
-| B: empty road | 0 | 0 | - | - | - | - | - | - | - | 6.3 ms |
-| C: one vehicle, 8-14 m | 200 | 168 | 121 | 47 | 79 | 0.72 | 0.60 | 0.66 | 0.96 | 6.6 ms |
-| D: two vehicles, 10-25 m | 400 | 349 | 205 | 144 | 195 | 0.59 | 0.51 | 0.55 | 0.94 | 6.1 ms |
-| E: clutter, no vehicles | 0 | 0 | - | - | - | - | - | - | - | 5.6 ms |
+| B: empty road | 0 | 0 | - | - | - | - | - | - | - | 6.4 ms |
+| C: one vehicle, 8-14 m | 200 | 168 | 121 | 47 | 79 | 0.72 | 0.60 | 0.66 | 0.96 | 6.5 ms |
+| D: two vehicles, 10-25 m | 400 | 349 | 205 | 144 | 195 | 0.59 | 0.51 | 0.55 | 0.94 | 6.2 ms |
+| E: clutter, no vehicles | 0 | 0 | - | - | - | - | - | - | - | 5.8 ms |
 
 Recall in run A by range: 8-14 m 50/88 (57%), 14-20 m 37/82 (45%), 20-26 m 44/89
 (49%), 26-30 m 34/54 (63%). On the 165 matched boxes the centre is off by 0.79 px
@@ -387,8 +387,8 @@ run A, saved at 640x360:
 - `frame_000_*.jpg`: part of the left boundary covered by an opaque patch, both boundaries still fitted;
 - `failure_frame_008_*.jpg`: the frame outside tolerance.
 
-and one input/overlay pair per vehicle run, with the ground-truth box in blue and
-the detected boxes in red with their scores:
+and one input/overlay pair for each vehicle run that contains vehicles, with the
+ground-truth box in blue and the detected boxes in red with their scores:
 
 - `vehicles_mixed_hit_008_*.jpg`: three vehicles at different ranges, all found;
 - `vehicles_near_hit_000_*.jpg`: one vehicle at about 12 m, found;
@@ -484,7 +484,7 @@ The vehicle stage fails in three different ways:
 - **KITTI** (object detection and road benchmarks, `cvlibs.net/datasets/kitti`) is
   used for the real-footage measurement under **CC BY-NC-SA 3.0**: attribution,
   non-commercial use, and share-alike for derived work. The dataset itself is not
-  committed. What is committed: the frame lists, the evaluation report, and three
+  committed. What is committed: the frame lists, the evaluation report, and eight
   derived overlay figures, which carry the same licence. `docs/dataset.md` records
   the exact source, licence and files.
 - **Input footage** belongs in `data/input/`, which is excluded from the repository
