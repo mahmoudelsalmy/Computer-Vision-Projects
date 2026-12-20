@@ -238,7 +238,13 @@ python scripts/evaluate_synthetic.py --scenes 20
 
 Outputs are written to `docs/results/`: `metrics_public.json`,
 `metrics_public_baseline.json`, `metrics_synthetic.json`, `param_sweep.json` and
-nine annotated example images (six public, three synthetic).
+three annotated synthetic example scenes.
+
+The six annotated public examples are not committed. They are drawn on the Kaggle
+photos, which are downloaded rather than redistributed here, so
+`evaluate_public.py` writes them to `docs/results/` on your machine when you run
+it against the fetched dataset. The committed metric files name the same images
+and are reproducible from the commands above.
 
 ## Tests
 

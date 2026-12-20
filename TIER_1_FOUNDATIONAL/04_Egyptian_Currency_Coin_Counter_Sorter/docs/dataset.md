@@ -81,3 +81,9 @@ images it unpacked. Both downloads are a few megabytes.
 
 The Kaggle terms and each dataset's own licence apply to the images. They are not
 redistributed here.
+
+The annotated public example images that `scripts/evaluate_public.py` writes to
+`docs/results/` are drawn on those same photos, so they are not committed either.
+They are reproduced locally by running `scripts/fetch_data.py` and then
+`scripts/evaluate_public.py`; the committed metric files under `docs/results/` are
+the output of exactly that pair of commands.
