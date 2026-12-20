@@ -1,0 +1,1 @@
+opencv-python\nnumpy\ntorch\ntorchvision\nscikit-learn\nmatplotlib\n
