@@ -85,7 +85,41 @@ with case index, seed and error. They are cases where a quad built from the
 wrong line (typically the net cord or a service line instead of a baseline)
 scored higher than the true one; the error ranges from 22 px to 145 px.
 
-**The evaluation is synthetic.** Every frame is rendered from a randomly sampled
+### Real broadcast photographs
+
+The same detector, unchanged, on 60 real broadcast frames from the Tennis Court
+Keypoints dataset (`docs/real-data.md`), scored against its 14 annotated court
+keypoints. Only the four annotated doubles-court corners are used for the corner
+metrics; line F1 is measured against the nine model lines drawn through the
+annotated keypoints, in the image plane.
+
+| Metric | Synthetic (100 rendered cases) | Real (60 broadcast frames) |
+|---|---|---|
+| Court detected | 100 / 100 | 44 / 60 (73.3%) |
+| Detection success, mean corner error <= 8 px | 89 / 100 (89.0%) | 12 / 60 (20.0%) |
+| Corner error, mean | 9.54 px | 120.0 px |
+| Corner error, median | 1.08 px | 68.3 px |
+| Corner error, p95 | 63.7 px | 343.4 px |
+| Court quad IoU, mean | 0.965 | 0.706 |
+| Line F1, mean | 0.664 (ceiling 0.719) | 0.580 (ceiling 0.542) |
+| Runtime, mean | 1.21 s per 1280x720 frame | 1.74 s per 1280x720 frame |
+
+The two rows use the same metrics, tolerance and canvas. The synthetic line F1 is
+the top-down variant; the real one is measured in the image plane because a real
+frame has no clean top-down reference, and the top-down variant on real frames is
+dominated by image content rather than by alignment (its own oracle scores 0.288).
+
+This is the honest picture: on real broadcast frames the detector finds a court
+in 44 of 60 frames, but only 12 of those land within 8 px, and the median error
+among detections is 68 px. It is a long way from the synthetic 89%. The causes
+are the ones the synthetic renderer does not model: advertising boards and stand
+furniture give long, bright, straight edges that outrank the paint; players and
+ball boys occlude the lines; the surface is often close in brightness to the
+paint under floodlights; and broadcast cameras are zoomed and panned between
+frames. No parameter was tuned on these frames, and the numbers are reported as
+measured.
+
+**The synthetic evaluation.** Every frame is rendered from a randomly sampled
 pinhole camera pose looking at the court, so the projected corners and the exact
 top-down view are known in closed form. That makes the reference exact, and it
 also means the benchmark measures the geometry of the pipeline on rendered
@@ -163,8 +197,10 @@ src/metrics.py     SSIM and line-mask F1
 src/cli.py         command line interface
 src/main.py        entry point (python src/main.py ...)
 scripts/benchmark.py  reproducible synthetic benchmark
+scripts/evaluate_real.py  evaluation against annotated keypoints on real frames
 tests/             pytest suite, no external images required
-docs/results/      benchmark report and example images
+docs/results/      benchmark and real-data reports, example images
+docs/real-data.md  the real dataset, its licence and the keypoint mapping
 data/input/        place original inputs here (not committed)
 data/output/       generated results (not committed)
 ```
@@ -192,8 +228,9 @@ run of the benchmark script. No external image files are used.
   not guaranteed.
 - The top-down view is a planar warp: anything above the court plane (players,
   the net, the ball in flight) is projected onto the ground and stretched.
-- The benchmark is synthetic, so the reported numbers are an upper bound on what
-  real photographs would give.
+- The synthetic benchmark is an upper bound on what real photographs give: the
+  real-frame evaluation above reaches 12 of 60 frames within 8 px, against 89 of
+  100 on rendered courts.
 
 ## Responsible use
 
