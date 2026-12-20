@@ -45,8 +45,18 @@ def compute_canvas(homographies: list[np.ndarray], sizes: list[tuple[int, int]])
         matrix = np.asarray(matrix, dtype=np.float64)
         if matrix.shape != (3, 3) or not np.all(np.isfinite(matrix)):
             raise StitchingError("Cannot size a canvas from an invalid homography")
-        box = np.float32([[0, 0], [width, 0], [width, height], [0, height]])
-        corners.append(cv2.perspectiveTransform(box.reshape(-1, 1, 2), np.asarray(matrix, np.float64)).reshape(-1, 2))
+        box = np.float64([[0, 0, 1], [width, 0, 1], [width, height, 1], [0, height, 1]])
+        projected_h = box @ matrix.T
+        denominators = projected_h[:, 2]
+        # A zero crossing in the projective denominator means the image plane
+        # crosses the homography's line at infinity; its footprint is unbounded.
+        if (
+            np.any(np.abs(denominators) < 1e-9)
+            or (np.any(denominators > 0) and np.any(denominators < 0))
+        ):
+            raise StitchingError("Homography projects an image through infinity; refusing an unbounded canvas")
+        projected = projected_h[:, :2] / denominators[:, None]
+        corners.append(projected)
     stacked = np.vstack(corners)
     if not np.all(np.isfinite(stacked)):
         raise StitchingError("Projected image corners are not finite")
