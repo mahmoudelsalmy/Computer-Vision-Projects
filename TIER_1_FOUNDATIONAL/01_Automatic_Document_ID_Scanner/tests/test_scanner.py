@@ -1,3 +1,4 @@
+import argparse
 import sys
 from pathlib import Path
 
@@ -86,7 +87,7 @@ def test_order_points_rejects_degenerate_or_malformed_quadrilaterals(points):
     "1,2;3,4;3,4;1,2",
 ])
 def test_manual_corner_parser_rejects_malformed_or_degenerate_input(value):
-    with pytest.raises(Exception):
+    with pytest.raises(argparse.ArgumentTypeError):
         parse_manual_corners(value)
 
 
