@@ -1,0 +1,170 @@
+[
+  {
+    "index": 0,
+    "label": 1,
+    "char": "ا",
+    "name": "alef"
+  },
+  {
+    "index": 1,
+    "label": 2,
+    "char": "ب",
+    "name": "beh"
+  },
+  {
+    "index": 2,
+    "label": 3,
+    "char": "ت",
+    "name": "teh"
+  },
+  {
+    "index": 3,
+    "label": 4,
+    "char": "ث",
+    "name": "theh"
+  },
+  {
+    "index": 4,
+    "label": 5,
+    "char": "ج",
+    "name": "jeem"
+  },
+  {
+    "index": 5,
+    "label": 6,
+    "char": "ح",
+    "name": "hah"
+  },
+  {
+    "index": 6,
+    "label": 7,
+    "char": "خ",
+    "name": "khah"
+  },
+  {
+    "index": 7,
+    "label": 8,
+    "char": "د",
+    "name": "dal"
+  },
+  {
+    "index": 8,
+    "label": 9,
+    "char": "ذ",
+    "name": "thal"
+  },
+  {
+    "index": 9,
+    "label": 10,
+    "char": "ر",
+    "name": "reh"
+  },
+  {
+    "index": 10,
+    "label": 11,
+    "char": "ز",
+    "name": "zay"
+  },
+  {
+    "index": 11,
+    "label": 12,
+    "char": "س",
+    "name": "seen"
+  },
+  {
+    "index": 12,
+    "label": 13,
+    "char": "ش",
+    "name": "sheen"
+  },
+  {
+    "index": 13,
+    "label": 14,
+    "char": "ص",
+    "name": "sad"
+  },
+  {
+    "index": 14,
+    "label": 15,
+    "char": "ض",
+    "name": "dad"
+  },
+  {
+    "index": 15,
+    "label": 16,
+    "char": "ط",
+    "name": "tah"
+  },
+  {
+    "index": 16,
+    "label": 17,
+    "char": "ظ",
+    "name": "zah"
+  },
+  {
+    "index": 17,
+    "label": 18,
+    "char": "ع",
+    "name": "ain"
+  },
+  {
+    "index": 18,
+    "label": 19,
+    "char": "غ",
+    "name": "ghain"
+  },
+  {
+    "index": 19,
+    "label": 20,
+    "char": "ف",
+    "name": "feh"
+  },
+  {
+    "index": 20,
+    "label": 21,
+    "char": "ق",
+    "name": "qaf"
+  },
+  {
+    "index": 21,
+    "label": 22,
+    "char": "ك",
+    "name": "kaf"
+  },
+  {
+    "index": 22,
+    "label": 23,
+    "char": "ل",
+    "name": "lam"
+  },
+  {
+    "index": 23,
+    "label": 24,
+    "char": "م",
+    "name": "meem"
+  },
+  {
+    "index": 24,
+    "label": 25,
+    "char": "ن",
+    "name": "noon"
+  },
+  {
+    "index": 25,
+    "label": 26,
+    "char": "ه",
+    "name": "heh"
+  },
+  {
+    "index": 26,
+    "label": 27,
+    "char": "و",
+    "name": "waw"
+  },
+  {
+    "index": 27,
+    "label": 28,
+    "char": "ي",
+    "name": "yeh"
+  }
+]

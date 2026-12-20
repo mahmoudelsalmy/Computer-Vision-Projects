@@ -1,1 +1,6 @@
-opencv-contrib-python\nnumpy\nmatplotlib\n
+opencv-python-headless>=4.8
+numpy>=1.24
+matplotlib>=3.7
+torch>=2.0
+scikit-learn>=1.3
+pytest>=7.4
