@@ -1,0 +1,263 @@
+{
+  "runs": {
+    "mixed": {
+      "run": "mixed",
+      "frames": 200,
+      "seed": 20261220,
+      "vehicles": 313,
+      "vehicles_per_frame": 1.565,
+      "predictions": 243,
+      "true_positives": 165,
+      "false_positives": 78,
+      "false_negatives": 148,
+      "precision": 0.6790123456790124,
+      "recall": 0.5271565495207667,
+      "f1": 0.5935251798561151,
+      "mean_frame_precision": 0.7065891472868218,
+      "mean_frame_recall": 0.5331125827814569,
+      "false_positives_per_frame": 0.39,
+      "match_iou": 0.5,
+      "mean_matched_iou": 0.9305167295429974,
+      "median_matched_iou": 0.9428571428571428,
+      "centre_error_mean_px": 0.7852161315551629,
+      "centre_error_median_px": 0.7071067811865476,
+      "width_error_mean_pct": -0.3160523216788318,
+      "width_error_median_pct": 0.0,
+      "recall_by_range": {
+        "8-14 m": {
+          "vehicles": 88,
+          "matched": 50,
+          "recall": 0.5681818181818182
+        },
+        "14-20 m": {
+          "vehicles": 82,
+          "matched": 37,
+          "recall": 0.45121951219512196
+        },
+        "20-26 m": {
+          "vehicles": 89,
+          "matched": 44,
+          "recall": 0.4943820224719101
+        },
+        "26-30 m": {
+          "vehicles": 54,
+          "matched": 34,
+          "recall": 0.6296296296296297
+        }
+      },
+      "runtime_mean_ms": 5.698786664999176,
+      "runtime_p95_ms": 7.058000500018119
+    },
+    "empty": {
+      "run": "empty",
+      "frames": 200,
+      "seed": 20261220,
+      "vehicles": 0,
+      "vehicles_per_frame": 0.0,
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "mean_frame_precision": null,
+      "mean_frame_recall": null,
+      "false_positives_per_frame": 0.0,
+      "match_iou": 0.5,
+      "mean_matched_iou": null,
+      "median_matched_iou": null,
+      "centre_error_mean_px": null,
+      "centre_error_median_px": null,
+      "width_error_mean_pct": null,
+      "width_error_median_pct": null,
+      "recall_by_range": {
+        "8-14 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        },
+        "14-20 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        },
+        "20-26 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        },
+        "26-30 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        }
+      },
+      "runtime_mean_ms": 6.437122155000168,
+      "runtime_p95_ms": 8.358207999974352
+    },
+    "near": {
+      "run": "near",
+      "frames": 200,
+      "seed": 20261220,
+      "vehicles": 200,
+      "vehicles_per_frame": 1.0,
+      "predictions": 168,
+      "true_positives": 121,
+      "false_positives": 47,
+      "false_negatives": 79,
+      "precision": 0.7202380952380952,
+      "recall": 0.605,
+      "f1": 0.6576086956521738,
+      "mean_frame_precision": 0.7341772151898734,
+      "mean_frame_recall": 0.605,
+      "false_positives_per_frame": 0.235,
+      "match_iou": 0.5,
+      "mean_matched_iou": 0.9622583850055946,
+      "median_matched_iou": 0.9607843137254902,
+      "centre_error_mean_px": 0.7218160358278621,
+      "centre_error_median_px": 0.7071067811865476,
+      "width_error_mean_pct": 0.3859369978705211,
+      "width_error_median_pct": 0.0,
+      "recall_by_range": {
+        "8-14 m": {
+          "vehicles": 200,
+          "matched": 121,
+          "recall": 0.605
+        },
+        "14-20 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        },
+        "20-26 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        },
+        "26-30 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        }
+      },
+      "runtime_mean_ms": 6.486999624999896,
+      "runtime_p95_ms": 8.841335500000012
+    },
+    "two": {
+      "run": "two",
+      "frames": 200,
+      "seed": 20261220,
+      "vehicles": 400,
+      "vehicles_per_frame": 2.0,
+      "predictions": 349,
+      "true_positives": 205,
+      "false_positives": 144,
+      "false_negatives": 195,
+      "precision": 0.5873925501432665,
+      "recall": 0.5125,
+      "f1": 0.5473965287049399,
+      "mean_frame_precision": 0.6117041198501872,
+      "mean_frame_recall": 0.5125,
+      "false_positives_per_frame": 0.72,
+      "match_iou": 0.5,
+      "mean_matched_iou": 0.9360908523023449,
+      "median_matched_iou": 0.941586748038361,
+      "centre_error_mean_px": 0.83552006086889,
+      "centre_error_median_px": 0.7071067811865476,
+      "width_error_mean_pct": 0.37951532419318496,
+      "width_error_median_pct": 0.0,
+      "recall_by_range": {
+        "8-14 m": {
+          "vehicles": 102,
+          "matched": 56,
+          "recall": 0.5490196078431373
+        },
+        "14-20 m": {
+          "vehicles": 164,
+          "matched": 88,
+          "recall": 0.5365853658536586
+        },
+        "20-26 m": {
+          "vehicles": 134,
+          "matched": 61,
+          "recall": 0.4552238805970149
+        },
+        "26-30 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        }
+      },
+      "runtime_mean_ms": 6.160788494999565,
+      "runtime_p95_ms": 8.034583200000611
+    },
+    "clutter": {
+      "run": "clutter",
+      "frames": 200,
+      "seed": 20261220,
+      "vehicles": 0,
+      "vehicles_per_frame": 0.0,
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "mean_frame_precision": null,
+      "mean_frame_recall": null,
+      "false_positives_per_frame": 0.0,
+      "match_iou": 0.5,
+      "mean_matched_iou": null,
+      "median_matched_iou": null,
+      "centre_error_mean_px": null,
+      "centre_error_median_px": null,
+      "width_error_mean_pct": null,
+      "width_error_median_pct": null,
+      "recall_by_range": {
+        "8-14 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        },
+        "14-20 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        },
+        "20-26 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        },
+        "26-30 m": {
+          "vehicles": 0,
+          "matched": 0,
+          "recall": null
+        }
+      },
+      "runtime_mean_ms": 5.768761445000479,
+      "runtime_p95_ms": 8.3718939499974
+    }
+  },
+  "saved_examples": [
+    "vehicles_mixed_miss_001",
+    "vehicles_mixed_hit_008",
+    "vehicles_near_hit_000",
+    "vehicles_two_hit_005"
+  ],
+  "command": "python scripts/benchmark_vehicles.py --frames 200 --seed 20261220 --examples 4 --report-path docs/results/vehicle_benchmark_report.json",
+  "opencv_version": "5.1.0",
+  "numpy_version": "2.2.6",
+  "score_threshold": 0.45,
+  "height_width_ratio": 0.8333333333333333,
+  "camera": {
+    "image_width": 640,
+    "image_height": 360,
+    "focal_px": 350.0,
+    "camera_height_m": 1.4,
+    "vehicle_width_m": 1.8,
+    "vehicle_height_m": 1.5
+  }
+}

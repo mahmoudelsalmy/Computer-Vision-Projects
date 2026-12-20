@@ -1,0 +1,120 @@
+{
+  "vehicles": {
+    "dataset": "KITTI object detection, training split (image_2 + label_2)",
+    "licence": "CC BY-NC-SA 3.0",
+    "protocol": {
+      "classes": [
+        "Car",
+        "Van",
+        "Truck"
+      ],
+      "min_ground_truth_width_px": 30,
+      "min_ground_truth_height_px": 30,
+      "max_truncation": 0.3,
+      "match_iou": 0.5,
+      "dont_care_ignored": true,
+      "rear_facing_max_yaw_deg": 25.0
+    },
+    "primary": {
+      "frames": 70,
+      "ground_truth": 210,
+      "predictions": 43,
+      "true_positives": 16,
+      "false_positives": 27,
+      "false_negatives": 194,
+      "precision": 0.37209302325581395,
+      "recall": 0.0761904761904762,
+      "f1": 0.12648221343873517,
+      "mean_matched_iou": 0.7252205440068595,
+      "median_matched_iou": 0.7418225306236212,
+      "false_positives_per_frame": 0.38571428571428573,
+      "runtime_mean_ms": 27.15432000000208,
+      "runtime_p95_ms": 35.17807989999824
+    },
+    "all_vehicles": {
+      "frames": 70,
+      "ground_truth": 310,
+      "predictions": 43,
+      "true_positives": 16,
+      "false_positives": 27,
+      "false_negatives": 294,
+      "precision": 0.37209302325581395,
+      "recall": 0.05161290322580645,
+      "f1": 0.0906515580736544,
+      "mean_matched_iou": 0.7252205440068595,
+      "median_matched_iou": 0.7418225306236212,
+      "false_positives_per_frame": 0.38571428571428573,
+      "runtime_mean_ms": 27.15432000000208,
+      "runtime_p95_ms": 35.17807989999824
+    },
+    "rear_facing_only": {
+      "frames": 70,
+      "ground_truth": 170,
+      "predictions": 43,
+      "true_positives": 16,
+      "false_positives": 27,
+      "false_negatives": 154,
+      "precision": 0.37209302325581395,
+      "recall": 0.09411764705882353,
+      "f1": 0.15023474178403756,
+      "mean_matched_iou": 0.7252205440068595,
+      "median_matched_iou": 0.7418225306236212,
+      "false_positives_per_frame": 0.38571428571428573,
+      "runtime_mean_ms": 27.15432000000208,
+      "runtime_p95_ms": 35.17807989999824
+    },
+    "examples": [
+      "/workspace/repo/TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/docs/results/kitti/kitti_vehicle_000001.jpg",
+      "/workspace/repo/TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/docs/results/kitti/kitti_vehicle_000002.jpg",
+      "/workspace/repo/TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/docs/results/kitti/kitti_vehicle_000003.jpg"
+    ]
+  },
+  "vehicles_empty": {
+    "frames": 20,
+    "ground_truth": 0,
+    "predictions": 19,
+    "true_positives": 0,
+    "false_positives": 19,
+    "false_negatives": 0,
+    "precision": 0.0,
+    "recall": null,
+    "f1": 0.0,
+    "mean_matched_iou": null,
+    "median_matched_iou": null,
+    "false_positives_per_frame": 0.95,
+    "runtime_mean_ms": 29.87041655000411,
+    "runtime_p95_ms": 35.30838280002229,
+    "frames_with_no_detection": 10
+  },
+  "lanes": {
+    "dataset": "KITTI Road, training split (image_2 + ego-lane masks)",
+    "licence": "CC BY-NC-SA 3.0",
+    "protocol": {
+      "rows_as_fraction_of_height": [
+        0.62,
+        0.95
+      ],
+      "tolerance_px": 10.0,
+      "reference": "leftmost and rightmost ego-lane pixel of the published mask"
+    },
+    "frames": 24,
+    "both_boundaries_detected": 22,
+    "both_boundaries_detected_rate": 0.9166666666666666,
+    "mean_abs_error_px": 66.99640635494106,
+    "median_abs_error_px": 32.01999999999998,
+    "p95_abs_error_px": 228.84722972972972,
+    "signed_bias_px": 3.2479475141685947,
+    "rows_within_tolerance_rate": 0.3125229526257804,
+    "sampled_rows": 5446,
+    "runtime_mean_ms": 6.7123537500037855,
+    "runtime_p95_ms": 9.61489389999741,
+    "examples": [
+      "/workspace/repo/TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/docs/results/kitti/kitti_lane_um_000000.jpg",
+      "/workspace/repo/TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/docs/results/kitti/kitti_lane_um_000004.jpg",
+      "/workspace/repo/TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/docs/results/kitti/kitti_lane_um_000008.jpg"
+    ]
+  },
+  "command": "python scripts/evaluate_kitti_road.py --part both --examples 3",
+  "opencv_version": "5.1.0",
+  "numpy_version": "2.2.6"
+}

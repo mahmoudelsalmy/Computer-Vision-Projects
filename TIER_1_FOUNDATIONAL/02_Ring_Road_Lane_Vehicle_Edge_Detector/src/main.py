@@ -1,8 +1,10 @@
-"""Command-line entry point for the ring-road lane detector.
+"""Command-line entry point for the ring-road lane and vehicle-edge detector.
 
-The detector keeps the classical pipeline of the original baseline:
-grayscale, Gaussian blur, Canny, a trapezoidal ROI, a probabilistic Hough
-transform, slope-based left/right grouping and a least-squares line fit.
+The lane half keeps the classical pipeline of the original baseline: grayscale,
+Gaussian blur, Canny, a trapezoidal ROI, a probabilistic Hough transform,
+slope-based left/right grouping and a least-squares line fit. The vehicle half
+adds oriented Sobel edge maps, side-edge pairing on the road plane and box
+scoring (``vehicle_edges``).
 """
 
 from __future__ import annotations
@@ -16,12 +18,28 @@ import cv2
 import numpy as np
 
 from lane_fitting import draw_lanes, find_segments, fit_lane_lines
-from preprocessing import preprocess, validate_frame
+from preprocessing import preprocess, to_grayscale, validate_frame
+from vehicle_edges import Box, SideEdge, detect_vehicle_edges, draw_vehicles
 
 DEFAULT_OUTPUT = "data/output/lanes.mp4"
 DEFAULT_FPS = 25.0
 
 Line = tuple[int, int, int, int]
+
+
+@dataclass
+class VehicleDetection:
+    """Result of running the vehicle-edge stage on a single frame."""
+
+    overlay: np.ndarray
+    boxes: list[Box]
+    scores: list[float]
+    side_edges: list[SideEdge]
+
+    @property
+    def detected(self) -> bool:
+        """True when at least one vehicle candidate passed the score threshold."""
+        return bool(self.boxes)
 
 
 @dataclass
@@ -54,7 +72,24 @@ def detect_lanes(frame: np.ndarray) -> LaneDetection:
     return LaneDetection(overlay, left_line, right_line, roi_edges, segments)
 
 
-def process_video(video_path: str, output_path: str, max_frames: int | None = None) -> int:
+def detect_vehicles(frame: np.ndarray) -> VehicleDetection:
+    """Detect vehicle candidates in one BGR frame.
+
+    Raises ``ValueError`` for an empty frame or one that is not a ``uint8``
+    image with 2 or 3 dimensions, exactly like :func:`detect_lanes`.
+    """
+    frame = validate_frame(frame)
+    edges = detect_vehicle_edges(to_grayscale(frame))
+    overlay = draw_vehicles(frame, edges.boxes, edges.scores)
+    return VehicleDetection(overlay, edges.boxes, edges.scores, edges.side_edges)
+
+
+def process_video(
+    video_path: str,
+    output_path: str,
+    max_frames: int | None = None,
+    lanes_only: bool = False,
+) -> int:
     """Annotate every frame of a video and write it to ``output_path``.
 
     Returns the number of frames written. Raises ``FileNotFoundError`` when the
@@ -73,9 +108,13 @@ def process_video(video_path: str, output_path: str, max_frames: int | None = No
             if not ok:
                 break
             detection = detect_lanes(frame)
+            overlay = detection.overlay
+            if not lanes_only:
+                vehicles = detect_vehicles(frame)
+                overlay = draw_vehicles(overlay, vehicles.boxes, vehicles.scores)
             if writer is None:
                 fps = capture.get(cv2.CAP_PROP_FPS) or DEFAULT_FPS
-                height, width = detection.overlay.shape[:2]
+                height, width = overlay.shape[:2]
                 Path(output_path).parent.mkdir(parents=True, exist_ok=True)
                 writer = cv2.VideoWriter(
                     str(output_path),
@@ -83,7 +122,7 @@ def process_video(video_path: str, output_path: str, max_frames: int | None = No
                     fps,
                     (width, height),
                 )
-            writer.write(detection.overlay)
+            writer.write(overlay)
             frames += 1
     finally:
         if writer is not None:
@@ -94,7 +133,10 @@ def process_video(video_path: str, output_path: str, max_frames: int | None = No
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Detect lane markings in a road video and write an annotated copy."
+        description=(
+            "Detect lane markings and vehicle candidates in a road video and write "
+            "an annotated copy."
+        )
     )
     parser.add_argument("video", help="path to the input video")
     parser.add_argument(
@@ -108,13 +150,18 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="stop after this many frames (useful for a quick check)",
     )
+    parser.add_argument(
+        "--lanes-only",
+        action="store_true",
+        help="draw lane boundaries only, as the earlier lane-marking detector did",
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        frames = process_video(args.video, args.output, args.max_frames)
+        frames = process_video(args.video, args.output, args.max_frames, args.lanes_only)
     except FileNotFoundError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
