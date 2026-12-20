@@ -82,3 +82,30 @@ These are tracked as Phase 0 of the roadmap in `AUDIT_REPORT.md`.
 - Project 02 PR #4 now explicitly scopes the implementation to lane-marking detection. It rejects near-horizontal and near-vertical Hough segments and adds synthetic regression cases. No real-road evaluation has been performed.
 - Project 03 PR #5 now bounds panorama canvas allocation (100 million pixels and 30,000 pixels per side) and adds tests for extreme translations, invalid transforms and non-positive dimensions. Its benchmark remains synthetic; the documented low-overlap stress suite includes silent geometric failures.
 - The PR branches are not automatically considered integrated with the latest main merely because repository-level PR #23 passed. Each branch still needs its own CI result and review before merge.
+
+
+## CI evidence update (21 December 2026, latest verified runs)
+
+Project-specific GitHub Actions workflows have now been added to the feature branches for Projects 05–12 and 15–17. The following runs completed successfully, including dependency installation, source compilation, and the existing pytest suite:
+
+| Project | PR | Workflow run | Result |
+|---|---:|---|---|
+| 05 — Bubble Sheet Grader | #14 | [50688477220](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50688477220) | Passed (51 tests) |
+| 06 — Court Line Detector | #12 | [50688528009](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50688528009) | Passed |
+| 07 — Parking Occupancy | #17 | [50689383650](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689383650) | Passed |
+| 08 — Produce Sizer | #15 | [50689401479](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689401479) | Passed |
+| 09 — Tag Rectifier | #8 | [50689541545](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689541545) | Passed |
+| 10 — HDR Fusion | #11 | [50689659877](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689659877) | Passed after adding pytest to the workflow install step |
+| 11 — ISP Demo | #9 | [50689547710](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689547710) | Passed |
+| 12 — AR Exhibit Guide | #10 | [50689551486](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689551486) | Passed |
+| 15 — Face-Swap Frame Detector | #20 | [50689606701](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689606701) | Passed |
+| 16 — Cairo Vehicle Counter | #16 | [50689664796](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689664796) | Passed after adding pytest to the workflow install step |
+| 17 — Crowd Density Estimator | #22 | [50689614502](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689614502) | Passed |
+
+Projects 13, 14 and 18 have focused archive-extraction security workflows that passed earlier (runs 50688151237, 50688262983 and 50688238300 respectively). These are narrow security/compilation checks, not full ML model evaluation. Project 01 has 25 synthetic tests reported in its PR discussion; Project 02–04 have prior branch CI evidence (runs 50688027212, 50688032192 and 50688036133 respectively). The repository-wide main-branch workflow also continues to validate source compilation and all 18 requirements files, and tests Project 01 only.
+
+**Interpretation:** a passing workflow means the code compiled and the tests present in that branch passed. It does not establish real-scene accuracy, dataset licensing, calibration quality, generalization, or completion of the stated project objective. In particular, Projects 08–12 and 15–17 still have the real-data and scope limitations recorded in their PR discussions above.
+
+**Branch integration blocker:** a fresh comparison against `main` found every open project branch diverged from `main` (8 commits behind, with 2–8 commits ahead depending on project). The GitHub contents/ref operations available here do not provide a safe automatic rebase for these diverged histories. No force update or speculative merge was performed. Each branch must be reconciled and its PR rechecked before merge.
+
+**PR mapping clarification:** PR #15 is Project 08 (Produce Sizer); Project 15 is PR #20. A correction was posted to PR #15 and the Project 15 CI result was recorded on PR #20.
