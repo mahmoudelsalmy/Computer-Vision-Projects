@@ -1,0 +1,400 @@
+{
+  "reproduce_command": "python src/cli.py real --raw data/input/canon-eos-r.cr3 --out docs/results",
+  "source": {
+    "site": "raw.pixls.us",
+    "url": "https://raw.pixls.us/",
+    "licence": "CC0 1.0 Universal (public domain dedication)",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "note": "raw.pixls.us asks every uploader to declare that they own the rights to the file and to release it under CC0. The file itself is not committed to this repository; the SHA-256 below identifies the exact bytes used.",
+    "note_from_run": ""
+  },
+  "file": {
+    "file": "canon-eos-r.cr3",
+    "make": "",
+    "model": "",
+    "sha256": "90bbf397b592f9ce9799477df4affbdf0025578c07eac26f928696b0d40d5121",
+    "byte_size": 7997663,
+    "frame_width": 4208,
+    "frame_height": 2804,
+    "pattern": "RGGB",
+    "black_level": 510,
+    "black_level_per_channel": [
+      511,
+      510,
+      510,
+      511
+    ],
+    "white_level": 16383,
+    "bit_depth": 14,
+    "as_shot_gains": [
+      1.97265625,
+      1.0,
+      1.544921875
+    ],
+    "camera_to_srgb": [
+      [
+        3.5194945335388184,
+        -2.704512119293213,
+        -1.0167008638381958
+      ],
+      [
+        -1.7514902353286743,
+        2.609652519226074,
+        0.5679678320884705
+      ],
+      [
+        0.02190678007900715,
+        0.019087566062808037,
+        0.5921889543533325
+      ]
+    ]
+  },
+  "crop": {
+    "width": 2048,
+    "height": 1536,
+    "top": 634,
+    "left": 1080,
+    "mean_fraction_of_white": 0.1341264396905899,
+    "max_fraction_of_white": 0.7335727214813232,
+    "p99_fraction_of_white": 0.35645434260368347,
+    "saturated_fraction": 0.0,
+    "window_width": 320,
+    "window_height": 240,
+    "window_top": 1280,
+    "window_left": 256,
+    "window_choice": "the window with the highest mean |Laplacian| of luma in the LibRaw render, so the 1:1 crops land on detail"
+  },
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "opencv": "5.1.0",
+    "platform": "Linux-7.3.4-x86_64-with-glibc2.35"
+  },
+  "sensor": {
+    "channels": {
+      "R": {
+        "photosites": 2949808,
+        "mean_dn": 1608.6195068359375,
+        "mean_fraction_of_white": 0.06921309977769852
+      },
+      "G": {
+        "photosites": 5899616,
+        "mean_dn": 2676.27490234375,
+        "mean_fraction_of_white": 0.13647545874118805
+      },
+      "B": {
+        "photosites": 2949808,
+        "mean_dn": 1828.2353515625,
+        "mean_fraction_of_white": 0.08304890990257263
+      }
+    },
+    "min_dn": 540.0,
+    "max_dn": 12154.0,
+    "mean_dn": 2197.3515625,
+    "saturated_fraction": 0.0,
+    "at_or_below_black_fraction": 0.0,
+    "p999_fraction_of_white": 0.39186039566993713,
+    "noise_window": {
+      "std_dn": 25.296640396118164,
+      "mean_dn": 954.27001953125,
+      "top": 256,
+      "left": 256,
+      "size": 128,
+      "samples": 8192
+    }
+  },
+  "demosaic": {
+    "rows": [
+      {
+        "method": "nearest",
+        "milliseconds": 242.1670720000293,
+        "cfa_site_mean_abs_error_dn": 0.0,
+        "cfa_site_max_abs_error_dn": 0.0,
+        "cfa_site_max_abs_error_interior_dn": 0.0,
+        "exposure_scale": 1.00033523231931,
+        "psnr_vs_reference_db": 36.426780637332456,
+        "ssim_vs_reference": 0.9799540440241495,
+        "delta_e_76_vs_reference": 3.5064423084259033,
+        "mae_vs_reference_levels": 2.3728624979654946,
+        "acutance": 4.562983989715576,
+        "chroma_noise": 0.7043392062187195,
+        "flat_blocks": 3085,
+        "blocks": 12288
+      },
+      {
+        "method": "bilinear",
+        "milliseconds": 74.82018499990772,
+        "cfa_site_mean_abs_error_dn": 0.0,
+        "cfa_site_max_abs_error_dn": 0.0,
+        "cfa_site_max_abs_error_interior_dn": 0.0,
+        "exposure_scale": 1.0007747332130723,
+        "psnr_vs_reference_db": 36.98091109432008,
+        "ssim_vs_reference": 0.9879930019378662,
+        "delta_e_76_vs_reference": 3.3671367168426514,
+        "mae_vs_reference_levels": 2.2129136191474066,
+        "acutance": 3.6716384887695312,
+        "chroma_noise": 0.601499080657959,
+        "flat_blocks": 3075,
+        "blocks": 12288
+      },
+      {
+        "method": "opencv",
+        "milliseconds": 53.26739899999211,
+        "cfa_site_mean_abs_error_dn": 0.12301686980464033,
+        "cfa_site_max_abs_error_dn": 2020.465820968151,
+        "cfa_site_max_abs_error_interior_dn": 0.12110137939453125,
+        "exposure_scale": 1.000761271635274,
+        "psnr_vs_reference_db": 36.977437540388195,
+        "ssim_vs_reference": 0.9879801074663798,
+        "delta_e_76_vs_reference": 3.368213415145874,
+        "mae_vs_reference_levels": 2.2138766182793512,
+        "acutance": 3.6693127155303955,
+        "chroma_noise": 0.6009026169776917,
+        "flat_blocks": 3083,
+        "blocks": 12288
+      },
+      {
+        "method": "malvar",
+        "milliseconds": 106.61951300005512,
+        "cfa_site_mean_abs_error_dn": 0.0,
+        "cfa_site_max_abs_error_dn": 0.0,
+        "cfa_site_max_abs_error_interior_dn": 0.0,
+        "exposure_scale": 1.0004601728095097,
+        "psnr_vs_reference_db": 37.07961445854801,
+        "ssim_vs_reference": 0.9891607761383057,
+        "delta_e_76_vs_reference": 3.3472177982330322,
+        "mae_vs_reference_levels": 2.1942627165052624,
+        "acutance": 5.452306270599365,
+        "chroma_noise": 0.578705370426178,
+        "flat_blocks": 3084,
+        "blocks": 12288
+      }
+    ],
+    "cross_method_psnr": {
+      "nearest": {
+        "nearest": Infinity,
+        "bilinear": 45.292860036295636,
+        "opencv": 45.28938993608219,
+        "malvar": 43.937641928048876
+      },
+      "bilinear": {
+        "nearest": 45.292860036295636,
+        "bilinear": Infinity,
+        "opencv": 71.13061642849048,
+        "malvar": 48.060337168335295
+      },
+      "opencv": {
+        "nearest": 45.28938993608219,
+        "bilinear": 71.13061642849048,
+        "opencv": Infinity,
+        "malvar": 48.04703832867993
+      },
+      "malvar": {
+        "nearest": 43.937641928048876,
+        "bilinear": 48.060337168335295,
+        "opencv": 48.04703832867993,
+        "malvar": Infinity
+      }
+    }
+  },
+  "white_balance": {
+    "as_shot_gains": [
+      1.97265625,
+      1.0,
+      1.544921875
+    ],
+    "as_shot_source": "the multipliers recorded in the RAW file",
+    "rows": [
+      {
+        "estimator": "none (camera cast)",
+        "gains": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "gain_error_vs_as_shot_percent": [
+          -49.306930693069305,
+          0.0,
+          -35.27180783817951
+        ],
+        "exposure_scale": 1.2865684549170529,
+        "psnr_vs_reference_db": 24.773275196708752,
+        "ssim_vs_reference": 0.9820005496342977,
+        "delta_e_76_vs_reference": 16.62023162841797,
+        "mae_vs_reference_levels": 12.76696851518419
+      },
+      {
+        "estimator": "gray_world",
+        "gains": [
+          1.9647389650344849,
+          1.0,
+          1.6103496551513672
+        ],
+        "gain_error_vs_as_shot_percent": [
+          -0.4013514754795833,
+          0.0,
+          4.235021926359028
+        ],
+        "exposure_scale": 0.9876378267713525,
+        "psnr_vs_reference_db": 36.154563175833665,
+        "ssim_vs_reference": 0.9889408349990845,
+        "delta_e_76_vs_reference": 4.126161098480225,
+        "mae_vs_reference_levels": 2.7489820056491427
+      },
+      {
+        "estimator": "white_patch",
+        "gains": [
+          1.9796028137207031,
+          1.0,
+          1.5086030960083008
+        ],
+        "gain_error_vs_as_shot_percent": [
+          0.3521426361386082,
+          0.0,
+          -2.350848905657399
+        ],
+        "exposure_scale": 1.0068911017837088,
+        "psnr_vs_reference_db": 37.337060330839606,
+        "ssim_vs_reference": 0.9892397920290629,
+        "delta_e_76_vs_reference": 3.2857580184936523,
+        "mae_vs_reference_levels": 2.1843239466349282
+      },
+      {
+        "estimator": "shades_of_gray",
+        "gains": [
+          1.9684375524520874,
+          1.0,
+          1.5266919136047363
+        ],
+        "gain_error_vs_as_shot_percent": [
+          -0.21385872718131527,
+          0.0,
+          -1.179992444295197
+        ],
+        "exposure_scale": 1.0050571765331462,
+        "psnr_vs_reference_db": 37.24223097694937,
+        "ssim_vs_reference": 0.9892053405443827,
+        "delta_e_76_vs_reference": 3.283078193664551,
+        "mae_vs_reference_levels": 2.157721413506402
+      },
+      {
+        "estimator": "as shot (camera)",
+        "gains": [
+          1.97265625,
+          1.0,
+          1.544921875
+        ],
+        "gain_error_vs_as_shot_percent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "exposure_scale": 1.0004601728095097,
+        "psnr_vs_reference_db": 37.07961445854801,
+        "ssim_vs_reference": 0.9891607761383057,
+        "delta_e_76_vs_reference": 3.3472177982330322,
+        "mae_vs_reference_levels": 2.1942627165052624
+      }
+    ]
+  },
+  "gamma": [
+    {
+      "exponent": 1.0,
+      "gamma_value": 1.0,
+      "rms_contrast": 0.09482280332025006,
+      "rms_contrast_change_percent": 0.0,
+      "mean_luminance": 0.171054010052156,
+      "fraction_at_top_code": 0.0
+    },
+    {
+      "exponent": 0.5555555555555556,
+      "gamma_value": 1.7999999999999998,
+      "rms_contrast": 0.12441843843067575,
+      "rms_contrast_change_percent": 31.211516717630456,
+      "mean_luminance": 0.3576773448361867,
+      "fraction_at_top_code": 0.0
+    },
+    {
+      "exponent": 0.45454545454545453,
+      "gamma_value": 2.2,
+      "rms_contrast": 0.1253704465757403,
+      "rms_contrast_change_percent": 32.215503218482255,
+      "mean_luminance": 0.426852079206147,
+      "fraction_at_top_code": 0.0
+    },
+    {
+      "exponent": 0.35714285714285715,
+      "gamma_value": 2.8,
+      "rms_contrast": 0.12103178223359354,
+      "rms_contrast_change_percent": 27.639953677415033,
+      "mean_luminance": 0.5081462529373756,
+      "fraction_at_top_code": 0.0
+    }
+  ],
+  "colour_correction": {
+    "matrix": [
+      [
+        3.5194945335388184,
+        -2.704512119293213,
+        -1.0167008638381958
+      ],
+      [
+        -1.7514902353286743,
+        2.609652519226074,
+        0.5679678320884705
+      ],
+      [
+        0.02190678007900715,
+        0.019087566062808037,
+        0.5921889543533325
+      ]
+    ],
+    "matrix_source": "the file's camera-to-XYZ matrix composed with the sRGB primaries",
+    "used_in_the_measurement": "identity (no matrix)",
+    "note": "The composed matrix is reported and measured but not used for the rest of the evaluation. Applying it to white-balanced data moves the result far from LibRaw's development of the same file, while leaving it out lands within about one Delta-E of it, so the composition is missing a normalisation this demo does not reconstruct. Using it would have made every other number in this file a statement about a matrix rather than about the stages under test.",
+    "rows": {
+      "identity": {
+        "exposure_scale": 1.0004601728095097,
+        "psnr_vs_reference_db": 37.07961445854801,
+        "ssim_vs_reference": 0.9891607761383057,
+        "delta_e_76_vs_reference": 3.3472177982330322,
+        "mae_vs_reference_levels": 2.1942627165052624,
+        "clipped_fraction": 0.0
+      },
+      "camera matrix from the file": {
+        "exposure_scale": 0.8579299953458176,
+        "psnr_vs_reference_db": 11.898777057705326,
+        "ssim_vs_reference": 0.6714551175634066,
+        "delta_e_76_vs_reference": 36.10112380981445,
+        "mae_vs_reference_levels": 44.43344126807319,
+        "clipped_fraction": 4.238552517361111e-07
+      }
+    }
+  },
+  "timing": [
+    {
+      "stage": "demosaic (malvar)",
+      "milliseconds": 106.9193030000406
+    },
+    {
+      "stage": "white balance (as shot)",
+      "milliseconds": 44.08041399995
+    },
+    {
+      "stage": "colour correction",
+      "milliseconds": 25.34149400003116
+    },
+    {
+      "stage": "gamma",
+      "milliseconds": 50.83792799996445
+    },
+    {
+      "stage": "full pipeline (as shot, malvar)",
+      "milliseconds": 210.97837199999958
+    }
+  ],
+  "reference": {
+    "what": "LibRaw's own development of the same file (postprocess, as-shot white balance, sRGB matrix, no tone curve, no auto brightness)",
+    "role": "comparison target, not ground truth"
+  }
+}

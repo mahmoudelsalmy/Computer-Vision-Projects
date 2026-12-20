@@ -119,7 +119,46 @@ in the README are 0.5 dB and larger.
 - **Tone mapping / sRGB piecewise curve** was left out; a single power law keeps
   the effect of the exponent measurable with one parameter.
 
-## 8. Threats to validity
+## 8. Real RAW data
+
+The synthetic scene answers "how well does each stage reconstruct a known
+truth". It cannot answer "does this run on a camera". `src/evaluate_real.py`
+answers the second question separately, on a CC0 RAW file from raw.pixls.us,
+and the two result files are kept apart on purpose.
+
+The file supplies what the synthetic path has to assume: the CFA layout, the
+black pedestal, the white level, the as-shot white-balance multipliers and a
+camera-to-XYZ matrix. `src/realraw.py` reads those and never guesses them; the
+pattern is converted from LibRaw's channel numbers, and the tile is rolled when
+the visible area starts on an odd row or column.
+
+What is measured without a ground truth:
+
+- the frame's own statistics: per-channel means, saturated and pedestal
+  fractions, and the noise floor in the quietest window of the frame;
+- whether a reconstruction keeps the samples it was given (the measured-sample
+  check), which is a correctness property, not a quality one;
+- disagreement between implementations, which needs no reference;
+- acutance against chroma noise in flat blocks, which is a trade-off rather
+  than an error;
+- agreement with LibRaw's own development of the same file, exposure aligned,
+  which is a comparison target and not a truth.
+
+Two things the real run cannot establish, and does not claim:
+
+- **Absolute accuracy.** No real frame here has a known true colour image. The
+  only accuracy numbers in this project remain the synthetic ones.
+- **A colour matrix.** The camera-to-XYZ matrix in the file, composed with the
+  sRGB primaries, does not reproduce LibRaw's render when applied to
+  white-balanced data, so the real run uses the identity matrix and reports the
+  composed matrix instead of using it. Reconstructing the camera's own
+  normalisation is left open rather than approximated.
+
+The pipeline runs on a centre crop rather than the whole frame because every
+stage keeps a full-resolution array and the measurement machine has 2 GB of
+memory; a crop is also the normal unit of a demosaic comparison.
+
+## 9. Threats to validity
 
 - One synthetic scene, one seed. Scene content drives the demosaic ranking, as
   the region table shows; a different scene could reorder bilinear and Malvar.

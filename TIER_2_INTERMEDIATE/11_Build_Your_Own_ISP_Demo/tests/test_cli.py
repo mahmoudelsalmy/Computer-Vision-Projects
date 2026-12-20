@@ -118,3 +118,49 @@ def test_synthetic_writes_scene_mosaic_and_output(tmp_path):
 def test_run_without_input_or_synthetic_flag_fails(tmp_path):
     with pytest.raises(SystemExit):
         cli.main(["run", "-o", str(tmp_path / "out.png")])
+
+
+def test_real_command_requires_a_raw_path():
+    with pytest.raises(SystemExit):
+        cli.main(["real"])
+
+
+def test_real_command_reports_a_missing_file(tmp_path, capsys):
+    missing = tmp_path / "absent.cr3"
+    code = cli.main(["real", "--raw", str(missing)])
+    assert code == 2
+    assert "not found" in capsys.readouterr().err
+
+
+def test_wb_fixed_without_gains_is_an_input_error(tmp_path):
+    code = cli.main(["run", "--synthetic", "--wb", "fixed", "-o", str(tmp_path / "out.png")])
+    assert code == 2
+
+
+def test_wb_fixed_with_gains_runs(tmp_path):
+    output = tmp_path / "fixed.png"
+    code = cli.main(
+        [
+            "run",
+            "--synthetic",
+            "--wb",
+            "fixed",
+            "--wb-gains",
+            "1.8,1.0,1.5",
+            "--width",
+            "64",
+            "--height",
+            "64",
+            "-o",
+            str(output),
+        ]
+    )
+    assert code == 0
+    assert output.exists()
+
+
+def test_wb_gains_must_have_three_values(tmp_path):
+    code = cli.main(
+        ["run", "--synthetic", "--wb", "fixed", "--wb-gains", "1.8,1.0", "-o", str(tmp_path / "x.png")]
+    )
+    assert code == 2

@@ -109,10 +109,7 @@ def _align_exposure(image: np.ndarray, reference: np.ndarray) -> tuple[np.ndarra
     removes brightness with a single scalar and reports the factor.  Colour
     accuracy is what remains.
     """
-    values = np.asarray(image, dtype=np.float64)
-    target = np.asarray(reference, dtype=np.float64)
-    scale = float((values * target).sum() / max((values * values).sum(), 1e-12))
-    return np.clip(values * scale, 0.0, 1.0), scale
+    return metrics.align_exposure(image, reference)
 
 
 def evaluate_white_balance(scene: np.ndarray) -> tuple[dict, dict[str, np.ndarray], np.ndarray]:

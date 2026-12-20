@@ -120,6 +120,23 @@ def delta_e_76(reference: np.ndarray, test: np.ndarray) -> float:
     return float(np.mean(np.linalg.norm(lab_a - lab_b, axis=2)))
 
 
+def align_exposure(image: np.ndarray, reference: np.ndarray) -> tuple[np.ndarray, float]:
+    """Scale ``image`` by the one global factor that best matches ``reference``.
+
+    Two renderings of the same scene can differ by a constant exposure factor
+    for reasons that have nothing to do with colour or reconstruction quality
+    (LibRaw normalises the frame differently, for example).  Removing a single
+    scalar before comparing keeps the comparison about colour and detail.  The
+    factor is returned so it can be reported rather than hidden.
+    """
+    values = _as_float(image)
+    target = _as_float(reference)
+    if values.shape != target.shape:
+        raise ValueError(f"shape mismatch: {values.shape} vs {target.shape}")
+    scale = float((values * target).sum() / max((values * values).sum(), 1e-12))
+    return np.clip(values * scale, 0.0, 1.0), scale
+
+
 def rms_contrast(image: np.ndarray) -> float:
     """Standard deviation of luminance in the 0..1 range."""
     values = luma(image)

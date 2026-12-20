@@ -128,17 +128,23 @@ def plot_white_balance_comparison(
     reference: np.ndarray,
     errors: dict[str, float],
     path: str | Path,
+    reference_label: str = "ground truth",
+    encoded: bool = False,
 ) -> Path:
-    """Cast image, the best correction, the ground truth and a Delta-E bar chart.
+    """Cast image, the best correction, the reference and a Delta-E bar chart.
 
-    All images are expected as float arrays in the 0..1 range.
+    All images are expected as float arrays in the 0..1 range.  ``reference_label``
+    names the third panel: on the synthetic scene it is the known ground truth,
+    on a real frame it is another rendering of the same sensor data.  Set
+    ``encoded`` when the images already carry the display curve, as they do for
+    a real frame that has been through the pipeline's gamma stage.
     """
     names = [name for name in corrected if "oracle" not in name]
     best = min(names, key=lambda name: errors[name]) if names else None
     images = [("cast (uncorrected)", cast)]
     if best is not None:
         images.append((f"{best} correction", corrected[best]))
-    images.append(("ground truth", reference))
+    images.append((reference_label, reference))
 
     columns = max(len(images), 3)
     figure = plt.figure(figsize=(3.4 * columns, 5.6))
@@ -146,7 +152,7 @@ def plot_white_balance_comparison(
 
     for index, (title, image) in enumerate(images):
         axis = figure.add_subplot(grid[0, index])
-        axis.imshow(_display(image))
+        axis.imshow(np.clip(image, 0.0, 1.0) if encoded else _display(image))
         axis.set_title(title, fontsize=10)
         axis.set_xticks([])
         axis.set_yticks([])
@@ -200,6 +206,100 @@ def plot_gamma_effect(
     curve_axis.grid(alpha=0.3)
     curve_axis.legend(fontsize=8)
     curve_axis.set_title("measured effect of the display encoding", fontsize=10)
+
+    figure.tight_layout()
+    return _save(figure, path)
+
+
+def plot_real_comparison(
+    reference: np.ndarray,
+    ours: np.ndarray,
+    crops: dict[str, np.ndarray],
+    path: str | Path,
+    reference_label: str = "LibRaw render",
+) -> Path:
+    """A real frame: the reference render, this pipeline, the error and 1:1 crops.
+
+    Every image passed in is already display-encoded and in 0..1, because the
+    point of the figure is to show what a viewer would see, not to measure.
+    ``crops`` maps a demosaic method name to a small 1:1 window of the same
+    pixels, which is where the methods visibly differ.
+    """
+    figure = plt.figure(figsize=(13.2, 7.2))
+    grid = figure.add_gridspec(2, 4, height_ratios=[1.0, 1.0])
+
+    difference = np.abs(np.clip(ours, 0, 1) - np.clip(reference, 0, 1)).mean(axis=2)
+    top_panels = [
+        (reference_label, np.clip(reference, 0, 1), None),
+        ("this pipeline", np.clip(ours, 0, 1), None),
+        ("|difference| x4", np.clip(difference * 4.0, 0, 1), "magma"),
+    ]
+    for index, (title, image, colour_map) in enumerate(top_panels):
+        axis = figure.add_subplot(grid[0, index])
+        axis.imshow(image, cmap=colour_map)
+        axis.set_title(title, fontsize=10)
+        axis.set_xticks([])
+        axis.set_yticks([])
+
+    legend_axis = figure.add_subplot(grid[0, 3])
+    legend_axis.axis("off")
+    legend_axis.text(
+        0.0,
+        0.95,
+        "The reference is LibRaw's own development of the same\n"
+        "sensor data, exposure aligned. It is a comparison target,\n"
+        "not ground truth: a different ISP made different choices.",
+        fontsize=9,
+        va="top",
+        wrap=True,
+    )
+
+    for index, (title, image) in enumerate(crops.items()):
+        axis = figure.add_subplot(grid[1, index])
+        axis.imshow(np.clip(image, 0, 1), interpolation="nearest")
+        axis.set_title(title, fontsize=10)
+        axis.set_xticks([])
+        axis.set_yticks([])
+    for index in range(len(crops), 4):
+        figure.add_subplot(grid[1, index]).axis("off")
+
+    figure.suptitle("Real RAW frame: 1:1 crops of the same pixels (bottom row)", fontsize=11)
+    figure.tight_layout()
+    return _save(figure, path)
+
+
+def plot_real_noise_detail(rows: list[dict], path: str | Path) -> Path:
+    """Chroma noise against acutance per demosaic method, and agreement with the render."""
+    methods = [row["method"] for row in rows]
+    figure, (detail_axis, psnr_axis) = plt.subplots(1, 2, figsize=(11.0, 4.2))
+
+    for index, row in enumerate(rows):
+        detail_axis.scatter(row["acutance"], row["chroma_noise"], s=60)
+        # Alternate the label offset: bilinear and OpenCV land almost on top of
+        # each other, and one label would otherwise cover the other.
+        detail_axis.annotate(
+            row["method"],
+            (row["acutance"], row["chroma_noise"]),
+            textcoords="offset points",
+            xytext=(6, 4) if index % 2 == 0 else (6, -12),
+            fontsize=9,
+        )
+    detail_axis.set_xlabel("acutance: mean |Laplacian| of luma (higher is sharper)")
+    detail_axis.set_ylabel("chroma noise: median Cr/Cb std in flat blocks")
+    detail_axis.set_title("detail against colour noise, same pixels", fontsize=10)
+    detail_axis.grid(alpha=0.3)
+
+    positions = np.arange(len(methods))
+    psnr_axis.bar(positions, [row["psnr_vs_reference_db"] for row in rows], color="#3b6ea5")
+    psnr_axis.set_xticks(positions)
+    psnr_axis.set_xticklabels(methods, fontsize=9, rotation=15, ha="right")
+    psnr_axis.set_ylabel("PSNR against the LibRaw render (dB)")
+    psnr_axis.set_title("agreement with an independent ISP", fontsize=10)
+    for position, row in zip(positions, rows):
+        psnr_axis.text(
+            position, row["psnr_vs_reference_db"], f"{row['psnr_vs_reference_db']:.2f}",
+            ha="center", va="bottom", fontsize=8,
+        )
 
     figure.tight_layout()
     return _save(figure, path)

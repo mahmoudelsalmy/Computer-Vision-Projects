@@ -17,6 +17,10 @@ Walk through every stage in the terminal::
 Reproduce the reported measurements::
 
     python src/cli.py evaluate --out docs/results --seed 7
+
+Run the same pipeline on a real camera RAW file (needs rawpy)::
+
+    python src/cli.py real --raw data/input/raw.cr3 --out docs/results
 """
 
 from __future__ import annotations
@@ -29,6 +33,7 @@ import cv2
 import numpy as np
 
 import cfa
+import realraw
 import stages
 import synth
 from pipeline import ISPConfig, run_pipeline
@@ -83,6 +88,11 @@ def _add_config_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--wb", default="gray_world", choices=stages.WB_METHODS, help="white-balance estimator"
     )
+    parser.add_argument(
+        "--wb-gains",
+        default=None,
+        help="R,G,B gains used when --wb fixed, e.g. the multipliers a camera recorded",
+    )
     parser.add_argument("--gamma", type=float, default=1.0 / 2.2, help="gamma exponent")
     parser.add_argument("--black-level", type=float, default=0.0, help="sensor black pedestal")
     parser.add_argument(
@@ -93,6 +103,29 @@ def _add_config_arguments(parser: argparse.ArgumentParser) -> None:
     )
 
 
+def _parse_triple(text: str, what: str) -> tuple[float, float, float]:
+    parts = [part.strip() for part in str(text).replace(";", ",").split(",") if part.strip()]
+    if len(parts) != 3:
+        raise ValueError(f"{what} needs three comma-separated values, got {text!r}")
+    return float(parts[0]), float(parts[1]), float(parts[2])
+
+
+def _parse_pair(text: str, what: str) -> tuple[int, int]:
+    parts = [part.strip() for part in str(text).replace(";", ",").replace("x", ",").split(",") if part.strip()]
+    if len(parts) != 2:
+        raise ValueError(f"{what} needs two comma- or x-separated values, got {text!r}")
+    return int(parts[0]), int(parts[1])
+
+
+def _white_balance_options(args: argparse.Namespace) -> dict:
+    supplied = getattr(args, "wb_gains", None)
+    if supplied is None:
+        if args.wb == "fixed":
+            raise ValueError("--wb fixed needs --wb-gains R,G,B")
+        return {}
+    return {"gains": _parse_triple(supplied, "--wb-gains")}
+
+
 def _config_from_args(args: argparse.Namespace, white_level: int | None = 255) -> ISPConfig:
     level = args.white_level if args.white_level is not None else (white_level or 255)
     return ISPConfig(
@@ -101,6 +134,7 @@ def _config_from_args(args: argparse.Namespace, white_level: int | None = 255) -
         white_level=level,
         demosaic=args.demosaic,
         white_balance=args.wb,
+        white_balance_options=_white_balance_options(args),
         gamma=args.gamma,
         sharpen_amount=args.sharpen,
     )
@@ -170,6 +204,25 @@ def command_step(args: argparse.Namespace) -> int:
     config = _config_from_args(args, white_level)
     run_step_through(raw, config, args.out_dir, interactive=not args.no_wait)
     return 0
+
+
+def command_real(args: argparse.Namespace) -> int:
+    import evaluate_real
+
+    width, height = _parse_pair(args.crop_size, "--crop-size")
+    left = top = None
+    if args.crop_origin:
+        left, top = _parse_pair(args.crop_origin, "--crop-origin")
+    return evaluate_real.main(
+        raw_path=args.raw,
+        output_dir=args.out,
+        crop_width=width,
+        crop_height=height,
+        top=top,
+        left=left,
+        source_note=args.source_note,
+        make_figures=not args.skip_figures,
+    )
 
 
 def command_evaluate(args: argparse.Namespace) -> int:
@@ -242,6 +295,23 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate_parser.add_argument("--skip-figures", action="store_true")
     evaluate_parser.set_defaults(func=command_evaluate)
 
+    real_parser = subparsers.add_parser(
+        "real", help="measure the pipeline on a real camera RAW file (needs rawpy)"
+    )
+    real_parser.add_argument("--raw", required=True, help="path to a RAW file, not committed")
+    real_parser.add_argument("--out", default="docs/results")
+    real_parser.add_argument(
+        "--crop-size", default="2048x1536", help="WIDTHxHEIGHT crop of the sensor frame"
+    )
+    real_parser.add_argument(
+        "--crop-origin", default=None, help="LEFT,TOP of the crop (default: centred)"
+    )
+    real_parser.add_argument(
+        "--source-note", default="", help="provenance note recorded in the results file"
+    )
+    real_parser.add_argument("--skip-figures", action="store_true")
+    real_parser.set_defaults(func=command_real)
+
     return parser
 
 
@@ -253,7 +323,7 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(f"{args.command} needs --input PATH or --synthetic")
     try:
         return args.func(args)
-    except (FileNotFoundError, ValueError, KeyError) as error:
+    except (FileNotFoundError, ValueError, KeyError, realraw.RawReadError) as error:
         print(f"error: {error}", file=sys.stderr)
         return EXIT_INPUT_ERROR
 

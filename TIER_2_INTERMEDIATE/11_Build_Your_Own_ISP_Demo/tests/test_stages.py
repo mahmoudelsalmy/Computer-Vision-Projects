@@ -239,3 +239,31 @@ def test_stage_statistics_reports_shape_and_channel_means():
     stats = stages.stage_statistics(_smooth_scene())
     assert stats["shape"] == (32, 40, 3)
     assert len(stats["channel_means"]) == 3
+
+
+def test_fixed_white_balance_returns_the_supplied_gains():
+    image = np.full((8, 8, 3), 0.4, dtype=np.float32)
+    gains = stages.estimate_white_balance(image, "fixed", gains=(1.8, 1.0, 1.5))
+    assert gains == pytest.approx([1.8, 1.0, 1.5])
+    # Anchored on green like every other estimator, so a scaled set is equivalent.
+    assert stages.estimate_white_balance(image, "fixed", gains=(3.6, 2.0, 3.0)) == pytest.approx(
+        [1.8, 1.0, 1.5]
+    )
+
+
+def test_fixed_white_balance_applies_the_gains():
+    image = np.full((4, 4, 3), 0.2, dtype=np.float32)
+    balanced = stages.white_balance(image, "fixed", gains=(2.0, 1.0, 0.5))
+    assert balanced[0, 0] == pytest.approx([0.4, 0.2, 0.1])
+
+
+def test_fixed_white_balance_rejects_missing_or_unusable_gains():
+    image = np.full((4, 4, 3), 0.2, dtype=np.float32)
+    with pytest.raises(ValueError):
+        stages.estimate_white_balance(image, "fixed")
+    with pytest.raises(ValueError):
+        stages.estimate_white_balance(image, "fixed", gains=(1.0, 1.0))
+    with pytest.raises(ValueError):
+        stages.estimate_white_balance(image, "fixed", gains=(1.0, 0.0, 1.0))
+    with pytest.raises(ValueError):
+        stages.estimate_white_balance(image, "fixed", gains=(1.0, -1.0, 1.0))

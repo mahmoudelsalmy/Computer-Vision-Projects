@@ -33,10 +33,13 @@ src/synth.py         synthetic scene generator and illuminant cast
 src/figures.py       stage sheet, white-balance comparison, gamma figure
 src/stepthrough.py   terminal stage-by-stage walkthrough
 src/evaluate.py      the measurement run behind docs/results
+src/realraw.py       reads a real RAW file through rawpy (optional dependency)
+src/evaluate_real.py the measurement run behind docs/results/metrics_real.*
 src/cli.py           command-line interface
 src/main.py          compatibility entry point for cli.py
-tests/               pytest suite (no external files required)
+tests/               pytest suite (no external files or RAW file required)
 docs/results/        measured numbers and figures produced by evaluate
+docs/results/metrics_real.*  the same for a real RAW file (see below)
 ```
 
 ## Setup
@@ -48,6 +51,8 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
+# optional, only for the real-RAW run:
+pip install -r requirements-raw.txt
 ```
 
 ## Usage
@@ -73,6 +78,9 @@ python src/cli.py sheet --synthetic -o docs/results/stage_sheet.png
 
 # 6. Full measurement run
 python src/cli.py evaluate --out docs/results --seed 7
+
+# 7. The same measurement on a real RAW file (needs rawpy and a RAW file)
+python src/cli.py real --raw data/input/canon-eos-r.cr3 --out docs/results
 ```
 
 `run`, `sheet` and `step` accept `--pattern`, `--demosaic`, `--wb`, `--gamma`,
@@ -214,9 +222,150 @@ differently; this demo does not measure perception.
 | sharpen (unsharp mask) | 0.32 |
 | full pipeline, default config | 3.17 |
 
+## Real RAW data
+
+Everything above is measured on a generated scene. The pipeline also runs on a
+real camera file, and `docs/results/metrics_real.md` holds the numbers; this
+section is the summary.
+
+The sample is a **Canon EOS R** RAW file released as CC0 by its photographer on
+[raw.pixls.us](https://raw.pixls.us/): 8.0 MB, 4208x2804 sensor frame, 14-bit,
+black level 510, white level 16383, CFA layout `RGGB` as recorded in the file
+(not assumed). SHA-256
+`90bbf397b592f9ce9799477df4affbdf0025578c07eac26f928696b0d40d5121`. The RAW itself is not committed, both because of its
+size and because the licence is better served by pointing at the source than by
+redistributing a copy. Fetch it and reproduce with:
+
+```bash
+curl -L -o data/input/canon-eos-r.cr3 \
+  "https://raw.pixls.us/getfile.php/4664/nice/Canon%20-%20EOS%20R%20-%203%3A2.CR3"
+pip install -r requirements-raw.txt
+python src/cli.py real --raw data/input/canon-eos-r.cr3 --out docs/results
+```
+
+`rawpy` (LibRaw) is an optional dependency, needed only for this command.
+
+### What can and cannot be measured without a ground truth
+
+The file does not come with the true colour image, so nothing here is scored
+against one. What is measured instead:
+
+* what the sensor recorded, read from the file and from the frame itself;
+* whether each demosaic implementation keeps the samples it was given, which is
+  a correctness check that needs no reference at all;
+* how far the implementations disagree with each other on the same mosaic;
+* how close the whole pipeline gets to LibRaw's own development of the same
+  file, as a comparison target rather than a truth;
+* what the white-balance estimators return next to the multipliers the camera
+  recorded for that frame.
+
+### The frame
+
+The whole frame averages 2197 DN over a usable range of
+15873 DN, with per-channel means of
+1609 DN (red), 2676 DN (green) and
+1828 DN (blue). No photosite is saturated and none
+sits at the pedestal; the brightest reaches 12154 DN, which is
+77% of the range. The quietest 128x128 window of the
+frame (green photosites only, so the CFA pattern does not inflate the spread)
+has a mean of 954.3 DN and a standard deviation of 25.30 DN. That is
+the noise floor measured here, an upper bound on read noise rather than a sensor
+specification.
+
+The pipeline runs on a 2048x1536 centre crop
+(27% of the frame),
+even-aligned so the CFA phase is unchanged, containing grass blades against a
+stone wall: one- to three-pixel-wide high-contrast lines, which is the case
+demosaic implementations actually differ on. The crop is used because every
+stage keeps a full-resolution array; the frame is 11.8 MP and the crop 3.1 MP.
+
+### Demosaic on real sensor data
+
+| Method | PSNR vs LibRaw render (dB) | SSIM | Delta-E 76 | Acutance | Chroma noise | ms |
+|---|---|---|---|---|---|---|
+| nearest | 36.43 | 0.9800 | 3.51 | 4.563 | 0.704 | 242 |
+| bilinear (numpy) | 36.98 | 0.9880 | 3.37 | 3.672 | 0.601 | 75 |
+| opencv (bilinear) | 36.98 | 0.9880 | 3.37 | 3.669 | 0.601 | 53 |
+| malvar | 37.08 | 0.9892 | 3.35 | 5.452 | 0.579 | 107 |
+
+The reference column is agreement with LibRaw's development of the same file
+after removing one global exposure factor. It is not accuracy: LibRaw made
+different choices, and a perfect ISP would not score 100 dB against it.
+
+Two results are worth stating plainly, because they differ from the synthetic
+scene:
+
+* **Malvar wins on this frame, on every axis.** It is +0.10 dB over bilinear
+  against the reference, and it has both the highest acutance
+  (5.452 against 3.672) and the lowest chroma noise in flat blocks
+  (0.579 against 0.601). On the synthetic scene it lost SSIM on flat
+  patches because it amplified the generated dither. Real sensor noise is not
+  that dither, and here the gradient correction pays off.
+* **`nearest` is the sharpest and the worst.** It has the highest acutance
+  (4.563) because it leaves the mosaic's own pixel-level jumps in place, and the
+  lowest PSNR (36.43 dB) and highest chroma noise
+  (0.704). Acutance alone is not quality.
+
+The implementations are also compared with each other, with no reference
+involved: bilinear and OpenCV agree to 71.1 dB, malvar sits
+48.1 dB from bilinear, and nearest 45.3 dB from bilinear.
+
+### The measured-sample check
+
+Every implementation is supposed to write the measured value back into its own
+photosite untouched. On this file the three numpy implementations do, exactly:
+the largest deviation is 0 DN. OpenCV's built-in demosaic deviates by up to
+2020 DN somewhere in the frame, and that
+disappears (0.121 DN) once the outermost
+two-pixel border is excluded, so it is a border convention rather than a
+pattern mismatch. It is reported because a caller who crops to an odd size
+would inherit it.
+
+### White balance against the camera's own estimate
+
+The camera recorded multipliers of 1.973, 1.000, 1.545 for this frame.
+
+| Estimator | Gains (R, G, B) | Delta-E 76 vs render |
+|---|---|---|
+| none (camera cast) | 1.000, 1.000, 1.000 | 16.62 |
+| gray world | 1.965, 1.000, 1.610 | 4.13 |
+| white patch (99th percentile) | 1.980, 1.000, 1.509 | 3.29 |
+| shades of gray (p = 6) | 1.968, 1.000, 1.527 | 3.28 |
+| as shot (camera) | 1.973, 1.000, 1.545 | 3.35 |
+
+All three estimators land within about 2% of the camera's own multipliers on
+this frame, which is a scene with no strong colour cast and no large saturated
+area. That is the easy case for every one of them, and it is not evidence that
+they would agree on a strongly coloured scene.
+
+### An honest limit: the colour matrix
+
+The file carries a camera-to-XYZ matrix. Composing it with the sRGB primaries
+and applying it after white balance moves the result from
+Delta-E 3.35 to 36.10 away from LibRaw's render. A
+camera matrix needs the camera's own normalisation before it can be applied to
+white-balanced data, and this demo does not reconstruct it, so the real-data
+numbers are produced with the identity matrix and the composed matrix is
+reported in `metrics_real.json` rather than used. Colour accuracy is measured
+against a known truth only in the synthetic run above.
+
+### Timing on real data
+
+On the 2048x1536 crop, best of three runs, one core:
+demosaic (malvar) 107 ms, white balance
+44 ms, colour correction 25 ms, gamma 51 ms,
+full pipeline 211 ms.
+
+![Real frame: the render, this pipeline and the difference](docs/results/real_comparison.png)
+
+![Stages on the real frame](docs/results/real_stage_sheet.png)
+
 ## What is synthetic
 
-Every number above comes from a generated scene, not from a camera:
+Every number in the Results section comes from a generated scene, not from a
+camera. The real-data numbers are separate, in
+[`docs/results/metrics_real.md`](docs/results/metrics_real.md) and the section
+above it:
 
 - The scene is built in `src/synth.py` from a hue/saturation patch grid, 1-4 px
   black/white line pairs, a saturated diagonal edge, three discs, a smooth
@@ -240,11 +389,15 @@ photograph.
 python -m pytest -q
 ```
 
-113 tests, all passing, no external files or network access required. They
-cover the CFA round trip on a known image, the pattern-to-OpenCV code mapping,
-each stage in isolation, the pipeline output range and dtype, rejection of an
-unknown pattern, an odd-sized mosaic and an unreadable input file, and the
-metrics themselves (identical images give infinite PSNR and SSIM 1).
+145 tests, all passing, no external files, no RAW file, no `rawpy` and no
+network access required. They cover the CFA round trip on a known image, the
+pattern-to-OpenCV code mapping, each stage in isolation, the pipeline output
+range and dtype, rejection of an unknown pattern, an odd-sized mosaic and an
+unreadable input file, and the metrics themselves (identical images give
+infinite PSNR and SSIM 1). The real-RAW helpers are covered without a RAW file:
+the LibRaw channel-number-to-pattern conversion including the odd-margin roll,
+the as-shot gain anchoring, the matrix composition, the even-aligned crop, the
+measured-sample check, the exposure alignment and the window selection.
 
 ## Limitations
 
@@ -259,8 +412,11 @@ This demo models a small part of a real ISP. It does **not** model:
 - auto-exposure, tone mapping, or the sRGB piecewise transfer curve (a single
   power law is used instead);
 - chromatic aberration, rolling shutter, or any lens distortion;
-- 10/12/14-bit RAW containers: input is an 8- or 16-bit PNG/TIFF, so the bit
-  depth and black level of a real sensor are approximated by CLI flags;
+- 10/12/14-bit RAW containers on the PNG/TIFF input path: input there is an 8-
+  or 16-bit PNG/TIFF, so the bit depth and black level are approximated by CLI
+  flags. The `real` command reads a 14-bit RAW directly through LibRaw and uses
+  the black level, white level and CFA layout recorded in the file, but it still
+  does not model lens shading, dead pixels or noise reduction;
 - JPEG or display-pipeline comparison, which the original brief listed as a
   stretch goal.
 
@@ -270,9 +426,13 @@ as the region breakdown already shows.
 
 ## Responsible use
 
-The project ships only synthetic data, so no consent or licensing issue arises
-from the committed images. If you add your own photographs, use images you have
-the right to use, and do not commit private documents or identifiable faces.
+The project ships only synthetic data and derived figures, so no consent or
+licensing issue arises from the committed images. The real-data run uses a CC0
+sample from [raw.pixls.us](https://raw.pixls.us/) that is downloaded rather than
+redistributed; the figures derived from it are committed with the source and its
+SHA-256 recorded in `docs/results/metrics_real.json`. If you add your own
+photographs, use images you have the right to use, and do not commit private
+documents or identifiable faces.
 
 ## References
 

@@ -222,7 +222,7 @@ def demosaic(raw: np.ndarray, pattern: str, method: str = "malvar") -> np.ndarra
 # --------------------------------------------------------------------------- #
 # 3. White balance
 # --------------------------------------------------------------------------- #
-WB_METHODS = ("gray_world", "white_patch", "shades_of_gray", "none")
+WB_METHODS = ("gray_world", "white_patch", "shades_of_gray", "fixed", "none")
 
 
 def estimate_white_balance(image: np.ndarray, method: str = "gray_world", **kwargs) -> np.ndarray:
@@ -231,6 +231,8 @@ def estimate_white_balance(image: np.ndarray, method: str = "gray_world", **kwar
     ``gray_world``   the average scene colour is assumed neutral (mean per channel).
     ``white_patch``  the brightest ``percentile`` of each channel is assumed neutral.
     ``shades_of_gray`` generalises both with a Minkowski norm of order ``p``.
+    ``fixed``        the caller supplies ``gains``, for example the multipliers the
+                     camera recorded for the frame; nothing is estimated.
 
     The gains are anchored on the green channel, the usual convention: green
     carries most of the luminance signal, so dividing every gain by the green
@@ -242,6 +244,15 @@ def estimate_white_balance(image: np.ndarray, method: str = "gray_world", **kwar
 
     if method == "none":
         gains = np.ones(3, dtype=np.float64)
+    elif method == "fixed":
+        supplied = kwargs.get("gains")
+        if supplied is None:
+            raise ValueError("white-balance method 'fixed' needs gains=(red, green, blue)")
+        gains = np.asarray(supplied, dtype=np.float64).reshape(-1)
+        if gains.size != 3:
+            raise ValueError(f"gains must have three values, got {gains.size}")
+        if not np.all(np.isfinite(gains)) or np.any(gains <= 0.0):
+            raise ValueError(f"gains must be positive and finite, got {gains.tolist()}")
     elif method == "gray_world":
         means = pixels.mean(axis=0)
         gains = means.mean() / np.maximum(means, 1e-8)
