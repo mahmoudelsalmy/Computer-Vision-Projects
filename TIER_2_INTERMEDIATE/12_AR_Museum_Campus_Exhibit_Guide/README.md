@@ -160,6 +160,91 @@ calibration routine recovers a known camera from clean views; it is not a
 substitute for calibrating a physical camera, where lens distortion, print
 flatness and corner-detection noise all matter more.
 
+### Real photographs: a check, not a benchmark
+
+The benchmark above is rendered. `data/real_images` holds five real photographs
+published with OpenCV's ArUco module (Apache 2.0, provenance and SHA-256 in
+[`data/real_images/NOTICE.md`](data/real_images/NOTICE.md)), and
+`scripts/check_real_images.py` runs the project's detector on them:
+
+```bash
+python scripts/check_real_images.py
+python src/main.py detect data/real_images
+```
+
+| Image | Dictionary | Markers detected | Marker side (px) | Control: `DICT_4X4_50` |
+|---|---|---|---|---|
+| `choriginal.jpg` | `DICT_6X6_250` | 17 | 20 to 31 | 0 |
+| `chocclusion_original.jpg` | `DICT_6X6_250` | 13 | 20 to 30 | 0 |
+| `singlemarkersoriginal.jpg` | `DICT_6X6_250` | 6 | 30 to 44 | 1 (id 17) |
+| `diamondmarkers.jpg` | `DICT_4X4_50` | 0 | - | 0 |
+| `gboriginal.jpg` | `DICT_4X4_50` | 0 | - | 0 |
+
+36 markers across five photographs, and three of the files return at least one.
+Full detail in [`docs/results/real_image_check.md`](docs/results/real_image_check.md).
+
+**Five photographs are not a benchmark.** There is no known pose for any of
+them, no detection rate to compute and no way to measure accuracy from them.
+What they do establish is that the detector works on photographs of printed
+markers and not only on renders, and what a mismatched dictionary claims to
+see: on `singlemarkersoriginal.jpg` the project's default dictionary reports one
+marker that is not in the picture. That false positive is the practical reason
+the dictionary has to match the printed markers rather than be guessed.
+
+The two zero rows are honest misses, not detector failures to hide:
+
+* `diamondmarkers.jpg` holds ChArUco diamond boards. Each diamond is four
+  markers around a black square, so neighbouring markers have no white quiet
+  zone between them and the square-marker detector cannot see them. Diamonds
+  need the diamond detector, which this project does not use.
+* `gboriginal.jpg` is a printed sheet photographed at an angle. No predefined
+  OpenCV dictionary identifies any of its markers at the project's parameters.
+  Loosening the detector until it returned something produced two candidates
+  that both claimed marker id 0, the signature of a false positive, so the row
+  stays at zero rather than being tuned up.
+
+### Capturing your own benchmark frames
+
+The gap between five photographs and a benchmark closes with your own camera,
+and that route has no licensing question at all: AprilTag images are BSD-2, and
+the photographs would be yours.
+
+1. **Print AprilTag markers.** The 36h11 family is at
+   [`AprilRobotics/apriltag-imgs`](https://github.com/AprilRobotics/apriltag-imgs)
+   (BSD-2). Print at 100% with no fit-to-page scaling, mount the print flat on
+   card, and measure the black border's side length with a ruler afterwards.
+   That measured size, not the nominal one, is what `--marker-length` takes.
+2. **Calibrate the camera you will shoot with**, using the chessboard path that
+   already exists:
+   `python src/main.py calibrate data/calibration/views --cols 9 --rows 6 --square-size <measured m>`.
+   A phone and a laptop have different intrinsics, so the calibration file has to
+   come from the same camera.
+3. **Lock the camera.** Fixed focus, fixed exposure, fixed white balance, no
+   digital zoom, no HDR, no portrait-mode blur, full resolution, PNG or
+   high-quality JPEG.
+4. **Shoot a grid.** Distances of 0.5, 1, 1.5, 2, 3 and 4 m; angles of 0, 30, 45
+   and 60 degrees off axis; five frames per cell, varying the roll slightly
+   between frames. Keep the whole marker inside the frame and nothing between
+   the camera and the print.
+5. **Name the files so they can be grouped:**
+   `<dictionary>_<size>mm_<distance>m_<angle>deg_<n>.png`, for example
+   `apriltag36h11_150mm_1.5m_30deg_03.png`.
+6. **Run it:**
+   `python scripts/check_real_images.py --images data/real_frames --dictionary DICT_APRILTAG_36h11`
+   writes a detection rate per distance and angle, and
+   `python src/main.py detect data/real_frames --dictionary DICT_APRILTAG_36h11`
+   prints the per-frame table.
+
+What that measures: a real detection rate on real photographs, which is a
+measurement. What it still does not measure: pose accuracy. For that you need
+ground truth, either a fixed rig with the marker's position measured in three
+dimensions, or a printed board whose geometry is known, scored by the
+reprojection error over all of its corners. Without one of those, report the
+detection rate and the spread of the pose across repeated frames of a static
+scene, and say that is what was measured. The synthetic benchmark above remains
+the only place in this project where pose error is measured against a known
+pose.
+
 ### Reproducing the results
 
 ```bash
@@ -196,6 +281,12 @@ Seed: **20261220**. Recorded with OpenCV 5.1.0, Python 3.10.
   at close range, but the benchmark shows it failing beyond about 3 m. The code
   reports the ambiguity rather than guessing; it does not use temporal
   filtering or a second marker to disambiguate.
+* **The real-image check is five photographs.** `data/real_images` establishes
+  that the detector works on photographs and that a wrong dictionary produces a
+  false positive; it cannot establish a detection rate or an accuracy, because
+  none of those frames has a known pose. The protocol above is the route to a
+  real benchmark, and until it has been run the synthetic numbers are the only
+  quantitative ones.
 * **Marker size is fixed at 150 mm** in all measurements. Accuracy scales with
   the marker's pixel size, so a larger printed marker extends the working
   range roughly in proportion.
@@ -233,6 +324,10 @@ python src/main.py calibrate data/calibration/views \
 # Report the markers in one frame.
 python src/main.py detect data/input/frame.png --json
 
+# The same on a whole directory of frames, which is the route for your own captures.
+python src/main.py detect data/real_images
+python src/main.py detect data/real_images --json
+
 # Marker poses in metres and degrees.
 python src/main.py pose data/input/frame.png \
     --calibration data/calibration/sample_calibration.json --marker-length 0.15
@@ -260,11 +355,14 @@ src/ar_exhibit/calibration.py intrinsics from chessboard views
 src/ar_exhibit/pose.py       solvePnP pose per marker
 src/ar_exhibit/overlay.py    anchored panel projection and rendering
 src/ar_exhibit/synthetic.py  deterministic scene renderer for tests and benchmark
+src/ar_exhibit/realcheck.py  directory of photographs -> per-image detections
+scripts/check_real_images.py the real-image check and capture grid summary
 src/ar_exhibit/cli.py        argument parsing and command handlers
 scripts/                     calibration, benchmark, plots, example frames
 tests/                       pytest suite, no external files or camera needed
 data/calibration/            committed sample calibration and its procedure
 data/content/exhibits.json   example marker-id to content mapping
+data/real_images/            five published photographs (Apache 2.0) and their NOTICE
 docs/results/                measured results, plots and example frames
 ```
 
@@ -274,11 +372,14 @@ docs/results/                measured results, plots and example frames
 python -m pytest
 ```
 
-91 tests, about 3 seconds, no external files and no camera. They cover marker
-rendering and detection round trips, pose recovery for known synthetic poses,
-calibration on synthetic chessboard views, calibration validation failures,
-overlay projection geometry, frames with no markers, unreadable input and the
-command line paths.
+108 tests, about 6 seconds, no network, no camera, and no files beyond the five
+photographs committed in `data/real_images`. They cover marker rendering and
+detection round trips, pose recovery for known synthetic poses, calibration on
+synthetic chessboard views, calibration validation failures, overlay projection
+geometry, frames with no markers, unreadable input, the command line paths, and
+the real-image check: the detection counts quoted above, the false positive a
+mismatched dictionary produces, the capture-name scheme and the directory
+route.
 
 ## Responsible use and limitations
 

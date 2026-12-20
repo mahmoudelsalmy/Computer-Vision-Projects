@@ -16,6 +16,7 @@ from .calibration import (
     list_view_files,
 )
 from .markers import MarkerDetector
+from .realcheck import KNOWN_DICTIONARIES, list_images
 from .overlay import DEFAULT_CONTENT, ExhibitContent, load_content, render_overlay
 from .pose import PoseEstimationError, estimate_marker_pose, estimate_poses
 
@@ -45,9 +46,14 @@ def build_parser() -> argparse.ArgumentParser:
     calibrate.add_argument("--min-views", type=int, default=6, help="minimum usable views")
     calibrate.set_defaults(handler=_handle_calibrate)
 
-    detect = subparsers.add_parser("detect", help="report detected markers in one image")
-    detect.add_argument("image", type=Path)
+    detect = subparsers.add_parser(
+        "detect", help="report detected markers in one image, or in every image in a directory"
+    )
+    detect.add_argument("image", type=Path, help="an image file, or a directory of images")
     detect.add_argument("--dictionary", default="DICT_4X4_50")
+    detect.add_argument(
+        "--recursive", action="store_true", help="in directory mode, also look in subdirectories"
+    )
     detect.add_argument("--json", action="store_true", help="print JSON instead of a table")
     detect.set_defaults(handler=_handle_detect)
 
@@ -93,7 +99,47 @@ def _handle_calibrate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _detect_directory(args: argparse.Namespace) -> int:
+    """Detect markers in every image of a directory.
+
+    This is the route for a directory of your own captures: the published
+    photographs in ``data/real_images`` carry the dictionary they were taken
+    with in a table, and every other file uses ``--dictionary``.
+    """
+    rows = []
+    for path in list_images(args.image, recursive=args.recursive):
+        dictionary = KNOWN_DICTIONARIES.get(path.name, args.dictionary)
+        image = cv2.imread(str(path), cv2.IMREAD_COLOR)
+        if image is None:
+            rows.append({"image": path.name, "dictionary": dictionary, "error": "could not read image"})
+            continue
+        detections = MarkerDetector(dictionary).detect(image)
+        rows.append(
+            {
+                "image": path.name,
+                "dictionary": dictionary,
+                "markers": len(detections),
+                "ids": [detection.marker_id for detection in detections],
+            }
+        )
+
+    if args.json:
+        print(json.dumps(rows, indent=2))
+        return 0
+    found = sum(row.get("markers", 0) for row in rows)
+    with_markers = sum(1 for row in rows if row.get("markers", 0) > 0)
+    print(f"{len(rows)} images, {with_markers} with at least one marker, {found} markers detected")
+    for row in rows:
+        if "error" in row:
+            print(f"  {row['image']:30s} {row['error']}")
+            continue
+        print(f"  {row['image']:30s} {row['dictionary']:18s} {row['markers']:3d} markers")
+    return 0
+
+
 def _handle_detect(args: argparse.Namespace) -> int:
+    if args.image.is_dir():
+        return _detect_directory(args)
     image = cv2.imread(str(args.image), cv2.IMREAD_COLOR)
     if image is None:
         raise FileNotFoundError(f"could not read image: {args.image}")
