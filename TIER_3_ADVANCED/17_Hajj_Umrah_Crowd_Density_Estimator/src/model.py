@@ -1,11 +1,20 @@
-"""Density-map regression network.
+"""Density-map regression networks.
 
-A small fully convolutional network with an output stride of 4: one density
-value per 4x4 block of input pixels, non-negative, integrated to a count. It is
-deliberately small (about 0.1 M parameters) because training and inference here
-run on one CPU core. It is not a multi-column network with a pretrained VGG
-backbone, and it does not reach the accuracy of one; see the README results for
-what it actually measures.
+Two architectures, both fully convolutional and both ending in a linear density
+head whose integral is the count:
+
+* :class:`DensityNet` -- the from-scratch model. Output stride 4, about 31 k
+  parameters, trained only on ShanghaiTech part A. It is kept because it is the
+  measured comparison point for the pretrained model, not because it is good:
+  its predictions compress toward the training mean.
+* :class:`MobileDensityNet` -- the estimator. A torchvision ImageNet
+  MobileNetV3 frontend (VGG16 in the CSRNet style was measured and rejected on
+  CPU throughput, see ``docs/methodology.md``), a small top-down decoder that
+  merges the stride-8/16/32 feature maps, and the same linear density head.
+  Output stride 8.
+
+Both take an RGB image tensor normalised with ImageNet statistics and return a
+non-negative-at-readout density map at their native stride.
 """
 
 from __future__ import annotations
@@ -17,10 +26,37 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torchvision.models import (
+    MobileNet_V3_Large_Weights,
+    MobileNet_V3_Small_Weights,
+    mobilenet_v3_large,
+    mobilenet_v3_small,
+)
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
 OUTPUT_STRIDE = 4
+MOBILENET_STRIDE = 8
+
+# Where to cut the torchvision MobileNetV3 feature stack, and how many channels
+# come out of each cut. Stage boundaries are the stride transitions: the first
+# slice ends at output stride 8, the second at 16, the third at 32.
+_BACKBONES = {
+    "mobilenet_v3_large": {
+        "builder": mobilenet_v3_large,
+        "weights": MobileNet_V3_Large_Weights.IMAGENET1K_V2,
+        "cuts": (7, 13, 17),
+        "channels": (40, 112, 960),
+    },
+    "mobilenet_v3_small": {
+        "builder": mobilenet_v3_small,
+        "weights": MobileNet_V3_Small_Weights.IMAGENET1K_V1,
+        "cuts": (3, 9, 13),
+        "channels": (24, 48, 576),
+    },
+}
+
+BACKBONE_CHOICES = tuple(_BACKBONES)
 
 
 def _conv_block(in_channels: int, out_channels: int, groups: int = 8) -> nn.Sequential:
@@ -33,6 +69,8 @@ def _conv_block(in_channels: int, out_channels: int, groups: int = 8) -> nn.Sequ
 
 class DensityNet(nn.Module):
     """Fully convolutional density regressor with output stride 4."""
+
+    arch = "scratch"
 
     def __init__(self, width: int = 16, stride: int = OUTPUT_STRIDE):
         super().__init__()
@@ -72,6 +110,163 @@ class DensityNet(nn.Module):
     def predict_count(self, x: torch.Tensor) -> torch.Tensor:
         """Integrate the predicted density map to a per-image count."""
         return self.forward(x).sum(dim=(1, 2, 3))
+
+    def architecture(self) -> dict:
+        """Constructor arguments, stored in the checkpoint so it can be rebuilt."""
+        return {"arch": self.arch, "width": self.width, "stride": self.stride}
+
+
+class MobileDensityNet(nn.Module):
+    """Density regressor on an ImageNet-pretrained MobileNetV3 frontend.
+
+    The frontend is cut into three stages at output strides 8, 16 and 32. A small
+    top-down decoder merges them (1x1 lateral projections, nearest-neighbour
+    upsampling, addition, then two 3x3 convolutions, the first dilated so the
+    head sees context beyond its immediate neighbourhood), and a 1x1 linear head
+    emits one density value per 8x8 block of input pixels.
+
+    The frontend is frozen by default. With 260 training images and a few
+    hundred CPU steps, backpropagating into four million pretrained parameters
+    buys nothing and risks destroying the features that make the model work; the
+    decoder and head are what the data has enough signal to fit. ``train_backbone``
+    exists so the claim can be checked rather than asserted, and the measured
+    comparison is in the README. BatchNorm in the frontend stays in eval mode
+    either way: batch size 4 is far too small to estimate batch statistics.
+    """
+
+    arch = "mobilenet"
+
+    def __init__(
+        self,
+        backbone: str = "mobilenet_v3_large",
+        pretrained: bool = True,
+        decoder_channels: int = 64,
+        train_backbone: bool = False,
+        stride: int = MOBILENET_STRIDE,
+    ):
+        super().__init__()
+        if backbone not in _BACKBONES:
+            raise ValueError(
+                f"unknown backbone {backbone!r}; choose from {sorted(_BACKBONES)}"
+            )
+        if stride != MOBILENET_STRIDE:
+            raise ValueError("MobileDensityNet supports an output stride of 8")
+        spec = _BACKBONES[backbone]
+        weights = spec["weights"] if pretrained else None
+        features = spec["builder"](weights=weights).features
+        c8, c16, c32 = spec["channels"]
+        cut8, cut16, cut32 = spec["cuts"]
+        self.backbone_name = backbone
+        self.pretrained = bool(pretrained)
+        self.decoder_channels = int(decoder_channels)
+        self.train_backbone = bool(train_backbone)
+        self.stride = int(stride)
+        self.weights_uri = str(spec["weights"].url) if pretrained else None
+
+        self.stage8 = features[:cut8]
+        self.stage16 = features[cut8:cut16]
+        self.stage32 = features[cut16:cut32]
+        channels = self.decoder_channels
+        self.lateral8 = nn.Conv2d(c8, channels, 1)
+        self.lateral16 = nn.Conv2d(c16, channels, 1)
+        self.lateral32 = nn.Conv2d(c32, channels, 1)
+        self.fuse = nn.Sequential(
+            nn.Conv2d(channels, channels, 3, padding=2, dilation=2, bias=False),
+            nn.ReLU(inplace=True),
+            nn.Conv2d(channels, channels, 3, padding=1, bias=False),
+            nn.ReLU(inplace=True),
+        )
+        # Linear head, as in the from-scratch model: a rectified output can sit
+        # at exactly zero, where its gradient vanishes. Non-negativity is applied
+        # when the map is read out.
+        self.head = nn.Conv2d(channels, 1, kernel_size=1)
+        nn.init.zeros_(self.head.weight)
+        nn.init.zeros_(self.head.bias)
+        self._set_backbone_grad(self.train_backbone)
+        # A freshly built module starts in training mode, where the frontend's
+        # BatchNorm would use batch statistics (and fail outright on a
+        # single-image batch). Fix the frontend in eval mode from the start so a
+        # newly built model and a reloaded one produce identical predictions.
+        for module in self._backbone_modules():
+            module.eval()
+
+    def _backbone_modules(self):
+        return (self.stage8, self.stage16, self.stage32)
+
+    def _set_backbone_grad(self, enabled: bool) -> None:
+        for module in self._backbone_modules():
+            for parameter in module.parameters():
+                parameter.requires_grad_(enabled)
+
+    def train(self, mode: bool = True):
+        """Keep the frontend in eval mode so its BatchNorm uses frozen statistics."""
+        super().train(mode)
+        for module in self._backbone_modules():
+            module.eval()
+        return self
+
+    def _frontend(self, x: torch.Tensor):
+        if self.train_backbone:
+            f8 = self.stage8(x)
+            f16 = self.stage16(f8)
+            f32 = self.stage32(f16)
+        else:
+            with torch.no_grad():
+                f8 = self.stage8(x)
+                f16 = self.stage16(f8)
+                f32 = self.stage32(f16)
+        return f8, f16, f32
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h, w = x.shape[-2:]
+        pad_h = (-h) % self.stride
+        pad_w = (-w) % self.stride
+        if pad_h or pad_w:
+            x = F.pad(x, (0, pad_w, 0, pad_h), mode="replicate")
+
+        f8, f16, f32 = self._frontend(x)
+        p32 = self.lateral32(f32)
+        p16 = self.lateral16(f16) + F.interpolate(
+            p32, size=f16.shape[-2:], mode="nearest"
+        )
+        p8 = self.lateral8(f8) + F.interpolate(p16, size=f8.shape[-2:], mode="nearest")
+        density = self.head(self.fuse(p8))
+        return density[
+            :, :, : (h + pad_h) // self.stride, : (w + pad_w) // self.stride
+        ]
+
+    def predict_count(self, x: torch.Tensor) -> torch.Tensor:
+        """Integrate the predicted density map to a per-image count."""
+        return self.forward(x).sum(dim=(1, 2, 3))
+
+    def architecture(self) -> dict:
+        """Constructor arguments, stored in the checkpoint so it can be rebuilt."""
+        return {
+            "arch": self.arch,
+            "backbone": self.backbone_name,
+            "decoder_channels": self.decoder_channels,
+            "train_backbone": self.train_backbone,
+            "stride": self.stride,
+        }
+
+
+def build_model(config: dict, pretrained: bool = False):
+    """Rebuild a model from the configuration stored in a checkpoint."""
+    arch = config.get("arch", "scratch")
+    if arch == "scratch":
+        return DensityNet(
+            width=int(config.get("width", 16)),
+            stride=int(config.get("stride", OUTPUT_STRIDE)),
+        )
+    if arch == "mobilenet":
+        return MobileDensityNet(
+            backbone=config.get("backbone", "mobilenet_v3_large"),
+            pretrained=pretrained,
+            decoder_channels=int(config.get("decoder_channels", 64)),
+            train_backbone=bool(config.get("train_backbone", False)),
+            stride=int(config.get("stride", MOBILENET_STRIDE)),
+        )
+    raise ValueError(f"unknown architecture {arch!r}")
 
 
 def preprocess_image(image_rgb: np.ndarray, stride: int = OUTPUT_STRIDE) -> torch.Tensor:
@@ -171,15 +366,17 @@ def predict_count(
     return float(predict_density_map(model, image_rgb, stride=stride).sum())
 
 
-def save_model(model: DensityNet, path, config: dict) -> Path:
+def save_model(model, path, config: dict) -> Path:
     """Save weights plus the configuration needed to rebuild the network.
 
     The configuration is stored as a JSON string so the checkpoint contains only
     tensors and plain scalars and can be reloaded with ``weights_only=True``.
+    The architecture's own constructor arguments are merged in, so a checkpoint
+    of either model rebuilds itself without extra bookkeeping.
     """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    full_config = {**config, "width": model.width, "stride": model.stride}
+    full_config = {**config, **model.architecture()}
     payload = {
         "state_dict": model.state_dict(),
         "config_json": json.dumps(full_config),
@@ -188,8 +385,12 @@ def save_model(model: DensityNet, path, config: dict) -> Path:
     return path
 
 
-def load_model(path, map_location: str = "cpu") -> tuple[DensityNet, dict]:
-    """Rebuild a :class:`DensityNet` from a checkpoint written by :func:`save_model`."""
+def load_model(path, map_location: str = "cpu"):
+    """Rebuild a model from a checkpoint written by :func:`save_model`.
+
+    Weights always come from the checkpoint, never from a download: a checkpoint
+    of the pretrained model loads and runs offline.
+    """
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(f"checkpoint not found: {path}")
@@ -198,7 +399,7 @@ def load_model(path, map_location: str = "cpu") -> tuple[DensityNet, dict]:
         config = json.loads(payload["config_json"])
     else:
         config = dict(payload.get("config", {}))
-    model = DensityNet(width=int(config.get("width", 16)), stride=int(config.get("stride", OUTPUT_STRIDE)))
+    model = build_model(config, pretrained=False)
     model.load_state_dict(payload["state_dict"])
     model.eval()
     return model, config

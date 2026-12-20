@@ -1,4 +1,13 @@
-"""Train the density-map regressor on ShanghaiTech.
+"""Train a density-map regressor on ShanghaiTech.
+
+Two architectures are trainable here, selected with ``--arch``:
+
+* ``scratch`` -- :class:`model.DensityNet`, the original from-scratch network.
+  Kept so the comparison in the README can be reproduced.
+* ``mobilenet`` -- :class:`model.MobileDensityNet`, an ImageNet-pretrained
+  torchvision MobileNetV3 frontend with a small decoder and the same linear
+  density head. The frontend is frozen unless ``--train-backbone`` is passed,
+  because the data budget is a few hundred CPU steps over 260 images.
 
 Design decisions that matter for reproducing a number:
 
@@ -23,6 +32,7 @@ five people counts as much as a crop with five hundred:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -32,9 +42,21 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from dataset import CrowdCropDataset, list_split, split_train_val
+from dataset import (
+    CrowdCropDataset,
+    list_split,
+    load_image_rgb,
+    load_points,
+    split_train_val,
+)
 from metrics import count_metrics
-from model import DensityNet, save_model
+from model import (
+    BACKBONE_CHOICES,
+    MobileDensityNet,
+    build_model,
+    predict_density_map,
+    save_model,
+)
 
 
 def density_loss(pred, target, count_weight: float = 0.5, eps: float = 1.0):
@@ -43,6 +65,80 @@ def density_loss(pred, target, count_weight: float = 0.5, eps: float = 1.0):
     map_term = ((pred - target).abs().flatten(1).sum(1) / (gt_count + eps)).mean()
     count_term = ((pred_count - gt_count).abs() / (gt_count + eps)).mean()
     return map_term + count_weight * count_term, map_term.detach(), count_term.detach()
+
+
+def weights_fingerprint(url: str | None) -> dict:
+    """Where the pretrained weights came from, and the SHA-256 of the file used.
+
+    The file is the one torchvision downloaded into its own cache; hashing it
+    records exactly which bytes the run started from, not just the URL.
+    """
+    if not url:
+        return {}
+    cached = Path(torch.hub.get_dir()) / "checkpoints" / Path(url).name
+    info = {"weights_uri": url, "weights_file": str(cached)}
+    if cached.is_file():
+        digest = hashlib.sha256()
+        with cached.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                digest.update(chunk)
+        info["weights_sha256"] = digest.hexdigest()
+        info["weights_bytes"] = cached.stat().st_size
+    return info
+
+
+def parameter_groups(model, lr: float, backbone_lr: float) -> list[dict]:
+    """Separate learning rates for the frozen frontend and the trained head."""
+    if isinstance(model, MobileDensityNet) and model.train_backbone:
+        backbone, head = [], []
+        for name, parameter in model.named_parameters():
+            if not parameter.requires_grad:
+                continue
+            target = backbone if name.split(".")[0].startswith("stage") else head
+            target.append(parameter)
+        return [
+            {"params": head, "lr": lr},
+            {"params": backbone, "lr": backbone_lr},
+        ]
+    return [{"params": [p for p in model.parameters() if p.requires_grad], "lr": lr}]
+
+
+def evaluate_holdout(model, samples, stride: int, max_tile: int) -> dict:
+    """Whole-image count error on the held-out training images.
+
+    Crop-level MAE is a cheap progress signal but a poor selection criterion: a
+    crop holds whatever it happened to include, and a model that emits the crop
+    mean everywhere scores well on it while being no estimator at all. This
+    measures the same quantity the test split measures, on images the model was
+    not trained on.
+    """
+    model.eval()
+    predicted, truth = [], []
+    with torch.no_grad():
+        for sample in samples:
+            image = load_image_rgb(sample.image_path)
+            density = predict_density_map(
+                model, image, stride=stride, max_tile=max_tile
+            )
+            predicted.append(float(density.sum()))
+            truth.append(float(load_points(sample.gt_path).shape[0]))
+    model.train()
+    predicted = np.asarray(predicted, dtype=np.float64)
+    truth = np.asarray(truth, dtype=np.float64)
+    if predicted.size == 0:
+        return {"mae": float("nan"), "pearson_r": float("nan")}
+    errors = predicted - truth
+    correlation = float("nan")
+    if predicted.size > 1 and predicted.std() > 0 and truth.std() > 0:
+        correlation = float(np.corrcoef(predicted, truth)[0, 1])
+    return {
+        "mae": float(np.mean(np.abs(errors))),
+        "bias": float(np.mean(errors)),
+        "pearson_r": correlation,
+        "mean_pred": float(predicted.mean()),
+        "mean_true": float(truth.mean()),
+        "n_images": int(predicted.size),
+    }
 
 
 def hardware_note() -> dict:
@@ -68,10 +164,30 @@ def main(argv=None) -> int:
     parser.add_argument("--data-root", default="data/input")
     parser.add_argument("--part", default="part_A", choices=["part_A", "part_B"])
     parser.add_argument("--out", default="docs/results")
+    parser.add_argument("--tag", default=None,
+                        help="file-name tag, defaults to <part>")
     parser.add_argument("--crop", type=int, default=256)
-    parser.add_argument("--stride", type=int, default=4)
+    parser.add_argument("--stride", type=int, default=None,
+                        help="output stride; defaults to 4 for scratch, 8 for mobilenet")
     parser.add_argument("--sigma", type=float, default=4.0)
-    parser.add_argument("--width", type=int, default=16)
+    parser.add_argument("--arch", default="scratch", choices=["scratch", "mobilenet"])
+    parser.add_argument("--width", type=int, default=16,
+                        help="scratch architecture only")
+    parser.add_argument("--backbone", default="mobilenet_v3_large",
+                        choices=list(BACKBONE_CHOICES))
+    parser.add_argument("--decoder-channels", type=int, default=64)
+    parser.add_argument("--train-backbone", action="store_true",
+                        help="backpropagate into the pretrained frontend")
+    parser.add_argument("--weight-decay", type=float, default=0.0,
+                        help="L2 penalty; the decoder overfits 260 images quickly")
+    parser.add_argument("--holdout-every", type=int, default=0,
+                        help="every N steps, score whole-image count MAE on the "
+                             "held-out images and keep the best checkpoint")
+    parser.add_argument("--holdout-tile", type=int, default=512)
+    parser.add_argument("--backbone-lr", type=float, default=1e-4,
+                        help="learning rate for the frontend when --train-backbone")
+    parser.add_argument("--no-pretrained", action="store_true",
+                        help="random-init the frontend instead of ImageNet weights")
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--steps", type=int, default=600)
     parser.add_argument("--lr", type=float, default=1e-3)
@@ -87,6 +203,12 @@ def main(argv=None) -> int:
     parser.add_argument("--resume", default=None,
                         help="snapshot to continue from (same seed and crop settings)")
     args = parser.parse_args(argv)
+    if args.stride is None:
+        args.stride = 8 if args.arch == "mobilenet" else 4
+    if args.arch == "mobilenet" and args.stride != 8:
+        parser.error("--arch mobilenet requires --stride 8")
+    if args.arch == "scratch" and args.stride != 4:
+        parser.error("--arch scratch requires --stride 4")
 
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
@@ -94,6 +216,7 @@ def main(argv=None) -> int:
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
+    tag = args.tag or args.part
 
     train_samples = list_split(args.data_root, args.part, "train_data")
     train_samples, val_samples = split_train_val(
@@ -129,14 +252,35 @@ def main(argv=None) -> int:
         val_set, batch_size=args.batch_size, shuffle=False, num_workers=0
     )
 
-    model = DensityNet(width=args.width, stride=args.stride)
+    architecture = {
+        "arch": args.arch,
+        "stride": args.stride,
+        "width": args.width,
+        "backbone": args.backbone,
+        "decoder_channels": args.decoder_channels,
+        "train_backbone": bool(args.train_backbone),
+    }
+    model = build_model(
+        {**architecture, "pretrained": not args.no_pretrained},
+        pretrained=not args.no_pretrained,
+    )
+    if isinstance(model, MobileDensityNet):
+        # Checkpoint configs must rebuild the model with the same structure.
+        architecture["train_backbone"] = model.train_backbone
     parameter_count = sum(p.numel() for p in model.parameters())
-    print(f"model: {parameter_count} parameters")
-    optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
+    trainable_count = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    print(
+        f"model: {parameter_count} parameters "
+        f"({trainable_count} trainable), arch {args.arch}"
+    )
+    optimizer = torch.optim.Adam(
+        parameter_groups(model, args.lr, args.backbone_lr),
+        weight_decay=args.weight_decay,
+    )
 
     start_step = 0
     history: list[dict] = []
-    snapshot_path = out_dir / f"snapshot_{args.part}.pt"
+    snapshot_path = out_dir / f"snapshot_{tag}.pt"
     if args.resume and Path(args.resume).is_file():
         payload = torch.load(args.resume, map_location="cpu", weights_only=False)
         model.load_state_dict(payload["state_dict"])
@@ -148,8 +292,7 @@ def main(argv=None) -> int:
     # The scheduler is built after the optimizer state is restored, so the
     # learning rate follows this run's schedule rather than the restored value.
     for group in optimizer.param_groups:
-        group["lr"] = args.lr
-        group["initial_lr"] = args.lr
+        group["initial_lr"] = group["lr"]
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, T_max=max(1, args.steps)
     )
@@ -180,6 +323,7 @@ def main(argv=None) -> int:
         return float(np.mean(np.abs(np.array(predictions) - np.array(targets))))
 
     best = {"val_crop_mae": float("inf"), "step": -1}
+    best_holdout = {"mae": float("inf"), "step": -1, "state": None}
     started = time.time()
     model.train()
     step = start_step
@@ -214,6 +358,25 @@ def main(argv=None) -> int:
                 }
             )
 
+        if args.holdout_every and (step + 1) % args.holdout_every == 0:
+            holdout = evaluate_holdout(
+                model, val_samples, args.stride, args.holdout_tile
+            )
+            print(
+                f"  holdout full-image MAE at step {step + 1}: {holdout['mae']:.2f} "
+                f"(r {holdout['pearson_r']:.3f}, bias {holdout['bias']:+.1f})"
+            )
+            history.append(
+                {"step": step + 1, "holdout": holdout,
+                 "elapsed_s": round(time.time() - started, 1)}
+            )
+            if holdout["mae"] < best_holdout["mae"]:
+                best_holdout = {
+                    "mae": holdout["mae"],
+                    "step": step + 1,
+                    "state": {k: v.clone() for k, v in model.state_dict().items()},
+                }
+
         if args.val_every and (step + 1) % args.val_every == 0:
             val_mae = evaluate_crops()
             print(f"  validation crop count MAE at step {step + 1}: {val_mae:.2f}")
@@ -234,6 +397,14 @@ def main(argv=None) -> int:
 
     train_seconds = time.time() - started
     final_val_mae = evaluate_crops()
+    selected_step = None
+    if best_holdout["state"] is not None:
+        model.load_state_dict(best_holdout["state"])
+        selected_step = best_holdout["step"]
+        print(
+            f"keeping the checkpoint with the lowest holdout MAE: step "
+            f"{selected_step}, MAE {best_holdout['mae']:.2f}"
+        )
 
     config = {
         "part": args.part,
@@ -249,16 +420,25 @@ def main(argv=None) -> int:
         "train_images": len(train_samples),
         "train_seconds": round(train_seconds, 1),
         "parameters": parameter_count,
+        "trainable_parameters": trainable_count,
+        **architecture,
+        **weights_fingerprint(model.weights_uri if isinstance(model, MobileDensityNet) else None),
         "val_crop_mae": round(final_val_mae, 3),
         "best_val_crop_mae": round(best["val_crop_mae"], 3)
         if np.isfinite(best["val_crop_mae"])
         else None,
         "best_step": best["step"],
+        "holdout_every": args.holdout_every,
+        "selected_step": selected_step,
+        "selected_holdout_mae": (
+            round(best_holdout["mae"], 3) if selected_step else None
+        ),
+        "weight_decay": args.weight_decay,
         "hardware": hardware_note(),
     }
     write_snapshot(step)
-    checkpoint = save_model(model, out_dir / f"densitynet_{args.part}.pt", config)
-    log_path = out_dir / f"training_log_{args.part}.json"
+    checkpoint = save_model(model, out_dir / f"densitynet_{tag}.pt", config)
+    log_path = out_dir / f"training_log_{tag}.json"
     log_path.write_text(
         json.dumps({"config": config, "history": history}, indent=2), encoding="utf-8"
     )
