@@ -1,26 +1,129 @@
-import argparse, cv2, numpy as np
-def detect(frame):
-    h,w=frame.shape[:2]; gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY); edges=cv2.Canny(cv2.GaussianBlur(gray,(5,5),0),50,150)
-    mask=np.zeros_like(edges); poly=np.array([[(int(.08*w),h),(int(.43*w),int(.58*h)),(int(.57*w),int(.58*h)),(int(.95*w),h)]])
-    cv2.fillPoly(mask,poly,255); roi=cv2.bitwise_and(edges,mask)
-    lines=cv2.HoughLinesP(roi,1,np.pi/180,45,minLineLength=35,maxLineGap=100); out=frame.copy()
-    left=[]; right=[]
-    if lines is not None:
-      for x1,y1,x2,y2 in lines[:,0]:
-        if x2==x1: continue
-        slope=(y2-y1)/(x2-x1); (left if slope<0 else right).append((x1,y1,x2,y2))
-      for group in (left,right):
-        if group:
-          pts=np.array([(x,y) for x1,y1,x2,y2 in group for x,y in ((x1,y1),(x2,y2))]); vx,vy,x0,y0=cv2.fitLine(pts,cv2.DIST_L2,0,.01,.01).flatten()
-          yb=h; yt=int(.60*h); xb=int(x0+(yb-y0)*vx/vy); xt=int(x0+(yt-y0)*vx/vy); cv2.line(out,(xb,yb),(xt,yt),(0,255,0),6)
-    return out,roi
-if __name__=="__main__":
- p=argparse.ArgumentParser(); p.add_argument("video"); p.add_argument("--output",default="data/output/lanes.mp4"); a=p.parse_args(); cap=cv2.VideoCapture(a.video); writer=None
- while True:
-  ok,f=cap.read()
-  if not ok: break
-  vis,_=detect(f)
-  if writer is None: writer=cv2.VideoWriter(a.output,cv2.VideoWriter_fourcc(*"mp4v"),cap.get(cv2.CAP_PROP_FPS) or 25,(vis.shape[1],vis.shape[0]))
-  writer.write(vis)
- if writer: writer.release()
- cap.release(); print("Saved",a.output)
+"""Command-line entry point for the ring-road lane detector.
+
+The detector keeps the classical pipeline of the original baseline:
+grayscale, Gaussian blur, Canny, a trapezoidal ROI, a probabilistic Hough
+transform, slope-based left/right grouping and a least-squares line fit.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from lane_fitting import draw_lanes, find_segments, fit_lane_lines
+from preprocessing import preprocess, validate_frame
+
+DEFAULT_OUTPUT = "data/output/lanes.mp4"
+DEFAULT_FPS = 25.0
+
+Line = tuple[int, int, int, int]
+
+
+@dataclass
+class LaneDetection:
+    """Result of running the detector on a single frame."""
+
+    overlay: np.ndarray
+    left_line: Line | None
+    right_line: Line | None
+    roi_edges: np.ndarray
+    segments: np.ndarray
+
+    @property
+    def detected(self) -> bool:
+        """True when both lane boundaries were found."""
+        return self.left_line is not None and self.right_line is not None
+
+
+def detect_lanes(frame: np.ndarray) -> LaneDetection:
+    """Detect lane markings in one BGR frame.
+
+    Raises ``ValueError`` for an empty frame or one that is not a ``uint8``
+    image with 2 or 3 dimensions.
+    """
+    frame = validate_frame(frame)
+    _, _, roi_edges = preprocess(frame)
+    segments = find_segments(roi_edges)
+    left_line, right_line = fit_lane_lines(segments, frame.shape[0])
+    overlay = draw_lanes(frame, (left_line, right_line))
+    return LaneDetection(overlay, left_line, right_line, roi_edges, segments)
+
+
+def process_video(video_path: str, output_path: str, max_frames: int | None = None) -> int:
+    """Annotate every frame of a video and write it to ``output_path``.
+
+    Returns the number of frames written. Raises ``FileNotFoundError`` when the
+    input cannot be opened as a video.
+    """
+    capture = cv2.VideoCapture(str(video_path))
+    if not capture.isOpened():
+        capture.release()
+        raise FileNotFoundError(f"cannot open video: {video_path}")
+
+    writer = None
+    frames = 0
+    try:
+        while max_frames is None or frames < max_frames:
+            ok, frame = capture.read()
+            if not ok:
+                break
+            detection = detect_lanes(frame)
+            if writer is None:
+                fps = capture.get(cv2.CAP_PROP_FPS) or DEFAULT_FPS
+                height, width = detection.overlay.shape[:2]
+                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+                writer = cv2.VideoWriter(
+                    str(output_path),
+                    cv2.VideoWriter_fourcc(*"mp4v"),
+                    fps,
+                    (width, height),
+                )
+            writer.write(detection.overlay)
+            frames += 1
+    finally:
+        if writer is not None:
+            writer.release()
+        capture.release()
+    return frames
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Detect lane markings in a road video and write an annotated copy."
+    )
+    parser.add_argument("video", help="path to the input video")
+    parser.add_argument(
+        "--output",
+        default=DEFAULT_OUTPUT,
+        help=f"path of the annotated output video (default: {DEFAULT_OUTPUT})",
+    )
+    parser.add_argument(
+        "--max-frames",
+        type=int,
+        default=None,
+        help="stop after this many frames (useful for a quick check)",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        frames = process_video(args.video, args.output, args.max_frames)
+    except FileNotFoundError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    if frames == 0:
+        print(f"error: no frames could be read from {args.video}", file=sys.stderr)
+        return 1
+    print(f"Processed {frames} frames -> {args.output}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
