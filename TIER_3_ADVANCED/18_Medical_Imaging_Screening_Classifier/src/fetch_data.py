@@ -65,7 +65,7 @@ def _safe_archive_target(destination: str, member: str, mode: int) -> str:
         "\\" in member
         or relative.is_absolute()
         or any(part in ("", ".", "..") for part in relative.parts)
-        or (relative.parts and ":" in relative.parts[0])
+        or any(":" in part for part in relative.parts)
     ):
         raise ValueError(f"unsafe path in dataset archive: {member!r}")
     if stat.S_ISLNK(mode):
