@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Dataset and checkpoints are never committed: run src/fetch_data.py to rebuild.
+data/input/*
+!data/input/.gitkeep
+data/output/*
+!data/output/.gitkeep
+*.pt
+*.pth
+*.zip
