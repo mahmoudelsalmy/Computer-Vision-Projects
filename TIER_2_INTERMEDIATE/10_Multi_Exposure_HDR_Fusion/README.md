@@ -124,6 +124,7 @@ src/hdr_fusion/synthetic.py  ground-truth scenes and the camera model
 src/hdr_fusion/baseline.py   the original invented-exposure algorithm, kept for comparison
 src/main.py                  entry point
 scripts/benchmark.py         the reproducible benchmark
+scripts/evaluate_cambridge.py real-photograph evaluation against the Cambridge reference stacks
 scripts/make_examples.py     regenerates docs/results/
 tests/                       pytest suite
 docs/methodology.md          method, metric definitions, experiment log
@@ -225,14 +226,42 @@ the naive baseline result, and a side-by-side comparison
 python scripts/make_examples.py
 ```
 
+### Real photographs: Cambridge deghosting dataset
+
+The synthetic suite has an exact ground truth but no real camera. The same pipeline is also measured on the Cambridge "Multi-exposure image stacks for testing HDR deghosting" dataset (Karađuzović-Hadžiabdić, Hasic Telalovic and Mantiuk, DOI 10.17863/CAM.6881, CC BY 4.0). Apollo was not serving the archive when this was measured, so the JPEG stacks were taken from the first author's GitHub mirror of the same dataset (`kanita-hadziabdic/HDR`); the licence and attribution are those stated for the dataset at the DOI above. Each scene comes with a test stack captured with motion and misalignment and a **motion-free reference stack** of the same scene; fusing both with the same code and comparing the two results shows what the scene's motion costs. The JPEG stacks are 8-bit and carry real EXIF exposure times (0.125, 0.25, 0.5, 1 and 2 s, one stop apart), so the pipeline reads real metadata rather than being handed numbers.
+
+Four scenes from image set 1 were used - `complex`, `handheld`, `lolm`, `sosm` - with frames downscaled to 900 px on the longest side to keep the run inside the memory of the test machine. The dataset itself is not committed.
+
+| Scene | Motion type | Radiance error vs reference (stops) | Display PSNR (dB) | Highlights clipped, fused | Highlights clipped, reference |
+|---|---|---|---|---|---|
+| complex | complex, several moving objects | 0.851 | 22.59 | 1.41% | 1.82% |
+| handheld | static scene, hand-held camera | 1.117 | 19.95 | 6.43% | 1.54% |
+| lolm | large object, large motion | 0.815 | 22.70 | 0.88% | 0.71% |
+| sosm | small object, small motion | 0.091 | 47.13 | 6.22% | 6.68% |
+
+Mean radiance error **0.718 +/- 0.381 stops**, mean display PSNR **28.09 +/- 11.04 dB**.
+
+- The near-static scene (`sosm`) is almost perfect: 0.09 stops of radiance error and 47 dB, because the merge's only assumption - that the frames line up - holds.
+- The three scenes with real motion sit at 0.8 to 1.1 stops and 20 to 23 dB. That is the cost of having no deghosting, measured on real photographs rather than modelled ones: the moving subject is averaged into a ghost at each of its positions, and the error is concentrated on it.
+- Highlight clipping in the hand-held scene rises to 6.43% against 1.54% in the reference, because the misaligned frames contribute wrong radiance near the brightest regions instead of being rejected.
+
+Reproduce (the dataset is not committed; download the JPEG stacks of image set 1 from the DOI above and point `--data-root` at the extracted folder):
+
+```bash
+python scripts/evaluate_cambridge.py --data-root /path/to/exposure_stacks
+```
+
+Records are in `docs/results/cambridge.json`; `docs/results/cambridge/` holds one side-by-side figure (mid exposure, fused ghosted stack, fused reference stack). The script is not part of the test suite: it needs the dataset, and the suite runs without any external file.
+
 ### What is synthetic and what is not
 
-Everything in the Results section above is measured on **synthetic scenes**:
+Everything in the synthetic Results sections above is measured on **synthetic scenes**:
 generated radiance maps, rendered through a modelled camera, with modelled noise
 and JPEG compression. The ground truth is exact because the scenes are generated,
-which is what makes the error figures meaningful. No real photographs were used,
-and the numbers describe how the merge behaves on this camera model, not how any
-particular camera performs. The pipeline code itself is the real pipeline: the
+which is what makes the error figures meaningful. Those numbers describe how the
+merge behaves on this camera model, not how any particular camera performs. The
+Cambridge section above is the real-photograph counterpart: real camera files,
+real motion, and a motion-free reference stack instead of a generated one. The pipeline code itself is the real pipeline: the
 benchmark writes JPEG files, puts exposure times in their EXIF, and runs the same
 `run_pipeline` the command line uses.
 
@@ -254,7 +283,7 @@ No test needs an external file: every image is generated inside the test.
   aligned and the scene is static, so a moving subject is averaged into a ghost at
   each of its positions. There is no alignment, deghosting or motion rejection.
   This is the largest gap between this tool and a production HDR merge, and it is
-  the project's open stretch goal.
+  it is measured above on the Cambridge scenes: 0.8 to 1.1 stops of radiance error against the motion-free reference wherever the scene moves.
 - The camera response is assumed to be sRGB. A camera that deviates adds error in
   the darkest codes, measured above at about 0.4 stops.
 - Inputs are 8-bit. The quantisation floor limits how deep the shadows can go;

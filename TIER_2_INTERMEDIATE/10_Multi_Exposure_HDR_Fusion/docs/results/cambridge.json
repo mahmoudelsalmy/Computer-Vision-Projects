@@ -1,0 +1,200 @@
+{
+  "generated_at": "2026-12-21T01:18:45+0200",
+  "command": "scripts/evaluate_cambridge.py --data-root /tmp/dl/cam",
+  "dataset": {
+    "name": "Multi-exposure image stacks for testing HDR deghosting methods",
+    "doi": "10.17863/CAM.6881",
+    "authors": "K. Karaduzovic-Hadziabdic, J. Hasic Telalovic, R. K. Mantiuk",
+    "publisher": "Apollo, University of Cambridge",
+    "licence": "CC BY 4.0",
+    "url": "https://www.repository.cam.ac.uk/handle/1810/261766",
+    "notes": "Test stacks (with motion) and motion-free reference stacks of the same scenes. Only the JPEG stacks of image set 1 are used; the raw .CR2 files and the other image sets were not downloaded."
+  },
+  "method": "reinhard",
+  "max_dim": 900,
+  "environment": {
+    "python": "3.10.12",
+    "opencv": "5.1.0",
+    "numpy": "2.2.6"
+  },
+  "summary": {
+    "scenes": 4,
+    "measured": 4,
+    "radiance_log_rmse_stops_mean": 0.7181,
+    "radiance_log_rmse_stops_std": 0.3806,
+    "display_psnr_db_mean": 28.091,
+    "display_psnr_db_std": 11.044,
+    "clipped_high_mean": 0.0374,
+    "clipped_low_mean": 0.0002,
+    "reference_clipped_high_mean": 0.0269,
+    "mid_frame_clipped_high_mean": 0.0063,
+    "radiance_range_stops_mean": 7.317,
+    "seconds_mean": 1.783,
+    "failures": []
+  },
+  "scenes": [
+    {
+      "scene": "setup1_complex/complex",
+      "frames": 5,
+      "success": true,
+      "seconds": 1.847,
+      "image_size": [
+        900,
+        600
+      ],
+      "max_dim": 900,
+      "exposure_times_s": [
+        0.125,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "exposure_source": "exif",
+      "radiance_log_rmse_stops": 0.8508,
+      "radiance_log_bias_stops": 0.1236,
+      "display_psnr_db": 22.585,
+      "clipped_high": 0.0141,
+      "clipped_low": 0.0,
+      "reference_clipped_high": 0.0182,
+      "reference_clipped_low": 0.0001,
+      "mid_frame_clipped_high": 0.0093,
+      "mid_frame_clipped_low": 0.1683,
+      "radiance_range_stops": 7.479,
+      "reference_radiance_range_stops": 7.966,
+      "fallback_fraction": 0.00302,
+      "reference_fallback_fraction": 0.00276,
+      "tonemap": {
+        "tonemap": "reinhard",
+        "gamma": 2.2,
+        "saturation": 1.0,
+        "key": 0.18,
+        "white": null,
+        "white_percentile": 99.9
+      }
+    },
+    {
+      "scene": "setup1_handheld3/handheld",
+      "frames": 5,
+      "success": true,
+      "seconds": 1.751,
+      "image_size": [
+        900,
+        600
+      ],
+      "max_dim": 900,
+      "exposure_times_s": [
+        0.125,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "exposure_source": "exif",
+      "radiance_log_rmse_stops": 1.1167,
+      "radiance_log_bias_stops": 0.1983,
+      "display_psnr_db": 19.954,
+      "clipped_high": 0.0643,
+      "clipped_low": 0.0,
+      "reference_clipped_high": 0.0154,
+      "reference_clipped_low": 0.0,
+      "mid_frame_clipped_high": 0.01,
+      "mid_frame_clipped_low": 0.1428,
+      "radiance_range_stops": 6.712,
+      "reference_radiance_range_stops": 7.608,
+      "fallback_fraction": 0.00447,
+      "reference_fallback_fraction": 0.00597,
+      "tonemap": {
+        "tonemap": "reinhard",
+        "gamma": 2.2,
+        "saturation": 1.0,
+        "key": 0.18,
+        "white": null,
+        "white_percentile": 99.9
+      }
+    },
+    {
+      "scene": "setup1_lolm/lolm",
+      "frames": 5,
+      "success": true,
+      "seconds": 1.783,
+      "image_size": [
+        900,
+        600
+      ],
+      "max_dim": 900,
+      "exposure_times_s": [
+        0.125,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "exposure_source": "exif",
+      "radiance_log_rmse_stops": 0.8145,
+      "radiance_log_bias_stops": 0.1249,
+      "display_psnr_db": 22.7,
+      "clipped_high": 0.0088,
+      "clipped_low": 0.0006,
+      "reference_clipped_high": 0.0071,
+      "reference_clipped_low": 0.0003,
+      "mid_frame_clipped_high": 0.0039,
+      "mid_frame_clipped_low": 0.1282,
+      "radiance_range_stops": 7.407,
+      "reference_radiance_range_stops": 7.529,
+      "fallback_fraction": 0.01026,
+      "reference_fallback_fraction": 0.00955,
+      "tonemap": {
+        "tonemap": "reinhard",
+        "gamma": 2.2,
+        "saturation": 1.0,
+        "key": 0.18,
+        "white": null,
+        "white_percentile": 99.9
+      }
+    },
+    {
+      "scene": "setup1_sosm/sosm",
+      "frames": 5,
+      "success": true,
+      "seconds": 1.751,
+      "image_size": [
+        900,
+        600
+      ],
+      "max_dim": 900,
+      "exposure_times_s": [
+        0.125,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "exposure_source": "exif",
+      "radiance_log_rmse_stops": 0.0906,
+      "radiance_log_bias_stops": -0.0021,
+      "display_psnr_db": 47.126,
+      "clipped_high": 0.0622,
+      "clipped_low": 0.0002,
+      "reference_clipped_high": 0.0668,
+      "reference_clipped_low": 0.0002,
+      "mid_frame_clipped_high": 0.0022,
+      "mid_frame_clipped_low": 0.1367,
+      "radiance_range_stops": 7.67,
+      "reference_radiance_range_stops": 7.67,
+      "fallback_fraction": 0.00929,
+      "reference_fallback_fraction": 0.00988,
+      "tonemap": {
+        "tonemap": "reinhard",
+        "gamma": 2.2,
+        "saturation": 1.0,
+        "key": 0.18,
+        "white": null,
+        "white_percentile": 99.9
+      }
+    }
+  ],
+  "figures": [
+    "docs/results/cambridge/1_complex_complex_comparison.jpg"
+  ]
+}
