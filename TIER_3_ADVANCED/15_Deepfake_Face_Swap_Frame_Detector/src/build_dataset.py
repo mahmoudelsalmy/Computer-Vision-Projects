@@ -249,22 +249,40 @@ def _write_videos(
     return rows
 
 
+def _read_cache(cache_path: str):
+    """Read the base-chip cache as plain arrays, or return None.
+
+    The cache holds image chips, face boxes and file names. It is written as
+    fixed-width unicode plus numeric arrays, so reading it never has to unpickle
+    anything; a cache written by an older build (object arrays) fails to load and
+    is rebuilt instead.
+    """
+    if not os.path.exists(cache_path):
+        return None
+    try:
+        with np.load(cache_path, allow_pickle=False) as cached:
+            chips = cached["chips"]
+            boxes = cached["boxes"]
+            found = cached["found"]
+            names = [str(name) for name in cached["names"]]
+    except (ValueError, KeyError, OSError) as error:
+        print(f"ignoring unreadable cache {cache_path} ({error}); rebuilding it")
+        return None
+    box_map = {
+        index: (tuple(int(v) for v in boxes[index]), bool(found[index]))
+        for index in range(len(chips))
+    }
+    return chips, names, box_map
+
+
 def _prepare_bases(
     source_dir: str, out_dir: str, seed: int, n_bases: int
 ) -> Tuple[np.ndarray, List[str], Dict[int, Tuple[Tuple[int, int, int, int], bool]]]:
     """Load base chips and detect one face box per chip, caching the result."""
     cache_path = os.path.join(out_dir, "bases_cache.npz")
-    if os.path.exists(cache_path):
-        cached = np.load(cache_path, allow_pickle=True)
-        chips = cached["chips"]
-        boxes = cached["boxes"]
-        found = cached["found"]
-        names = [str(n) for n in cached["names"]]
-        box_map = {
-            index: (tuple(int(v) for v in boxes[index]), bool(found[index]))
-            for index in range(len(chips))
-        }
-        return chips, names, box_map
+    cached = _read_cache(cache_path)
+    if cached is not None:
+        return cached
 
     paths = _list_chips(source_dir)
     if not paths:
@@ -278,7 +296,7 @@ def _prepare_bases(
     boxes = np.asarray([box_map[i][0] for i in range(len(chips_list))], dtype=np.int32)
     found = np.asarray([box_map[i][1] for i in range(len(chips_list))], dtype=bool)
     np.savez(cache_path, chips=chips, boxes=boxes, found=found,
-             names=np.asarray(names, dtype=object))
+             names=np.asarray(names, dtype=str))
     return chips, names, box_map
 
 
