@@ -1,8 +1,8 @@
-opencv-python>=4.8
-numpy>=1.24
-pytest>=7.0
+opencv-contrib-python
+numpy
+matplotlib
 Pillow>=10.0
+pytest>=7.0
 
-# Optional: text recognition. Install pytesseract and the Tesseract binary to
-# enable the OCR stage; the pipeline runs without them.
+# Optional OCR: install pytesseract and the Tesseract system binary to enable OCR.
 # pytesseract>=0.3.10
