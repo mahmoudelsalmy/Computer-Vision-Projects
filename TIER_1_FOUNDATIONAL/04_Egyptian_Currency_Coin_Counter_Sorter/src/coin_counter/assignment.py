@@ -9,6 +9,7 @@ unassigned, which keeps a total from silently absorbing an unknown object.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from typing import Mapping, Optional
 
 from .config import Denomination
@@ -46,8 +47,8 @@ def assign_denomination(
     """
     if not denominations:
         raise ValueError("no denominations to assign against")
-    if measured_mm <= 0:
-        raise ValueError(f"measured diameter must be positive, got {measured_mm}")
+    if not math.isfinite(float(measured_mm)) or measured_mm <= 0:
+        raise ValueError(f"measured diameter must be finite and positive, got {measured_mm}")
 
     best = min(
         denominations.values(),
