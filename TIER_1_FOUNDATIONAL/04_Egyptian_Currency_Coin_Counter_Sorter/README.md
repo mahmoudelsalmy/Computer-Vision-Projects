@@ -93,6 +93,7 @@ Kaggle public API, which serves these two without credentials:
 ```bash
 python scripts/fetch_data.py          # both datasets
 python scripts/fetch_data.py --name osama
+python scripts/fetch_data.py --overwrite   # replace an existing data/raw/ extraction
 ```
 
 | Dataset | Contents |
@@ -101,6 +102,10 @@ python scripts/fetch_data.py --name osama
 | `amrable/egyptian-coins` | 14 JPEG photographs, no labels, no annotations, no metadata. Not used for measurement; only inspected. |
 
 `scripts/fetch_data.py` unpacks them under `data/raw/`, which is git-ignored.
+The archives are third-party files, so unpacking does not use
+`ZipFile.extractall`: every member is checked before anything is written,
+absolute paths, `..` traversal, symlinks and special files are rejected, and an
+existing extraction is only replaced when `--overwrite` is passed.
 `docs/dataset.md` describes what each one actually contains and what it can and
 cannot measure.
 
