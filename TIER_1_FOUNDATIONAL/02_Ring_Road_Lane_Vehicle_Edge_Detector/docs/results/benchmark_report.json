@@ -1,0 +1,72 @@
+{
+  "frames": 100,
+  "seed": 20261220,
+  "occlusion_rate": 0.25,
+  "dash_rate": 0.5,
+  "success_rate_both_sides": 1.0,
+  "left_detection_rate": 1.0,
+  "right_detection_rate": 1.0,
+  "valid_fit_rate": 0.99,
+  "valid_fit_frames": 99,
+  "lateral_tolerance_m": 0.25,
+  "heading_tolerance_deg": 2.0,
+  "misses_unoccluded": 0,
+  "misses_occluded": 0,
+  "detected_sides": 200,
+  "lateral_mae_m": 0.03597702657036343,
+  "lateral_median_abs_m": 0.01983829699647932,
+  "lateral_p95_abs_m": 0.052640053844832425,
+  "lateral_max_abs_m": 2.646407279584248,
+  "lateral_bias_m": 0.01580731165821857,
+  "heading_mae_deg": 0.4236550990106667,
+  "heading_median_abs_deg": 0.2277361044958094,
+  "heading_p95_abs_deg": 0.523750257771947,
+  "heading_max_abs_deg": 36.78209865767866,
+  "heading_bias_deg": -0.16993758716111432,
+  "runtime_mean_ms": 0.992366479999589,
+  "runtime_p95_ms": 1.1261784999973654,
+  "saved_examples": [
+    0,
+    1,
+    7,
+    8
+  ],
+  "per_side": {
+    "left": {
+      "detections": 100,
+      "lateral_mae_m": 0.021663923549281688,
+      "lateral_median_abs_m": 0.017449348460611636,
+      "lateral_bias_m": -0.014671855008447985,
+      "heading_mae_deg": 0.25871356811393253,
+      "heading_median_abs_deg": 0.252461306754056,
+      "heading_bias_deg": 0.22088418615405556
+    },
+    "right": {
+      "detections": 100,
+      "lateral_mae_m": 0.050290129591445173,
+      "lateral_median_abs_m": 0.021342612857398136,
+      "lateral_bias_m": 0.04628647832488512,
+      "heading_mae_deg": 0.5885966299074011,
+      "heading_median_abs_deg": 0.19886766357341135,
+      "heading_bias_deg": -0.5607593604762843
+    }
+  },
+  "command": "python scripts/benchmark.py --frames 100 --seed 20261220 --occlusion-rate 0.25 --dash-rate 0.5 --examples 4 --report-path docs/results/benchmark_report.json",
+  "opencv_version": "5.1.0",
+  "numpy_version": "2.2.6",
+  "camera": {
+    "image_width": 640,
+    "image_height": 360,
+    "focal_px": 350.0,
+    "camera_height_m": 1.4,
+    "lane_half_width_m": 1.75,
+    "lateral_offset_range_m": [
+      -0.25,
+      0.25
+    ],
+    "heading_range_deg": [
+      -2.0,
+      2.0
+    ]
+  }
+}
