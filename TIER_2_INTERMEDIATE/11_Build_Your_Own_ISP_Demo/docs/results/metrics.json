@@ -1,0 +1,463 @@
+{
+  "reproduce_command": "python src/cli.py evaluate --out docs/results --seed 7",
+  "seed": 7,
+  "scene": {
+    "width": 320,
+    "height": 240,
+    "description": "synthetic hue/saturation patch grid, 1-4 px line pairs, diagonal edge, smooth illumination ramp, sigma=0.004 dither",
+    "synthetic": true
+  },
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "opencv": "5.1.0",
+    "platform": "Linux-7.3.4-x86_64-with-glibc2.35"
+  },
+  "demosaic": {
+    "rows": [
+      {
+        "pattern": "RGGB",
+        "method": "nearest",
+        "psnr_db": 18.89468582396608,
+        "ssim": 0.8594931761423746,
+        "delta_e_76": 7.225726127624512,
+        "mae": 5.547686631944444,
+        "milliseconds": 3.6842270000079225
+      },
+      {
+        "pattern": "RGGB",
+        "method": "bilinear",
+        "psnr_db": 20.900984735416557,
+        "ssim": 0.9127299984296163,
+        "delta_e_76": 6.532261371612549,
+        "mae": 5.985500272919113,
+        "milliseconds": 0.6406599999877471
+      },
+      {
+        "pattern": "RGGB",
+        "method": "opencv",
+        "psnr_db": 20.900946382403497,
+        "ssim": 0.912686268488566,
+        "delta_e_76": 6.535212516784668,
+        "mae": 5.9889793502125475,
+        "milliseconds": 0.4248699999607197
+      },
+      {
+        "pattern": "RGGB",
+        "method": "malvar",
+        "psnr_db": 22.788822127310247,
+        "ssim": 0.8647999366124471,
+        "delta_e_76": 6.034006118774414,
+        "mae": 5.903242225809859,
+        "milliseconds": 1.1068389999877581
+      },
+      {
+        "pattern": "BGGR",
+        "method": "nearest",
+        "psnr_db": 18.77894857698704,
+        "ssim": 0.8603257735570272,
+        "delta_e_76": 6.587165832519531,
+        "mae": 5.572287326388889,
+        "milliseconds": 3.6566769999808457
+      },
+      {
+        "pattern": "BGGR",
+        "method": "bilinear",
+        "psnr_db": 20.949943520525732,
+        "ssim": 0.9144095182418823,
+        "delta_e_76": 6.7549238204956055,
+        "mae": 5.990501357927505,
+        "milliseconds": 0.7985689999827628
+      },
+      {
+        "pattern": "BGGR",
+        "method": "opencv",
+        "psnr_db": 20.949908058414678,
+        "ssim": 0.9143685102462769,
+        "delta_e_76": 6.757853984832764,
+        "mae": 5.993901238027546,
+        "milliseconds": 0.4291790000365836
+      },
+      {
+        "pattern": "BGGR",
+        "method": "malvar",
+        "psnr_db": 22.814467432934542,
+        "ssim": 0.8646079103151957,
+        "delta_e_76": 6.208813667297363,
+        "mae": 5.960851522417575,
+        "milliseconds": 1.0968490000209385
+      },
+      {
+        "pattern": "GRBG",
+        "method": "nearest",
+        "psnr_db": 18.773190323306792,
+        "ssim": 0.8602858384450277,
+        "delta_e_76": 6.749117851257324,
+        "mae": 5.586171875,
+        "milliseconds": 3.6728179999840904
+      },
+      {
+        "pattern": "GRBG",
+        "method": "bilinear",
+        "psnr_db": 20.939433621233484,
+        "ssim": 0.9142903288205465,
+        "delta_e_76": 6.708969593048096,
+        "mae": 5.992520659635257,
+        "milliseconds": 0.7696199999713826
+      },
+      {
+        "pattern": "GRBG",
+        "method": "opencv",
+        "psnr_db": 20.939400107532677,
+        "ssim": 0.9142510096232096,
+        "delta_e_76": 6.71187162399292,
+        "mae": 5.995929027663337,
+        "milliseconds": 0.4246799999805262
+      },
+      {
+        "pattern": "GRBG",
+        "method": "malvar",
+        "psnr_db": 22.829322549774144,
+        "ssim": 0.8659250140190125,
+        "delta_e_76": 6.13070821762085,
+        "mae": 5.938363988871899,
+        "milliseconds": 1.0966190000090137
+      },
+      {
+        "pattern": "GBRG",
+        "method": "nearest",
+        "psnr_db": 18.876456748116503,
+        "ssim": 0.8582308093706766,
+        "delta_e_76": 7.073873519897461,
+        "mae": 5.563984375,
+        "milliseconds": 3.6611970000421934
+      },
+      {
+        "pattern": "GBRG",
+        "method": "bilinear",
+        "psnr_db": 20.895904075128637,
+        "ssim": 0.9124850432078043,
+        "delta_e_76": 6.596983432769775,
+        "mae": 5.991651559580738,
+        "milliseconds": 0.7453800000121191
+      },
+      {
+        "pattern": "GBRG",
+        "method": "opencv",
+        "psnr_db": 20.895865313466643,
+        "ssim": 0.9124449292818705,
+        "delta_e_76": 6.599970817565918,
+        "mae": 5.995029678146045,
+        "milliseconds": 0.4139499999951113
+      },
+      {
+        "pattern": "GBRG",
+        "method": "malvar",
+        "psnr_db": 22.784159314255334,
+        "ssim": 0.864955206712087,
+        "delta_e_76": 6.09987211227417,
+        "mae": 5.9059719401544095,
+        "milliseconds": 1.101899000047979
+      }
+    ],
+    "regions_rggb": {
+      "nearest": {
+        "full": {
+          "psnr_db": 18.89468582396608,
+          "ssim": 0.8594931761423746
+        },
+        "smooth (patch grid)": {
+          "psnr_db": 23.23382169128912,
+          "ssim": 0.8608999252319336
+        },
+        "fine detail (line pairs)": {
+          "psnr_db": 16.594403639916663,
+          "ssim": 0.8632234930992126
+        }
+      },
+      "bilinear": {
+        "full": {
+          "psnr_db": 20.900984735416557,
+          "ssim": 0.9127299984296163
+        },
+        "smooth (patch grid)": {
+          "psnr_db": 26.941644673378697,
+          "ssim": 0.9278317292531332
+        },
+        "fine detail (line pairs)": {
+          "psnr_db": 18.267015846987714,
+          "ssim": 0.9013858238855997
+        }
+      },
+      "opencv": {
+        "full": {
+          "psnr_db": 20.900946382403497,
+          "ssim": 0.912686268488566
+        },
+        "smooth (patch grid)": {
+          "psnr_db": 26.94148377651377,
+          "ssim": 0.9277866085370382
+        },
+        "fine detail (line pairs)": {
+          "psnr_db": 18.267004705058458,
+          "ssim": 0.9013600746790568
+        }
+      },
+      "malvar": {
+        "full": {
+          "psnr_db": 22.788822127310247,
+          "ssim": 0.8647999366124471
+        },
+        "smooth (patch grid)": {
+          "psnr_db": 24.45326986757653,
+          "ssim": 0.8408904075622559
+        },
+        "fine detail (line pairs)": {
+          "psnr_db": 21.466756573380046,
+          "ssim": 0.8892325162887573
+        }
+      }
+    },
+    "bilinear_vs_opencv_psnr_db": 70.781914129454
+  },
+  "white_balance": {
+    "illuminant_rgb": [
+      0.55,
+      1.0,
+      1.35
+    ],
+    "cast_psnr_db": 15.774124355108942,
+    "cast_delta_e_76": 27.794872283935547,
+    "rows": [
+      {
+        "estimator": "none (cast)",
+        "gains": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "exposure_scale": 0.9635024626648678,
+        "psnr_db": 15.774124355108942,
+        "ssim": 0.7977240085601807,
+        "delta_e_76": 27.794872283935547,
+        "mae": 26.359290255541893,
+        "channel_mae": {
+          "R": 46.176923826442135,
+          "G": 5.632321451885221,
+          "B": 27.26862548829831
+        }
+      },
+      {
+        "estimator": "gray_world",
+        "gains": [
+          1.4818652868270874,
+          1.0,
+          0.5402323603630066
+        ],
+        "exposure_scale": 1.2107579895190175,
+        "psnr_db": 19.404536678366043,
+        "ssim": 0.8334239522616068,
+        "delta_e_76": 21.039512634277344,
+        "mae": 15.923133926343475,
+        "channel_mae": {
+          "R": 9.418423238403813,
+          "G": 14.117277208728046,
+          "B": 24.23370133189856
+        }
+      },
+      {
+        "estimator": "white_patch",
+        "gains": [
+          1.5052474737167358,
+          1.0,
+          0.9843137264251709
+        ],
+        "exposure_scale": 0.9419139606683997,
+        "psnr_db": 19.139322202907994,
+        "ssim": 0.838259220123291,
+        "delta_e_76": 19.883275985717773,
+        "mae": 18.484077562661,
+        "channel_mae": {
+          "R": 24.795720059293394,
+          "G": 7.057715736036321,
+          "B": 23.598796892653297
+        }
+      },
+      {
+        "estimator": "shades_of_gray",
+        "gains": [
+          1.6053364276885986,
+          1.0,
+          0.7866015434265137
+        ],
+        "exposure_scale": 1.0475007882332144,
+        "psnr_db": 21.498272041765084,
+        "ssim": 0.8471649885177612,
+        "delta_e_76": 10.707673072814941,
+        "mae": 11.30338541145662,
+        "channel_mae": {
+          "R": 13.688969132982312,
+          "G": 5.979559875213274,
+          "B": 14.241627226174284
+        }
+      },
+      {
+        "estimator": "oracle (true illuminant)",
+        "gains": [
+          1.8181818181818181,
+          1.0,
+          0.7407407407407407
+        ],
+        "exposure_scale": 1.0330747246952476,
+        "psnr_db": 21.511072274055046,
+        "ssim": 0.8457181652386984,
+        "delta_e_76": 9.214512825012207,
+        "mae": 9.212410763252006,
+        "channel_mae": {
+          "R": 9.815127247071846,
+          "G": 5.209897986172454,
+          "B": 12.612207056511712
+        }
+      }
+    ]
+  },
+  "gamma": [
+    {
+      "exponent": 1.0,
+      "gamma_value": 1.0,
+      "rms_contrast": 0.21223333806844644,
+      "rms_contrast_change_percent": 0.0,
+      "mean_luminance": 0.31885007105976154
+    },
+    {
+      "exponent": 0.5555555555555556,
+      "gamma_value": 1.7999999999999998,
+      "rms_contrast": 0.19205246812716148,
+      "rms_contrast_change_percent": -9.508812387795793,
+      "mean_luminance": 0.4780174542935859
+    },
+    {
+      "exponent": 0.45454545454545453,
+      "gamma_value": 2.2,
+      "rms_contrast": 0.18102881158015427,
+      "rms_contrast_change_percent": -14.702933465725604,
+      "mean_luminance": 0.5345242353723463
+    },
+    {
+      "exponent": 0.35714285714285715,
+      "gamma_value": 2.8,
+      "rms_contrast": 0.16622272210229766,
+      "rms_contrast_change_percent": -21.67925943440144,
+      "mean_luminance": 0.6000988095162079
+    }
+  ],
+  "colour_correction": {
+    "matrix": [
+      [
+        1.0465946197509766,
+        0.020933061838150024,
+        0.008367862552404404
+      ],
+      [
+        -0.00479472428560257,
+        1.0114727020263672,
+        -0.004630958661437035
+      ],
+      [
+        0.0029937054496258497,
+        -0.015706384554505348,
+        1.0819249153137207
+      ]
+    ],
+    "before": {
+      "mae": 9.349632740989017,
+      "delta_e_76": 9.840865135192871
+    },
+    "in_sample": {
+      "mae": 6.533459500145412,
+      "delta_e_76": 6.296016216278076
+    },
+    "held_out": {
+      "fitted_on": "top half, evaluated on bottom half",
+      "matrix": [
+        [
+          1.0473368167877197,
+          -0.0025036258157342672,
+          -0.004380159080028534
+        ],
+        [
+          -0.005556614603847265,
+          1.0089963674545288,
+          -0.006528472062200308
+        ],
+        [
+          -0.014390187337994576,
+          -0.01636241003870964,
+          1.1044081449508667
+        ]
+      ],
+      "mae": 7.277322554004252,
+      "delta_e_76": 7.044379711151123
+    },
+    "held_out_before": {
+      "mae": 10.130635084788757,
+      "delta_e_76": 10.516399383544922
+    }
+  },
+  "sharpening": [
+    {
+      "amount": 0.0,
+      "psnr_db": 22.694037493754784,
+      "ssim": 0.8490059773127238,
+      "rms_contrast": 0.18102881158015427
+    },
+    {
+      "amount": 0.4,
+      "psnr_db": 22.151037858493865,
+      "ssim": 0.8256194392840067,
+      "rms_contrast": 0.1903328276681813
+    },
+    {
+      "amount": 0.6,
+      "psnr_db": 21.74816776506502,
+      "ssim": 0.8112056056658427,
+      "rms_contrast": 0.19385851502947288
+    },
+    {
+      "amount": 1.0,
+      "psnr_db": 20.96128801533763,
+      "ssim": 0.780403196811676,
+      "rms_contrast": 0.19868078210492868
+    }
+  ],
+  "timing": [
+    {
+      "stage": "black_level",
+      "milliseconds": 0.03866000002972214
+    },
+    {
+      "stage": "demosaic (malvar)",
+      "milliseconds": 1.0857089999944947
+    },
+    {
+      "stage": "white_balance (shades_of_gray)",
+      "milliseconds": 1.6547680000371656
+    },
+    {
+      "stage": "colour_correction (identity)",
+      "milliseconds": 0.20315000000437067
+    },
+    {
+      "stage": "gamma",
+      "milliseconds": 0.305470000000696
+    },
+    {
+      "stage": "sharpen (unsharp mask)",
+      "milliseconds": 0.3443189999643437
+    },
+    {
+      "stage": "full pipeline (default config)",
+      "milliseconds": 2.9965680000145767
+    }
+  ]
+}

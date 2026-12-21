@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+data/input/*
+data/output/*
+!data/input/.gitkeep
+!data/output/.gitkeep
+*.pth
+*.pt
+*.onnx
+*.mp4
+*.avi
+
+# RAW files are inputs, never committed (the real-data run downloads one).
+*.cr3
+*.cr2
+*.crw
+*.nef
+*.arw
+*.dng
+*.raf
+*.orf
+*.rw2
+*.pef
