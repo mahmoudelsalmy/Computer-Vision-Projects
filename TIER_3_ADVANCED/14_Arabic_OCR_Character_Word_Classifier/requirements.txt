@@ -1,5 +1,5 @@
-opencv-contrib-python
-numpy
+opencv-contrib-python>=5.1,<5.2
+numpy>=2.0
 matplotlib
 torch>=2.0
 scikit-learn>=1.3
