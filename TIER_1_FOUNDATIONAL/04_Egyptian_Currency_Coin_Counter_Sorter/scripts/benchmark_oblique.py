@@ -89,7 +89,7 @@ def run(angles, diameters, seed):
     summary = {}
     for angle in angles:
         subset = [r for r in records if r["angle_deg"] == float(angle)]
-        summary[str(angle)] = {}
+        summary[f"{angle:g}"] = {}
         for method, key in (("hough", "hough_abs_error_px"), ("ellipse_major", "ellipse_major_abs_error_px")):
             values = [r[key] for r in subset if r[key] is not None]
             summary[str(angle)][method] = {
