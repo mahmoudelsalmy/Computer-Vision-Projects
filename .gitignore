@@ -8,6 +8,11 @@ data/input/*
 data/output/*
 !data/input/.gitkeep
 !data/output/.gitkeep
+**/data/input/*
+**/data/output/*
+**/data/ahcd/
+!**/data/input/.gitkeep
+!**/data/output/.gitkeep
 *.pth
 *.pt
 *.onnx
