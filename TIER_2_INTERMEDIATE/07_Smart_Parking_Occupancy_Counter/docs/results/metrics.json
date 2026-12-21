@@ -1,0 +1,3783 @@
+{
+  "calibration": {
+    "calibration_sequence": "pucpr_2012-09-17_sunny",
+    "samples": 3998,
+    "positive_rate": 0.6671,
+    "window": 5,
+    "min_votes": 3,
+    "hysteresis": 0.1,
+    "strong_margin": 0.5
+  },
+  "classifier": {
+    "threshold": 0.14965632712031862,
+    "polarity": ">",
+    "scale": 5.597454600445753
+  },
+  "model": {
+    "feature_names": [
+      "edge_density",
+      "gradient_mean",
+      "intensity_std",
+      "intensity_p90"
+    ],
+    "weights": [
+      -1.1280051604888686,
+      6.154958791793972,
+      2.5897041761445894,
+      -3.5963333496747643
+    ],
+    "bias": 2.3240072560288096,
+    "mean": [
+      0.1271742716667511,
+      82.23460059693123,
+      42.323789165190874,
+      185.8065032516258
+    ],
+    "scale": [
+      0.05763122550404391,
+      43.06441056903474,
+      19.86914042907195,
+      60.29970165547067
+    ]
+  },
+  "window": 5,
+  "min_votes": 3,
+  "hysteresis": 0.1,
+  "strong_margin": 0.5,
+  "sections": {
+    "same_camera": {
+      "sequences": {
+        "pucpr_2012-09-20_sunny": {
+          "frames": 40,
+          "frames_evaluated": 36,
+          "bays": 100,
+          "labelled_bay_frames": 3594,
+          "raw": {
+            "accuracy": 0.9277,
+            "balanced_accuracy": 0.8753,
+            "precision_occupied": 0.9149,
+            "recall_occupied": 0.9923,
+            "recall_empty": 0.7583,
+            "f1_occupied": 0.952,
+            "true_positive": 2581,
+            "false_positive": 240,
+            "true_negative": 753,
+            "false_negative": 20
+          },
+          "smoothed": {
+            "accuracy": 0.9098,
+            "balanced_accuracy": 0.8474,
+            "precision_occupied": 0.8985,
+            "recall_occupied": 0.9869,
+            "recall_empty": 0.708,
+            "f1_occupied": 0.9406,
+            "true_positive": 2567,
+            "false_positive": 290,
+            "true_negative": 703,
+            "false_negative": 34
+          },
+          "frame_occupancy_rate_mae": 0.0712,
+          "per_bay_accuracy": {
+            "mean": 0.91,
+            "median": 0.9444,
+            "min": 0.3889,
+            "bays_evaluated": 100
+          },
+          "flips": {
+            "raw_false_flip_rate": 0.0385,
+            "smoothed_false_flip_rate": 0.0199,
+            "raw_false_flips": 89,
+            "smoothed_false_flips": 46,
+            "stable_bay_transitions": 2314,
+            "ground_truth_changes": 301,
+            "raw_changes_detected": 274,
+            "smoothed_changes_detected": 252,
+            "smoothed_detection_horizon_frames": 5
+          },
+          "per_bay": {
+            "bay_001": {
+              "correct": 23,
+              "total": 36,
+              "tp": 22,
+              "fp": 13,
+              "fn": 0
+            },
+            "bay_002": {
+              "correct": 33,
+              "total": 36,
+              "tp": 32,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_003": {
+              "correct": 24,
+              "total": 36,
+              "tp": 15,
+              "fp": 10,
+              "fn": 2
+            },
+            "bay_004": {
+              "correct": 34,
+              "total": 36,
+              "tp": 27,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_005": {
+              "correct": 33,
+              "total": 36,
+              "tp": 28,
+              "fp": 2,
+              "fn": 1
+            },
+            "bay_006": {
+              "correct": 32,
+              "total": 36,
+              "tp": 30,
+              "fp": 4,
+              "fn": 0
+            },
+            "bay_007": {
+              "correct": 34,
+              "total": 36,
+              "tp": 28,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_008": {
+              "correct": 35,
+              "total": 36,
+              "tp": 27,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_009": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_010": {
+              "correct": 31,
+              "total": 36,
+              "tp": 24,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_011": {
+              "correct": 33,
+              "total": 36,
+              "tp": 23,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_012": {
+              "correct": 29,
+              "total": 36,
+              "tp": 13,
+              "fp": 5,
+              "fn": 2
+            },
+            "bay_013": {
+              "correct": 35,
+              "total": 36,
+              "tp": 26,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_014": {
+              "correct": 35,
+              "total": 36,
+              "tp": 11,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_015": {
+              "correct": 35,
+              "total": 36,
+              "tp": 32,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_016": {
+              "correct": 28,
+              "total": 36,
+              "tp": 12,
+              "fp": 5,
+              "fn": 3
+            },
+            "bay_017": {
+              "correct": 33,
+              "total": 36,
+              "tp": 14,
+              "fp": 2,
+              "fn": 1
+            },
+            "bay_018": {
+              "correct": 32,
+              "total": 36,
+              "tp": 16,
+              "fp": 2,
+              "fn": 2
+            },
+            "bay_019": {
+              "correct": 32,
+              "total": 36,
+              "tp": 16,
+              "fp": 2,
+              "fn": 2
+            },
+            "bay_020": {
+              "correct": 34,
+              "total": 36,
+              "tp": 32,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_021": {
+              "correct": 27,
+              "total": 36,
+              "tp": 17,
+              "fp": 9,
+              "fn": 0
+            },
+            "bay_022": {
+              "correct": 35,
+              "total": 36,
+              "tp": 29,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_023": {
+              "correct": 31,
+              "total": 36,
+              "tp": 29,
+              "fp": 4,
+              "fn": 1
+            },
+            "bay_024": {
+              "correct": 34,
+              "total": 36,
+              "tp": 28,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_025": {
+              "correct": 28,
+              "total": 36,
+              "tp": 19,
+              "fp": 8,
+              "fn": 0
+            },
+            "bay_026": {
+              "correct": 36,
+              "total": 36,
+              "tp": 29,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_027": {
+              "correct": 36,
+              "total": 36,
+              "tp": 31,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_028": {
+              "correct": 34,
+              "total": 36,
+              "tp": 33,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_029": {
+              "correct": 24,
+              "total": 36,
+              "tp": 17,
+              "fp": 12,
+              "fn": 0
+            },
+            "bay_030": {
+              "correct": 36,
+              "total": 36,
+              "tp": 33,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_031": {
+              "correct": 31,
+              "total": 36,
+              "tp": 29,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_032": {
+              "correct": 26,
+              "total": 36,
+              "tp": 16,
+              "fp": 9,
+              "fn": 1
+            },
+            "bay_033": {
+              "correct": 36,
+              "total": 36,
+              "tp": 27,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_034": {
+              "correct": 29,
+              "total": 36,
+              "tp": 27,
+              "fp": 7,
+              "fn": 0
+            },
+            "bay_035": {
+              "correct": 36,
+              "total": 36,
+              "tp": 33,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_036": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_037": {
+              "correct": 36,
+              "total": 36,
+              "tp": 23,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_038": {
+              "correct": 35,
+              "total": 36,
+              "tp": 20,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_039": {
+              "correct": 35,
+              "total": 36,
+              "tp": 15,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_040": {
+              "correct": 36,
+              "total": 36,
+              "tp": 29,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_041": {
+              "correct": 34,
+              "total": 36,
+              "tp": 12,
+              "fp": 0,
+              "fn": 2
+            },
+            "bay_042": {
+              "correct": 34,
+              "total": 36,
+              "tp": 20,
+              "fp": 0,
+              "fn": 2
+            },
+            "bay_043": {
+              "correct": 36,
+              "total": 36,
+              "tp": 21,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_044": {
+              "correct": 36,
+              "total": 36,
+              "tp": 33,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_045": {
+              "correct": 30,
+              "total": 36,
+              "tp": 23,
+              "fp": 6,
+              "fn": 0
+            },
+            "bay_046": {
+              "correct": 34,
+              "total": 36,
+              "tp": 27,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_047": {
+              "correct": 34,
+              "total": 36,
+              "tp": 33,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_048": {
+              "correct": 25,
+              "total": 36,
+              "tp": 24,
+              "fp": 11,
+              "fn": 0
+            },
+            "bay_049": {
+              "correct": 35,
+              "total": 35,
+              "tp": 32,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_050": {
+              "correct": 30,
+              "total": 36,
+              "tp": 28,
+              "fp": 6,
+              "fn": 0
+            },
+            "bay_051": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_052": {
+              "correct": 35,
+              "total": 36,
+              "tp": 34,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_053": {
+              "correct": 32,
+              "total": 36,
+              "tp": 31,
+              "fp": 4,
+              "fn": 0
+            },
+            "bay_054": {
+              "correct": 33,
+              "total": 36,
+              "tp": 27,
+              "fp": 2,
+              "fn": 1
+            },
+            "bay_055": {
+              "correct": 35,
+              "total": 36,
+              "tp": 27,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_056": {
+              "correct": 36,
+              "total": 36,
+              "tp": 30,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_057": {
+              "correct": 33,
+              "total": 36,
+              "tp": 29,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_058": {
+              "correct": 34,
+              "total": 36,
+              "tp": 28,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_059": {
+              "correct": 34,
+              "total": 36,
+              "tp": 31,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_060": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_061": {
+              "correct": 35,
+              "total": 36,
+              "tp": 33,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_062": {
+              "correct": 34,
+              "total": 36,
+              "tp": 29,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_063": {
+              "correct": 33,
+              "total": 36,
+              "tp": 31,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_064": {
+              "correct": 36,
+              "total": 36,
+              "tp": 33,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_065": {
+              "correct": 35,
+              "total": 36,
+              "tp": 32,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_066": {
+              "correct": 28,
+              "total": 36,
+              "tp": 27,
+              "fp": 8,
+              "fn": 0
+            },
+            "bay_067": {
+              "correct": 30,
+              "total": 31,
+              "tp": 29,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_068": {
+              "correct": 25,
+              "total": 36,
+              "tp": 23,
+              "fp": 11,
+              "fn": 0
+            },
+            "bay_069": {
+              "correct": 35,
+              "total": 36,
+              "tp": 34,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_070": {
+              "correct": 34,
+              "total": 36,
+              "tp": 32,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_071": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_072": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_073": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_074": {
+              "correct": 33,
+              "total": 36,
+              "tp": 32,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_075": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_076": {
+              "correct": 36,
+              "total": 36,
+              "tp": 32,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_077": {
+              "correct": 36,
+              "total": 36,
+              "tp": 33,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_078": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_079": {
+              "correct": 36,
+              "total": 36,
+              "tp": 32,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_080": {
+              "correct": 36,
+              "total": 36,
+              "tp": 29,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_081": {
+              "correct": 36,
+              "total": 36,
+              "tp": 29,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_082": {
+              "correct": 36,
+              "total": 36,
+              "tp": 31,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_083": {
+              "correct": 34,
+              "total": 36,
+              "tp": 33,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_084": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_085": {
+              "correct": 36,
+              "total": 36,
+              "tp": 29,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_086": {
+              "correct": 36,
+              "total": 36,
+              "tp": 31,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_087": {
+              "correct": 36,
+              "total": 36,
+              "tp": 25,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_088": {
+              "correct": 29,
+              "total": 36,
+              "tp": 15,
+              "fp": 0,
+              "fn": 7
+            },
+            "bay_089": {
+              "correct": 35,
+              "total": 36,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_090": {
+              "correct": 33,
+              "total": 36,
+              "tp": 18,
+              "fp": 0,
+              "fn": 3
+            },
+            "bay_091": {
+              "correct": 36,
+              "total": 36,
+              "tp": 33,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_092": {
+              "correct": 17,
+              "total": 36,
+              "tp": 15,
+              "fp": 19,
+              "fn": 0
+            },
+            "bay_093": {
+              "correct": 14,
+              "total": 36,
+              "tp": 9,
+              "fp": 20,
+              "fn": 2
+            },
+            "bay_094": {
+              "correct": 22,
+              "total": 36,
+              "tp": 13,
+              "fp": 14,
+              "fn": 0
+            },
+            "bay_095": {
+              "correct": 31,
+              "total": 36,
+              "tp": 11,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_096": {
+              "correct": 29,
+              "total": 36,
+              "tp": 1,
+              "fp": 7,
+              "fn": 0
+            },
+            "bay_097": {
+              "correct": 29,
+              "total": 36,
+              "tp": 0,
+              "fp": 7,
+              "fn": 0
+            },
+            "bay_098": {
+              "correct": 33,
+              "total": 36,
+              "tp": 29,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_099": {
+              "correct": 30,
+              "total": 36,
+              "tp": 19,
+              "fp": 6,
+              "fn": 0
+            },
+            "bay_100": {
+              "correct": 31,
+              "total": 36,
+              "tp": 12,
+              "fp": 5,
+              "fn": 0
+            }
+          },
+          "camera": "PUCPR",
+          "weather": "sunny",
+          "role": "evaluation"
+        },
+        "pucpr_2012-10-29_sunny": {
+          "frames": 40,
+          "frames_evaluated": 36,
+          "bays": 100,
+          "labelled_bay_frames": 3598,
+          "raw": {
+            "accuracy": 0.925,
+            "balanced_accuracy": 0.858,
+            "precision_occupied": 0.9188,
+            "recall_occupied": 0.9883,
+            "recall_empty": 0.7277,
+            "f1_occupied": 0.9522,
+            "true_positive": 2692,
+            "false_positive": 238,
+            "true_negative": 636,
+            "false_negative": 32
+          },
+          "smoothed": {
+            "accuracy": 0.915,
+            "balanced_accuracy": 0.8374,
+            "precision_occupied": 0.9076,
+            "recall_occupied": 0.9883,
+            "recall_empty": 0.6865,
+            "f1_occupied": 0.9462,
+            "true_positive": 2692,
+            "false_positive": 274,
+            "true_negative": 600,
+            "false_negative": 32
+          },
+          "frame_occupancy_rate_mae": 0.0745,
+          "per_bay_accuracy": {
+            "mean": 0.915,
+            "median": 0.9722,
+            "min": 0.2778,
+            "bays_evaluated": 100
+          },
+          "flips": {
+            "raw_false_flip_rate": 0.022,
+            "smoothed_false_flip_rate": 0.0095,
+            "raw_false_flips": 51,
+            "smoothed_false_flips": 22,
+            "stable_bay_transitions": 2317,
+            "ground_truth_changes": 282,
+            "raw_changes_detected": 252,
+            "smoothed_changes_detected": 251,
+            "smoothed_detection_horizon_frames": 5
+          },
+          "per_bay": {
+            "bay_001": {
+              "correct": 24,
+              "total": 36,
+              "tp": 16,
+              "fp": 12,
+              "fn": 0
+            },
+            "bay_002": {
+              "correct": 34,
+              "total": 36,
+              "tp": 19,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_003": {
+              "correct": 30,
+              "total": 36,
+              "tp": 17,
+              "fp": 6,
+              "fn": 0
+            },
+            "bay_004": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_005": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_006": {
+              "correct": 26,
+              "total": 36,
+              "tp": 26,
+              "fp": 10,
+              "fn": 0
+            },
+            "bay_007": {
+              "correct": 36,
+              "total": 36,
+              "tp": 32,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_008": {
+              "correct": 34,
+              "total": 36,
+              "tp": 28,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_009": {
+              "correct": 34,
+              "total": 36,
+              "tp": 28,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_010": {
+              "correct": 32,
+              "total": 36,
+              "tp": 21,
+              "fp": 4,
+              "fn": 0
+            },
+            "bay_011": {
+              "correct": 35,
+              "total": 36,
+              "tp": 16,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_012": {
+              "correct": 36,
+              "total": 36,
+              "tp": 14,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_013": {
+              "correct": 33,
+              "total": 36,
+              "tp": 24,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_014": {
+              "correct": 35,
+              "total": 36,
+              "tp": 18,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_015": {
+              "correct": 33,
+              "total": 36,
+              "tp": 26,
+              "fp": 0,
+              "fn": 3
+            },
+            "bay_016": {
+              "correct": 35,
+              "total": 36,
+              "tp": 20,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_017": {
+              "correct": 36,
+              "total": 36,
+              "tp": 14,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_018": {
+              "correct": 36,
+              "total": 36,
+              "tp": 33,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_019": {
+              "correct": 34,
+              "total": 36,
+              "tp": 21,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_020": {
+              "correct": 36,
+              "total": 36,
+              "tp": 21,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_021": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_022": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_023": {
+              "correct": 36,
+              "total": 36,
+              "tp": 18,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_024": {
+              "correct": 35,
+              "total": 36,
+              "tp": 27,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_025": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_026": {
+              "correct": 36,
+              "total": 36,
+              "tp": 27,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_027": {
+              "correct": 35,
+              "total": 36,
+              "tp": 27,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_028": {
+              "correct": 35,
+              "total": 36,
+              "tp": 29,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_029": {
+              "correct": 34,
+              "total": 36,
+              "tp": 26,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_030": {
+              "correct": 36,
+              "total": 36,
+              "tp": 25,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_031": {
+              "correct": 36,
+              "total": 36,
+              "tp": 28,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_032": {
+              "correct": 35,
+              "total": 35,
+              "tp": 27,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_033": {
+              "correct": 36,
+              "total": 36,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_034": {
+              "correct": 36,
+              "total": 36,
+              "tp": 23,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_035": {
+              "correct": 36,
+              "total": 36,
+              "tp": 24,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_036": {
+              "correct": 36,
+              "total": 36,
+              "tp": 23,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_037": {
+              "correct": 36,
+              "total": 36,
+              "tp": 14,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_038": {
+              "correct": 32,
+              "total": 36,
+              "tp": 19,
+              "fp": 0,
+              "fn": 4
+            },
+            "bay_039": {
+              "correct": 36,
+              "total": 36,
+              "tp": 23,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_040": {
+              "correct": 36,
+              "total": 36,
+              "tp": 23,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_041": {
+              "correct": 35,
+              "total": 36,
+              "tp": 16,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_042": {
+              "correct": 32,
+              "total": 36,
+              "tp": 14,
+              "fp": 0,
+              "fn": 4
+            },
+            "bay_043": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_044": {
+              "correct": 35,
+              "total": 36,
+              "tp": 15,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_045": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_046": {
+              "correct": 31,
+              "total": 36,
+              "tp": 31,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_047": {
+              "correct": 33,
+              "total": 36,
+              "tp": 32,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_048": {
+              "correct": 26,
+              "total": 36,
+              "tp": 25,
+              "fp": 10,
+              "fn": 0
+            },
+            "bay_049": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_050": {
+              "correct": 29,
+              "total": 36,
+              "tp": 28,
+              "fp": 7,
+              "fn": 0
+            },
+            "bay_051": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_052": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_053": {
+              "correct": 30,
+              "total": 36,
+              "tp": 30,
+              "fp": 6,
+              "fn": 0
+            },
+            "bay_054": {
+              "correct": 32,
+              "total": 36,
+              "tp": 30,
+              "fp": 4,
+              "fn": 0
+            },
+            "bay_055": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_056": {
+              "correct": 33,
+              "total": 36,
+              "tp": 30,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_057": {
+              "correct": 34,
+              "total": 36,
+              "tp": 30,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_058": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_059": {
+              "correct": 36,
+              "total": 36,
+              "tp": 32,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_060": {
+              "correct": 36,
+              "total": 36,
+              "tp": 32,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_061": {
+              "correct": 34,
+              "total": 35,
+              "tp": 34,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_062": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_063": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_064": {
+              "correct": 34,
+              "total": 36,
+              "tp": 33,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_065": {
+              "correct": 31,
+              "total": 36,
+              "tp": 30,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_066": {
+              "correct": 31,
+              "total": 36,
+              "tp": 29,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_067": {
+              "correct": 27,
+              "total": 36,
+              "tp": 25,
+              "fp": 9,
+              "fn": 0
+            },
+            "bay_068": {
+              "correct": 36,
+              "total": 36,
+              "tp": 33,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_069": {
+              "correct": 33,
+              "total": 36,
+              "tp": 31,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_070": {
+              "correct": 33,
+              "total": 36,
+              "tp": 31,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_071": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_072": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_073": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_074": {
+              "correct": 34,
+              "total": 36,
+              "tp": 31,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_075": {
+              "correct": 34,
+              "total": 36,
+              "tp": 32,
+              "fp": 0,
+              "fn": 2
+            },
+            "bay_076": {
+              "correct": 36,
+              "total": 36,
+              "tp": 31,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_077": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_078": {
+              "correct": 33,
+              "total": 36,
+              "tp": 29,
+              "fp": 0,
+              "fn": 3
+            },
+            "bay_079": {
+              "correct": 35,
+              "total": 36,
+              "tp": 32,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_080": {
+              "correct": 35,
+              "total": 36,
+              "tp": 31,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_081": {
+              "correct": 26,
+              "total": 36,
+              "tp": 24,
+              "fp": 0,
+              "fn": 10
+            },
+            "bay_082": {
+              "correct": 36,
+              "total": 36,
+              "tp": 27,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_083": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_084": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_085": {
+              "correct": 36,
+              "total": 36,
+              "tp": 27,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_086": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_087": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_088": {
+              "correct": 35,
+              "total": 36,
+              "tp": 33,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_089": {
+              "correct": 28,
+              "total": 36,
+              "tp": 26,
+              "fp": 8,
+              "fn": 0
+            },
+            "bay_090": {
+              "correct": 22,
+              "total": 36,
+              "tp": 15,
+              "fp": 14,
+              "fn": 0
+            },
+            "bay_091": {
+              "correct": 34,
+              "total": 36,
+              "tp": 30,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_092": {
+              "correct": 12,
+              "total": 36,
+              "tp": 9,
+              "fp": 24,
+              "fn": 0
+            },
+            "bay_093": {
+              "correct": 20,
+              "total": 36,
+              "tp": 13,
+              "fp": 16,
+              "fn": 0
+            },
+            "bay_094": {
+              "correct": 27,
+              "total": 36,
+              "tp": 27,
+              "fp": 9,
+              "fn": 0
+            },
+            "bay_095": {
+              "correct": 25,
+              "total": 36,
+              "tp": 25,
+              "fp": 11,
+              "fn": 0
+            },
+            "bay_096": {
+              "correct": 10,
+              "total": 36,
+              "tp": 4,
+              "fp": 26,
+              "fn": 0
+            },
+            "bay_097": {
+              "correct": 10,
+              "total": 36,
+              "tp": 4,
+              "fp": 26,
+              "fn": 0
+            },
+            "bay_098": {
+              "correct": 31,
+              "total": 36,
+              "tp": 31,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_099": {
+              "correct": 30,
+              "total": 36,
+              "tp": 30,
+              "fp": 6,
+              "fn": 0
+            },
+            "bay_100": {
+              "correct": 30,
+              "total": 36,
+              "tp": 30,
+              "fp": 6,
+              "fn": 0
+            }
+          },
+          "camera": "PUCPR",
+          "weather": "sunny",
+          "role": "evaluation"
+        }
+      },
+      "aggregate": {
+        "sequences": 2,
+        "bays": 200,
+        "labelled_bay_frames": 7192,
+        "raw": {
+          "accuracy": 0.9263,
+          "balanced_accuracy": 0.8671,
+          "precision_occupied": 0.9169,
+          "recall_occupied": 0.9902,
+          "recall_empty": 0.744,
+          "f1_occupied": 0.9521,
+          "true_positive": 5273,
+          "false_positive": 478,
+          "true_negative": 1389,
+          "false_negative": 52
+        },
+        "smoothed": {
+          "accuracy": 0.9124,
+          "balanced_accuracy": 0.8428,
+          "precision_occupied": 0.9031,
+          "recall_occupied": 0.9876,
+          "recall_empty": 0.6979,
+          "f1_occupied": 0.9435,
+          "true_positive": 5259,
+          "false_positive": 564,
+          "true_negative": 1303,
+          "false_negative": 66
+        },
+        "flips": {
+          "raw_false_flip_rate": 0.03023,
+          "smoothed_false_flip_rate": 0.01468,
+          "raw_false_flips": 140,
+          "smoothed_false_flips": 68,
+          "stable_bay_transitions": 4631,
+          "ground_truth_changes": 583,
+          "raw_changes_detected": 526,
+          "smoothed_changes_detected": 503
+        }
+      }
+    },
+    "cross_camera": {
+      "sequences": {
+        "ufpr04_2013-01-17_sunny": {
+          "frames": 40,
+          "frames_evaluated": 36,
+          "bays": 28,
+          "labelled_bay_frames": 995,
+          "raw": {
+            "accuracy": 0.9085,
+            "balanced_accuracy": 0.8876,
+            "precision_occupied": 0.9068,
+            "recall_occupied": 0.8198,
+            "recall_empty": 0.9555,
+            "f1_occupied": 0.8611,
+            "true_positive": 282,
+            "false_positive": 29,
+            "true_negative": 622,
+            "false_negative": 62
+          },
+          "smoothed": {
+            "accuracy": 0.8673,
+            "balanced_accuracy": 0.8376,
+            "precision_occupied": 0.8557,
+            "recall_occupied": 0.7413,
+            "recall_empty": 0.9339,
+            "f1_occupied": 0.7944,
+            "true_positive": 255,
+            "false_positive": 43,
+            "true_negative": 608,
+            "false_negative": 89
+          },
+          "frame_occupancy_rate_mae": 0.0807,
+          "per_bay_accuracy": {
+            "mean": 0.8683,
+            "median": 0.913,
+            "min": 0.3611,
+            "bays_evaluated": 28
+          },
+          "flips": {
+            "raw_false_flip_rate": 0.0597,
+            "smoothed_false_flip_rate": 0.0209,
+            "raw_false_flips": 40,
+            "smoothed_false_flips": 14,
+            "stable_bay_transitions": 670,
+            "ground_truth_changes": 69,
+            "raw_changes_detected": 58,
+            "smoothed_changes_detected": 52,
+            "smoothed_detection_horizon_frames": 5
+          },
+          "per_bay": {
+            "bay_001": {
+              "correct": 13,
+              "total": 36,
+              "tp": 5,
+              "fp": 0,
+              "fn": 23
+            },
+            "bay_002": {
+              "correct": 17,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 19
+            },
+            "bay_003": {
+              "correct": 26,
+              "total": 36,
+              "tp": 5,
+              "fp": 0,
+              "fn": 10
+            },
+            "bay_004": {
+              "correct": 29,
+              "total": 36,
+              "tp": 20,
+              "fp": 4,
+              "fn": 3
+            },
+            "bay_005": {
+              "correct": 33,
+              "total": 36,
+              "tp": 13,
+              "fp": 2,
+              "fn": 1
+            },
+            "bay_006": {
+              "correct": 29,
+              "total": 36,
+              "tp": 12,
+              "fp": 1,
+              "fn": 6
+            },
+            "bay_007": {
+              "correct": 31,
+              "total": 36,
+              "tp": 21,
+              "fp": 4,
+              "fn": 1
+            },
+            "bay_008": {
+              "correct": 32,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4
+            },
+            "bay_009": {
+              "correct": 28,
+              "total": 36,
+              "tp": 6,
+              "fp": 8,
+              "fn": 0
+            },
+            "bay_010": {
+              "correct": 35,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_011": {
+              "correct": 35,
+              "total": 36,
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_012": {
+              "correct": 33,
+              "total": 36,
+              "tp": 0,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_013": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_014": {
+              "correct": 35,
+              "total": 36,
+              "tp": 18,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_015": {
+              "correct": 31,
+              "total": 34,
+              "tp": 7,
+              "fp": 1,
+              "fn": 2
+            },
+            "bay_016": {
+              "correct": 34,
+              "total": 35,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_017": {
+              "correct": 35,
+              "total": 35,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_018": {
+              "correct": 34,
+              "total": 35,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_019": {
+              "correct": 31,
+              "total": 36,
+              "tp": 12,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_020": {
+              "correct": 33,
+              "total": 35,
+              "tp": 3,
+              "fp": 0,
+              "fn": 2
+            },
+            "bay_021": {
+              "correct": 29,
+              "total": 33,
+              "tp": 2,
+              "fp": 0,
+              "fn": 4
+            },
+            "bay_022": {
+              "correct": 35,
+              "total": 35,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_023": {
+              "correct": 34,
+              "total": 34,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_024": {
+              "correct": 32,
+              "total": 35,
+              "tp": 25,
+              "fp": 1,
+              "fn": 2
+            },
+            "bay_025": {
+              "correct": 32,
+              "total": 36,
+              "tp": 24,
+              "fp": 2,
+              "fn": 2
+            },
+            "bay_026": {
+              "correct": 25,
+              "total": 36,
+              "tp": 20,
+              "fp": 8,
+              "fn": 3
+            },
+            "bay_027": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 1,
+              "fn": 1
+            },
+            "bay_028": {
+              "correct": 32,
+              "total": 36,
+              "tp": 26,
+              "fp": 1,
+              "fn": 3
+            }
+          },
+          "camera": "UFPR04",
+          "weather": "sunny",
+          "role": "evaluation"
+        },
+        "ufpr04_2013-01-20_cloudy": {
+          "frames": 40,
+          "frames_evaluated": 36,
+          "bays": 28,
+          "labelled_bay_frames": 1008,
+          "raw": {
+            "accuracy": 0.9841,
+            "balanced_accuracy": null,
+            "precision_occupied": 0.0,
+            "recall_occupied": null,
+            "recall_empty": 0.9841,
+            "f1_occupied": null,
+            "true_positive": 0,
+            "false_positive": 16,
+            "true_negative": 992,
+            "false_negative": 0
+          },
+          "smoothed": {
+            "accuracy": 0.995,
+            "balanced_accuracy": null,
+            "precision_occupied": 0.0,
+            "recall_occupied": null,
+            "recall_empty": 0.995,
+            "f1_occupied": null,
+            "true_positive": 0,
+            "false_positive": 5,
+            "true_negative": 1003,
+            "false_negative": 0
+          },
+          "frame_occupancy_rate_mae": 0.005,
+          "per_bay_accuracy": {
+            "mean": 0.995,
+            "median": 1.0,
+            "min": 0.8611,
+            "bays_evaluated": 28
+          },
+          "flips": {
+            "raw_false_flip_rate": 0.0265,
+            "smoothed_false_flip_rate": 0.002,
+            "raw_false_flips": 26,
+            "smoothed_false_flips": 2,
+            "stable_bay_transitions": 980,
+            "ground_truth_changes": 0,
+            "raw_changes_detected": 0,
+            "smoothed_changes_detected": 0,
+            "smoothed_detection_horizon_frames": 5
+          },
+          "per_bay": {
+            "bay_001": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_002": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_003": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_004": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_005": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_006": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_007": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_008": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_009": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_010": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_011": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_012": {
+              "correct": 31,
+              "total": 36,
+              "tp": 0,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_013": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_014": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_015": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_016": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_017": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_018": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_019": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_020": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_021": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_022": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_023": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_024": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_025": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_026": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_027": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_028": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "camera": "UFPR04",
+          "weather": "cloudy",
+          "role": "evaluation"
+        },
+        "ufpr04_2013-01-21_sunny": {
+          "frames": 40,
+          "frames_evaluated": 36,
+          "bays": 28,
+          "labelled_bay_frames": 1002,
+          "raw": {
+            "accuracy": 0.8852,
+            "balanced_accuracy": 0.8329,
+            "precision_occupied": 0.9824,
+            "recall_occupied": 0.8932,
+            "recall_empty": 0.7727,
+            "f1_occupied": 0.9356,
+            "true_positive": 836,
+            "false_positive": 15,
+            "true_negative": 51,
+            "false_negative": 100
+          },
+          "smoothed": {
+            "accuracy": 0.8423,
+            "balanced_accuracy": 0.6551,
+            "precision_occupied": 0.9566,
+            "recall_occupied": 0.8707,
+            "recall_empty": 0.4394,
+            "f1_occupied": 0.9116,
+            "true_positive": 815,
+            "false_positive": 37,
+            "true_negative": 29,
+            "false_negative": 121
+          },
+          "frame_occupancy_rate_mae": 0.1159,
+          "per_bay_accuracy": {
+            "mean": 0.8424,
+            "median": 0.8873,
+            "min": 0.4722,
+            "bays_evaluated": 28
+          },
+          "flips": {
+            "raw_false_flip_rate": 0.0734,
+            "smoothed_false_flip_rate": 0.0312,
+            "raw_false_flips": 54,
+            "smoothed_false_flips": 23,
+            "stable_bay_transitions": 736,
+            "ground_truth_changes": 76,
+            "raw_changes_detected": 66,
+            "smoothed_changes_detected": 55,
+            "smoothed_detection_horizon_frames": 5
+          },
+          "per_bay": {
+            "bay_001": {
+              "correct": 17,
+              "total": 36,
+              "tp": 12,
+              "fp": 0,
+              "fn": 19
+            },
+            "bay_002": {
+              "correct": 20,
+              "total": 35,
+              "tp": 20,
+              "fp": 1,
+              "fn": 14
+            },
+            "bay_003": {
+              "correct": 32,
+              "total": 36,
+              "tp": 32,
+              "fp": 0,
+              "fn": 4
+            },
+            "bay_004": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_005": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 2
+            },
+            "bay_006": {
+              "correct": 25,
+              "total": 36,
+              "tp": 25,
+              "fp": 0,
+              "fn": 11
+            },
+            "bay_007": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_008": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 2
+            },
+            "bay_009": {
+              "correct": 31,
+              "total": 35,
+              "tp": 31,
+              "fp": 3,
+              "fn": 1
+            },
+            "bay_010": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_011": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_012": {
+              "correct": 33,
+              "total": 36,
+              "tp": 33,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_013": {
+              "correct": 35,
+              "total": 36,
+              "tp": 33,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_014": {
+              "correct": 31,
+              "total": 35,
+              "tp": 28,
+              "fp": 2,
+              "fn": 2
+            },
+            "bay_015": {
+              "correct": 29,
+              "total": 36,
+              "tp": 25,
+              "fp": 2,
+              "fn": 5
+            },
+            "bay_016": {
+              "correct": 24,
+              "total": 36,
+              "tp": 23,
+              "fp": 1,
+              "fn": 11
+            },
+            "bay_017": {
+              "correct": 32,
+              "total": 34,
+              "tp": 32,
+              "fp": 1,
+              "fn": 1
+            },
+            "bay_018": {
+              "correct": 31,
+              "total": 35,
+              "tp": 28,
+              "fp": 0,
+              "fn": 4
+            },
+            "bay_019": {
+              "correct": 32,
+              "total": 36,
+              "tp": 32,
+              "fp": 2,
+              "fn": 2
+            },
+            "bay_020": {
+              "correct": 33,
+              "total": 36,
+              "tp": 33,
+              "fp": 1,
+              "fn": 2
+            },
+            "bay_021": {
+              "correct": 35,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_022": {
+              "correct": 31,
+              "total": 36,
+              "tp": 26,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_023": {
+              "correct": 31,
+              "total": 36,
+              "tp": 28,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_024": {
+              "correct": 30,
+              "total": 36,
+              "tp": 29,
+              "fp": 0,
+              "fn": 6
+            },
+            "bay_025": {
+              "correct": 29,
+              "total": 36,
+              "tp": 29,
+              "fp": 2,
+              "fn": 5
+            },
+            "bay_026": {
+              "correct": 19,
+              "total": 36,
+              "tp": 19,
+              "fp": 1,
+              "fn": 16
+            },
+            "bay_027": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_028": {
+              "correct": 22,
+              "total": 36,
+              "tp": 21,
+              "fp": 2,
+              "fn": 12
+            }
+          },
+          "camera": "UFPR04",
+          "weather": "sunny",
+          "role": "evaluation"
+        },
+        "ufpr05_2013-03-12_cloudy": {
+          "frames": 40,
+          "frames_evaluated": 36,
+          "bays": 40,
+          "labelled_bay_frames": 1428,
+          "raw": {
+            "accuracy": 0.9895,
+            "balanced_accuracy": 0.6053,
+            "precision_occupied": 0.9895,
+            "recall_occupied": 1.0,
+            "recall_empty": 0.2105,
+            "f1_occupied": 0.9947,
+            "true_positive": 1409,
+            "false_positive": 15,
+            "true_negative": 4,
+            "false_negative": 0
+          },
+          "smoothed": {
+            "accuracy": 0.9853,
+            "balanced_accuracy": 0.4993,
+            "precision_occupied": 0.9867,
+            "recall_occupied": 0.9986,
+            "recall_empty": 0.0,
+            "f1_occupied": 0.9926,
+            "true_positive": 1407,
+            "false_positive": 19,
+            "true_negative": 0,
+            "false_negative": 2
+          },
+          "frame_occupancy_rate_mae": 0.0146,
+          "per_bay_accuracy": {
+            "mean": 0.9854,
+            "median": 1.0,
+            "min": 0.9167,
+            "bays_evaluated": 40
+          },
+          "flips": {
+            "raw_false_flip_rate": 0.0,
+            "smoothed_false_flip_rate": 0.0016,
+            "raw_false_flips": 0,
+            "smoothed_false_flips": 2,
+            "stable_bay_transitions": 1256,
+            "ground_truth_changes": 31,
+            "raw_changes_detected": 17,
+            "smoothed_changes_detected": 15,
+            "smoothed_detection_horizon_frames": 5
+          },
+          "per_bay": {
+            "bay_001": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_002": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_003": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_004": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_005": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_006": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_007": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_008": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_009": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_010": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_011": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_012": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_013": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_014": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_015": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_016": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_017": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_018": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_019": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_020": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_021": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_022": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_023": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_024": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_025": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_026": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_027": {
+              "correct": 33,
+              "total": 36,
+              "tp": 33,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_028": {
+              "correct": 33,
+              "total": 35,
+              "tp": 33,
+              "fp": 1,
+              "fn": 1
+            },
+            "bay_029": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_030": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_031": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_032": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_033": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_034": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_035": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_036": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_037": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_038": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_039": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_040": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "camera": "UFPR05",
+          "weather": "cloudy",
+          "role": "evaluation"
+        },
+        "ufpr05_2013-04-14_sunny": {
+          "frames": 40,
+          "frames_evaluated": 36,
+          "bays": 40,
+          "labelled_bay_frames": 1440,
+          "raw": {
+            "accuracy": 0.5965,
+            "balanced_accuracy": 0.6227,
+            "precision_occupied": 0.5356,
+            "recall_occupied": 1.0,
+            "recall_empty": 0.2455,
+            "f1_occupied": 0.6976,
+            "true_positive": 670,
+            "false_positive": 581,
+            "true_negative": 189,
+            "false_negative": 0
+          },
+          "smoothed": {
+            "accuracy": 0.5708,
+            "balanced_accuracy": 0.5981,
+            "precision_occupied": 0.5204,
+            "recall_occupied": 0.991,
+            "recall_empty": 0.2052,
+            "f1_occupied": 0.6824,
+            "true_positive": 664,
+            "false_positive": 612,
+            "true_negative": 158,
+            "false_negative": 6
+          },
+          "frame_occupancy_rate_mae": 0.4208,
+          "per_bay_accuracy": {
+            "mean": 0.5708,
+            "median": 0.6667,
+            "min": 0.0,
+            "bays_evaluated": 40
+          },
+          "flips": {
+            "raw_false_flip_rate": 0.0361,
+            "smoothed_false_flip_rate": 0.009,
+            "raw_false_flips": 44,
+            "smoothed_false_flips": 11,
+            "stable_bay_transitions": 1218,
+            "ground_truth_changes": 40,
+            "raw_changes_detected": 34,
+            "smoothed_changes_detected": 34,
+            "smoothed_detection_horizon_frames": 5
+          },
+          "per_bay": {
+            "bay_001": {
+              "correct": 33,
+              "total": 36,
+              "tp": 33,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_002": {
+              "correct": 32,
+              "total": 36,
+              "tp": 32,
+              "fp": 4,
+              "fn": 0
+            },
+            "bay_003": {
+              "correct": 31,
+              "total": 36,
+              "tp": 31,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_004": {
+              "correct": 21,
+              "total": 36,
+              "tp": 21,
+              "fp": 15,
+              "fn": 0
+            },
+            "bay_005": {
+              "correct": 32,
+              "total": 36,
+              "tp": 32,
+              "fp": 4,
+              "fn": 0
+            },
+            "bay_006": {
+              "correct": 30,
+              "total": 36,
+              "tp": 30,
+              "fp": 6,
+              "fn": 0
+            },
+            "bay_007": {
+              "correct": 30,
+              "total": 36,
+              "tp": 30,
+              "fp": 6,
+              "fn": 0
+            },
+            "bay_008": {
+              "correct": 31,
+              "total": 36,
+              "tp": 31,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_009": {
+              "correct": 28,
+              "total": 36,
+              "tp": 28,
+              "fp": 8,
+              "fn": 0
+            },
+            "bay_010": {
+              "correct": 29,
+              "total": 36,
+              "tp": 29,
+              "fp": 7,
+              "fn": 0
+            },
+            "bay_011": {
+              "correct": 31,
+              "total": 36,
+              "tp": 31,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_012": {
+              "correct": 22,
+              "total": 36,
+              "tp": 22,
+              "fp": 14,
+              "fn": 0
+            },
+            "bay_013": {
+              "correct": 11,
+              "total": 36,
+              "tp": 10,
+              "fp": 25,
+              "fn": 0
+            },
+            "bay_014": {
+              "correct": 2,
+              "total": 36,
+              "tp": 0,
+              "fp": 34,
+              "fn": 0
+            },
+            "bay_015": {
+              "correct": 0,
+              "total": 36,
+              "tp": 0,
+              "fp": 36,
+              "fn": 0
+            },
+            "bay_016": {
+              "correct": 26,
+              "total": 36,
+              "tp": 26,
+              "fp": 10,
+              "fn": 0
+            },
+            "bay_017": {
+              "correct": 24,
+              "total": 36,
+              "tp": 24,
+              "fp": 12,
+              "fn": 0
+            },
+            "bay_018": {
+              "correct": 23,
+              "total": 36,
+              "tp": 23,
+              "fp": 13,
+              "fn": 0
+            },
+            "bay_019": {
+              "correct": 36,
+              "total": 36,
+              "tp": 19,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_020": {
+              "correct": 13,
+              "total": 36,
+              "tp": 13,
+              "fp": 23,
+              "fn": 0
+            },
+            "bay_021": {
+              "correct": 0,
+              "total": 36,
+              "tp": 0,
+              "fp": 36,
+              "fn": 0
+            },
+            "bay_022": {
+              "correct": 15,
+              "total": 36,
+              "tp": 15,
+              "fp": 21,
+              "fn": 0
+            },
+            "bay_023": {
+              "correct": 0,
+              "total": 36,
+              "tp": 0,
+              "fp": 36,
+              "fn": 0
+            },
+            "bay_024": {
+              "correct": 5,
+              "total": 36,
+              "tp": 3,
+              "fp": 29,
+              "fn": 2
+            },
+            "bay_025": {
+              "correct": 0,
+              "total": 36,
+              "tp": 0,
+              "fp": 36,
+              "fn": 0
+            },
+            "bay_026": {
+              "correct": 12,
+              "total": 36,
+              "tp": 0,
+              "fp": 24,
+              "fn": 0
+            },
+            "bay_027": {
+              "correct": 4,
+              "total": 36,
+              "tp": 0,
+              "fp": 32,
+              "fn": 0
+            },
+            "bay_028": {
+              "correct": 36,
+              "total": 36,
+              "tp": 26,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_029": {
+              "correct": 25,
+              "total": 36,
+              "tp": 0,
+              "fp": 11,
+              "fn": 0
+            },
+            "bay_030": {
+              "correct": 31,
+              "total": 36,
+              "tp": 0,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_031": {
+              "correct": 34,
+              "total": 36,
+              "tp": 22,
+              "fp": 0,
+              "fn": 2
+            },
+            "bay_032": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_033": {
+              "correct": 36,
+              "total": 36,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_034": {
+              "correct": 32,
+              "total": 36,
+              "tp": 26,
+              "fp": 2,
+              "fn": 2
+            },
+            "bay_035": {
+              "correct": 0,
+              "total": 36,
+              "tp": 0,
+              "fp": 36,
+              "fn": 0
+            },
+            "bay_036": {
+              "correct": 24,
+              "total": 36,
+              "tp": 24,
+              "fp": 12,
+              "fn": 0
+            },
+            "bay_037": {
+              "correct": 0,
+              "total": 36,
+              "tp": 0,
+              "fp": 36,
+              "fn": 0
+            },
+            "bay_038": {
+              "correct": 24,
+              "total": 36,
+              "tp": 24,
+              "fp": 12,
+              "fn": 0
+            },
+            "bay_039": {
+              "correct": 10,
+              "total": 36,
+              "tp": 10,
+              "fp": 26,
+              "fn": 0
+            },
+            "bay_040": {
+              "correct": 15,
+              "total": 36,
+              "tp": 15,
+              "fp": 21,
+              "fn": 0
+            }
+          },
+          "camera": "UFPR05",
+          "weather": "sunny",
+          "role": "evaluation"
+        }
+      },
+      "aggregate": {
+        "sequences": 5,
+        "bays": 164,
+        "labelled_bay_frames": 5873,
+        "raw": {
+          "accuracy": 0.8607,
+          "balanced_accuracy": 0.8454,
+          "precision_occupied": 0.8297,
+          "recall_occupied": 0.9518,
+          "recall_empty": 0.7391,
+          "f1_occupied": 0.8866,
+          "true_positive": 3197,
+          "false_positive": 656,
+          "true_negative": 1858,
+          "false_negative": 162
+        },
+        "smoothed": {
+          "accuracy": 0.841,
+          "balanced_accuracy": 0.8251,
+          "precision_occupied": 0.8144,
+          "recall_occupied": 0.9351,
+          "recall_empty": 0.7152,
+          "f1_occupied": 0.8706,
+          "true_positive": 3141,
+          "false_positive": 716,
+          "true_negative": 1798,
+          "false_negative": 218
+        },
+        "flips": {
+          "raw_false_flip_rate": 0.03374,
+          "smoothed_false_flip_rate": 0.0107,
+          "raw_false_flips": 164,
+          "smoothed_false_flips": 52,
+          "stable_bay_transitions": 4860,
+          "ground_truth_changes": 216,
+          "raw_changes_detected": 175,
+          "smoothed_changes_detected": 156
+        }
+      }
+    }
+  },
+  "per_camera_calibration": [
+    {
+      "calibration_sequence": "ufpr04_2013-01-17_sunny",
+      "classifier": {
+        "threshold": -1.156728703450968,
+        "polarity": ">",
+        "scale": 4.346172165761885
+      },
+      "provenance": {
+        "calibration_sequence": "ufpr04_2013-01-17_sunny",
+        "samples": 1107,
+        "positive_rate": 0.3135,
+        "window": 5,
+        "min_votes": 3,
+        "hysteresis": 0.1,
+        "strong_margin": 0.5
+      },
+      "sequences": {
+        "ufpr04_2013-01-21_sunny": {
+          "frames": 40,
+          "frames_evaluated": 36,
+          "bays": 28,
+          "labelled_bay_frames": 1002,
+          "raw": {
+            "accuracy": 0.9481,
+            "balanced_accuracy": 0.761,
+            "precision_occupied": 0.9682,
+            "recall_occupied": 0.9765,
+            "recall_empty": 0.5455,
+            "f1_occupied": 0.9723,
+            "true_positive": 914,
+            "false_positive": 30,
+            "true_negative": 36,
+            "false_negative": 22
+          },
+          "smoothed": {
+            "accuracy": 0.9311,
+            "balanced_accuracy": 0.6533,
+            "precision_occupied": 0.9539,
+            "recall_occupied": 0.9733,
+            "recall_empty": 0.3333,
+            "f1_occupied": 0.9635,
+            "true_positive": 911,
+            "false_positive": 44,
+            "true_negative": 22,
+            "false_negative": 25
+          },
+          "frame_occupancy_rate_mae": 0.0569,
+          "per_bay_accuracy": {
+            "mean": 0.9311,
+            "median": 0.9444,
+            "min": 0.75,
+            "bays_evaluated": 28
+          },
+          "flips": {
+            "raw_false_flip_rate": 0.0149,
+            "smoothed_false_flip_rate": 0.0082,
+            "raw_false_flips": 11,
+            "smoothed_false_flips": 6,
+            "stable_bay_transitions": 736,
+            "ground_truth_changes": 76,
+            "raw_changes_detected": 55,
+            "smoothed_changes_detected": 51,
+            "smoothed_detection_horizon_frames": 5
+          },
+          "per_bay": {
+            "bay_001": {
+              "correct": 31,
+              "total": 36,
+              "tp": 28,
+              "fp": 2,
+              "fn": 3
+            },
+            "bay_002": {
+              "correct": 28,
+              "total": 35,
+              "tp": 28,
+              "fp": 1,
+              "fn": 6
+            },
+            "bay_003": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 2
+            },
+            "bay_004": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_005": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 2
+            },
+            "bay_006": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 2
+            },
+            "bay_007": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_008": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_009": {
+              "correct": 32,
+              "total": 35,
+              "tp": 32,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_010": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_011": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_012": {
+              "correct": 33,
+              "total": 36,
+              "tp": 33,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_013": {
+              "correct": 36,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_014": {
+              "correct": 32,
+              "total": 35,
+              "tp": 30,
+              "fp": 3,
+              "fn": 0
+            },
+            "bay_015": {
+              "correct": 34,
+              "total": 36,
+              "tp": 30,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_016": {
+              "correct": 32,
+              "total": 36,
+              "tp": 31,
+              "fp": 1,
+              "fn": 3
+            },
+            "bay_017": {
+              "correct": 33,
+              "total": 34,
+              "tp": 33,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_018": {
+              "correct": 35,
+              "total": 35,
+              "tp": 32,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_019": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_020": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_021": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_022": {
+              "correct": 28,
+              "total": 36,
+              "tp": 26,
+              "fp": 8,
+              "fn": 0
+            },
+            "bay_023": {
+              "correct": 31,
+              "total": 36,
+              "tp": 28,
+              "fp": 5,
+              "fn": 0
+            },
+            "bay_024": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_025": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_026": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_027": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_028": {
+              "correct": 27,
+              "total": 36,
+              "tp": 26,
+              "fp": 2,
+              "fn": 7
+            }
+          },
+          "camera": "UFPR04",
+          "weather": "sunny",
+          "role": "evaluation"
+        }
+      },
+      "aggregate": {
+        "sequences": 1,
+        "bays": 28,
+        "labelled_bay_frames": 1002,
+        "raw": {
+          "accuracy": 0.9481,
+          "balanced_accuracy": 0.761,
+          "precision_occupied": 0.9682,
+          "recall_occupied": 0.9765,
+          "recall_empty": 0.5455,
+          "f1_occupied": 0.9723,
+          "true_positive": 914,
+          "false_positive": 30,
+          "true_negative": 36,
+          "false_negative": 22
+        },
+        "smoothed": {
+          "accuracy": 0.9311,
+          "balanced_accuracy": 0.6533,
+          "precision_occupied": 0.9539,
+          "recall_occupied": 0.9733,
+          "recall_empty": 0.3333,
+          "f1_occupied": 0.9635,
+          "true_positive": 911,
+          "false_positive": 44,
+          "true_negative": 22,
+          "false_negative": 25
+        },
+        "flips": {
+          "raw_false_flip_rate": 0.01495,
+          "smoothed_false_flip_rate": 0.00815,
+          "raw_false_flips": 11,
+          "smoothed_false_flips": 6,
+          "stable_bay_transitions": 736,
+          "ground_truth_changes": 76,
+          "raw_changes_detected": 55,
+          "smoothed_changes_detected": 51
+        }
+      }
+    },
+    {
+      "calibration_sequence": "ufpr05_2013-04-14_sunny",
+      "classifier": {
+        "threshold": -0.7532192874958845,
+        "polarity": ">",
+        "scale": 4.625964702713373
+      },
+      "provenance": {
+        "calibration_sequence": "ufpr05_2013-04-14_sunny",
+        "samples": 1600,
+        "positive_rate": 0.4188,
+        "window": 5,
+        "min_votes": 3,
+        "hysteresis": 0.1,
+        "strong_margin": 0.5
+      },
+      "sequences": {
+        "ufpr05_2013-03-12_cloudy": {
+          "frames": 40,
+          "frames_evaluated": 36,
+          "bays": 40,
+          "labelled_bay_frames": 1428,
+          "raw": {
+            "accuracy": 0.9699,
+            "balanced_accuracy": 0.9588,
+            "precision_occupied": 0.9993,
+            "recall_occupied": 0.9702,
+            "recall_empty": 0.9474,
+            "f1_occupied": 0.9845,
+            "true_positive": 1367,
+            "false_positive": 1,
+            "true_negative": 18,
+            "false_negative": 42
+          },
+          "smoothed": {
+            "accuracy": 0.9671,
+            "balanced_accuracy": 0.7756,
+            "precision_occupied": 0.9942,
+            "recall_occupied": 0.9723,
+            "recall_empty": 0.5789,
+            "f1_occupied": 0.9831,
+            "true_positive": 1370,
+            "false_positive": 8,
+            "true_negative": 11,
+            "false_negative": 39
+          },
+          "frame_occupancy_rate_mae": 0.0235,
+          "per_bay_accuracy": {
+            "mean": 0.9669,
+            "median": 1.0,
+            "min": 0.3429,
+            "bays_evaluated": 40
+          },
+          "flips": {
+            "raw_false_flip_rate": 0.0175,
+            "smoothed_false_flip_rate": 0.0088,
+            "raw_false_flips": 22,
+            "smoothed_false_flips": 11,
+            "stable_bay_transitions": 1256,
+            "ground_truth_changes": 31,
+            "raw_changes_detected": 29,
+            "smoothed_changes_detected": 23,
+            "smoothed_detection_horizon_frames": 5
+          },
+          "per_bay": {
+            "bay_001": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_002": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_003": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_004": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_005": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_006": {
+              "correct": 35,
+              "total": 36,
+              "tp": 34,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_007": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_008": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_009": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_010": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_011": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_012": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_013": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_014": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_015": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_016": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_017": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_018": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_019": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_020": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_021": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_022": {
+              "correct": 34,
+              "total": 36,
+              "tp": 34,
+              "fp": 2,
+              "fn": 0
+            },
+            "bay_023": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_024": {
+              "correct": 35,
+              "total": 36,
+              "tp": 34,
+              "fp": 0,
+              "fn": 1
+            },
+            "bay_025": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_026": {
+              "correct": 33,
+              "total": 36,
+              "tp": 32,
+              "fp": 0,
+              "fn": 3
+            },
+            "bay_027": {
+              "correct": 36,
+              "total": 36,
+              "tp": 33,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_028": {
+              "correct": 12,
+              "total": 35,
+              "tp": 11,
+              "fp": 0,
+              "fn": 23
+            },
+            "bay_029": {
+              "correct": 36,
+              "total": 36,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_030": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_031": {
+              "correct": 25,
+              "total": 36,
+              "tp": 25,
+              "fp": 0,
+              "fn": 11
+            },
+            "bay_032": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_033": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_034": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_035": {
+              "correct": 35,
+              "total": 36,
+              "tp": 35,
+              "fp": 1,
+              "fn": 0
+            },
+            "bay_036": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_037": {
+              "correct": 36,
+              "total": 36,
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_038": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_039": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            },
+            "bay_040": {
+              "correct": 35,
+              "total": 35,
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "camera": "UFPR05",
+          "weather": "cloudy",
+          "role": "evaluation"
+        }
+      },
+      "aggregate": {
+        "sequences": 1,
+        "bays": 40,
+        "labelled_bay_frames": 1428,
+        "raw": {
+          "accuracy": 0.9699,
+          "balanced_accuracy": 0.9588,
+          "precision_occupied": 0.9993,
+          "recall_occupied": 0.9702,
+          "recall_empty": 0.9474,
+          "f1_occupied": 0.9845,
+          "true_positive": 1367,
+          "false_positive": 1,
+          "true_negative": 18,
+          "false_negative": 42
+        },
+        "smoothed": {
+          "accuracy": 0.9671,
+          "balanced_accuracy": 0.7756,
+          "precision_occupied": 0.9942,
+          "recall_occupied": 0.9723,
+          "recall_empty": 0.5789,
+          "f1_occupied": 0.9831,
+          "true_positive": 1370,
+          "false_positive": 8,
+          "true_negative": 11,
+          "false_negative": 39
+        },
+        "flips": {
+          "raw_false_flip_rate": 0.01752,
+          "smoothed_false_flip_rate": 0.00876,
+          "raw_false_flips": 22,
+          "smoothed_false_flips": 11,
+          "stable_bay_transitions": 1256,
+          "ground_truth_changes": 31,
+          "raw_changes_detected": 29,
+          "smoothed_changes_detected": 23
+        }
+      }
+    }
+  ],
+  "examples": {
+    "frames": [
+      "docs/results/frames/pucpr_2012-09-20_sunny_frame_000.jpg",
+      "docs/results/frames/pucpr_2012-09-20_sunny_frame_013.jpg",
+      "docs/results/frames/pucpr_2012-09-20_sunny_frame_020.jpg",
+      "docs/results/frames/pucpr_2012-09-20_sunny_frame_039.jpg"
+    ],
+    "timeline": "docs/results/timeline_example.csv",
+    "video": "docs/results/annotated_sequence.mp4",
+    "timeline_map": "docs/results/timeline_map.png",
+    "sequence": "pucpr_2012-09-20_sunny"
+  },
+  "data": {
+    "source": "PKLot (CC BY 4.0), Hugging Face mirror dronefreak/PKLot",
+    "frames_used": 356,
+    "sequences": [
+      "pucpr_2012-09-12_sunny",
+      "pucpr_2012-09-17_sunny",
+      "pucpr_2012-09-20_sunny",
+      "pucpr_2012-10-29_sunny",
+      "ufpr04_2013-01-16_sunny",
+      "ufpr04_2013-01-17_sunny",
+      "ufpr04_2013-01-20_cloudy",
+      "ufpr04_2013-01-21_sunny",
+      "ufpr05_2013-03-05_cloudy",
+      "ufpr05_2013-03-12_cloudy",
+      "ufpr05_2013-04-14_sunny"
+    ]
+  }
+}
