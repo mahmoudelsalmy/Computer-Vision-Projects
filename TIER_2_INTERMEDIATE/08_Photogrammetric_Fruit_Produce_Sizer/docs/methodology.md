@@ -95,6 +95,27 @@ plane frame, its detections are matched to ground truth through the render
 geometry; matching assigns identities only and does not touch the measured
 lengths.
 
+### Real photographs
+
+The synthetic benchmark is the only evaluation with numbers. A real-data
+counterpart was searched for on 21 December 2026 across the Hugging Face dataset
+index, Zenodo, DataCite, the CSUC Dataverse, Dryad, ScienceDB, GitHub and the
+fruit-sizing literature, looking for real photographs of produce on a plane with
+a reference of known physical size in frame and per-item measured sizes under a
+licence that permits derived figures. Six candidate datasets were examined and
+rejected, each for a stated reason; `docs/real-data.md` records the search terms,
+the licence as stated at each source, the download attempt and the reason.
+
+The gap is closed by the owner's own captures rather than by a published dataset.
+`docs/real-data.md` carries a ten-minute capture protocol: a printed 50 mm ArUco
+marker on a matte surface, eight to ten items measured with a caliper, one item
+per frame. `scripts/evaluate_capture.py` reads those photographs and the
+measurement CSV, runs the pipeline on each frame, takes the largest detected
+region as the photographed item, and reports per-item errors, mean and median
+absolute error, MAPE and bias in `docs/results/real_capture.json` and
+`docs/results/real_capture.md`. Those files do not exist yet, so no real-photograph
+number is claimed.
+
 ## Experiment log
 
 | Run | Data | Parameters | Metric | Notes |
