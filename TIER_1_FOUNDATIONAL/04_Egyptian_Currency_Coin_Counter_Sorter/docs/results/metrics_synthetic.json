@@ -1,0 +1,1727 @@
+{
+  "renderer": "scripts/synthetic.py",
+  "matching": "detected centre inside the ground-truth box",
+  "params": {
+    "param1": 100.0,
+    "param2": 35,
+    "dp": 1.5,
+    "min_dist": 110,
+    "min_radius": 35,
+    "max_radius": 110,
+    "blur_ksize": 5
+  },
+  "conditions": {
+    "scale_error_+0%": {
+      "scenes": 20,
+      "seed": 2026,
+      "coins_per_scene": 6,
+      "scale_error": 0.0,
+      "detection": {
+        "images": 20,
+        "gt_coins": 120,
+        "detected": 120,
+        "tp": 120,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_total_value": 46.7,
+        "predicted_total_value": 41.7,
+        "value_mae_per_image": 0.25,
+        "value_mean_abs_relative_error": 0.1007,
+        "value_mean_signed_relative_error": -0.1007
+      },
+      "diameter": {
+        "evaluated": 120,
+        "diameter_mae_mm": 0.405,
+        "diameter_median_abs_mm": 0.2,
+        "diameter_p90_abs_mm": 0.8,
+        "diameter_bias_mm": -0.322,
+        "denomination_correct": 105,
+        "denomination_accuracy": 0.875,
+        "denomination_accuracy_all_gt": 0.875,
+        "unassigned": 7,
+        "unassigned_fraction": 0.0583
+      },
+      "records": [
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 1.95,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              -0.6,
+              -0.6,
+              -0.8,
+              -0.8,
+              -0.6
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": -0.05,
+            "value_relative_error": -0.0256
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              -0.6,
+              -0.6,
+              -0.8,
+              -0.8,
+              -0.6
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": -0.05,
+            "value_relative_error": -0.0256
+          },
+          "scene": 0
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 0.85,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              -0.2
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 0.85,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              -0.2
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 0.85,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 1
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 1.3,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              0.2,
+              -0.2,
+              -0.2,
+              -0.6,
+              -0.6
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.25,
+            "value_error": -0.05,
+            "value_relative_error": -0.0385
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              0.2,
+              -0.2,
+              -0.2,
+              -0.6,
+              -0.6
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.25,
+            "value_error": -0.05,
+            "value_relative_error": -0.0385
+          },
+          "scene": 2
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 1.05,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              0.2,
+              -0.2,
+              -0.6,
+              -0.4,
+              -2.8
+            ],
+            "label_correct": 4,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 0.95,
+            "value_error": -0.1,
+            "value_relative_error": -0.0952
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              0.2,
+              -0.2,
+              -0.6,
+              -0.4,
+              -2.8
+            ],
+            "label_correct": 4,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 0.95,
+            "value_error": -0.1,
+            "value_relative_error": -0.0952
+          },
+          "scene": 3
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.25,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.0,
+              -0.2,
+              -0.2,
+              0.0,
+              -0.4,
+              -0.2
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.25,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.0,
+              -0.2,
+              -0.2,
+              0.0,
+              -0.4,
+              -0.2
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.25,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 4
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.45,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              0.2,
+              0.2,
+              -0.2,
+              -1.0,
+              -0.2
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 1.45,
+            "value_error": -1.0,
+            "value_relative_error": -0.4082
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              0.2,
+              0.2,
+              -0.2,
+              -1.0,
+              -0.2
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 1.45,
+            "value_error": -1.0,
+            "value_relative_error": -0.4082
+          },
+          "scene": 5
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.2,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.6,
+              -0.2,
+              -1.0,
+              0.2,
+              -0.6,
+              -0.6
+            ],
+            "label_correct": 4,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 1.15,
+            "value_error": -1.05,
+            "value_relative_error": -0.4773
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.6,
+              -0.2,
+              -1.0,
+              0.2,
+              -0.6,
+              -0.6
+            ],
+            "label_correct": 4,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 1.15,
+            "value_error": -1.05,
+            "value_relative_error": -0.4773
+          },
+          "scene": 6
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.15,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              -0.4,
+              0.2,
+              -0.8,
+              -0.4,
+              -0.6
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.15,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              -0.4,
+              0.2,
+              -0.8,
+              -0.4,
+              -0.6
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.15,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 7
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 1.9,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              -0.2,
+              0.2,
+              -1.2,
+              -0.2,
+              -0.6
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 1.85,
+            "value_error": -0.05,
+            "value_relative_error": -0.0263
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              -0.2,
+              0.2,
+              -1.2,
+              -0.2,
+              -0.6
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 1.85,
+            "value_error": -0.05,
+            "value_relative_error": -0.0263
+          },
+          "scene": 8
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.25,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.0,
+              -0.6,
+              -0.6,
+              -0.2,
+              -0.6
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.2,
+            "value_error": -0.05,
+            "value_relative_error": -0.0222
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.0,
+              -0.6,
+              -0.6,
+              -0.2,
+              -0.6
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.2,
+            "value_error": -0.05,
+            "value_relative_error": -0.0222
+          },
+          "scene": 9
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 1.9,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.2,
+              -0.6,
+              -0.6,
+              -0.4,
+              -0.2
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.2,
+              -0.6,
+              -0.6,
+              -0.4,
+              -0.2
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 10
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 3.65,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.2,
+              0.2,
+              -0.4,
+              -0.6,
+              -0.2
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.65,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.2,
+              0.2,
+              -0.4,
+              -0.6,
+              -0.2
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.65,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 11
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 3.2,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.6,
+              -0.6,
+              -0.2,
+              -1.0,
+              -0.6,
+              -1.0
+            ],
+            "label_correct": 3,
+            "label_evaluated": 6,
+            "unassigned": 2,
+            "predicted_value": 1.15,
+            "value_error": -2.05,
+            "value_relative_error": -0.6406
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.6,
+              -0.6,
+              -0.2,
+              -1.0,
+              -0.6,
+              -1.0
+            ],
+            "label_correct": 3,
+            "label_evaluated": 6,
+            "unassigned": 2,
+            "predicted_value": 1.15,
+            "value_error": -2.05,
+            "value_relative_error": -0.6406
+          },
+          "scene": 12
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 3.8,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.2,
+              -0.2,
+              -0.8,
+              -0.2,
+              -0.6
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.8,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.2,
+              -0.2,
+              -0.8,
+              -0.2,
+              -0.6
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.8,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 13
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 3.55,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              -0.8,
+              -0.2,
+              -0.6,
+              0.2,
+              -0.6
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.55,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              -0.8,
+              -0.2,
+              -0.6,
+              0.2,
+              -0.6
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.55,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 14
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.1,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              -0.2,
+              -0.8,
+              -0.2,
+              -0.4,
+              -0.2
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.1,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              -0.2,
+              -0.8,
+              -0.2,
+              -0.4,
+              -0.2
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.1,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 15
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.1,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.6,
+              -0.6,
+              -1.0,
+              -0.6,
+              -0.6,
+              -0.6
+            ],
+            "label_correct": 4,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 1.55,
+            "value_error": -0.55,
+            "value_relative_error": -0.2619
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.6,
+              -0.6,
+              -1.0,
+              -0.6,
+              -0.6,
+              -0.6
+            ],
+            "label_correct": 4,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 1.55,
+            "value_error": -0.55,
+            "value_relative_error": -0.2619
+          },
+          "scene": 16
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.7,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              0.2,
+              -0.2,
+              -0.6,
+              -0.2,
+              -0.2
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.65,
+            "value_error": -0.05,
+            "value_relative_error": -0.0185
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              0.2,
+              -0.2,
+              -0.6,
+              -0.2,
+              -0.2
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.65,
+            "value_error": -0.05,
+            "value_relative_error": -0.0185
+          },
+          "scene": 17
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.8,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              -0.2,
+              0.2,
+              0.2,
+              -0.4,
+              -0.6
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.8,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.2,
+              -0.2,
+              0.2,
+              0.2,
+              -0.4,
+              -0.6
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.8,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 18
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.55,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.2,
+              -0.6,
+              -0.4,
+              -0.2,
+              -0.6
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.55,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.2,
+              0.2,
+              -0.6,
+              -0.4,
+              -0.2,
+              -0.6
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.55,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 19
+        }
+      ]
+    },
+    "scale_error_+2%": {
+      "scenes": 20,
+      "seed": 2026,
+      "coins_per_scene": 6,
+      "scale_error": 0.02,
+      "detection": {
+        "images": 20,
+        "gt_coins": 120,
+        "detected": 120,
+        "tp": 120,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_total_value": 46.7,
+        "predicted_total_value": 42.25,
+        "value_mae_per_image": 0.222,
+        "value_mean_abs_relative_error": 0.1176,
+        "value_mean_signed_relative_error": -0.1176
+      },
+      "diameter": {
+        "evaluated": 120,
+        "diameter_mae_mm": 0.426,
+        "diameter_median_abs_mm": 0.296,
+        "diameter_p90_abs_mm": 0.864,
+        "diameter_bias_mm": -0.3,
+        "denomination_correct": 104,
+        "denomination_accuracy": 0.8667,
+        "denomination_accuracy_all_gt": 0.8667,
+        "unassigned": 8,
+        "unassigned_fraction": 0.0667
+      },
+      "records": [
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 1.95,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.216,
+              -0.52,
+              -1.048,
+              -0.864,
+              0.36,
+              0.664
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": -0.05,
+            "value_relative_error": -0.0256
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.216,
+              -0.52,
+              -1.048,
+              -0.864,
+              0.36,
+              0.664
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": -0.05,
+            "value_relative_error": -0.0256
+          },
+          "scene": 0
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 0.85,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.232,
+              -0.456,
+              -0.456,
+              -0.048,
+              -0.64,
+              -0.56
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 0.8,
+            "value_error": -0.05,
+            "value_relative_error": -0.0588
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.232,
+              -0.456,
+              -0.456,
+              -0.048,
+              -0.64,
+              -0.56
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 0.8,
+            "value_error": -0.05,
+            "value_relative_error": -0.0588
+          },
+          "scene": 1
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 1.3,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.176,
+              0.216,
+              -0.56,
+              0.216,
+              -0.64,
+              -0.232
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.25,
+            "value_error": -0.05,
+            "value_relative_error": -0.0385
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.176,
+              0.216,
+              -0.56,
+              0.216,
+              -0.64,
+              -0.232
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.25,
+            "value_error": -0.05,
+            "value_relative_error": -0.0385
+          },
+          "scene": 2
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 1.05,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.968,
+              -0.232,
+              -1.048,
+              0.216,
+              -0.864,
+              -2.904
+            ],
+            "label_correct": 3,
+            "label_evaluated": 6,
+            "unassigned": 2,
+            "predicted_value": 0.45,
+            "value_error": -0.6,
+            "value_relative_error": -0.5714
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.968,
+              -0.232,
+              -1.048,
+              0.216,
+              -0.864,
+              -2.904
+            ],
+            "label_correct": 3,
+            "label_evaluated": 6,
+            "unassigned": 2,
+            "predicted_value": 0.45,
+            "value_error": -0.6,
+            "value_relative_error": -0.5714
+          },
+          "scene": 3
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.25,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.112,
+              -0.52,
+              -0.048,
+              -0.048,
+              -1.048,
+              0.36
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.2,
+            "value_error": -0.05,
+            "value_relative_error": -0.0222
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.112,
+              -0.52,
+              -0.048,
+              -0.048,
+              -1.048,
+              0.36
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.2,
+            "value_error": -0.05,
+            "value_relative_error": -0.0222
+          },
+          "scene": 4
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.45,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.216,
+              0.256,
+              -0.152,
+              -0.52,
+              0.176,
+              -0.232
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.45,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.216,
+              0.256,
+              -0.152,
+              -0.52,
+              0.176,
+              -0.232
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.45,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 5
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.2,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.112,
+              -0.192,
+              0.176,
+              0.176,
+              -0.6,
+              0.256
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.2,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.112,
+              -0.192,
+              0.176,
+              0.176,
+              -0.6,
+              0.256
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.2,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 6
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.15,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.048,
+              -0.152,
+              -0.928,
+              -0.968,
+              -0.456,
+              -0.864
+            ],
+            "label_correct": 4,
+            "label_evaluated": 6,
+            "unassigned": 2,
+            "predicted_value": 0.65,
+            "value_error": -1.5,
+            "value_relative_error": -0.6977
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.048,
+              -0.152,
+              -0.928,
+              -0.968,
+              -0.456,
+              -0.864
+            ],
+            "label_correct": 4,
+            "label_evaluated": 6,
+            "unassigned": 2,
+            "predicted_value": 0.65,
+            "value_error": -1.5,
+            "value_relative_error": -0.6977
+          },
+          "scene": 7
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 1.9,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.56,
+              0.256,
+              -0.864,
+              0.176,
+              -0.6,
+              -0.968
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 1.4,
+            "value_error": -0.5,
+            "value_relative_error": -0.2632
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.56,
+              0.256,
+              -0.864,
+              0.176,
+              -0.6,
+              -0.968
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 1.4,
+            "value_error": -0.5,
+            "value_relative_error": -0.2632
+          },
+          "scene": 8
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.25,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.152,
+              -0.52,
+              -0.232,
+              -0.56,
+              -0.64,
+              -0.456
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.2,
+            "value_error": -0.05,
+            "value_relative_error": -0.0222
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.152,
+              -0.52,
+              -0.232,
+              -0.56,
+              -0.64,
+              -0.456
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.2,
+            "value_error": -0.05,
+            "value_relative_error": -0.0222
+          },
+          "scene": 9
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 1.9,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.112,
+              0.216,
+              0.176,
+              -0.6,
+              -0.192,
+              -0.456
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.112,
+              0.216,
+              0.176,
+              -0.6,
+              -0.192,
+              -0.456
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 10
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 3.65,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.296,
+              -0.112,
+              -0.52,
+              -0.968,
+              0.176,
+              -0.456
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 3.15,
+            "value_error": -0.5,
+            "value_relative_error": -0.137
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.296,
+              -0.112,
+              -0.52,
+              -0.968,
+              0.176,
+              -0.456
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 1,
+            "predicted_value": 3.15,
+            "value_error": -0.5,
+            "value_relative_error": -0.137
+          },
+          "scene": 11
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 3.2,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.52,
+              -0.152,
+              -0.64,
+              -0.232,
+              -0.52,
+              0.664
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.15,
+            "value_error": -0.05,
+            "value_relative_error": -0.0156
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.52,
+              -0.152,
+              -0.64,
+              -0.232,
+              -0.52,
+              0.664
+            ],
+            "label_correct": 5,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.15,
+            "value_error": -0.05,
+            "value_relative_error": -0.0156
+          },
+          "scene": 12
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 3.8,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.192,
+              0.296,
+              -0.56,
+              -0.112,
+              -0.52,
+              -0.456
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.8,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.192,
+              0.296,
+              -0.56,
+              -0.112,
+              -0.52,
+              -0.456
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.8,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 13
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 3.55,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.112,
+              -0.152,
+              -0.152,
+              0.256,
+              0.296,
+              -0.864
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.55,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.112,
+              -0.152,
+              -0.152,
+              0.256,
+              0.296,
+              -0.864
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 3.55,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 14
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.1,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.456,
+              0.216,
+              -0.864,
+              -0.52,
+              -0.152,
+              -0.192
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.1,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.456,
+              0.216,
+              -0.864,
+              -0.52,
+              -0.152,
+              -0.192
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.1,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 15
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.1,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.968,
+              -0.968,
+              0.256,
+              -0.6,
+              -0.6,
+              -1.048
+            ],
+            "label_correct": 3,
+            "label_evaluated": 6,
+            "unassigned": 2,
+            "predicted_value": 1.05,
+            "value_error": -1.05,
+            "value_relative_error": -0.5
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.968,
+              -0.968,
+              0.256,
+              -0.6,
+              -0.6,
+              -1.048
+            ],
+            "label_correct": 3,
+            "label_evaluated": 6,
+            "unassigned": 2,
+            "predicted_value": 1.05,
+            "value_error": -1.05,
+            "value_relative_error": -0.5
+          },
+          "scene": 16
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.7,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.176,
+              -0.232,
+              -0.112,
+              -0.192,
+              -0.112,
+              -0.192
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.7,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.176,
+              -0.232,
+              -0.112,
+              -0.192,
+              -0.112,
+              -0.192
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.7,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 17
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.8,
+          "box_scale": {
+            "diameter_errors_mm": [
+              0.216,
+              0.216,
+              -0.112,
+              -0.192,
+              -0.112,
+              -0.048
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.8,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              0.216,
+              0.216,
+              -0.112,
+              -0.192,
+              -0.112,
+              -0.048
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.8,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 18
+        },
+        {
+          "gt_coins": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "gt_value": 2.55,
+          "box_scale": {
+            "diameter_errors_mm": [
+              -0.56,
+              -0.456,
+              -0.192,
+              -0.52,
+              -0.6,
+              -0.152
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.55,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "fitted_scale": {
+            "diameter_errors_mm": [
+              -0.56,
+              -0.456,
+              -0.192,
+              -0.52,
+              -0.6,
+              -0.152
+            ],
+            "label_correct": 6,
+            "label_evaluated": 6,
+            "unassigned": 0,
+            "predicted_value": 2.55,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
+          },
+          "scene": 19
+        }
+      ]
+    }
+  }
+}

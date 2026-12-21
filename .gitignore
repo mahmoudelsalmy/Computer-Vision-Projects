@@ -3,10 +3,16 @@ __pycache__/
 .venv/
 venv/
 .env
+.pytest_cache/
 data/input/*
 data/output/*
 !data/input/.gitkeep
 !data/output/.gitkeep
+**/data/input/*
+**/data/output/*
+**/data/ahcd/
+!**/data/input/.gitkeep
+!**/data/output/.gitkeep
 crops*/
 annotation_cards/
 *.zip

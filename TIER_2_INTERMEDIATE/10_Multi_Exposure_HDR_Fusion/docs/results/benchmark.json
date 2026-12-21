@@ -1,0 +1,3311 @@
+{
+  "generated_by": "scripts/benchmark.py",
+  "command": "benchmark.py --scenes 30 --seed 20261220 --width 320 --height 240",
+  "seed": 20261220,
+  "scenes": 30,
+  "image_size": {
+    "width": 320,
+    "height": 240
+  },
+  "tolerance_stops": 0.5,
+  "tonemap": {
+    "method": "reinhard",
+    "key": 0.18,
+    "white": null,
+    "white_percentile": 99.9,
+    "saturation": 1.0,
+    "gamma": 2.2,
+    "bias": 5.0
+  },
+  "synthetic_camera": {
+    "response": "srgb",
+    "noise": "Poisson-Gaussian, sigma = sqrt(0.35 * code + 0.8^2)",
+    "quantisation": "8-bit, JPEG quality 94",
+    "exposure_times": "read back from the JPEG EXIF written for each frame"
+  },
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "opencv": "4.10.0",
+    "platform": "Linux-7.3.4-x86_64-with-glibc2.35"
+  },
+  "elapsed_seconds": 13.147804220000012,
+  "summary": {
+    "pipelines": {
+      "naive_original": {
+        "clipped_high": {
+          "mean": 9.114583333333331e-05,
+          "std": 5.605515378806576e-05,
+          "median": 7.8125e-05,
+          "min": 1.3020833333333334e-05,
+          "max": 0.000234375,
+          "n": 30
+        },
+        "clipped_low": {
+          "mean": 3.993055555555555e-05,
+          "std": 4.304540370908832e-05,
+          "median": 2.604166666666667e-05,
+          "min": 1.3020833333333334e-05,
+          "max": 0.0001953125,
+          "n": 30
+        },
+        "dr_valid_stops": {
+          "mean": 2.716662933536896,
+          "std": 0.8445167011047752,
+          "median": 2.4538283728448724,
+          "min": 1.6212355381954524,
+          "max": 4.320774756309693,
+          "n": 30
+        },
+        "dr_gain_stops": {
+          "mean": -6.918760386508059,
+          "std": 0.9908774641620743,
+          "median": -6.641510950992066,
+          "min": -8.992723433495156,
+          "max": -5.433767393037798,
+          "n": 30
+        },
+        "recovered_fraction": {
+          "mean": 0.60212109375,
+          "std": 0.14724985572123278,
+          "median": 0.61388671875,
+          "min": 0.2375390625,
+          "max": 0.826328125,
+          "n": 30
+        },
+        "log_rmse_stops": {
+          "mean": 0.9183672442187463,
+          "std": 0.2647500798308305,
+          "median": 0.8668482251900895,
+          "min": 0.603764664731621,
+          "max": 1.732526227215185,
+          "n": 30
+        },
+        "radiance_scale": {
+          "mean": 17.305236872975847,
+          "std": 7.486670928168195,
+          "median": 15.783417530631791,
+          "min": 6.99576926057102,
+          "max": 33.37559763936338,
+          "n": 30
+        },
+        "psnr_db": {
+          "mean": 12.758989939493466,
+          "std": 0.7259492556910531,
+          "median": 12.796501448631474,
+          "min": 11.471212310462704,
+          "max": 14.21885689780817,
+          "n": 30
+        }
+      },
+      "fixed_invented_times": {
+        "clipped_high": {
+          "mean": 0.004714843749999999,
+          "std": 0.008418305492426833,
+          "median": 0.0015755208333333333,
+          "min": 0.001171875,
+          "max": 0.0387890625,
+          "n": 30
+        },
+        "clipped_low": {
+          "mean": 0.00018012152777777777,
+          "std": 0.0004609336174376134,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0022005208333333334,
+          "n": 30
+        },
+        "dr_valid_stops": {
+          "mean": 5.046826104335734,
+          "std": 3.5201219078477513,
+          "median": 2.836868600476417,
+          "min": 1.8784372777364082,
+          "max": 11.126479189907025,
+          "n": 30
+        },
+        "dr_gain_stops": {
+          "mean": -4.58859721570922,
+          "std": 3.4050985444357758,
+          "median": -6.338345759907479,
+          "min": -8.656682578776651,
+          "max": 0.659334994838014,
+          "n": 30
+        },
+        "recovered_fraction": {
+          "mean": 0.6962400173611112,
+          "std": 0.2238497221468795,
+          "median": 0.6617447916666667,
+          "min": 0.14528645833333334,
+          "max": 0.9975130208333334,
+          "n": 30
+        },
+        "log_rmse_stops": {
+          "mean": 0.5792767376853935,
+          "std": 0.3500093629595005,
+          "median": 0.5339246131260145,
+          "min": 0.12731120378711572,
+          "max": 1.4194760754564386,
+          "n": 30
+        },
+        "radiance_scale": {
+          "mean": 0.025556444023350892,
+          "std": 0.011685635593655635,
+          "median": 0.02297938842716633,
+          "min": 0.010090578642289237,
+          "max": 0.05221790738757425,
+          "n": 30
+        },
+        "psnr_db": {
+          "mean": 27.320853211613763,
+          "std": 4.174960889771145,
+          "median": 27.15354698440261,
+          "min": 20.044765971756796,
+          "max": 33.57263355785652,
+          "n": 30
+        }
+      },
+      "fixed_exif_times": {
+        "clipped_high": {
+          "mean": 0.005530815972222222,
+          "std": 0.009968926468675032,
+          "median": 0.0019466145833333332,
+          "min": 0.00140625,
+          "max": 0.048854166666666664,
+          "n": 30
+        },
+        "clipped_low": {
+          "mean": 0.0009466145833333333,
+          "std": 0.0017801758698420776,
+          "median": 0.00016276041666666668,
+          "min": 0.0,
+          "max": 0.006705729166666666,
+          "n": 30
+        },
+        "dr_valid_stops": {
+          "mean": 10.251110914739503,
+          "std": 1.0450128272876298,
+          "median": 10.385800144330265,
+          "min": 7.8158489161523415,
+          "max": 12.1884367320887,
+          "n": 30
+        },
+        "dr_gain_stops": {
+          "mean": 0.615687594694548,
+          "std": 0.37963586609149624,
+          "median": 0.5990058870460517,
+          "min": 0.04943627040497134,
+          "max": 1.4876582023344955,
+          "n": 30
+        },
+        "recovered_fraction": {
+          "mean": 0.9988276909722222,
+          "std": 0.00116601293908147,
+          "median": 0.9991927083333334,
+          "min": 0.9951302083333333,
+          "max": 1.0,
+          "n": 30
+        },
+        "log_rmse_stops": {
+          "mean": 0.11296219752737494,
+          "std": 0.019016813090475055,
+          "median": 0.10997376155415337,
+          "min": 0.08582657287964904,
+          "max": 0.16147870960832963,
+          "n": 30
+        },
+        "radiance_scale": {
+          "mean": 0.9986903443405938,
+          "std": 0.0019249708874041396,
+          "median": 0.9992510044243759,
+          "min": 0.9942284548225693,
+          "max": 1.00119967946905,
+          "n": 30
+        },
+        "psnr_db": {
+          "mean": 34.39914425409644,
+          "std": 1.1269469461117545,
+          "median": 34.689327342886784,
+          "min": 30.119864245785926,
+          "max": 35.66502606201649,
+          "n": 30
+        }
+      }
+    },
+    "inputs": {
+      "scene_range_stops": {
+        "mean": 10.894942744020984,
+        "std": 1.1258209983800782,
+        "median": 11.00038347124816,
+        "min": 8.427202228971739,
+        "max": 12.85478681426651,
+        "n": 30
+      },
+      "brightest_input_clipped_high": {
+        "mean": 0.6739678819444442,
+        "std": 0.13764158899640122,
+        "median": 0.6902018229166667,
+        "min": 0.416015625,
+        "max": 0.9034895833333333,
+        "n": 30
+      },
+      "darkest_input_clipped_low": {
+        "mean": 0.12530295138888886,
+        "std": 0.08123189929903485,
+        "median": 0.10103515625000001,
+        "min": 0.040390625,
+        "max": 0.3661979166666667,
+        "n": 30
+      },
+      "single_frame_dr_stops": {
+        "mean": 9.635423320044955,
+        "std": 0.7627169153257076,
+        "median": 9.562576084518389,
+        "min": 7.707416700238908,
+        "max": 10.863967668139558,
+        "n": 30
+      },
+      "frames": {
+        "mean": 3.933333333333333,
+        "std": 0.813770374382247,
+        "median": 4.0,
+        "min": 3.0,
+        "max": 5.0,
+        "n": 30
+      },
+      "exposure_span_stops": {
+        "mean": 6.473980724350863,
+        "std": 1.8712718110880546,
+        "median": 6.3645153160999755,
+        "min": 3.2995181525669057,
+        "max": 10.49563434728566,
+        "n": 30
+      },
+      "merge_fallback_fraction": {
+        "mean": 0.002832175925925928,
+        "std": 0.00417867625870584,
+        "median": 0.0007465277777777835,
+        "min": 0.0,
+        "max": 0.01745225694444441,
+        "n": 30
+      }
+    }
+  },
+  "mismatch_summary": {
+    "pipelines": {
+      "naive_original": {
+        "clipped_high": {
+          "mean": 9.071180555555555e-05,
+          "std": 5.42604162222791e-05,
+          "median": 7.8125e-05,
+          "min": 1.3020833333333334e-05,
+          "max": 0.00018229166666666667,
+          "n": 30
+        },
+        "clipped_low": {
+          "mean": 2.2135416666666665e-05,
+          "std": 1.5822678935380367e-05,
+          "median": 1.3020833333333334e-05,
+          "min": 1.3020833333333334e-05,
+          "max": 7.8125e-05,
+          "n": 30
+        },
+        "dr_valid_stops": {
+          "mean": 2.457851600113717,
+          "std": 0.6952049039607925,
+          "median": 2.2398934484718773,
+          "min": 1.56767613313079,
+          "max": 4.014786499040727,
+          "n": 30
+        },
+        "dr_gain_stops": {
+          "mean": -2.7563199094514137,
+          "std": 0.7170951299609352,
+          "median": -2.837535494298576,
+          "min": -4.232267656263214,
+          "max": -1.419447762765865,
+          "n": 30
+        },
+        "recovered_fraction": {
+          "mean": 0.5665286458333333,
+          "std": 0.13622867151467813,
+          "median": 0.5923632812499999,
+          "min": 0.22434895833333332,
+          "max": 0.7852734375,
+          "n": 30
+        },
+        "log_rmse_stops": {
+          "mean": 1.1840289787012033,
+          "std": 0.24469851156857572,
+          "median": 1.165695497858879,
+          "min": 0.7880573501305275,
+          "max": 1.9802740072091267,
+          "n": 30
+        },
+        "radiance_scale": {
+          "mean": 20.01567067662245,
+          "std": 8.623540858242944,
+          "median": 18.308180650070874,
+          "min": 7.994847065893676,
+          "max": 38.5535267229699,
+          "n": 30
+        },
+        "psnr_db": {
+          "mean": 11.995410489158836,
+          "std": 0.5663374165304422,
+          "median": 11.933338441603121,
+          "min": 11.036772612241183,
+          "max": 13.253875046779093,
+          "n": 30
+        }
+      },
+      "fixed_invented_times": {
+        "clipped_high": {
+          "mean": 0.003701822916666666,
+          "std": 0.006596168035863117,
+          "median": 0.0014973958333333334,
+          "min": 0.0012109375,
+          "max": 0.0338671875,
+          "n": 30
+        },
+        "clipped_low": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 30
+        },
+        "dr_valid_stops": {
+          "mean": 3.411097509357844,
+          "std": 1.459268822649187,
+          "median": 2.8523125927347297,
+          "min": 1.1162042599783961,
+          "max": 6.324979955113384,
+          "n": 30
+        },
+        "dr_gain_stops": {
+          "mean": -1.8030740002072878,
+          "std": 1.4302727800031614,
+          "median": -2.268772438901025,
+          "min": -4.563466835900184,
+          "max": 0.800341370117116,
+          "n": 30
+        },
+        "recovered_fraction": {
+          "mean": 0.6723411458333334,
+          "std": 0.192270070967368,
+          "median": 0.6656705729166666,
+          "min": 0.17854166666666665,
+          "max": 0.9422916666666666,
+          "n": 30
+        },
+        "log_rmse_stops": {
+          "mean": 0.799099008056159,
+          "std": 0.25982662833615494,
+          "median": 0.7237238021914969,
+          "min": 0.4610621601854434,
+          "max": 1.555280101335158,
+          "n": 30
+        },
+        "radiance_scale": {
+          "mean": 0.02881332920615747,
+          "std": 0.012545233697586759,
+          "median": 0.026211318541584348,
+          "min": 0.012375207531395956,
+          "max": 0.056609824530202454,
+          "n": 30
+        },
+        "psnr_db": {
+          "mean": 26.91927484671351,
+          "std": 3.444727210958701,
+          "median": 26.912855738779456,
+          "min": 20.593498547547494,
+          "max": 31.91742850357314,
+          "n": 30
+        }
+      },
+      "fixed_exif_times": {
+        "clipped_high": {
+          "mean": 0.0038650173611111116,
+          "std": 0.0057985052833874635,
+          "median": 0.0018164062499999999,
+          "min": 0.0013411458333333333,
+          "max": 0.027213541666666667,
+          "n": 30
+        },
+        "clipped_low": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 30
+        },
+        "dr_valid_stops": {
+          "mean": 5.989076146040262,
+          "std": 0.5485947843972289,
+          "median": 5.9017136608053145,
+          "min": 5.091663485784724,
+          "max": 7.460989662394365,
+          "n": 30
+        },
+        "dr_gain_stops": {
+          "mean": 0.7749046364751312,
+          "std": 0.3532090123075244,
+          "median": 0.6780425151973084,
+          "min": 0.25032446885757587,
+          "max": 1.7813185665157851,
+          "n": 30
+        },
+        "recovered_fraction": {
+          "mean": 0.9390078125000001,
+          "std": 0.023434889515115024,
+          "median": 0.9430468750000001,
+          "min": 0.8808463541666667,
+          "max": 0.976484375,
+          "n": 30
+        },
+        "log_rmse_stops": {
+          "mean": 0.5011953542699261,
+          "std": 0.15118593402509772,
+          "median": 0.5117788743415255,
+          "min": 0.20936818024025952,
+          "max": 0.7734279984759019,
+          "n": 30
+        },
+        "radiance_scale": {
+          "mean": 1.2911163775692591,
+          "std": 0.03929827641910263,
+          "median": 1.2875354980510987,
+          "min": 1.2180052365793066,
+          "max": 1.3876289262427275,
+          "n": 30
+        },
+        "psnr_db": {
+          "mean": 32.3713274437818,
+          "std": 1.2228765406866344,
+          "median": 32.37233405103251,
+          "min": 29.765051181844484,
+          "max": 34.71232630138165,
+          "n": 30
+        }
+      }
+    },
+    "inputs": {
+      "scene_range_stops": {
+        "mean": 10.894942744020984,
+        "std": 1.1258209983800782,
+        "median": 11.00038347124816,
+        "min": 8.427202228971739,
+        "max": 12.85478681426651,
+        "n": 30
+      },
+      "brightest_input_clipped_high": {
+        "mean": 0.6754366319444444,
+        "std": 0.1368907229725886,
+        "median": 0.6910742187500001,
+        "min": 0.4182421875,
+        "max": 0.90390625,
+        "n": 30
+      },
+      "darkest_input_clipped_low": {
+        "mean": 0.014713107638888891,
+        "std": 0.014990888859835188,
+        "median": 0.009088541666666667,
+        "min": 0.0006510416666666666,
+        "max": 0.07095052083333334,
+        "n": 30
+      },
+      "single_frame_dr_stops": {
+        "mean": 5.214171509565131,
+        "std": 0.3393348330154467,
+        "median": 5.21007387769773,
+        "min": 4.624254160640841,
+        "max": 5.921748970393491,
+        "n": 30
+      },
+      "frames": {
+        "mean": 3.933333333333333,
+        "std": 0.813770374382247,
+        "median": 4.0,
+        "min": 3.0,
+        "max": 5.0,
+        "n": 30
+      },
+      "exposure_span_stops": {
+        "mean": 6.473980724350863,
+        "std": 1.8712718110880546,
+        "median": 6.3645153160999755,
+        "min": 3.2995181525669057,
+        "max": 10.49563434728566,
+        "n": 30
+      },
+      "merge_fallback_fraction": {
+        "mean": 8.376736111110524e-05,
+        "std": 0.00012182271378619473,
+        "median": 3.9062500000019984e-05,
+        "min": 0.0,
+        "max": 0.0005121527777778301,
+        "n": 30
+      }
+    }
+  },
+  "refusal_check": {
+    "raised": true,
+    "exception": "MissingExposureMetadataError",
+    "message": "Cannot merge this bracket: none of the frames carry a readable ExposureTime tag.\n  - noexif_000_0.jpg\n  - noexif_000_1.jpg\n  - noexif_000_2.jpg\n  - noexif_000_3.jpg\n  - noexif_000_4.jpg\nExposure times are required for every frame. Either export the bracket with EXIF intact, or pass the times in the same order as the files, for example: --exposures 1/1000,1/250,1/60. Times are never estimated from image content.",
+    "missing_files": [
+      "noexif_000_0.jpg",
+      "noexif_000_1.jpg",
+      "noexif_000_2.jpg",
+      "noexif_000_3.jpg",
+      "noexif_000_4.jpg"
+    ]
+  },
+  "per_scene": [
+    {
+      "scene": 0,
+      "response": "srgb",
+      "frames": 5,
+      "exposure_seconds": [
+        0.00041125416834026697,
+        0.0012260494989332431,
+        0.0036551541347314147,
+        0.010896910573568614,
+        0.03248636190743755
+      ],
+      "exposure_span_stops": 6.303660075901878,
+      "scene_range_stops": 11.099622676468929,
+      "inputs": [
+        {
+          "clipped_high": 0.0003515625,
+          "clipped_low": 0.1050390625,
+          "exposure_seconds": 0.00041125416834026697
+        },
+        {
+          "clipped_high": 0.0014192708333333334,
+          "clipped_low": 0.058984375,
+          "exposure_seconds": 0.0012260494989332431
+        },
+        {
+          "clipped_high": 0.013411458333333333,
+          "clipped_low": 0.04471354166666667,
+          "exposure_seconds": 0.0036551541347314147
+        },
+        {
+          "clipped_high": 0.2799348958333333,
+          "clipped_low": 0.018893229166666668,
+          "exposure_seconds": 0.010896910573568614
+        },
+        {
+          "clipped_high": 0.6944921875,
+          "clipped_low": 0.0016015625,
+          "exposure_seconds": 0.03248636190743755
+        }
+      ],
+      "brightest_input_clipped_high": 0.6944921875,
+      "darkest_input_clipped_low": 0.1050390625,
+      "single_frame_dr_stops": 9.90468351562482,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 7.8125e-05,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 2.4629939917723247,
+          "dr_gain_stops": -7.441689523852495,
+          "recovered_fraction": 0.5891927083333334,
+          "log_rmse_stops": 0.8947006254474533,
+          "radiance_scale": 20.014607034425282,
+          "psnr_db": 12.592290848284636
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0016015625,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 2.924672659011944,
+          "dr_gain_stops": -6.980010856612876,
+          "recovered_fraction": 0.6486848958333333,
+          "log_rmse_stops": 0.5165313809789471,
+          "radiance_scale": 0.028927425361415973,
+          "psnr_db": 27.40494987216781
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.002018229166666667,
+          "clipped_low": 0.00036458333333333335,
+          "dr_valid_stops": 10.598950356328604,
+          "dr_gain_stops": 0.6942668407037846,
+          "recovered_fraction": 0.9992838541666667,
+          "log_rmse_stops": 0.09404487588623621,
+          "radiance_scale": 1.0007687148833497,
+          "psnr_db": 35.32863721229477
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.046337381000057576,
+        "fixed_invented_times": 0.060034137000002374,
+        "fixed_exif_times": 0.06068231300002935
+      },
+      "resolved_exposures": [
+        0.000411,
+        0.001226,
+        0.003655,
+        0.010897,
+        0.032486
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0005251736111111516
+    },
+    {
+      "scene": 1,
+      "response": "srgb",
+      "frames": 5,
+      "exposure_seconds": [
+        0.0003532568253670656,
+        0.0010937753613868108,
+        0.0033866140871694106,
+        0.010485841407939947,
+        0.03246690269465231
+      ],
+      "exposure_span_stops": 6.52210851399312,
+      "scene_range_stops": 8.845590941994042,
+      "inputs": [
+        {
+          "clipped_high": 3.90625e-05,
+          "clipped_low": 0.09932291666666666,
+          "exposure_seconds": 0.0003532568253670656
+        },
+        {
+          "clipped_high": 0.00046875,
+          "clipped_low": 0.04865885416666667,
+          "exposure_seconds": 0.0010937753613868108
+        },
+        {
+          "clipped_high": 0.007447916666666667,
+          "clipped_low": 0.018450520833333334,
+          "exposure_seconds": 0.0033866140871694106
+        },
+        {
+          "clipped_high": 0.30669270833333334,
+          "clipped_low": 0.0001171875,
+          "exposure_seconds": 0.010485841407939947
+        },
+        {
+          "clipped_high": 0.7412109375,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.03246690269465231
+        }
+      ],
+      "brightest_input_clipped_high": 0.7412109375,
+      "darkest_input_clipped_low": 0.09932291666666666,
+      "single_frame_dr_stops": 8.554226234210596,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 6.510416666666667e-05,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 2.3164059752659076,
+          "dr_gain_stops": -6.237820258944688,
+          "recovered_fraction": 0.62375,
+          "log_rmse_stops": 0.8061558008602802,
+          "radiance_scale": 17.873095131746936,
+          "psnr_db": 12.091761139369872
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0019140625,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 2.739854684389232,
+          "dr_gain_stops": -5.814371549821363,
+          "recovered_fraction": 0.6748046875,
+          "log_rmse_stops": 0.5280464730943898,
+          "radiance_scale": 0.02612531120305335,
+          "psnr_db": 25.05981562298807
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.004348958333333333,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 8.603662504615567,
+          "dr_gain_stops": 0.04943627040497134,
+          "recovered_fraction": 0.9999348958333333,
+          "log_rmse_stops": 0.08582657287964904,
+          "radiance_scale": 1.0003684332244633,
+          "psnr_db": 34.693659216242864
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.02108743200005847,
+        "fixed_invented_times": 0.05750963799994224,
+        "fixed_exif_times": 0.059990070999901945
+      },
+      "resolved_exposures": [
+        0.000353,
+        0.001094,
+        0.003387,
+        0.010486,
+        0.032467
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 4.340277777736823e-06
+    },
+    {
+      "scene": 2,
+      "response": "srgb",
+      "frames": 4,
+      "exposure_seconds": [
+        0.0003164147175883126,
+        0.0014847794847127488,
+        0.006967343791802453,
+        0.03269433610376134
+      ],
+      "exposure_span_stops": 6.6910802114536985,
+      "scene_range_stops": 12.29663679324424,
+      "inputs": [
+        {
+          "clipped_high": 0.0001953125,
+          "clipped_low": 0.12372395833333333,
+          "exposure_seconds": 0.0003164147175883126
+        },
+        {
+          "clipped_high": 0.0011848958333333334,
+          "clipped_low": 0.0653125,
+          "exposure_seconds": 0.0014847794847127488
+        },
+        {
+          "clipped_high": 0.22416666666666665,
+          "clipped_low": 0.039986979166666665,
+          "exposure_seconds": 0.006967343791802453
+        },
+        {
+          "clipped_high": 0.693203125,
+          "clipped_low": 0.006861979166666666,
+          "exposure_seconds": 0.03269433610376134
+        }
+      ],
+      "brightest_input_clipped_high": 0.693203125,
+      "darkest_input_clipped_low": 0.12372395833333333,
+      "single_frame_dr_stops": 10.585217144802579,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 6.510416666666667e-05,
+          "clipped_low": 7.8125e-05,
+          "dr_valid_stops": 2.32447536937801,
+          "dr_gain_stops": -8.260741775424568,
+          "recovered_fraction": 0.5162239583333333,
+          "log_rmse_stops": 1.0584423994610797,
+          "radiance_scale": 16.367253391016213,
+          "psnr_db": 13.125640217421077
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0013020833333333333,
+          "clipped_low": 0.0001171875,
+          "dr_valid_stops": 2.761845659411875,
+          "dr_gain_stops": -7.8233714853907035,
+          "recovered_fraction": 0.5130729166666667,
+          "log_rmse_stops": 0.6703159791864144,
+          "radiance_scale": 0.02491285700441409,
+          "psnr_db": 26.100014507028362
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0016927083333333334,
+          "clipped_low": 0.004388020833333333,
+          "dr_valid_stops": 11.43044384147784,
+          "dr_gain_stops": 0.8452266966752617,
+          "recovered_fraction": 0.9973958333333334,
+          "log_rmse_stops": 0.12505752386589186,
+          "radiance_scale": 0.9989172778382209,
+          "psnr_db": 34.869649715796115
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.02041952299998684,
+        "fixed_invented_times": 0.04971683799999482,
+        "fixed_exif_times": 0.052293028000008235
+      },
+      "resolved_exposures": [
+        0.000316,
+        0.001485,
+        0.006967,
+        0.032694
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.004435763888888888
+    },
+    {
+      "scene": 3,
+      "response": "srgb",
+      "frames": 3,
+      "exposure_seconds": [
+        0.000821012860851209,
+        0.004421606751875869,
+        0.023812789300236552
+      ],
+      "exposure_span_stops": 4.858187988264053,
+      "scene_range_stops": 12.172989073910989,
+      "inputs": [
+        {
+          "clipped_high": 0.001875,
+          "clipped_low": 0.09046875,
+          "exposure_seconds": 0.000821012860851209
+        },
+        {
+          "clipped_high": 0.09438802083333334,
+          "clipped_low": 0.032265625,
+          "exposure_seconds": 0.004421606751875869
+        },
+        {
+          "clipped_high": 0.5416796875,
+          "clipped_low": 0.007291666666666667,
+          "exposure_seconds": 0.023812789300236552
+        }
+      ],
+      "brightest_input_clipped_high": 0.5416796875,
+      "darkest_input_clipped_low": 0.09046875,
+      "single_frame_dr_stops": 10.083942736155484,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.000234375,
+          "clipped_low": 2.604166666666667e-05,
+          "dr_valid_stops": 3.8136109588423,
+          "dr_gain_stops": -6.270331777313183,
+          "recovered_fraction": 0.5799348958333334,
+          "log_rmse_stops": 0.7941418587444864,
+          "radiance_scale": 12.59432698964269,
+          "psnr_db": 12.89279757918036
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.002994791666666667,
+          "clipped_low": 0.0013020833333333333,
+          "dr_valid_stops": 10.265535331455885,
+          "dr_gain_stops": 0.18159259530040117,
+          "recovered_fraction": 0.9285546875,
+          "log_rmse_stops": 0.3145053430873476,
+          "radiance_scale": 0.01722374239271269,
+          "psnr_db": 30.76287195462493
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0036979166666666666,
+          "clipped_low": 0.0013020833333333333,
+          "dr_valid_stops": 10.787298269740928,
+          "dr_gain_stops": 0.7033555335854444,
+          "recovered_fraction": 0.996875,
+          "log_rmse_stops": 0.16147870960832963,
+          "radiance_scale": 0.9992016709560358,
+          "psnr_db": 32.51385465612683
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.01932315599992762,
+        "fixed_invented_times": 0.04145887099991796,
+        "fixed_exif_times": 0.04158415799997783
+      },
+      "resolved_exposures": [
+        0.000821,
+        0.004422,
+        0.023813
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.005043402777777817
+    },
+    {
+      "scene": 4,
+      "response": "srgb",
+      "frames": 3,
+      "exposure_seconds": [
+        0.0006983366148754298,
+        0.003550419089163365,
+        0.01805071571529183
+      ],
+      "exposure_span_stops": 4.691989613781107,
+      "scene_range_stops": 10.642805600691778,
+      "inputs": [
+        {
+          "clipped_high": 0.0006640625,
+          "clipped_low": 0.04899739583333333,
+          "exposure_seconds": 0.0006983366148754298
+        },
+        {
+          "clipped_high": 0.002864583333333333,
+          "clipped_low": 0.0334375,
+          "exposure_seconds": 0.003550419089163365
+        },
+        {
+          "clipped_high": 0.46740885416666667,
+          "clipped_low": 0.011575520833333333,
+          "exposure_seconds": 0.01805071571529183
+        }
+      ],
+      "brightest_input_clipped_high": 0.46740885416666667,
+      "darkest_input_clipped_low": 0.04899739583333333,
+      "single_frame_dr_stops": 9.805416210104124,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.00015625,
+          "clipped_low": 2.604166666666667e-05,
+          "dr_valid_stops": 3.5413971539565945,
+          "dr_gain_stops": -6.264019056147529,
+          "recovered_fraction": 0.826328125,
+          "log_rmse_stops": 0.603764664731621,
+          "radiance_scale": 10.604231421919422,
+          "psnr_db": 12.9715366049935
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0017578125,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 10.236204722508653,
+          "dr_gain_stops": 0.4307885124045292,
+          "recovered_fraction": 0.9876822916666667,
+          "log_rmse_stops": 0.18735024624228186,
+          "radiance_scale": 0.014159490891851595,
+          "psnr_db": 33.57263355785652
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.001953125,
+          "clipped_low": 0.00024739583333333335,
+          "dr_valid_stops": 10.34548602378261,
+          "dr_gain_stops": 0.5400698136784872,
+          "recovered_fraction": 0.9983984375,
+          "log_rmse_stops": 0.11913697816464658,
+          "radiance_scale": 1.0004605378327844,
+          "psnr_db": 34.448780853507785
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.01865034000002197,
+        "fixed_invented_times": 0.04391001699991648,
+        "fixed_exif_times": 0.04198231499992744
+      },
+      "resolved_exposures": [
+        0.000698,
+        0.00355,
+        0.018051
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.004249131944444429
+    },
+    {
+      "scene": 5,
+      "response": "srgb",
+      "frames": 3,
+      "exposure_seconds": [
+        0.0006067894827478086,
+        0.0025232874288817035,
+        0.010492896844421177
+      ],
+      "exposure_span_stops": 4.112073137062745,
+      "scene_range_stops": 11.200825068747005,
+      "inputs": [
+        {
+          "clipped_high": 0.00040364583333333333,
+          "clipped_low": 0.07697916666666667,
+          "exposure_seconds": 0.0006067894827478086
+        },
+        {
+          "clipped_high": 0.0194921875,
+          "clipped_low": 0.0590234375,
+          "exposure_seconds": 0.0025232874288817035
+        },
+        {
+          "clipped_high": 0.4193359375,
+          "clipped_low": 0.013932291666666667,
+          "exposure_seconds": 0.010492896844421177
+        }
+      ],
+      "brightest_input_clipped_high": 0.4193359375,
+      "darkest_input_clipped_low": 0.07697916666666667,
+      "single_frame_dr_stops": 10.141868877898055,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 2.604166666666667e-05,
+          "clipped_low": 2.604166666666667e-05,
+          "dr_valid_stops": 4.200050188437771,
+          "dr_gain_stops": -5.941818689460284,
+          "recovered_fraction": 0.75875,
+          "log_rmse_stops": 0.7240849773725992,
+          "radiance_scale": 7.281148556525947,
+          "psnr_db": 14.21885689780817
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0216796875,
+          "clipped_low": 3.90625e-05,
+          "dr_valid_stops": 10.646597622206045,
+          "dr_gain_stops": 0.5047287443079895,
+          "recovered_fraction": 0.9975130208333334,
+          "log_rmse_stops": 0.12731120378711572,
+          "radiance_scale": 0.010090578642289237,
+          "psnr_db": 33.53743967342121
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0242578125,
+          "clipped_low": 3.90625e-05,
+          "dr_valid_stops": 10.654659253039856,
+          "dr_gain_stops": 0.512790375141801,
+          "recovered_fraction": 0.9977734375,
+          "log_rmse_stops": 0.12237595286419418,
+          "radiance_scale": 1.0005994303708545,
+          "psnr_db": 33.45518562871058
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.018471369000053528,
+        "fixed_invented_times": 0.04130528900009267,
+        "fixed_exif_times": 0.03977590700003475
+      },
+      "resolved_exposures": [
+        0.000607,
+        0.002523,
+        0.010493
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0071831597222222765
+    },
+    {
+      "scene": 6,
+      "response": "srgb",
+      "frames": 4,
+      "exposure_seconds": [
+        0.0002252296855811956,
+        0.0014235935839755386,
+        0.008998008797582415,
+        0.05687308739849006
+      ],
+      "exposure_span_stops": 7.9802053248467395,
+      "scene_range_stops": 11.773770127829625,
+      "inputs": [
+        {
+          "clipped_high": 0.0,
+          "clipped_low": 0.17645833333333333,
+          "exposure_seconds": 0.0002252296855811956
+        },
+        {
+          "clipped_high": 0.0014583333333333334,
+          "clipped_low": 0.041380208333333335,
+          "exposure_seconds": 0.0014235935839755386
+        },
+        {
+          "clipped_high": 0.260234375,
+          "clipped_low": 0.017317708333333334,
+          "exposure_seconds": 0.008998008797582415
+        },
+        {
+          "clipped_high": 0.7665104166666666,
+          "clipped_low": 0.001875,
+          "exposure_seconds": 0.05687308739849006
+        }
+      ],
+      "brightest_input_clipped_high": 0.7665104166666666,
+      "darkest_input_clipped_low": 0.17645833333333333,
+      "single_frame_dr_stops": 9.550216065453084,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 3.90625e-05,
+          "clipped_low": 2.604166666666667e-05,
+          "dr_valid_stops": 1.96675733022419,
+          "dr_gain_stops": -7.583458735228893,
+          "recovered_fraction": 0.4739453125,
+          "log_rmse_stops": 1.0646433786769547,
+          "radiance_scale": 17.71278425443926,
+          "psnr_db": 13.407995210190698
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.001171875,
+          "clipped_low": 0.00010416666666666667,
+          "dr_valid_stops": 2.295964717398236,
+          "dr_gain_stops": -7.254251348054847,
+          "recovered_fraction": 0.4492578125,
+          "log_rmse_stops": 0.8676263290836492,
+          "radiance_scale": 0.029473542406381035,
+          "psnr_db": 23.345317257814564
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0017057291666666666,
+          "clipped_low": 0.002578125,
+          "dr_valid_stops": 10.589495870570639,
+          "dr_gain_stops": 1.0392798051175554,
+          "recovered_fraction": 0.999453125,
+          "log_rmse_stops": 0.10400907552609268,
+          "radiance_scale": 0.997064067927123,
+          "psnr_db": 35.15923360724965
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.02202337300002455,
+        "fixed_invented_times": 0.04713696700002856,
+        "fixed_exif_times": 0.048717162000002645
+      },
+      "resolved_exposures": [
+        0.000225,
+        0.001424,
+        0.008998,
+        0.056873
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0007855902777778034
+    },
+    {
+      "scene": 7,
+      "response": "srgb",
+      "frames": 4,
+      "exposure_seconds": [
+        0.0002767466814801587,
+        0.0017597891406384153,
+        0.011190225671164624,
+        0.0711569060632822
+      ],
+      "exposure_span_stops": 8.006293955173156,
+      "scene_range_stops": 9.73934799851459,
+      "inputs": [
+        {
+          "clipped_high": 7.8125e-05,
+          "clipped_low": 0.1158203125,
+          "exposure_seconds": 0.0002767466814801587
+        },
+        {
+          "clipped_high": 0.0015755208333333333,
+          "clipped_low": 0.035130208333333336,
+          "exposure_seconds": 0.0017597891406384153
+        },
+        {
+          "clipped_high": 0.2358203125,
+          "clipped_low": 0.0043359375,
+          "exposure_seconds": 0.011190225671164624
+        },
+        {
+          "clipped_high": 0.827734375,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.0711569060632822
+        }
+      ],
+      "brightest_input_clipped_high": 0.827734375,
+      "darkest_input_clipped_low": 0.1158203125,
+      "single_frame_dr_stops": 8.79118904312991,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 3.90625e-05,
+          "clipped_low": 3.90625e-05,
+          "dr_valid_stops": 1.8979817965664803,
+          "dr_gain_stops": -6.8932072465634295,
+          "recovered_fraction": 0.616171875,
+          "log_rmse_stops": 0.9035036063076918,
+          "radiance_scale": 20.787948418325318,
+          "psnr_db": 12.549699172204319
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0012630208333333332,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 2.2982650765989803,
+          "dr_gain_stops": -6.492923966530929,
+          "recovered_fraction": 0.5155729166666667,
+          "log_rmse_stops": 0.7586997827424611,
+          "radiance_scale": 0.03387927384726015,
+          "psnr_db": 23.9442946413069
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.001640625,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 9.213719372406532,
+          "dr_gain_stops": 0.42253032927662204,
+          "recovered_fraction": 0.9999088541666666,
+          "log_rmse_stops": 0.10335569572825988,
+          "radiance_scale": 0.9955064726909681,
+          "psnr_db": 35.20154587912417
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.019641775000081907,
+        "fixed_invented_times": 0.051963026999942485,
+        "fixed_exif_times": 0.052353186000004825
+      },
+      "resolved_exposures": [
+        0.000277,
+        0.00176,
+        0.01119,
+        0.071157
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0
+    },
+    {
+      "scene": 8,
+      "response": "srgb",
+      "frames": 4,
+      "exposure_seconds": [
+        0.0005751924863583031,
+        0.003040028495911792,
+        0.016067270479257892,
+        0.08491932921049919
+      ],
+      "exposure_span_stops": 7.205904334795634,
+      "scene_range_stops": 10.349046616544642,
+      "inputs": [
+        {
+          "clipped_high": 0.00026041666666666666,
+          "clipped_low": 0.09348958333333333,
+          "exposure_seconds": 0.0005751924863583031
+        },
+        {
+          "clipped_high": 0.001796875,
+          "clipped_low": 0.040989583333333336,
+          "exposure_seconds": 0.003040028495911792
+        },
+        {
+          "clipped_high": 0.24485677083333332,
+          "clipped_low": 0.0100390625,
+          "exposure_seconds": 0.016067270479257892
+        },
+        {
+          "clipped_high": 0.8088020833333334,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.08491932921049919
+        }
+      ],
+      "brightest_input_clipped_high": 0.8088020833333334,
+      "darkest_input_clipped_low": 0.09348958333333333,
+      "single_frame_dr_stops": 9.221028670443165,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 5.208333333333334e-05,
+          "clipped_low": 5.208333333333334e-05,
+          "dr_valid_stops": 2.0953472395728143,
+          "dr_gain_stops": -7.12568143087035,
+          "recovered_fraction": 0.6116015625,
+          "log_rmse_stops": 0.8967796196215736,
+          "radiance_scale": 33.37559763936338,
+          "psnr_db": 12.233240839995755
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0013151041666666667,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 2.5412322895319157,
+          "dr_gain_stops": -6.679796380911249,
+          "recovered_fraction": 0.5758984375,
+          "log_rmse_stops": 0.6639947170773994,
+          "radiance_scale": 0.05221790738757425,
+          "psnr_db": 25.599254623346855
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0018098958333333333,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 9.765186493087663,
+          "dr_gain_stops": 0.5441578226444985,
+          "recovered_fraction": 0.9996354166666667,
+          "log_rmse_stops": 0.10174784868704133,
+          "radiance_scale": 0.9977935445083725,
+          "psnr_db": 35.096885369428485
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.021475700999985747,
+        "fixed_invented_times": 0.04945861500004867,
+        "fixed_exif_times": 0.054368081000006896
+      },
+      "resolved_exposures": [
+        0.000575,
+        0.00304,
+        0.016067,
+        0.084919
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 3.0381944444490827e-05
+    },
+    {
+      "scene": 9,
+      "response": "srgb",
+      "frames": 3,
+      "exposure_seconds": [
+        0.0011867501742076358,
+        0.005651780604984794,
+        0.026916047455573026
+      ],
+      "exposure_span_stops": 4.503378403211171,
+      "scene_range_stops": 10.89256692160989,
+      "inputs": [
+        {
+          "clipped_high": 0.0015885416666666667,
+          "clipped_low": 0.040390625,
+          "exposure_seconds": 0.0011867501742076358
+        },
+        {
+          "clipped_high": 0.019596354166666666,
+          "clipped_low": 0.02509114583333333,
+          "exposure_seconds": 0.005651780604984794
+        },
+        {
+          "clipped_high": 0.500703125,
+          "clipped_low": 0.0031380208333333334,
+          "exposure_seconds": 0.026916047455573026
+        }
+      ],
+      "brightest_input_clipped_high": 0.500703125,
+      "darkest_input_clipped_low": 0.040390625,
+      "single_frame_dr_stops": 9.574936103583694,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.00014322916666666667,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 4.018515064366586,
+          "dr_gain_stops": -5.556421039217108,
+          "recovered_fraction": 0.732890625,
+          "log_rmse_stops": 0.6249863113005968,
+          "radiance_scale": 16.39468221820054,
+          "psnr_db": 12.09239792972161
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0026822916666666666,
+          "clipped_low": 3.90625e-05,
+          "dr_valid_stops": 9.968162713398689,
+          "dr_gain_stops": 0.39322660981499524,
+          "recovered_fraction": 0.99390625,
+          "log_rmse_stops": 0.20494973035440087,
+          "radiance_scale": 0.022407175735927286,
+          "psnr_db": 33.08948923542706
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0030598958333333333,
+          "clipped_low": 3.90625e-05,
+          "dr_valid_stops": 10.036929839955407,
+          "dr_gain_stops": 0.4619937363717135,
+          "recovered_fraction": 0.9982682291666667,
+          "log_rmse_stops": 0.15441154534770146,
+          "radiance_scale": 0.9999636475613394,
+          "psnr_db": 33.14281906861845
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.020434191000049395,
+        "fixed_invented_times": 0.04190830200002438,
+        "fixed_exif_times": 0.04461624499992922
+      },
+      "resolved_exposures": [
+        0.001187,
+        0.005652,
+        0.026916
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.001414930555555527
+    },
+    {
+      "scene": 10,
+      "response": "srgb",
+      "frames": 5,
+      "exposure_seconds": [
+        9.3831445653896e-05,
+        0.0005783937588095076,
+        0.0035653222424363263,
+        0.0219772819101212,
+        0.13547188369343208
+      ],
+      "exposure_span_stops": 10.49563434728566,
+      "scene_range_stops": 10.84667432099074,
+      "inputs": [
+        {
+          "clipped_high": 0.0,
+          "clipped_low": 0.2550130208333333,
+          "exposure_seconds": 9.3831445653896e-05
+        },
+        {
+          "clipped_high": 0.0003515625,
+          "clipped_low": 0.05296875,
+          "exposure_seconds": 0.0005783937588095076
+        },
+        {
+          "clipped_high": 0.030221354166666665,
+          "clipped_low": 0.028463541666666668,
+          "exposure_seconds": 0.0035653222424363263
+        },
+        {
+          "clipped_high": 0.671328125,
+          "clipped_low": 0.002109375,
+          "exposure_seconds": 0.0219772819101212
+        },
+        {
+          "clipped_high": 0.9034895833333333,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.13547188369343208
+        }
+      ],
+      "brightest_input_clipped_high": 0.9034895833333333,
+      "darkest_input_clipped_low": 0.2550130208333333,
+      "single_frame_dr_stops": 9.593330931878901,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 2.604166666666667e-05,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 1.6212355381954524,
+          "dr_gain_stops": -7.972095393683449,
+          "recovered_fraction": 0.471953125,
+          "log_rmse_stops": 1.2312174378090828,
+          "radiance_scale": 14.661351002917314,
+          "psnr_db": 11.471212310462704
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0012760416666666666,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 1.9739820722842758,
+          "dr_gain_stops": -7.619348859594625,
+          "recovered_fraction": 0.5705598958333333,
+          "log_rmse_stops": 1.1203754350729338,
+          "radiance_scale": 0.02328684657152425,
+          "psnr_db": 20.495945744171674
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0015364583333333333,
+          "clipped_low": 6.510416666666667e-05,
+          "dr_valid_stops": 10.392776994870777,
+          "dr_gain_stops": 0.7994460629918763,
+          "recovered_fraction": 0.9999479166666667,
+          "log_rmse_stops": 0.10216686128238249,
+          "radiance_scale": 0.9942284548225693,
+          "psnr_db": 35.004353236082764
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.022295457000041097,
+        "fixed_invented_times": 0.05830316300000504,
+        "fixed_exif_times": 0.05996129799996197
+      },
+      "resolved_exposures": [
+        9.4e-05,
+        0.000578,
+        0.003565,
+        0.021977,
+        0.135472
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0
+    },
+    {
+      "scene": 11,
+      "response": "srgb",
+      "frames": 4,
+      "exposure_seconds": [
+        0.00013926274353121245,
+        0.0010953266684430162,
+        0.008614942375694212,
+        0.06775808010045994
+      ],
+      "exposure_span_stops": 8.926439836346377,
+      "scene_range_stops": 12.422404274495234,
+      "inputs": [
+        {
+          "clipped_high": 0.0,
+          "clipped_low": 0.363984375,
+          "exposure_seconds": 0.00013926274353121245
+        },
+        {
+          "clipped_high": 0.0006770833333333334,
+          "clipped_low": 0.10889322916666666,
+          "exposure_seconds": 0.0010953266684430162
+        },
+        {
+          "clipped_high": 0.35411458333333334,
+          "clipped_low": 0.06770833333333333,
+          "exposure_seconds": 0.008614942375694212
+        },
+        {
+          "clipped_high": 0.6785546875,
+          "clipped_low": 0.00028645833333333333,
+          "exposure_seconds": 0.06775808010045994
+        }
+      ],
+      "brightest_input_clipped_high": 0.6785546875,
+      "darkest_input_clipped_low": 0.363984375,
+      "single_frame_dr_stops": 10.7501846767615,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 2.604166666666667e-05,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 1.774271306915859,
+          "dr_gain_stops": -8.97591336984564,
+          "recovered_fraction": 0.23884114583333332,
+          "log_rmse_stops": 1.732526227215185,
+          "radiance_scale": 13.772688728982814,
+          "psnr_db": 13.05331431009876
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0387890625,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 2.346968078345924,
+          "dr_gain_stops": -8.403216598415575,
+          "recovered_fraction": 0.14528645833333334,
+          "log_rmse_stops": 1.3873312454513074,
+          "radiance_scale": 0.02267193028280841,
+          "psnr_db": 20.732900613972816
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.048854166666666664,
+          "clipped_low": 0.0003125,
+          "dr_valid_stops": 12.02572088009714,
+          "dr_gain_stops": 1.2755362033356406,
+          "recovered_fraction": 0.9993098958333333,
+          "log_rmse_stops": 0.1170102310260309,
+          "radiance_scale": 0.9963024148740697,
+          "psnr_db": 34.345011000945654
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.019526167999970312,
+        "fixed_invented_times": 0.0485756789998959,
+        "fixed_exif_times": 0.0514961989999847
+      },
+      "resolved_exposures": [
+        0.000139,
+        0.001095,
+        0.008615,
+        0.067758
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 3.0381944444490827e-05
+    },
+    {
+      "scene": 12,
+      "response": "srgb",
+      "frames": 5,
+      "exposure_seconds": [
+        8.396909790957609e-05,
+        0.0005059014544176889,
+        0.003047981792748844,
+        0.018363641629814662,
+        0.11063823763990889
+      ],
+      "exposure_span_stops": 10.363703971933584,
+      "scene_range_stops": 12.48915234585492,
+      "inputs": [
+        {
+          "clipped_high": 0.0,
+          "clipped_low": 0.3661979166666667,
+          "exposure_seconds": 8.396909790957609e-05
+        },
+        {
+          "clipped_high": 0.0007421875,
+          "clipped_low": 0.10997395833333333,
+          "exposure_seconds": 0.0005059014544176889
+        },
+        {
+          "clipped_high": 0.07744791666666667,
+          "clipped_low": 0.04505208333333333,
+          "exposure_seconds": 0.003047981792748844
+        },
+        {
+          "clipped_high": 0.528046875,
+          "clipped_low": 0.0212109375,
+          "exposure_seconds": 0.018363641629814662
+        },
+        {
+          "clipped_high": 0.8258854166666667,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.11063823763990889
+        }
+      ],
+      "brightest_input_clipped_high": 0.8258854166666667,
+      "darkest_input_clipped_low": 0.3661979166666667,
+      "single_frame_dr_stops": 10.700778529754205,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.00013020833333333333,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 1.7080550962590488,
+          "dr_gain_stops": -8.992723433495156,
+          "recovered_fraction": 0.2375390625,
+          "log_rmse_stops": 1.5886639467141221,
+          "radiance_scale": 12.403362062746009,
+          "psnr_db": 12.082915669101201
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0015625,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 2.044095950977553,
+          "dr_gain_stops": -8.656682578776651,
+          "recovered_fraction": 0.3219401041666667,
+          "log_rmse_stops": 1.4194760754564386,
+          "radiance_scale": 0.020591085527456247,
+          "psnr_db": 20.044765971756796
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0019401041666666666,
+          "clipped_low": 0.0024088541666666668,
+          "dr_valid_stops": 12.1884367320887,
+          "dr_gain_stops": 1.4876582023344955,
+          "recovered_fraction": 0.999765625,
+          "log_rmse_stops": 0.1018419372656586,
+          "radiance_scale": 0.9946085617920437,
+          "psnr_db": 35.12050742195831
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.020266796999976577,
+        "fixed_invented_times": 0.05671899799995117,
+        "fixed_exif_times": 0.05985413600001266
+      },
+      "resolved_exposures": [
+        8.4e-05,
+        0.000506,
+        0.003048,
+        0.018364,
+        0.110638
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0
+    },
+    {
+      "scene": 13,
+      "response": "srgb",
+      "frames": 4,
+      "exposure_seconds": [
+        0.0005760803993083099,
+        0.002891687472935385,
+        0.01451508583033093,
+        0.07285978122940175
+      ],
+      "exposure_span_stops": 6.982708680924686,
+      "scene_range_stops": 8.427202228971739,
+      "inputs": [
+        {
+          "clipped_high": 0.00016927083333333334,
+          "clipped_low": 0.06673177083333333,
+          "exposure_seconds": 0.0005760803993083099
+        },
+        {
+          "clipped_high": 0.0011197916666666667,
+          "clipped_low": 0.018502604166666665,
+          "exposure_seconds": 0.002891687472935385
+        },
+        {
+          "clipped_high": 0.15282552083333334,
+          "clipped_low": 0.0003255208333333333,
+          "exposure_seconds": 0.01451508583033093
+        },
+        {
+          "clipped_high": 0.7887630208333334,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.07285978122940175
+        }
+      ],
+      "brightest_input_clipped_high": 0.7887630208333334,
+      "darkest_input_clipped_low": 0.06673177083333333,
+      "single_frame_dr_stops": 7.707416700238908,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.00018229166666666667,
+          "clipped_low": 3.90625e-05,
+          "dr_valid_stops": 2.1493675115736464,
+          "dr_gain_stops": -5.558049188665262,
+          "recovered_fraction": 0.6619661458333334,
+          "log_rmse_stops": 0.6907766773780604,
+          "radiance_scale": 33.02110863107973,
+          "psnr_db": 11.67347698593713
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0011848958333333334,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 2.463187801794203,
+          "dr_gain_stops": -5.244228898444705,
+          "recovered_fraction": 0.6356119791666667,
+          "log_rmse_stops": 0.573337585078405,
+          "radiance_scale": 0.051034884954042695,
+          "psnr_db": 25.49450969296512
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0015234375,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 7.8158489161523415,
+          "dr_gain_stops": 0.10843221591343344,
+          "recovered_fraction": 0.9998828125,
+          "log_rmse_stops": 0.09737610900691168,
+          "radiance_scale": 0.9984139818328828,
+          "psnr_db": 35.26792537021999
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.02131715100006204,
+        "fixed_invented_times": 0.04872410200005106,
+        "fixed_exif_times": 0.05021385800000644
+      },
+      "resolved_exposures": [
+        0.000576,
+        0.002892,
+        0.014515,
+        0.07286
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 1.7361111111058314e-05
+    },
+    {
+      "scene": 14,
+      "response": "srgb",
+      "frames": 5,
+      "exposure_seconds": [
+        0.0001629193055990058,
+        0.0007021073367628818,
+        0.0030257599645653957,
+        0.013039634944391303,
+        0.05619483418190222
+      ],
+      "exposure_span_stops": 8.430136133446684,
+      "scene_range_stops": 9.644289975617827,
+      "inputs": [
+        {
+          "clipped_high": 0.0,
+          "clipped_low": 0.17184895833333333,
+          "exposure_seconds": 0.0001629193055990058
+        },
+        {
+          "clipped_high": 0.0012109375,
+          "clipped_low": 0.05298177083333333,
+          "exposure_seconds": 0.0007021073367628818
+        },
+        {
+          "clipped_high": 0.0526171875,
+          "clipped_low": 0.030794270833333335,
+          "exposure_seconds": 0.0030257599645653957
+        },
+        {
+          "clipped_high": 0.48158854166666665,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.013039634944391303
+        },
+        {
+          "clipped_high": 0.8070572916666666,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.05619483418190222
+        }
+      ],
+      "brightest_input_clipped_high": 0.8070572916666666,
+      "darkest_input_clipped_low": 0.17184895833333333,
+      "single_frame_dr_stops": 9.31335882486864,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.00010416666666666667,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 1.913057305403635,
+          "dr_gain_stops": -7.400301519465005,
+          "recovered_fraction": 0.3972395833333333,
+          "log_rmse_stops": 1.0883826410043536,
+          "radiance_scale": 14.536631724581163,
+          "psnr_db": 12.5676499649528
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0013411458333333333,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 1.998578400091724,
+          "dr_gain_stops": -7.314780424776917,
+          "recovered_fraction": 0.42141927083333336,
+          "log_rmse_stops": 0.9414813222359784,
+          "radiance_scale": 0.021689219388103267,
+          "psnr_db": 22.9866991485309
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0019010416666666668,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 9.400681357167231,
+          "dr_gain_stops": 0.08732253229859133,
+          "recovered_fraction": 1.0,
+          "log_rmse_stops": 0.09315229925799663,
+          "radiance_scale": 0.9971991256129731,
+          "psnr_db": 35.66502606201649
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.020959253999990324,
+        "fixed_invented_times": 0.05659274999993613,
+        "fixed_exif_times": 0.05926934699994035
+      },
+      "resolved_exposures": [
+        0.000163,
+        0.000702,
+        0.003026,
+        0.01304,
+        0.056195
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0
+    },
+    {
+      "scene": 15,
+      "response": "srgb",
+      "frames": 4,
+      "exposure_seconds": [
+        0.000974585099152119,
+        0.003509572113031224,
+        0.012638297494269327,
+        0.04551169157077049
+      ],
+      "exposure_span_stops": 5.545305234201839,
+      "scene_range_stops": 9.252444701569747,
+      "inputs": [
+        {
+          "clipped_high": 0.0004166666666666667,
+          "clipped_low": 0.14134114583333332,
+          "exposure_seconds": 0.000974585099152119
+        },
+        {
+          "clipped_high": 0.0013541666666666667,
+          "clipped_low": 0.0769921875,
+          "exposure_seconds": 0.003509572113031224
+        },
+        {
+          "clipped_high": 0.24279947916666667,
+          "clipped_low": 0.00140625,
+          "exposure_seconds": 0.012638297494269327
+        },
+        {
+          "clipped_high": 0.6758854166666667,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.04551169157077049
+        }
+      ],
+      "brightest_input_clipped_high": 0.6758854166666667,
+      "darkest_input_clipped_low": 0.14134114583333332,
+      "single_frame_dr_stops": 8.836875215392853,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.00010416666666666667,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 2.8282213835173873,
+          "dr_gain_stops": -6.008653831875465,
+          "recovered_fraction": 0.5918489583333333,
+          "log_rmse_stops": 0.9558517539686011,
+          "radiance_scale": 33.20214124224148,
+          "psnr_db": 11.69894533411476
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0017057291666666666,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 5.5630300117903575,
+          "dr_gain_stops": -3.2738452036024954,
+          "recovered_fraction": 0.7224348958333333,
+          "log_rmse_stops": 0.44082540057607583,
+          "radiance_scale": 0.04823739628013352,
+          "psnr_db": 30.236587977496583
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0030338541666666665,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 8.967183146480338,
+          "dr_gain_stops": 0.13030793108748462,
+          "recovered_fraction": 0.9995703125,
+          "log_rmse_stops": 0.11265005484291228,
+          "radiance_scale": 0.999405940867426,
+          "psnr_db": 33.60302158295451
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.020304436000060377,
+        "fixed_invented_times": 0.05245608799998536,
+        "fixed_exif_times": 0.050843412999938664
+      },
+      "resolved_exposures": [
+        0.000975,
+        0.00351,
+        0.012638,
+        0.045512
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.00011718750000000444
+    },
+    {
+      "scene": 16,
+      "response": "srgb",
+      "frames": 3,
+      "exposure_seconds": [
+        0.0007180649310772324,
+        0.0025299566814648024,
+        0.008913791125387744
+      ],
+      "exposure_span_stops": 3.633852944167936,
+      "scene_range_stops": 11.892848637211348,
+      "inputs": [
+        {
+          "clipped_high": 0.00048177083333333335,
+          "clipped_low": 0.0909375,
+          "exposure_seconds": 0.0007180649310772324
+        },
+        {
+          "clipped_high": 0.027513020833333332,
+          "clipped_low": 0.077890625,
+          "exposure_seconds": 0.0025299566814648024
+        },
+        {
+          "clipped_high": 0.43328125,
+          "clipped_low": 0.029934895833333332,
+          "exposure_seconds": 0.008913791125387744
+        }
+      ],
+      "brightest_input_clipped_high": 0.43328125,
+      "darkest_input_clipped_low": 0.0909375,
+      "single_frame_dr_stops": 10.467144195069011,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 5.208333333333334e-05,
+          "clipped_low": 9.114583333333334e-05,
+          "dr_valid_stops": 4.055599133083322,
+          "dr_gain_stops": -6.411545061985689,
+          "recovered_fraction": 0.8182552083333333,
+          "log_rmse_stops": 0.7538253767171748,
+          "radiance_scale": 6.99576926057102,
+          "psnr_db": 14.159941316594223
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0026953125,
+          "clipped_low": 0.0003515625,
+          "dr_valid_stops": 11.126479189907025,
+          "dr_gain_stops": 0.659334994838014,
+          "recovered_fraction": 0.9906380208333333,
+          "log_rmse_stops": 0.17112201495681428,
+          "radiance_scale": 0.010312772403211753,
+          "psnr_db": 32.31354793487863
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0020833333333333333,
+          "clipped_low": 0.0003515625,
+          "dr_valid_stops": 11.13681124816766,
+          "dr_gain_stops": 0.6696670530986495,
+          "recovered_fraction": 0.9951302083333333,
+          "log_rmse_stops": 0.14070772945172386,
+          "radiance_scale": 1.0002491804815552,
+          "psnr_db": 33.47604949737088
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.019049822000056338,
+        "fixed_invented_times": 0.04400901199994678,
+        "fixed_exif_times": 0.04765231900000799
+      },
+      "resolved_exposures": [
+        0.000718,
+        0.00253,
+        0.008914
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.01745225694444441
+    },
+    {
+      "scene": 17,
+      "response": "srgb",
+      "frames": 5,
+      "exposure_seconds": [
+        0.0005025774079532092,
+        0.001596322424018127,
+        0.005070353822311796,
+        0.01610482161787881,
+        0.05115328997403985
+      ],
+      "exposure_span_stops": 6.669337400965113,
+      "scene_range_stops": 9.323304055278044,
+      "inputs": [
+        {
+          "clipped_high": 0.00010416666666666667,
+          "clipped_low": 0.054375,
+          "exposure_seconds": 0.0005025774079532092
+        },
+        {
+          "clipped_high": 0.0008072916666666667,
+          "clipped_low": 0.029375,
+          "exposure_seconds": 0.001596322424018127
+        },
+        {
+          "clipped_high": 0.029479166666666667,
+          "clipped_low": 0.0107421875,
+          "exposure_seconds": 0.005070353822311796
+        },
+        {
+          "clipped_high": 0.4119140625,
+          "clipped_low": 0.0001953125,
+          "exposure_seconds": 0.01610482161787881
+        },
+        {
+          "clipped_high": 0.7836328125,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.05115328997403985
+        }
+      ],
+      "brightest_input_clipped_high": 0.7836328125,
+      "darkest_input_clipped_low": 0.054375,
+      "single_frame_dr_stops": 8.411076650248539,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 2.604166666666667e-05,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 2.224038613222565,
+          "dr_gain_stops": -6.1870380370259745,
+          "recovered_fraction": 0.6279166666666667,
+          "log_rmse_stops": 0.744089324037938,
+          "radiance_scale": 23.96581321340789,
+          "psnr_db": 11.813906065989904
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0012760416666666666,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 2.689494440564598,
+          "dr_gain_stops": -5.721582209683941,
+          "recovered_fraction": 0.6879036458333333,
+          "log_rmse_stops": 0.5459612035116046,
+          "radiance_scale": 0.035294974552159505,
+          "psnr_db": 26.902144096637407
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.00140625,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 8.623447937165757,
+          "dr_gain_stops": 0.21237128691721807,
+          "recovered_fraction": 0.9998567708333334,
+          "log_rmse_stops": 0.08602566120073227,
+          "radiance_scale": 0.9996099490470937,
+          "psnr_db": 35.65710487268629
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.023305651999976362,
+        "fixed_invented_times": 0.058861293999939335,
+        "fixed_exif_times": 0.06059126799993919
+      },
+      "resolved_exposures": [
+        0.000503,
+        0.001596,
+        0.00507,
+        0.016105,
+        0.051153
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0
+    },
+    {
+      "scene": 18,
+      "response": "srgb",
+      "frames": 4,
+      "exposure_seconds": [
+        0.0005400287591350481,
+        0.0023831971944562797,
+        0.0105172711111927,
+        0.04641369664400121
+      ],
+      "exposure_span_stops": 6.4253705562980725,
+      "scene_range_stops": 12.85478681426651,
+      "inputs": [
+        {
+          "clipped_high": 0.00046875,
+          "clipped_low": 0.1305078125,
+          "exposure_seconds": 0.0005400287591350481
+        },
+        {
+          "clipped_high": 0.002395833333333333,
+          "clipped_low": 0.060286458333333334,
+          "exposure_seconds": 0.0023831971944562797
+        },
+        {
+          "clipped_high": 0.1444140625,
+          "clipped_low": 0.04111979166666667,
+          "exposure_seconds": 0.0105172711111927
+        },
+        {
+          "clipped_high": 0.6818489583333334,
+          "clipped_low": 0.018046875,
+          "exposure_seconds": 0.04641369664400121
+        }
+      ],
+      "brightest_input_clipped_high": 0.6818489583333334,
+      "darkest_input_clipped_low": 0.1305078125,
+      "single_frame_dr_stops": 10.79676949703977,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.0001953125,
+          "clipped_low": 0.0001953125,
+          "dr_valid_stops": 2.44466275391742,
+          "dr_gain_stops": -8.35210674312235,
+          "recovered_fraction": 0.5857942708333334,
+          "log_rmse_stops": 0.993613424112657,
+          "radiance_scale": 27.59226200950738,
+          "psnr_db": 13.273278663272244
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0017578125,
+          "clipped_low": 9.114583333333334e-05,
+          "dr_valid_stops": 2.75970672869291,
+          "dr_gain_stops": -8.03706276834686,
+          "recovered_fraction": 0.6005078125,
+          "log_rmse_stops": 0.5753182045414922,
+          "radiance_scale": 0.04031142649255616,
+          "psnr_db": 25.709231898035533
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0026692708333333334,
+          "clipped_low": 0.006705729166666666,
+          "dr_valid_stops": 11.991682290142178,
+          "dr_gain_stops": 1.1949127931024073,
+          "recovered_fraction": 0.9973958333333334,
+          "log_rmse_stops": 0.1174313829869174,
+          "radiance_scale": 1.0000122180600794,
+          "psnr_db": 34.85109002981638
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.01925320999998803,
+        "fixed_invented_times": 0.04895466900006795,
+        "fixed_exif_times": 0.05163254199999301
+      },
+      "resolved_exposures": [
+        0.00054,
+        0.002383,
+        0.010517,
+        0.046414
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.012161458333333375
+    },
+    {
+      "scene": 19,
+      "response": "srgb",
+      "frames": 4,
+      "exposure_seconds": [
+        0.000814734000491395,
+        0.002420383910499263,
+        0.007190393761240329,
+        0.021360975925104015
+      ],
+      "exposure_span_stops": 4.712504635115087,
+      "scene_range_stops": 9.612943199202746,
+      "inputs": [
+        {
+          "clipped_high": 0.0004166666666666667,
+          "clipped_low": 0.0429296875,
+          "exposure_seconds": 0.000814734000491395
+        },
+        {
+          "clipped_high": 0.0011067708333333333,
+          "clipped_low": 0.035494791666666664,
+          "exposure_seconds": 0.002420383910499263
+        },
+        {
+          "clipped_high": 0.09580729166666667,
+          "clipped_low": 0.013463541666666667,
+          "exposure_seconds": 0.007190393761240329
+        },
+        {
+          "clipped_high": 0.6022526041666667,
+          "clipped_low": 0.0018359375,
+          "exposure_seconds": 0.021360975925104015
+        }
+      ],
+      "brightest_input_clipped_high": 0.6022526041666667,
+      "darkest_input_clipped_low": 0.0429296875,
+      "single_frame_dr_stops": 9.083370729624669,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.0001171875,
+          "clipped_low": 2.604166666666667e-05,
+          "dr_valid_stops": 3.363305564854614,
+          "dr_gain_stops": -5.7200651647700544,
+          "recovered_fraction": 0.7890364583333334,
+          "log_rmse_stops": 0.6180839519619699,
+          "radiance_scale": 22.09800218392355,
+          "psnr_db": 12.04809709803901
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0013802083333333333,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 8.941989671392541,
+          "dr_gain_stops": -0.14138105823212754,
+          "recovered_fraction": 0.9861328125,
+          "log_rmse_stops": 0.19891753331175047,
+          "radiance_scale": 0.03160627877566765,
+          "psnr_db": 33.04255461262908
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0014583333333333334,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 9.161263666635561,
+          "dr_gain_stops": 0.07789293701089228,
+          "recovered_fraction": 0.9990494791666666,
+          "log_rmse_stops": 0.10206495664146344,
+          "radiance_scale": 1.00119967946905,
+          "psnr_db": 34.23230690175152
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.02252506499996798,
+        "fixed_invented_times": 0.04937940599995727,
+        "fixed_exif_times": 0.055938390000051186
+      },
+      "resolved_exposures": [
+        0.000815,
+        0.00242,
+        0.00719,
+        0.021361
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0007074652777777635
+    },
+    {
+      "scene": 20,
+      "response": "srgb",
+      "frames": 3,
+      "exposure_seconds": [
+        0.0005326900379721637,
+        0.002512457938413166,
+        0.011850127545702667
+      ],
+      "exposure_span_stops": 4.475462476254076,
+      "scene_range_stops": 11.5505712900663,
+      "inputs": [
+        {
+          "clipped_high": 0.00024739583333333335,
+          "clipped_low": 0.10044270833333334,
+          "exposure_seconds": 0.0005326900379721637
+        },
+        {
+          "clipped_high": 0.039296875,
+          "clipped_low": 0.06322916666666667,
+          "exposure_seconds": 0.002512457938413166
+        },
+        {
+          "clipped_high": 0.4586588541666667,
+          "clipped_low": 0.014973958333333334,
+          "exposure_seconds": 0.011850127545702667
+        }
+      ],
+      "brightest_input_clipped_high": 0.4586588541666667,
+      "darkest_input_clipped_low": 0.10044270833333334,
+      "single_frame_dr_stops": 10.55496805159152,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 1.3020833333333334e-05,
+          "clipped_low": 0.00013020833333333333,
+          "dr_valid_stops": 3.9988125574420366,
+          "dr_gain_stops": -6.556155494149483,
+          "recovered_fraction": 0.6666276041666667,
+          "log_rmse_stops": 0.7984445625861057,
+          "radiance_scale": 7.473978846661105,
+          "psnr_db": 14.165416653266757
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.017161458333333334,
+          "clipped_low": 0.00015625,
+          "dr_valid_stops": 11.046217463482032,
+          "dr_gain_stops": 0.49124941189051263,
+          "recovered_fraction": 0.9913802083333333,
+          "log_rmse_stops": 0.18229702654170618,
+          "radiance_scale": 0.010106393322078765,
+          "psnr_db": 33.33665836127134
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.026197916666666668,
+          "clipped_low": 0.00015625,
+          "dr_valid_stops": 11.12869868124136,
+          "dr_gain_stops": 0.573730629649841,
+          "recovered_fraction": 0.9978776041666667,
+          "log_rmse_stops": 0.11768118647127775,
+          "radiance_scale": 1.0004404751267346,
+          "psnr_db": 34.09248608347512
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.021607003000099212,
+        "fixed_invented_times": 0.042048868999927436,
+        "fixed_exif_times": 0.05094651900003555
+      },
+      "resolved_exposures": [
+        0.000533,
+        0.002512,
+        0.01185
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.00795138888888891
+    },
+    {
+      "scene": 21,
+      "response": "srgb",
+      "frames": 5,
+      "exposure_seconds": [
+        0.0002002682711944567,
+        0.0009540968880572883,
+        0.0045454073497080165,
+        0.021654748310571046,
+        0.10316525853822585
+      ],
+      "exposure_span_stops": 9.008807630914665,
+      "scene_range_stops": 9.9917156921818,
+      "inputs": [
+        {
+          "clipped_high": 0.0,
+          "clipped_low": 0.20920572916666666,
+          "exposure_seconds": 0.0002002682711944567
+        },
+        {
+          "clipped_high": 0.0022135416666666666,
+          "clipped_low": 0.07727864583333334,
+          "exposure_seconds": 0.0009540968880572883
+        },
+        {
+          "clipped_high": 0.06591145833333334,
+          "clipped_low": 0.026783854166666666,
+          "exposure_seconds": 0.0045454073497080165
+        },
+        {
+          "clipped_high": 0.5633333333333334,
+          "clipped_low": 0.0005598958333333334,
+          "exposure_seconds": 0.021654748310571046
+        },
+        {
+          "clipped_high": 0.8057421875,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.10316525853822585
+        }
+      ],
+      "brightest_input_clipped_high": 0.8057421875,
+      "darkest_input_clipped_low": 0.20920572916666666,
+      "single_frame_dr_stops": 9.095399828885135,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 7.8125e-05,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 1.7579685751330951,
+          "dr_gain_stops": -7.33743125375204,
+          "recovered_fraction": 0.46139322916666664,
+          "log_rmse_stops": 1.2204009591433191,
+          "radiance_scale": 20.698318590307846,
+          "psnr_db": 12.865015382052858
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.001484375,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 1.8999134221771796,
+          "dr_gain_stops": -7.195486406707955,
+          "recovered_fraction": 0.5046875,
+          "log_rmse_stops": 1.0762094470670411,
+          "radiance_scale": 0.030937091646700735,
+          "psnr_db": 21.254395976765927
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0033463541666666667,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 9.361613984446226,
+          "dr_gain_stops": 0.26621415556109085,
+          "recovered_fraction": 0.9998958333333333,
+          "log_rmse_stops": 0.09747217523707322,
+          "radiance_scale": 0.9960071957334199,
+          "psnr_db": 35.529800780487996
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.02463758599992616,
+        "fixed_invented_times": 0.07116060200007723,
+        "fixed_exif_times": 0.06325245400000767
+      },
+      "resolved_exposures": [
+        0.0002,
+        0.000954,
+        0.004545,
+        0.021655,
+        0.103165
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0
+    },
+    {
+      "scene": 22,
+      "response": "srgb",
+      "frames": 3,
+      "exposure_seconds": [
+        0.0007315947779173121,
+        0.005386882859029829,
+        0.039664726721421704
+      ],
+      "exposure_span_stops": 5.760668021794881,
+      "scene_range_stops": 11.908091896954527,
+      "inputs": [
+        {
+          "clipped_high": 0.0003515625,
+          "clipped_low": 0.05520833333333333,
+          "exposure_seconds": 0.0007315947779173121
+        },
+        {
+          "clipped_high": 0.00546875,
+          "clipped_low": 0.033359375,
+          "exposure_seconds": 0.005386882859029829
+        },
+        {
+          "clipped_high": 0.7413802083333333,
+          "clipped_low": 0.008450520833333334,
+          "exposure_seconds": 0.039664726721421704
+        }
+      ],
+      "brightest_input_clipped_high": 0.7413802083333333,
+      "darkest_input_clipped_low": 0.05520833333333333,
+      "single_frame_dr_stops": 9.520980640764494,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.00013020833333333333,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 2.8786240652334034,
+          "dr_gain_stops": -6.642356575531091,
+          "recovered_fraction": 0.7140625,
+          "log_rmse_stops": 0.7262637431388562,
+          "radiance_scale": 15.199581670247369,
+          "psnr_db": 13.09300372571661
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0014973958333333334,
+          "clipped_low": 0.0022005208333333334,
+          "dr_valid_stops": 3.1364861844978824,
+          "dr_gain_stops": -6.384494456266611,
+          "recovered_fraction": 0.8030598958333334,
+          "log_rmse_stops": 0.39680071694245256,
+          "radiance_scale": 0.02004386987289105,
+          "psnr_db": 29.3943101247036
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0018098958333333333,
+          "clipped_low": 0.00625,
+          "dr_valid_stops": 10.586368859725901,
+          "dr_gain_stops": 1.0653882189614077,
+          "recovered_fraction": 0.9979427083333333,
+          "log_rmse_stops": 0.12527254010091685,
+          "radiance_scale": 0.9979093239655529,
+          "psnr_db": 34.31090850512554
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.01926947599997675,
+        "fixed_invented_times": 0.04438640099999702,
+        "fixed_exif_times": 0.04466182800001661
+      },
+      "resolved_exposures": [
+        0.000732,
+        0.005387,
+        0.039665
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.005941840277777777
+    },
+    {
+      "scene": 23,
+      "response": "srgb",
+      "frames": 3,
+      "exposure_seconds": [
+        0.0009489630647546687,
+        0.0029776680214267798,
+        0.009343363482876853
+      ],
+      "exposure_span_stops": 3.2995181525669057,
+      "scene_range_stops": 10.937806348582638,
+      "inputs": [
+        {
+          "clipped_high": 0.0008333333333333334,
+          "clipped_low": 0.04901041666666667,
+          "exposure_seconds": 0.0009489630647546687
+        },
+        {
+          "clipped_high": 0.05186197916666667,
+          "clipped_low": 0.0324609375,
+          "exposure_seconds": 0.0029776680214267798
+        },
+        {
+          "clipped_high": 0.416015625,
+          "clipped_low": 0.010013020833333334,
+          "exposure_seconds": 0.009343363482876853
+        }
+      ],
+      "brightest_input_clipped_high": 0.416015625,
+      "darkest_input_clipped_low": 0.04901041666666667,
+      "single_frame_dr_stops": 9.754542149347492,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 7.8125e-05,
+          "clipped_low": 2.604166666666667e-05,
+          "dr_valid_stops": 4.320774756309693,
+          "dr_gain_stops": -5.433767393037798,
+          "recovered_fraction": 0.8134505208333334,
+          "log_rmse_stops": 0.6051844342187569,
+          "radiance_scale": 8.239460366620207,
+          "psnr_db": 12.785599643826703
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.021171875,
+          "clipped_low": 0.0007552083333333333,
+          "dr_valid_stops": 9.9098902521768,
+          "dr_gain_stops": 0.15534810282930778,
+          "recovered_fraction": 0.9877994791666667,
+          "log_rmse_stops": 0.22278357384285727,
+          "radiance_scale": 0.012347878712549425,
+          "psnr_db": 27.915280448517077
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.01,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 10.378823293789754,
+          "dr_gain_stops": 0.6242811444422625,
+          "recovered_fraction": 0.9983854166666667,
+          "log_rmse_stops": 0.12410359490731947,
+          "radiance_scale": 1.0010184382663625,
+          "psnr_db": 30.119864245785926
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.019028450999940105,
+        "fixed_invented_times": 0.04310812799997166,
+        "fixed_exif_times": 0.04231241900004079
+      },
+      "resolved_exposures": [
+        0.000949,
+        0.002978,
+        0.009343
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.005755208333333317
+    },
+    {
+      "scene": 24,
+      "response": "srgb",
+      "frames": 4,
+      "exposure_seconds": [
+        0.0004454831347837139,
+        0.0018722177627073188,
+        0.007868309880459569,
+        0.03306789498963643
+      ],
+      "exposure_span_stops": 6.213916585409584,
+      "scene_range_stops": 11.477631622142773,
+      "inputs": [
+        {
+          "clipped_high": 0.000234375,
+          "clipped_low": 0.13928385416666667,
+          "exposure_seconds": 0.0004454831347837139
+        },
+        {
+          "clipped_high": 0.0009765625,
+          "clipped_low": 0.0764453125,
+          "exposure_seconds": 0.0018722177627073188
+        },
+        {
+          "clipped_high": 0.1358984375,
+          "clipped_low": 0.05364583333333333,
+          "exposure_seconds": 0.007868309880459569
+        },
+        {
+          "clipped_high": 0.6872005208333334,
+          "clipped_low": 0.006471354166666667,
+          "exposure_seconds": 0.03306789498963643
+        }
+      ],
+      "brightest_input_clipped_high": 0.6872005208333334,
+      "darkest_input_clipped_low": 0.13928385416666667,
+      "single_frame_dr_stops": 10.863967668139558,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.00010416666666666667,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 2.4844864080419953,
+          "dr_gain_stops": -8.379481260097563,
+          "recovered_fraction": 0.5998307291666667,
+          "log_rmse_stops": 1.0112757178594973,
+          "radiance_scale": 21.15823492995591,
+          "psnr_db": 12.493325512781922
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0016536458333333334,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 2.9118915415409585,
+          "dr_gain_stops": -7.9520761265986,
+          "recovered_fraction": 0.6259895833333333,
+          "log_rmse_stops": 0.539802753157639,
+          "radiance_scale": 0.030501047555889248,
+          "psnr_db": 28.085090500424222
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.002395833333333333,
+          "clipped_low": 0.000390625,
+          "dr_valid_stops": 11.095824236282748,
+          "dr_gain_stops": 0.2318565681431899,
+          "recovered_fraction": 0.9991015625,
+          "log_rmse_stops": 0.10729746826539444,
+          "radiance_scale": 1.0004433451828887,
+          "psnr_db": 34.684995469530705
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.02139839500000562,
+        "fixed_invented_times": 0.04879567499995119,
+        "fixed_exif_times": 0.050435809000077825
+      },
+      "resolved_exposures": [
+        0.000445,
+        0.001872,
+        0.007868,
+        0.033068
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0015755208333333437
+    },
+    {
+      "scene": 25,
+      "response": "srgb",
+      "frames": 3,
+      "exposure_seconds": [
+        0.0006126427851626225,
+        0.004519863609405097,
+        0.03334596855197058
+      ],
+      "exposure_span_stops": 5.766322419323432,
+      "scene_range_stops": 11.062960593913681,
+      "inputs": [
+        {
+          "clipped_high": 0.0008463541666666667,
+          "clipped_low": 0.10162760416666666,
+          "exposure_seconds": 0.0006126427851626225
+        },
+        {
+          "clipped_high": 0.009700520833333334,
+          "clipped_low": 0.052096354166666664,
+          "exposure_seconds": 0.004519863609405097
+        },
+        {
+          "clipped_high": 0.6569661458333333,
+          "clipped_low": 0.0018359375,
+          "exposure_seconds": 0.03334596855197058
+        }
+      ],
+      "brightest_input_clipped_high": 0.6569661458333333,
+      "darkest_input_clipped_low": 0.10162760416666666,
+      "single_frame_dr_stops": 9.428856527027298,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 5.208333333333334e-05,
+          "clipped_low": 1.3020833333333334e-05,
+          "dr_valid_stops": 2.9247428989337245,
+          "dr_gain_stops": -6.504113628093574,
+          "recovered_fraction": 0.6518489583333333,
+          "log_rmse_stops": 0.8389958249327257,
+          "radiance_scale": 13.549824161114046,
+          "psnr_db": 13.610983246736783
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0019270833333333334,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 3.136659463478952,
+          "dr_gain_stops": -6.292197063548346,
+          "recovered_fraction": 0.7480989583333333,
+          "log_rmse_stops": 0.4463342694879299,
+          "radiance_scale": 0.01726965569764953,
+          "psnr_db": 28.661192207033686
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.002578125,
+          "clipped_low": 0.0003515625,
+          "dr_valid_stops": 10.069201588419952,
+          "dr_gain_stops": 0.6403450613926545,
+          "recovered_fraction": 0.998671875,
+          "log_rmse_stops": 0.1455800651488918,
+          "radiance_scale": 0.9986773674955742,
+          "psnr_db": 33.702660554543826
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.020344284999964657,
+        "fixed_invented_times": 0.042993195999997624,
+        "fixed_exif_times": 0.043097719000002144
+      },
+      "resolved_exposures": [
+        0.000613,
+        0.00452,
+        0.033346
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.00089843749999996
+    },
+    {
+      "scene": 26,
+      "response": "srgb",
+      "frames": 5,
+      "exposure_seconds": [
+        0.00023486499098384259,
+        0.0011042377108541898,
+        0.005191667421205339,
+        0.02440906550053876,
+        0.11476129541272988
+      ],
+      "exposure_span_stops": 8.93258876195037,
+      "scene_range_stops": 11.24625940726092,
+      "inputs": [
+        {
+          "clipped_high": 1.3020833333333334e-05,
+          "clipped_low": 0.15354166666666666,
+          "exposure_seconds": 0.00023486499098384259
+        },
+        {
+          "clipped_high": 0.0006380208333333333,
+          "clipped_low": 0.0686328125,
+          "exposure_seconds": 0.0011042377108541898
+        },
+        {
+          "clipped_high": 0.017604166666666667,
+          "clipped_low": 0.041966145833333336,
+          "exposure_seconds": 0.005191667421205339
+        },
+        {
+          "clipped_high": 0.5369270833333334,
+          "clipped_low": 0.0078125,
+          "exposure_seconds": 0.02440906550053876
+        },
+        {
+          "clipped_high": 0.853515625,
+          "clipped_low": 0.0,
+          "exposure_seconds": 0.11476129541272988
+        }
+      ],
+      "brightest_input_clipped_high": 0.853515625,
+      "darkest_input_clipped_low": 0.15354166666666666,
+      "single_frame_dr_stops": 9.445808482792307,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 9.114583333333334e-05,
+          "clipped_low": 2.604166666666667e-05,
+          "dr_valid_stops": 1.7573199553108982,
+          "dr_gain_stops": -7.688488527481409,
+          "recovered_fraction": 0.5710546875,
+          "log_rmse_stops": 1.1290730158777036,
+          "radiance_scale": 24.210387775558132,
+          "psnr_db": 12.372620124945204
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0013671875,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 1.8784372777364082,
+          "dr_gain_stops": -7.567371205055899,
+          "recovered_fraction": 0.6137239583333334,
+          "log_rmse_stops": 0.9201434464020938,
+          "radiance_scale": 0.03608400394086203,
+          "psnr_db": 23.12064044532624
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0016666666666666668,
+          "clipped_low": 0.0001953125,
+          "dr_valid_stops": 10.458454886855193,
+          "dr_gain_stops": 1.0126464040628864,
+          "recovered_fraction": 0.9998828125,
+          "log_rmse_stops": 0.09752913809094496,
+          "radiance_scale": 0.996524594339028,
+          "psnr_db": 35.22777878006081
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.021948321000081705,
+        "fixed_invented_times": 0.05844752799998787,
+        "fixed_exif_times": 0.060391556000013225
+      },
+      "resolved_exposures": [
+        0.000235,
+        0.001104,
+        0.005192,
+        0.024409,
+        0.114761
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0
+    },
+    {
+      "scene": 27,
+      "response": "srgb",
+      "frames": 3,
+      "exposure_seconds": [
+        0.0007080863564124595,
+        0.004646357459357909,
+        0.03048870726659719
+      ],
+      "exposure_span_stops": 5.428205852112622,
+      "scene_range_stops": 10.766412076863116,
+      "inputs": [
+        {
+          "clipped_high": 0.0003125,
+          "clipped_low": 0.0826171875,
+          "exposure_seconds": 0.0007080863564124595
+        },
+        {
+          "clipped_high": 0.003919270833333334,
+          "clipped_low": 0.0437109375,
+          "exposure_seconds": 0.004646357459357909
+        },
+        {
+          "clipped_high": 0.6668619791666667,
+          "clipped_low": 0.0028385416666666667,
+          "exposure_seconds": 0.03048870726659719
+        }
+      ],
+      "brightest_input_clipped_high": 0.6668619791666667,
+      "darkest_input_clipped_low": 0.0826171875,
+      "single_frame_dr_stops": 9.363343299514046,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 3.90625e-05,
+          "clipped_low": 3.90625e-05,
+          "dr_valid_stops": 3.052839996250818,
+          "dr_gain_stops": -6.3105033032632285,
+          "recovered_fraction": 0.7150260416666666,
+          "log_rmse_stops": 0.7501398792336247,
+          "radiance_scale": 14.01371368475235,
+          "psnr_db": 12.807403253436245
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0015104166666666666,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 6.77509489488467,
+          "dr_gain_stops": -2.5882484046293763,
+          "recovered_fraction": 0.8425651041666666,
+          "log_rmse_stops": 0.33536411703769703,
+          "radiance_scale": 0.01777682573601322,
+          "psnr_db": 30.804696406516836
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0019140625,
+          "clipped_low": 0.00016927083333333334,
+          "dr_valid_stops": 10.079190021646719,
+          "dr_gain_stops": 0.7158467221326728,
+          "recovered_fraction": 0.998984375,
+          "log_rmse_stops": 0.11986161374485409,
+          "radiance_scale": 0.998900692244356,
+          "psnr_db": 33.872378920564714
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.019742442999927334,
+        "fixed_invented_times": 0.04200876699997025,
+        "fixed_exif_times": 0.04323784199993952
+      },
+      "resolved_exposures": [
+        0.000708,
+        0.004646,
+        0.030489
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.0009895833333333215
+    },
+    {
+      "scene": 28,
+      "response": "srgb",
+      "frames": 3,
+      "exposure_seconds": [
+        0.00046416741890764856,
+        0.002717213615465724,
+        0.0159064370555084
+      ],
+      "exposure_span_stops": 5.098821646976345,
+      "scene_range_stops": 11.6131995447208,
+      "inputs": [
+        {
+          "clipped_high": 0.00046875,
+          "clipped_low": 0.06546875,
+          "exposure_seconds": 0.00046416741890764856
+        },
+        {
+          "clipped_high": 0.009778645833333334,
+          "clipped_low": 0.03734375,
+          "exposure_seconds": 0.002717213615465724
+        },
+        {
+          "clipped_high": 0.5879817708333334,
+          "clipped_low": 0.013997395833333334,
+          "exposure_seconds": 0.0159064370555084
+        }
+      ],
+      "brightest_input_clipped_high": 0.5879817708333334,
+      "darkest_input_clipped_low": 0.06546875,
+      "single_frame_dr_stops": 10.034698844728574,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.00013020833333333333,
+          "clipped_low": 0.00013020833333333333,
+          "dr_valid_stops": 3.3940335182755335,
+          "dr_gain_stops": -6.640665326453041,
+          "recovered_fraction": 0.6665755208333334,
+          "log_rmse_stops": 0.7350577127875002,
+          "radiance_scale": 8.07616690698767,
+          "psnr_db": 13.460824817415215
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0015885416666666667,
+          "clipped_low": 0.000234375,
+          "dr_valid_stops": 9.537586519241106,
+          "dr_gain_stops": -0.49711232548746764,
+          "recovered_fraction": 0.8818098958333334,
+          "log_rmse_stops": 0.31159978735323035,
+          "radiance_scale": 0.010511526427885613,
+          "psnr_db": 31.289994693843344
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0017317708333333334,
+          "clipped_low": 0.0019270833333333334,
+          "dr_valid_stops": 11.10002024870596,
+          "dr_gain_stops": 1.0653214039773857,
+          "recovered_fraction": 0.9973828125,
+          "log_rmse_stops": 0.12300590248308221,
+          "radiance_scale": 0.99961525531793,
+          "psnr_db": 33.8452060410353
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.018811131999996178,
+        "fixed_invented_times": 0.040118925999991006,
+        "fixed_exif_times": 0.044091875000049185
+      },
+      "resolved_exposures": [
+        0.000464,
+        0.002717,
+        0.015906
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 0.007608506944444482
+    },
+    {
+      "scene": 29,
+      "response": "srgb",
+      "frames": 5,
+      "exposure_seconds": [
+        0.0001850534893714992,
+        0.0006416342083983545,
+        0.0022247322046465004,
+        0.0077137928707791915,
+        0.026745960852730396
+      ],
+      "exposure_span_stops": 7.175234884054642,
+      "scene_range_stops": 10.514381474928388,
+      "inputs": [
+        {
+          "clipped_high": 0.0,
+          "clipped_low": 0.148125,
+          "exposure_seconds": 0.0001850534893714992
+        },
+        {
+          "clipped_high": 0.0004296875,
+          "clipped_low": 0.045807291666666666,
+          "exposure_seconds": 0.0006416342083983545
+        },
+        {
+          "clipped_high": 0.022473958333333332,
+          "clipped_low": 0.025403645833333332,
+          "exposure_seconds": 0.0022247322046465004
+        },
+        {
+          "clipped_high": 0.40303385416666665,
+          "clipped_low": 0.005950520833333334,
+          "exposure_seconds": 0.0077137928707791915
+        },
+        {
+          "clipped_high": 0.7029817708333334,
+          "clipped_low": 0.0003125,
+          "exposure_seconds": 0.026745960852730396
+        }
+      ],
+      "brightest_input_clipped_high": 0.7029817708333334,
+      "darkest_input_clipped_low": 0.148125,
+      "single_frame_dr_stops": 9.127103556275726,
+      "runs": {
+        "naive_original": {
+          "pipeline": "naive_original",
+          "clipped_high": 0.00015625,
+          "clipped_low": 5.208333333333334e-05,
+          "dr_valid_stops": 2.210935999849757,
+          "dr_gain_stops": -6.916167556425969,
+          "recovered_fraction": 0.45458333333333334,
+          "log_rmse_stops": 0.9679474733408141,
+          "radiance_scale": 11.28263414150748,
+          "psnr_db": 13.096551666892912
+        },
+        "fixed_invented_times": {
+          "pipeline": "fixed_invented_times",
+          "clipped_high": 0.0014322916666666666,
+          "clipped_low": 0.0,
+          "dr_valid_stops": 2.5867582891034977,
+          "dr_gain_stops": -6.540345267172228,
+          "recovered_fraction": 0.520703125,
+          "log_rmse_stops": 0.7334897869019499,
+          "radiance_scale": 0.016660907687463988,
+          "psnr_db": 25.3883685469536
+        },
+        "fixed_exif_times": {
+          "pipeline": "fixed_exif_times",
+          "clipped_high": 0.0016927083333333334,
+          "clipped_low": 0.00014322916666666667,
+          "dr_valid_stops": 9.545446647097943,
+          "dr_gain_stops": 0.41834309082221743,
+          "recovered_fraction": 0.9998697916666667,
+          "log_rmse_stops": 0.08919023985072104,
+          "radiance_scale": 0.999300337892716,
+          "psnr_db": 35.4556010593807
+        }
+      },
+      "errors": {},
+      "timings": {
+        "naive_original": 0.02212118600004942,
+        "fixed_invented_times": 0.05841870500000823,
+        "fixed_exif_times": 0.06005541600006836
+      },
+      "resolved_exposures": [
+        0.000185,
+        0.000642,
+        0.002225,
+        0.007714,
+        0.026746
+      ],
+      "exposure_source": [
+        "exif",
+        "exif",
+        "exif",
+        "exif",
+        "exif"
+      ],
+      "merge_fallback_fraction": 8.680555555551361e-05
+    }
+  ]
+}

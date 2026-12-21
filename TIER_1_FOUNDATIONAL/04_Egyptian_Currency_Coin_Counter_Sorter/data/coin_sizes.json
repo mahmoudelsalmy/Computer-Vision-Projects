@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "description": "Circulating Egyptian pound (EGP) coin denominations and their nominal diameters. Diameters are the only physical quantity the pipeline uses.",
+    "value_unit": "EGP",
+    "diameter_unit": "mm",
+    "tolerance_unit": "mm",
+    "last_verified": "2026-12-20",
+    "tolerance_note": "tolerance_mm is the largest accepted deviation between a measured diameter and the nominal one. Adjacent denominations in this table are 1-2 mm apart, so a tolerance above half that gap would let one measured coin satisfy two denominations; the loader rejects such a configuration.",
+    "sources": [
+      {
+        "id": "numista",
+        "name": "Numista numismatic catalogue (coin specifications)",
+        "entries": {
+          "5piastres": ["N# 1827 (2004, aluminium bronze, 18 mm)", "N# 15646 (2008, copper plated steel, 18 mm)"],
+          "10piastres": ["N# 11709 (2008, nickel plated steel, 19 mm)"],
+          "25piastres": ["N# 13799 (2008-2025, nickel plated steel, 21 mm)"],
+          "50piastres": ["N# 9329 (2007-2025, brass plated steel, 23 mm)"],
+          "1pound": ["N# 9330 (2005-2022, bimetallic, 25 mm)"]
+        }
+      }
+    ]
+  },
+  "5piastres": {
+    "name": "5 piastres",
+    "value": 0.05,
+    "diameter_mm": 18.0,
+    "tolerance_mm": 0.9,
+    "verification": "verified with caveat",
+    "source": "Numista N# 1827 / N# 15646",
+    "note": "Numista lists 18.0 mm for both the 2004 aluminium-bronze and the 2008 copper-plated-steel types. The Wikipedia Egyptian pound specification table lists 17 mm for the 2004-2008 type, so this value is the least certain in the file. Rarely seen in circulation."
+  },
+  "10piastres": {
+    "name": "10 piastres",
+    "value": 0.1,
+    "diameter_mm": 19.0,
+    "tolerance_mm": 0.9,
+    "verification": "verified",
+    "source": "Numista N# 11709",
+    "note": "2008 type, nickel plated steel, 3.4 g."
+  },
+  "25piastres": {
+    "name": "25 piastres",
+    "value": 0.25,
+    "diameter_mm": 21.0,
+    "tolerance_mm": 0.9,
+    "verification": "verified",
+    "source": "Numista N# 13799",
+    "note": "2008-2025 type, nickel plated steel, 4.5 g. The older 1993 type was 25 mm and is not modelled separately."
+  },
+  "50piastres": {
+    "name": "50 piastres",
+    "value": 0.5,
+    "diameter_mm": 23.0,
+    "tolerance_mm": 0.9,
+    "verification": "verified",
+    "source": "Numista N# 9329",
+    "note": "2007-2025 small type, brass plated steel, 6.5 g. The 2005 large type is 25 mm (N# 22584) and is indistinguishable from a 1 pound coin by diameter alone."
+  },
+  "1pound": {
+    "name": "1 pound",
+    "value": 1.0,
+    "diameter_mm": 25.0,
+    "tolerance_mm": 0.9,
+    "verification": "verified",
+    "source": "Numista N# 9330",
+    "note": "Bimetallic, 8.5 g, 25 mm. The 2005 brass 50 piastre type has the same 25 mm diameter."
+  }
+}

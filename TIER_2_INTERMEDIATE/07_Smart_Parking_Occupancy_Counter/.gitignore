@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+data/input/*
+!data/input/.gitkeep
+data/output/*
+!data/output/.gitkeep
+*.mp4
+*.avi
+*.pt
+*.pth
+*.onnx
+!docs/results/*.mp4

@@ -1,0 +1,375 @@
+{
+  "dataset": "AHCD (Arabic Handwritten Characters Dataset), official test split",
+  "checkpoint": "arabic_char_cnn.pt",
+  "test_samples": 3360,
+  "classes": 28,
+  "accuracy": 0.934524,
+  "macro_f1": 0.934253,
+  "mean_confidence": 0.937522,
+  "evaluation_seconds": 3.17,
+  "per_class": [
+    {
+      "index": 0,
+      "label": 1,
+      "char": "ا",
+      "name": "alef",
+      "precision": 0.983607,
+      "recall": 1.0,
+      "f1": 0.991736,
+      "support": 120
+    },
+    {
+      "index": 1,
+      "label": 2,
+      "char": "ب",
+      "name": "beh",
+      "precision": 0.991379,
+      "recall": 0.958333,
+      "f1": 0.974576,
+      "support": 120
+    },
+    {
+      "index": 2,
+      "label": 3,
+      "char": "ت",
+      "name": "teh",
+      "precision": 0.904348,
+      "recall": 0.866667,
+      "f1": 0.885106,
+      "support": 120
+    },
+    {
+      "index": 3,
+      "label": 4,
+      "char": "ث",
+      "name": "theh",
+      "precision": 0.903226,
+      "recall": 0.933333,
+      "f1": 0.918033,
+      "support": 120
+    },
+    {
+      "index": 4,
+      "label": 5,
+      "char": "ج",
+      "name": "jeem",
+      "precision": 0.944444,
+      "recall": 0.991667,
+      "f1": 0.96748,
+      "support": 120
+    },
+    {
+      "index": 5,
+      "label": 6,
+      "char": "ح",
+      "name": "hah",
+      "precision": 0.973451,
+      "recall": 0.916667,
+      "f1": 0.944206,
+      "support": 120
+    },
+    {
+      "index": 6,
+      "label": 7,
+      "char": "خ",
+      "name": "khah",
+      "precision": 0.958333,
+      "recall": 0.958333,
+      "f1": 0.958333,
+      "support": 120
+    },
+    {
+      "index": 7,
+      "label": 8,
+      "char": "د",
+      "name": "dal",
+      "precision": 0.92623,
+      "recall": 0.941667,
+      "f1": 0.933884,
+      "support": 120
+    },
+    {
+      "index": 8,
+      "label": 9,
+      "char": "ذ",
+      "name": "thal",
+      "precision": 0.918182,
+      "recall": 0.841667,
+      "f1": 0.878261,
+      "support": 120
+    },
+    {
+      "index": 9,
+      "label": 10,
+      "char": "ر",
+      "name": "reh",
+      "precision": 0.860465,
+      "recall": 0.925,
+      "f1": 0.891566,
+      "support": 120
+    },
+    {
+      "index": 10,
+      "label": 11,
+      "char": "ز",
+      "name": "zay",
+      "precision": 0.950495,
+      "recall": 0.8,
+      "f1": 0.868778,
+      "support": 120
+    },
+    {
+      "index": 11,
+      "label": 12,
+      "char": "س",
+      "name": "seen",
+      "precision": 0.979592,
+      "recall": 0.8,
+      "f1": 0.880734,
+      "support": 120
+    },
+    {
+      "index": 12,
+      "label": 13,
+      "char": "ش",
+      "name": "sheen",
+      "precision": 0.958678,
+      "recall": 0.966667,
+      "f1": 0.962656,
+      "support": 120
+    },
+    {
+      "index": 13,
+      "label": 14,
+      "char": "ص",
+      "name": "sad",
+      "precision": 0.798658,
+      "recall": 0.991667,
+      "f1": 0.884758,
+      "support": 120
+    },
+    {
+      "index": 14,
+      "label": 15,
+      "char": "ض",
+      "name": "dad",
+      "precision": 0.928,
+      "recall": 0.966667,
+      "f1": 0.946939,
+      "support": 120
+    },
+    {
+      "index": 15,
+      "label": 16,
+      "char": "ط",
+      "name": "tah",
+      "precision": 0.919355,
+      "recall": 0.95,
+      "f1": 0.934426,
+      "support": 120
+    },
+    {
+      "index": 16,
+      "label": 17,
+      "char": "ظ",
+      "name": "zah",
+      "precision": 0.95,
+      "recall": 0.95,
+      "f1": 0.95,
+      "support": 120
+    },
+    {
+      "index": 17,
+      "label": 18,
+      "char": "ع",
+      "name": "ain",
+      "precision": 0.950413,
+      "recall": 0.958333,
+      "f1": 0.954357,
+      "support": 120
+    },
+    {
+      "index": 18,
+      "label": 19,
+      "char": "غ",
+      "name": "ghain",
+      "precision": 0.975207,
+      "recall": 0.983333,
+      "f1": 0.979253,
+      "support": 120
+    },
+    {
+      "index": 19,
+      "label": 20,
+      "char": "ف",
+      "name": "feh",
+      "precision": 0.920635,
+      "recall": 0.966667,
+      "f1": 0.943089,
+      "support": 120
+    },
+    {
+      "index": 20,
+      "label": 21,
+      "char": "ق",
+      "name": "qaf",
+      "precision": 0.940678,
+      "recall": 0.925,
+      "f1": 0.932773,
+      "support": 120
+    },
+    {
+      "index": 21,
+      "label": 22,
+      "char": "ك",
+      "name": "kaf",
+      "precision": 0.920635,
+      "recall": 0.966667,
+      "f1": 0.943089,
+      "support": 120
+    },
+    {
+      "index": 22,
+      "label": 23,
+      "char": "ل",
+      "name": "lam",
+      "precision": 0.97479,
+      "recall": 0.966667,
+      "f1": 0.970711,
+      "support": 120
+    },
+    {
+      "index": 23,
+      "label": 24,
+      "char": "م",
+      "name": "meem",
+      "precision": 1.0,
+      "recall": 0.958333,
+      "f1": 0.978723,
+      "support": 120
+    },
+    {
+      "index": 24,
+      "label": 25,
+      "char": "ن",
+      "name": "noon",
+      "precision": 0.93578,
+      "recall": 0.85,
+      "f1": 0.89083,
+      "support": 120
+    },
+    {
+      "index": 25,
+      "label": 26,
+      "char": "ه",
+      "name": "heh",
+      "precision": 0.866667,
+      "recall": 0.975,
+      "f1": 0.917647,
+      "support": 120
+    },
+    {
+      "index": 26,
+      "label": 27,
+      "char": "و",
+      "name": "waw",
+      "precision": 0.921739,
+      "recall": 0.883333,
+      "f1": 0.902128,
+      "support": 120
+    },
+    {
+      "index": 27,
+      "label": 28,
+      "char": "ي",
+      "name": "yeh",
+      "precision": 0.975,
+      "recall": 0.975,
+      "f1": 0.975,
+      "support": 120
+    }
+  ],
+  "most_confused_pairs": [
+    {
+      "true_label": 12,
+      "true_char": "س",
+      "predicted_label": 14,
+      "predicted_char": "ص",
+      "count": 22,
+      "share_of_true_class": 0.183333
+    },
+    {
+      "true_label": 11,
+      "true_char": "ز",
+      "predicted_label": 10,
+      "predicted_char": "ر",
+      "count": 11,
+      "share_of_true_class": 0.091667
+    },
+    {
+      "true_label": 27,
+      "true_char": "و",
+      "predicted_label": 26,
+      "predicted_char": "ه",
+      "count": 11,
+      "share_of_true_class": 0.091667
+    },
+    {
+      "true_label": 3,
+      "true_char": "ت",
+      "predicted_label": 4,
+      "predicted_char": "ث",
+      "count": 10,
+      "share_of_true_class": 0.083333
+    },
+    {
+      "true_label": 6,
+      "true_char": "ح",
+      "predicted_label": 5,
+      "predicted_char": "ج",
+      "count": 7,
+      "share_of_true_class": 0.058333
+    },
+    {
+      "true_label": 11,
+      "true_char": "ز",
+      "predicted_label": 9,
+      "predicted_char": "ذ",
+      "count": 7,
+      "share_of_true_class": 0.058333
+    },
+    {
+      "true_label": 8,
+      "true_char": "د",
+      "predicted_label": 10,
+      "predicted_char": "ر",
+      "count": 6,
+      "share_of_true_class": 0.05
+    },
+    {
+      "true_label": 25,
+      "true_char": "ن",
+      "predicted_label": 3,
+      "predicted_char": "ت",
+      "count": 6,
+      "share_of_true_class": 0.05
+    },
+    {
+      "true_label": 25,
+      "true_char": "ن",
+      "predicted_label": 22,
+      "predicted_char": "ك",
+      "count": 6,
+      "share_of_true_class": 0.05
+    },
+    {
+      "true_label": 9,
+      "true_char": "ذ",
+      "predicted_label": 8,
+      "predicted_char": "د",
+      "count": 5,
+      "share_of_true_class": 0.041667
+    }
+  ],
+  "synthetic_line_character_accuracy": 0.71
+}

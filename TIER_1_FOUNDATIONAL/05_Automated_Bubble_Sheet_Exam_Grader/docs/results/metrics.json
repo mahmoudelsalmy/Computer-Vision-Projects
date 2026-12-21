@@ -1,0 +1,751 @@
+{
+  "answer_key": "DACEBDACEBDACEBDACEBDACEBDACEBDACEBDACEB",
+  "thresholds": {
+    "min_fill": 0.3,
+    "review_ratio": 0.6
+  },
+  "generated": {
+    "clean": {
+      "sheets": 12,
+      "detection_success": 12,
+      "detection_rate": 1.0,
+      "orientation_resolved": 12,
+      "grid_detected": 12,
+      "grid_detected_rate": 1.0,
+      "questions": 480,
+      "question_accuracy": 1.0,
+      "single_answer_questions": 435,
+      "single_answer_accuracy": 1.0,
+      "blank_questions": 30,
+      "blank_correct": 30,
+      "multiple_marked": 15,
+      "multiple_flagged": 15,
+      "flagged_total": 15,
+      "flagged_correct": 15,
+      "review_rate": 0.0312,
+      "score_error_mean": 0.0,
+      "score_error_max": 0,
+      "score_error_within_1": 12,
+      "runtime_mean_s": 0.764,
+      "methods": {
+        "markers": 12
+      }
+    },
+    "captured": {
+      "sheets": 24,
+      "detection_success": 24,
+      "detection_rate": 1.0,
+      "orientation_resolved": 24,
+      "grid_detected": 24,
+      "grid_detected_rate": 1.0,
+      "questions": 960,
+      "question_accuracy": 1.0,
+      "single_answer_questions": 875,
+      "single_answer_accuracy": 1.0,
+      "blank_questions": 47,
+      "blank_correct": 47,
+      "multiple_marked": 38,
+      "multiple_flagged": 38,
+      "flagged_total": 38,
+      "flagged_correct": 38,
+      "review_rate": 0.0396,
+      "score_error_mean": 0.0,
+      "score_error_max": 0,
+      "score_error_within_1": 24,
+      "runtime_mean_s": 1.197,
+      "methods": {
+        "markers": 24
+      }
+    }
+  },
+  "real_photos": {
+    "images": 30,
+    "detected": 30,
+    "detection_rate": 1.0,
+    "methods": {
+      "bright_page": 10,
+      "markers": 5,
+      "outline": 15
+    },
+    "labelled": 30,
+    "geometry_ok": 26,
+    "geometry_ok_rate": 0.8667,
+    "orientation_ok": 25,
+    "orientation_ok_rate": 0.8333,
+    "runtime_mean_s": 0.682,
+    "per_image": [
+      {
+        "file": "samples_community_Antibodyy_simple_omr_sheet.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.804,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.076,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_DomBrzezinski_photos_omr_survey_1.jpg",
+        "detected": true,
+        "method": "markers",
+        "orientation": "assumed",
+        "aspect": 0.554,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.782,
+        "geometry_ok": false,
+        "orientation_ok": false
+      },
+      {
+        "file": "samples_community_DomBrzezinski_photos_omr_survey_2.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.667,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.305,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_EricSoOSU_RTLSampleBubbleSheet.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.679,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.05,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_Sandeep-1507_omr-1.png",
+        "detected": true,
+        "method": "markers",
+        "orientation": "assumed",
+        "aspect": 0.676,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.571,
+        "geometry_ok": false,
+        "orientation_ok": false
+      },
+      {
+        "file": "samples_community_Sandeep-1507_omr-2.png",
+        "detected": true,
+        "method": "bright_page",
+        "orientation": "assumed",
+        "aspect": 0.661,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.103,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_Sandeep-1507_omr-3.png",
+        "detected": true,
+        "method": "markers",
+        "orientation": "assumed",
+        "aspect": 0.616,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.094,
+        "geometry_ok": false,
+        "orientation_ok": false
+      },
+      {
+        "file": "samples_community_Shamanth_omr_sheet_01.png",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.789,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.095,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_UPSC-mock_answer_key.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.71,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.787,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_UPSC-mock_scan-angles_angle-1.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.713,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.374,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_UPSC-mock_scan-angles_angle-2.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.714,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.349,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_UPSC-mock_scan-angles_angle-3.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.71,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.339,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_UmarFarootAPS_scans_scan-type-1.jpg",
+        "detected": true,
+        "method": "markers",
+        "orientation": "assumed",
+        "aspect": 0.702,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.125,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_UmarFarootAPS_scans_scan-type-2.jpg",
+        "detected": true,
+        "method": "markers",
+        "orientation": "assumed",
+        "aspect": 0.69,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.433,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_celin-mampilly_MobileCamera_sheet1.jpg",
+        "detected": true,
+        "method": "bright_page",
+        "orientation": "assumed",
+        "aspect": 0.496,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.107,
+        "geometry_ok": false,
+        "orientation_ok": false
+      },
+      {
+        "file": "samples_community_dxuian_omrcollegesheet.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.77,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.065,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_community_ibrahimkilic_yes_no_questionnarie.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.663,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.057,
+        "geometry_ok": true,
+        "orientation_ok": false
+      },
+      {
+        "file": "samples_community_samuelIkoli_waec_sample.jpeg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.645,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.056,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample1_MobileCamera_sheet1.jpg",
+        "detected": true,
+        "method": "bright_page",
+        "orientation": "assumed",
+        "aspect": 0.718,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.169,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample2_AdrianSample_adrian_omr.png",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.773,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.061,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample3_colored-thick-sheet_rgb-100-gsm.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.712,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.305,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample3_xeroxed-thin-sheet_grayscale-80-gsm.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.71,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.782,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample4_IMG_20201116_143512.jpg",
+        "detected": true,
+        "method": "outline",
+        "orientation": "assumed",
+        "aspect": 0.71,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 1.84,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample4_IMG_20201116_150717658.jpg",
+        "detected": true,
+        "method": "bright_page",
+        "orientation": "assumed",
+        "aspect": 0.707,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 4.949,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample4_IMG_20201116_150750830.jpg",
+        "detected": true,
+        "method": "bright_page",
+        "orientation": "assumed",
+        "aspect": 0.722,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 4.725,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample5_ScanBatch1_camscanner-1.jpg",
+        "detected": true,
+        "method": "bright_page",
+        "orientation": "assumed",
+        "aspect": 0.959,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.141,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample5_ScanBatch2_camscanner-2.jpg",
+        "detected": true,
+        "method": "bright_page",
+        "orientation": "assumed",
+        "aspect": 0.857,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.168,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample6_doc-scans_sample_roll_01.jpg",
+        "detected": true,
+        "method": "bright_page",
+        "orientation": "assumed",
+        "aspect": 0.707,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.869,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample6_doc-scans_sample_roll_02.jpg",
+        "detected": true,
+        "method": "bright_page",
+        "orientation": "assumed",
+        "aspect": 0.707,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.825,
+        "geometry_ok": true,
+        "orientation_ok": true
+      },
+      {
+        "file": "samples_sample6_doc-scans_sample_roll_03.jpg",
+        "detected": true,
+        "method": "bright_page",
+        "orientation": "assumed",
+        "aspect": 0.707,
+        "rectified_size": [
+          1240,
+          1754
+        ],
+        "runtime_s": 0.862,
+        "geometry_ok": true,
+        "orientation_ok": true
+      }
+    ]
+  },
+  "calibration": {
+    "best": {
+      "min_fill": 0.2,
+      "review_ratio": 0.4,
+      "question_accuracy": 1.0,
+      "review_rate": 0.035,
+      "multiple_flagged": 14,
+      "multiple_marked": 14
+    },
+    "grid": [
+      {
+        "min_fill": 0.2,
+        "review_ratio": 0.4,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.2,
+        "review_ratio": 0.5,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.2,
+        "review_ratio": 0.6,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.2,
+        "review_ratio": 0.7,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.2,
+        "review_ratio": 0.8,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.25,
+        "review_ratio": 0.4,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.25,
+        "review_ratio": 0.5,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.25,
+        "review_ratio": 0.6,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.25,
+        "review_ratio": 0.7,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.25,
+        "review_ratio": 0.8,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.3,
+        "review_ratio": 0.4,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.3,
+        "review_ratio": 0.5,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.3,
+        "review_ratio": 0.6,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.3,
+        "review_ratio": 0.7,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.3,
+        "review_ratio": 0.8,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.35,
+        "review_ratio": 0.4,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.35,
+        "review_ratio": 0.5,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.35,
+        "review_ratio": 0.6,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.35,
+        "review_ratio": 0.7,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.35,
+        "review_ratio": 0.8,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.4,
+        "review_ratio": 0.4,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.4,
+        "review_ratio": 0.5,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.4,
+        "review_ratio": 0.6,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.4,
+        "review_ratio": 0.7,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.4,
+        "review_ratio": 0.8,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.45,
+        "review_ratio": 0.4,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.45,
+        "review_ratio": 0.5,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.45,
+        "review_ratio": 0.6,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.45,
+        "review_ratio": 0.7,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      },
+      {
+        "min_fill": 0.45,
+        "review_ratio": 0.8,
+        "question_accuracy": 1.0,
+        "review_rate": 0.035,
+        "multiple_flagged": 14,
+        "multiple_marked": 14
+      }
+    ]
+  }
+}

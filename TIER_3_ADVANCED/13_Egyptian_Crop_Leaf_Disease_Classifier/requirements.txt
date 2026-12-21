@@ -4,3 +4,5 @@ torch
 torchvision
 scikit-learn
 matplotlib
+Pillow>=9.5
+pytest>=7.4

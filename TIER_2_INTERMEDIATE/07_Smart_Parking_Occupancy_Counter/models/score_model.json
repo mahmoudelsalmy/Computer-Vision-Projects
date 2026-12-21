@@ -1,0 +1,43 @@
+{
+  "model": {
+    "feature_names": [
+      "edge_density",
+      "gradient_mean",
+      "intensity_std",
+      "intensity_p90"
+    ],
+    "weights": [
+      -1.1280051604888686,
+      6.154958791793972,
+      2.5897041761445894,
+      -3.5963333496747643
+    ],
+    "bias": 2.3240072560288096,
+    "mean": [
+      0.1271742716667511,
+      82.23460059693123,
+      42.323789165190874,
+      185.8065032516258
+    ],
+    "scale": [
+      0.05763122550404391,
+      43.06441056903474,
+      19.86914042907195,
+      60.29970165547067
+    ]
+  },
+  "classifier": {
+    "threshold": 0.14965632712031862,
+    "polarity": ">",
+    "scale": 5.597454600445753
+  },
+  "provenance": {
+    "calibration_sequence": "pucpr_2012-09-17_sunny",
+    "samples": 3998,
+    "positive_rate": 0.6671,
+    "window": 5,
+    "min_votes": 3,
+    "hysteresis": 0.1,
+    "strong_margin": 0.5
+  }
+}
