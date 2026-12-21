@@ -102,7 +102,8 @@ def run(angles, diameters, seed):
         "seed": seed,
         "angles_deg": [float(a) for a in angles],
         "diameters_px": [int(d) for d in diameters],
-        "note": "Synthetic isolated coins; ellipse major axis is expected to preserve diameter under orthographic tilt. Not a real-photo accuracy claim.",
+        "rendered_diameters_px": sorted({2 * (int(d) // 2) for d in diameters}),
+        "note": "Synthetic isolated coins; odd requested diameters are rasterized to the nearest lower even pixel diameter (see rendered_diameters_px and per-record ground_truth_diameter_px). Ellipse major axis is expected to preserve diameter under orthographic tilt. Not a real-photo accuracy claim.",
         "summary": summary,
         "records": records,
     }
