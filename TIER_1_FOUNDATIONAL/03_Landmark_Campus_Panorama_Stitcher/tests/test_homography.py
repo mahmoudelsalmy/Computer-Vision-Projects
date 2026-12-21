@@ -87,3 +87,24 @@ def test_chain_composes_consecutive_transforms():
 def test_chain_rejects_degenerate_input():
     with pytest.raises(StitchingError):
         chain_homographies([np.zeros((3, 3))])
+
+def test_rejects_homography_supported_only_by_a_small_match_cluster():
+    rng = np.random.default_rng(42)
+    cluster = np.asarray(
+        [[x, y] for x in (10, 20, 30) for y in (10, 20, 30)],
+        dtype=np.float32,
+    )
+    # Nine locally consistent matches sit inside a much larger footprint of
+    # ambiguous/outlier matches. RANSAC can fit the cluster, but it cannot
+    # justify transforming the whole view from that evidence.
+    outliers = rng.uniform(0, 500, size=(80, 2)).astype(np.float32)
+    source = np.vstack([cluster, outliers])
+    target = np.vstack([cluster + np.array([5.0, 3.0], dtype=np.float32),
+                        rng.uniform(0, 500, size=(80, 2)).astype(np.float32)])
+    correspondence = Correspondence(
+        source=source,
+        target=target,
+        distances=np.ones(len(source), dtype=np.float32),
+    )
+    with pytest.raises(StitchingError, match="cover too little"):
+        estimate_homography(correspondence, min_inliers=8)
