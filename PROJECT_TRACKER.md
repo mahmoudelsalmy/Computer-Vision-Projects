@@ -1,7 +1,7 @@
 # Project Tracker: Computer Vision Projects Portfolio
 
 Repository: https://github.com/mahmoudelsalmy/Computer-Vision-Projects
-Tracker date: 21 December 2026.
+Tracker date: 22 December 2026.
 State reflected: the commit that adds this document to `main`, which follows the merge of all 18 project
 branches on 21 December 2026. Each project's merge commit is listed in the table below, so this line does
 not go stale when `main` moves.
@@ -52,17 +52,20 @@ Test counts are from `python -m pytest -q tests` in each project directory at th
 
 ## What is not done, and why
 
-- **No project has external validation.** Every headline number is measured on the dataset named in its row, by the project's own script. Nothing here has been run on data collected for this repository, by someone else, on another camera, scanner or site. Project 18 is explicitly not a diagnostic device; projects 02, 06, 07 and 13 lose most of their accuracy on real or shifted data and say so.
-- **Two suites do not pass in a stock OpenCV 4.x environment.** Project 12's calibration tests fail under OpenCV 4.14 because `calibrateCamera` rejects the input format the code passes, which the OpenCV build in CI accepts; project 05's template-render comparison fails locally for the same class of version difference. Both projects are unchanged by this work and both are green in CI. The exact failure is recorded in the final report rather than ticked off.
-- **Nothing is blocked.** The archive-safety workflow is byte-identical on projects 13, 14 and 18 and is scoped so it only runs when one of those projects changes; the three archive-workflow PRs merged without conflict.
+- **External validation remains outstanding.** The projects have measured results on named public or synthetic datasets, but none has been independently validated on data collected for this repository by another operator, camera, scanner or site. This is distinct from the real-dataset evaluations documented in individual projects.
+- **Project 01 has a real-data result, but weak detection coverage.** PR #26 added 150 SmartDoc 2015 frames. Detection is 34.7% (52/150), and successful detections have median corner error 3.74 px and median IoU 0.9817. The misses are concentrated on plain-light-table and cluttered-desk scenes; do not present this as a field-ready scanner.
+- **Project 08 has no suitable licensed real-photo size dataset.** PR #26 documents six rejected candidates and adds a capture/evaluation protocol. The real-capture result files are intentionally absent until measured caliper-labelled captures are collected; no real-photo accuracy is claimed.
+- **Project 03 still has a known geometric failure mode.** Its HPatches evaluation reports two sequences rejected and catastrophic alignment on some accepted cases; the stress benchmark shows that producing a panorama is not proof of correct geometry. A confidence/geometry acceptance gate and corresponding rejection tests remain outstanding.
+- **The supported dependency environment is now explicit.** PR #27 pins all eighteen projects to `opencv-contrib-python>=5.1,<5.2` and `numpy>=2.0`, fixes Project 12's float-point input defect, and records clean-environment test results for all eighteen suites. Project 05's committed template is renderer-specific, which is why the OpenCV range remains bounded.
+- **No clinical, safety or operational readiness is claimed.** Project 18 is not a diagnostic device; projects 02, 06, 07, 13, 15, 16 and 17 retain the dataset-shift, recall, baseline or transfer limitations stated in their project READMEs.
 
 ## Per-project detail behind the statuses
 
-**01** is merged and has a synthetic benchmark with exact corner ground truth; it has no real document images, so its detection rate is a regression baseline rather than a field number.
+**01** has both a synthetic benchmark and a 150-frame SmartDoc real-data evaluation. Detection is 34.7%; successful detections have median corner error 3.74 px. The low coverage and background-specific misses are prominent limitations, not a field-readiness claim.
 
 **02** reports its two halves separately because they fail differently: the lane stage fits both boundaries in 100% of synthetic frames and 92% of KITTI frames, while the vehicle stage finds fewer than one real vehicle in ten. The HOG + linear SVM baseline in the same project shows that the task, not only the geometry, is hard at this size.
 
-**03** fails on two of eight HPatches sequences with a degenerate homography rather than returning a wrong panorama, and the failure is reported as a failure.
+**03** fails on two of eight HPatches sequences with a degenerate homography; other stress cases can still return geometrically wrong panoramas. The confidence/geometry acceptance gate remains outstanding.
 
 **04** is the clearest case of a measured result that is not good: detection works on public photos, denomination assignment from coin diameter reaches 1.2% accuracy there, and both numbers are in the README.
 
