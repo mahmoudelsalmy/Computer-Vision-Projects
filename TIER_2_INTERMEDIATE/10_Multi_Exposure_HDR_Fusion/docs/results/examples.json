@@ -1,0 +1,56 @@
+{
+  "seed": 20261220,
+  "size": {
+    "width": 480,
+    "height": 320
+  },
+  "note": "Synthetic scenes: the radiance map is generated, so the ground truth is exact. Regenerate with: python scripts/make_examples.py",
+  "scenes": [
+    {
+      "label": 1,
+      "scene_index": 0,
+      "frames": 5,
+      "exposure_seconds": [
+        0.0004184462266614696,
+        0.001247490787994448,
+        0.0037190758739713264,
+        0.011087476949302445,
+        0.03305448699277084
+      ],
+      "scene_range_stops": 10.04,
+      "fused_highlight_clipping_percent": 0.2,
+      "fused_shadow_clipping_percent": 0.0,
+      "files": [
+        "input_1_1-2390s.jpg",
+        "input_2_1-802s.jpg",
+        "input_3_1-269s.jpg",
+        "input_4_1-90s.jpg",
+        "input_5_1-30s.jpg",
+        "scene1_fused.jpg",
+        "scene1_naive.jpg",
+        "scene1_comparison.jpg"
+      ]
+    },
+    {
+      "label": 2,
+      "scene_index": 5,
+      "frames": 3,
+      "exposure_seconds": [
+        0.0005930164262073214,
+        0.002466013231793597,
+        0.010254726497668846
+      ],
+      "scene_range_stops": 12.66,
+      "fused_highlight_clipping_percent": 2.68,
+      "fused_shadow_clipping_percent": 0.06,
+      "files": [
+        "input_1_1-1686s.jpg",
+        "input_2_1-406s.jpg",
+        "input_3_1-98s.jpg",
+        "scene2_fused.jpg",
+        "scene2_naive.jpg",
+        "scene2_comparison.jpg"
+      ]
+    }
+  ]
+}
