@@ -344,7 +344,14 @@ def summarise(records: list) -> dict:
 
 
 def export_figures(records: list, data_root: Path, output_dir: Path, sequences: list, max_dim: int | None = None) -> list:
-    """Write one panorama per exported sequence, plus its first two input views."""
+    """Write one panorama per exported sequence.
+
+    Only the stitched output is written. The HPatches photographs are the
+    dataset authors' images, not this repository's: its MIT licence covers the
+    code and the documentation, and it is not a licence to redistribute those
+    photographs. The panorama is a figure derived from them by this code, so it
+    is what the README shows; the source views stay in the dataset download.
+    """
     output_dir.mkdir(parents=True, exist_ok=True)
     written = []
     for record in records:
@@ -355,10 +362,6 @@ def export_figures(records: list, data_root: Path, output_dir: Path, sequences: 
         panorama_path = output_dir / f"{record['sequence']}_panorama.jpg"
         cv2.imwrite(str(panorama_path), result.panorama)
         written.append(str(panorama_path.relative_to(PROJECT_ROOT)))
-        for index in (0, 3):
-            view_path = output_dir / f"{record['sequence']}_view_{index + 1}.jpg"
-            cv2.imwrite(str(view_path), images[index])
-            written.append(str(view_path.relative_to(PROJECT_ROOT)))
     return written
 
 

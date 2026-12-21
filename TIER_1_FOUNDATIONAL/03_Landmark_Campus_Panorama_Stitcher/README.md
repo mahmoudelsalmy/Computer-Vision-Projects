@@ -90,7 +90,7 @@ Reproduce (the dataset is not committed; download `hpatches-sequences-release.zi
 python scripts/evaluate_hpatches.py --data-root /path/to/hpatches-sequences-release --max-dim 0 --figure-sequences v_london v_underground
 ```
 
-Records are in `docs/results/hpatches.json`; example panoramas and two of their input views are in `docs/results/hpatches/`. Each sequence is evaluated in its own process so a six-view canvas only has to fit in memory once.
+Records are in `docs/results/hpatches.json`; the example panoramas are in `docs/results/hpatches/`. Only the stitched output is committed, not the source views: the HPatches photographs are the dataset authors' images, this repository's MIT licence covers its own code and documentation rather than those photographs, and the panorama is a figure this code derives from them. Each sequence is evaluated in its own process so a six-view canvas only has to fit in memory once.
 
 ### Limitations
 - **Near-planar scenes only.** The synthetic scenes are crops of one plane, and HPatches viewpoint sequences are real photographs of surfaces that a single homography describes well. Neither exercises parallax: a foreground object closer than the plane it is stitched against will ghost or tear, and nothing here measures that.

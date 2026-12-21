@@ -800,10 +800,6 @@
   },
   "figures": [
     "docs/results/hpatches/v_london_panorama.jpg",
-    "docs/results/hpatches/v_london_view_1.jpg",
-    "docs/results/hpatches/v_london_view_4.jpg",
-    "docs/results/hpatches/v_underground_panorama.jpg",
-    "docs/results/hpatches/v_underground_view_1.jpg",
-    "docs/results/hpatches/v_underground_view_4.jpg"
+    "docs/results/hpatches/v_underground_panorama.jpg"
   ]
 }
