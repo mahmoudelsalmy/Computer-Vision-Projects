@@ -2,7 +2,9 @@
 
 Repository: https://github.com/mahmoudelsalmy/Computer-Vision-Projects
 Tracker date: 21 December 2026.
-State reflected: `main` at `24283ab2730b82535d1e52addbd67235d9574af5`, after all 18 project branches were merged.
+State reflected: the commit that adds this document to `main`, which follows the merge of all 18 project
+branches on 21 December 2026. Each project's merge commit is listed in the table below, so this line does
+not go stale when `main` moves.
 
 This tracker records what is actually in the repository, not what is planned. A row is `Merged` only when the project is implemented, its test suite runs, its results are measured on stated data, its README states its limitations, and its work is on `main`.
 
