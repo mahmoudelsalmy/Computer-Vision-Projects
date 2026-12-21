@@ -87,3 +87,32 @@ def test_chain_composes_consecutive_transforms():
 def test_chain_rejects_degenerate_input():
     with pytest.raises(StitchingError):
         chain_homographies([np.zeros((3, 3))])
+
+def test_rejects_homography_supported_only_by_a_small_match_cluster(monkeypatch):
+    rng = np.random.default_rng(42)
+    cluster = np.asarray(
+        [[x, y] for x in (10, 20, 30) for y in (10, 20, 30)],
+        dtype=np.float32,
+    )
+    outliers = rng.uniform(0, 500, size=(80, 2)).astype(np.float32)
+    source = np.vstack([cluster, outliers])
+    target = np.vstack([
+        cluster + np.array([5.0, 3.0], dtype=np.float32),
+        rng.uniform(0, 500, size=(80, 2)).astype(np.float32),
+    ])
+    correspondence = Correspondence(
+        source=source,
+        target=target,
+        distances=np.ones(len(source), dtype=np.float32),
+    )
+
+    # Make the RANSAC outcome deterministic: only the compact cluster supports
+    # this otherwise valid translation.
+    mask = np.zeros((len(source), 1), dtype=np.uint8)
+    mask[: len(cluster)] = 1
+    monkeypatch.setattr(
+        "src.homography.cv2.findHomography",
+        lambda *args, **kwargs: (translation_matrix(5.0, 3.0), mask),
+    )
+    with pytest.raises(StitchingError, match="cover too little"):
+        estimate_homography(correspondence, min_inliers=8)

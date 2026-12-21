@@ -14,6 +14,7 @@ MIN_MATCHES = 8
 DEFAULT_RANSAC_THRESHOLD = 4.0
 MAX_SCALE = 5.0
 MIN_SCALE = 1.0 / MAX_SCALE
+MIN_INLIER_SPATIAL_COVERAGE = 0.015
 
 
 @dataclass
@@ -61,6 +62,25 @@ def is_valid_homography(matrix: np.ndarray, min_scale: float = MIN_SCALE, max_sc
     return min_scale <= scale <= max_scale
 
 
+def _inlier_spatial_coverage(points: np.ndarray, inlier_mask: np.ndarray) -> float:
+    """Measure how much of the matched-point footprint is supported by inliers.
+
+    The convex-hull area of the inliers is divided by the bounding-box area of
+    all matches. A small value means RANSAC found a locally consistent cluster
+    while most of the matched image region remains unsupported.
+    """
+    all_points = np.asarray(points, dtype=np.float32).reshape(-1, 2)
+    inlier_points = all_points[np.asarray(inlier_mask, dtype=bool)]
+    if len(inlier_points) < 3:
+        return 0.0
+    span = np.ptp(all_points, axis=0)
+    footprint_area = float(span[0] * span[1])
+    if footprint_area <= 1e-9:
+        return 0.0
+    hull = cv2.convexHull(inlier_points.reshape(-1, 1, 2))
+    return float(cv2.contourArea(hull)) / footprint_area
+
+
 def estimate_homography(
     correspondence: Correspondence,
     ransac_threshold: float = DEFAULT_RANSAC_THRESHOLD,
@@ -69,6 +89,7 @@ def estimate_homography(
     min_matches: int = MIN_MATCHES,
     min_inliers: int = MIN_MATCHES,
     refine: bool = True,
+    min_spatial_coverage: float = MIN_INLIER_SPATIAL_COVERAGE,
 ) -> HomographyResult:
     """Estimate the source-to-target homography with RANSAC.
 
@@ -79,6 +100,8 @@ def estimate_homography(
     """
     if ransac_threshold <= 0:
         raise ValueError("ransac_threshold must be positive")
+    if not 0.0 <= min_spatial_coverage < 1.0:
+        raise ValueError("min_spatial_coverage must be in [0, 1)")
     if len(correspondence) < min_matches:
         raise StitchingError(
             f"Only {len(correspondence)} matches survived the ratio test; "
@@ -105,6 +128,14 @@ def estimate_homography(
         )
     if not is_valid_homography(matrix):
         raise StitchingError("Estimated homography is degenerate or implausibly scaled")
+    source_coverage = _inlier_spatial_coverage(correspondence.source, inlier_mask)
+    target_coverage = _inlier_spatial_coverage(correspondence.target, inlier_mask)
+    if min(source_coverage, target_coverage) < min_spatial_coverage:
+        raise StitchingError(
+            "Homography inliers cover too little of the matched image area "
+            f"(source={source_coverage:.3f}, target={target_coverage:.3f}, "
+            f"minimum={min_spatial_coverage:.3f}); refusing a locally supported transform"
+        )
 
     if refine:
         refined, _ = cv2.findHomography(
