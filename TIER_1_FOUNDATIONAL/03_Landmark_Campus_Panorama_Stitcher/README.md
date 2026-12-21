@@ -34,10 +34,10 @@ The same code with much weaker conditions: 12 scenes, overlap 12-25%, rotation u
 
 | Blend | Scenes | Stitched | Within 5 px | Mean reprojection (px) | Median (px) | Max (px) | PSNR overlap (dB) | SSIM overlap | Coverage |
 |---|---|---|---|---|---|---|---|---|---|
-| feather | 12 | 12/12 | 5/12 | 49.38 | 25.33 | 875.86 | 21.24 +/- 8.44 | 0.746 +/- 0.178 | 85.8% |
-| multiband | 12 | 12/12 | 5/12 | 49.38 | 25.33 | 875.86 | 21.26 +/- 8.23 | 0.742 +/- 0.176 | 85.8% |
+| feather | 12 | 11/12 | 5/12 | 48.03 | 21.51 | 875.86 | 21.61 +/- 8.72 | 0.748 +/- 0.186 | 86.3% |
+| multiband | 12 | 11/12 | 5/12 | 48.03 | 21.51 | 875.86 | 21.48 +/- 8.56 | 0.740 +/- 0.184 | 86.3% |
 
-This is the important failure result: at 12-25% overlap the pipeline **never raised an error**, yet 7 of the 12 panoramas are geometrically wrong, with up to 876 px of view displacement. The matcher locks onto repeated facade patterns, the wrong correspondences are still RANSAC-consistent, and nothing in the pipeline notices. Low-overlap input is therefore silently wrong, not rejected.
+This post-gate rerun is the important failure result: at 12-25% overlap, 11 of 12 scenes return a panorama and one is rejected by the spatial-support gate because its inliers cover too little of the matched image area. Only 5 of 12 scenes are within 5 px; six returned panoramas are still geometrically wrong, with up to 876 px of view displacement. The gate prevents one locally supported transform, but repeated facade patterns can still produce wrong correspondences that are internally RANSAC-consistent. Low-overlap input is therefore not yet reliable, and successful stitching must not be treated as geometric correctness.
 
 ### Reproduce
 From this directory:
