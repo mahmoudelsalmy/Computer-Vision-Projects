@@ -1,111 +1,91 @@
 # Project Tracker: Computer Vision Projects Portfolio
 
 Repository: https://github.com/mahmoudelsalmy/Computer-Vision-Projects
-Tracker date: 21 December 2026 (refreshed after PR #23)
-State reflected: current open project PRs #1, #4–#6, #8–#12, #14–#22; repository hygiene PR #13 and requirements/CI PR #23 are merged.
+Tracker date: 21 December 2026.
+State reflected: `main` at `24283ab2730b82535d1e52addbd67235d9574af5`, after all 18 project branches were merged.
 
-This tracker records the actual state of each project. A project is marked Completed only when its implementation is functional, its tests have actually passed, evaluation results exist, its documentation is complete, the technical review is approved, and the merge is approved. Nothing in this repository meets that bar today, so no row is Completed.
+This tracker records what is actually in the repository, not what is planned. A row is `Merged` only when the project is implemented, its test suite runs, its results are measured on stated data, its README states its limitations, and its work is on `main`.
 
 ## Status values
 
-Only these values are used in this tracker: Not Started, Research, In Development, Testing, Under Review, Revision Required, Completed.
+- **Merge status**: `Merged` (on `main`) or `Not merged` (with the reason).
+- **Benchmark status**: `Measured` (numbers produced by a committed script on data whose ground truth is stated), `Synthetic only` (measured, but no real data), `Not measured` (no numbers).
+- **Dataset and licence status**: `Verified` (licence read at the source and stated in the project README), `Research-only` (source restricts use to research and the project says so), `No external data` (nothing downloaded).
 
-Reading the columns:
-
-- Implementation Status: whether the project's stated pipeline is implemented.
-- Dataset Status: whether an appropriate dataset has been identified, its license verified, and its download and preparation documented.
-- Testing Status: whether tests exist and whether they have been run.
-- Evaluation Status: whether real metrics have been produced on real data.
-- Documentation Status: whether the README and methodology describe what the code actually does, including results and limitations.
-- ChatGPT Review Status: technical review state of the project's pull request.
-- Pull Request: the open pull request, or `-` where no branch exists yet.
+Test counts are from `python -m pytest -q tests` in each project directory at this commit, with that project's `requirements.txt` installed.
 
 ## Tracker
 
-| Project ID | Project Name | Tier | Branch | Pull Request | Implementation Status | Dataset Status | Testing Status | Evaluation Status | Documentation Status | ChatGPT Review Status | Remaining Tasks | Blockers | Last Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 01 | Automatic Document ID Scanner | 1 | `feat/01-document-scanner-codex` | #1 (draft, open) | Under Review | Research | Testing | Not Started | In Development | Under Review | Real document image set; detection success, corner accuracy and runtime metrics; committed output images; resolve open review findings | No dataset selected; candidate licences unverified | 2026-12-20 |
-| 02 | Ring-Road Lane-Markings Detector (vehicle detection not implemented) | 1 | `feat/02-lane-vehicle-edge-detector` | #4 (open) | In Development | Research | In Development | Not Started | In Development | Revision Required | Added slope filtering and synthetic regression tests for horizontal, vertical and noisy segments; run fresh CI; validate on day/night road footage | No real dashcam footage; no vehicle detector or temporal smoothing | 2026-12-21 |
-| 03 | Landmark Campus Panorama Stitcher | 1 | `feat/03-panorama-stitcher` | #5 (open) | In Development | Research | In Development | Synthetic only | In Development | Revision Required | Canvas allocation limits and pathological-transform tests added; run fresh CI; test real overlapping photo series and improve low-overlap rejection | No real overlapping photo series; synthetic stress suite still records silent geometric failures | 2026-12-21 |
-| 04 | Egyptian Currency Coin Counter and Sorter | 1 | `feat/04-coin-counter` | #6 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Add `data/coin_sizes.json`; verified coin diameters and tolerances; automatic scale calibration; tests | Run fails on missing `data/coin_sizes.json` | 2026-12-20 |
-| 05 | Automated Bubble Sheet Exam Grader | 1 | `feat/05-bubble-sheet-grader` | #14 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Perspective rectification; automatic grid detection; tests; 10 to 20 filled sample sheets | No template or filled sheets; grid is hand-measured | 2026-12-20 |
-| 06 | Sports Court Line Detector and Top-Down Tactical View | 1 | `feat/06-court-line-detector` | #12 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Automatic corner detection; call the existing line overlay from the entry point; tests | Court corners supplied manually; no court images | 2026-12-20 |
-| 07 | Smart Parking Occupancy Counter | 2 | `feat/07-parking-occupancy` | #17 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Temporal smoothing; annotated output video; tests; per-bay ground truth | No parking-lot footage or bay ground truth | 2026-12-20 |
-| 08 | Photogrammetric Fruit and Produce Sizer | 2 | `feat/08-produce-sizer` | #15 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Reference-object detection; camera calibration; tests; calibrated photographs | No calibrated images; scale is a manual argument | 2026-12-20 |
-| 09 | Pilgrim ID and Luggage Tag Rectifier | 2 | `feat/09-tag-rectifier` | #8 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Four-corner homography; optional OCR; documented privacy approach; tests | Privacy decision on tag imagery; no sample images | 2026-12-20 |
-| 10 | Multi-Exposure HDR Fusion | 2 | `feat/10-hdr-fusion` | #11 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Read exposure times from EXIF; exposure alignment; ghost removal; tests | No bracketed exposures; exposure times are hardcoded | 2026-12-20 |
-| 11 | Build Your Own ISP Demo | 2 | `feat/11-isp-demo` | #9 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Interactive UI; tests; Bayer sample data | No RAW or simulated Bayer samples | 2026-12-20 |
-| 12 | AR Museum and Campus Exhibit Guide | 2 | `feat/12-ar-exhibit-guide` | #10 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | `solvePnP` pose estimation; anchored overlay; camera calibration; tests | No printed markers or calibration recording | 2026-12-20 |
-| 13 | Egyptian Crop Leaf Disease Classifier | 3 | `feat/13-crop-leaf-classifier` | #19 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | kNN baseline for comparison; train, validation and test splits; accuracy, precision, recall and confusion matrix; tests | Dataset and license unverified | 2026-12-20 |
-| 14 | Arabic OCR Character and Word Classifier | 3 | `feat/14-arabic-ocr-classifier` | #18 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | CNN classifier, which does not exist yet; dataset and class mapping; recognition metrics; tests | Dataset access and class mapping unverified | 2026-12-20 |
-| 15 | Deepfake Face-Swap Frame Detector | 3 | `feat/15-deepfake-detector` | #20 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | CNN classifier, which does not exist yet; frame prediction; video-level aggregation; tests | FaceForensics++ access agreement required | 2026-12-20 |
-| 16 | Cairo Junction Vehicle Counter and Classifier | 3 | `feat/16-cairo-vehicle-counter` | #16 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Identity-based tracker to replace the per-frame centroid test; vehicle classification; tests; ground-truth hand count | No traffic footage or labelled vehicle crops | 2026-12-20 |
-| 17 | Hajj and Umrah Crowd Density Estimator | 3 | `feat/17-crowd-density` | #22 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Crowd-counting model; temporal trend; validation against annotated counts; tests | Public crowd dataset with research-only terms, unverified | 2026-12-20 |
-| 18 | Medical Imaging Screening Classifier | 3 | `feat/18-medical-screening` | #21 (open) | In Development | Research | Not Started | Not Started | In Development | Not Started | Held-out evaluation; confusion matrix, precision, recall and calibration; patient-level split; imbalance handling; tests | Medical dataset license and ethics constraints unresolved | 2026-12-20 |
+| # | Project | Branch | PR | PR state | Merge commit | Tests | Benchmark status (what backs it) | Dataset and licence | Limitation that matters | Merge status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 01 | Automatic Document and ID Scanner | `feat/01-document-scanner-codex` | #1 | merged 2026-12-21 | `f10fc4d8791d383d83897048a2726b94b8291467` | 28 | Measured, synthetic only: 120 rendered cases with known corners, median corner error 2.33 px, 13 cases above 20 px | No external data; rendered scenes | No real document corpus was evaluated; OCR and identity checks are out of scope | Merged |
+| 02 | Ring-Road Lane and Vehicle-Edge Detector | `feat/02-lane-vehicle-edge-detector` | #4 | merged 2026-12-21 | `b03822585228d6c26c35fa0097e8cd04a88e5c58` | 108 | Measured, synthetic and real: synthetic lanes 99% within 0.25 m and 2 degrees; KITTI lanes median 32 px, vehicles precision 0.37 recall 0.076 against 0.35 / 0.238 for a HOG+SVM baseline | KITTI, CC BY-NC-SA 3.0, non-commercial evaluation, not committed | Real-footage vehicle recall is far too low to use; lanes are not lane-accurate | Merged |
+| 03 | Landmark and Campus Panorama Stitcher | `feat/03-panorama-stitcher` | #5 | merged 2026-12-21 | `0c7481509f49b3df5dc57403979324aa726d41da` | 47 | Measured, synthetic and real: 24 of 24 synthetic scenes within 5 px (mean reprojection 1.36 px); HPatches 5 of 8 sequences stitched, 3 within 5 px, mean 4.39 px | HPatches, MIT licence per the dataset; not committed, and only the derived panoramas are shipped | Error accumulates along the chain with no bundle adjustment; two HPatches sequences fail outright | Merged |
+| 04 | Egyptian Currency Coin Counter and Sorter | `feat/04-coin-counter` | #6 | merged 2026-12-21 | `6b9c8cae8f4d55399d04be071cb6b24e22d18ce6` | 67 | Measured, real and synthetic: 13 held-out public photos, denomination accuracy 1.2% and diameter median error 5.33 mm; synthetic scenes precision/recall/F1 1.000 | Kaggle `osamaomargaweesh/egyptian-coins` (CC BY 4.0) and `amrable/egyptian-coins` (no stated licence, unlabelled); not committed | Denomination assignment from coin size barely works on real photographs | Merged |
+| 05 | Automated Bubble-Sheet Exam Grader | `feat/05-bubble-sheet-grader` | #14 | merged 2026-12-21 | `1d8f2c041238907ddafd25094ccd2a9786476813` | 53 | Measured: 12 clean and 24 captured generated sheets, 100% question accuracy over 1,440 questions, mean score error 0; 30 third-party photographs detected, 26 correctly rectified | Template rendered by this repository; OMRChecker community scans (MIT repository licence) are opt-in and none is committed | Thresholds were calibrated on generated marks and are not validated for handwriting | Merged |
+| 06 | Sports Court Line Detector and Top-Down View | `feat/06-court-line-detector` | #12 | merged 2026-12-21 | `8d99eaf02c61ac685122b1ed3622d5e308ff50c2` | 53 | Measured, synthetic and real: 100 synthetic frames, court found 100/100, 89 within 8 px; 60 real photographs, 44 found, 12 within 8 px, median corner error 68.3 px | Kaggle Tennis Court Keypoints, CDLA-Permissive-1.0 as claimed by that listing, not committed | Line grouping is not reliable on cluttered backgrounds | Merged |
+| 07 | Smart Parking Occupancy Counter | `feat/07-parking-occupancy` | #17 | merged 2026-12-21 | `3acf17126cf0aa72472666dff670efd1bd177c1a` | 46 | Measured, real: PKLot held-out days 0.9263 raw and 0.9124 smoothed accuracy (200 bay-frames); cross camera 0.8607 / 0.8410; per-camera calibration 0.9481 and 0.9699 | PKLot, CC BY 4.0, not committed | Domain shift between cameras, long shadows, box ROIs rather than painted bays | Merged |
+| 08 | Photogrammetric Fruit and Produce Sizer | `feat/08-produce-sizer` | #15 | merged 2026-12-21 | `43170be782f50e5b9ac598a5a743db50e7e89698` | 48 | Measured, synthetic only: 120 rendered scenes, 298 matched items, size MAE 1.84 mm and MAPE 3.41% | No external data; rendered scenes with a printed marker | Partial occlusion dominates the error: 6.43 mm MAE on occluded items against 0.67 mm unoccluded, and no real photographs were used | Merged |
+| 09 | Pilgrim ID and Luggage Tag Rectifier | `feat/09-tag-rectifier` | #8 | merged 2026-12-21 | `f682256e89348521f8e86a751537c78544d64766` | 65 (3 skipped) | Measured, synthetic and real: 120 rendered scenes, 95.8% rectified within 5 px of the true corners; 370 annotated lines from 40 CORD v2 receipts | CORD v2, CC BY 4.0, not committed | No tag imagery is committed or needed; OCR is out of scope, so identity data is not handled at all | Merged |
+| 10 | Multi-Exposure HDR Fusion | `feat/10-hdr-fusion` | #11 | merged 2026-12-21 | `3f62f75e207de9e7e95bf49fa979f528383a7c68` | 118 | Measured, synthetic and real: 30 synthetic scenes against known radiance; 4 Cambridge deghosting scenes with real EXIF exposure times | Cambridge multi-exposure stacks, CC BY 4.0, not committed | Handheld stacks ghost where motion is not corrected; the synthetic scenes have no real camera | Merged |
+| 11 | Build Your Own ISP Demo | `feat/11-isp-demo` | #9 | merged 2026-12-21 | `282d33eab2f354dd8d4f25c90c4487bed32a53e1` | 145 | Measured: stage-by-stage PSNR, SSIM, Delta-E 76 and MAE against a LibRaw render, plus synthetic Bayer ground truth | CC0 raw sample downloaded from raw.pixls.us, not committed; derived figures only | One raw sample and synthetic data; no sensor-level validation | Merged |
+| 12 | AR Museum and Campus Exhibit Guide | `feat/12-ar-exhibit-guide` | #10 | merged 2026-12-21 | `18085ed0a4d3d276b66fb337abc3748432ff6228` | 108 | Measured, synthetic and real: rotation error 0.199 degrees and reprojection error 0.032 px with calibration, 122.81 degrees uncalibrated; RMS 0.046 px on real marker images | Generated markers; AprilTag assets (BSD-2) are not committed | Calibration is validated on synthetic poses and marker images, not on an exhibit floor | Merged |
+| 13 | Egyptian Crop Leaf Disease Classifier | `feat/13-crop-leaf-classifier` | #19 | merged 2026-12-21 | `f6c6e6d6dbfead34b81961f36f74f9dcb4e733db` | 43 | Measured, real: CNN 0.9232 accuracy clean, 0.8968 under lighting stress, 0.7665 under background stress | PlantVillage, CC BY-SA 3.0 as declared by the authors, not committed | Accuracy collapses when the background changes, so it is not field-ready | Merged |
+| 14 | Arabic OCR Character and Word Classifier | `feat/14-arabic-ocr-classifier` | #18 | merged 2026-12-21 | `a9fc6075bc681b57e45bb3a5b7bc77827e02bb19` | 42 | Measured, real: 0.9345 character accuracy and macro F1 0.9343; 0.7100 end-to-end accuracy including segmentation | AHCD, ODbL 1.0 for the database and DbCL 1.0 for the contents, not committed | End-to-end word accuracy is 0.71, well below the per-character number | Merged |
+| 15 | Deepfake Face-Swap Frame Detector | `feat/15-deepfake-detector` | #20 | merged 2026-12-21 | `410a6548208eb96f8081a8e1050d27060951d8fc` | 35 | Measured, real faces with generated manipulations: in-domain accuracy 0.808 and AUC 0.898; cross-generator AUC 0.756; cross-tampering AUC 0.518; unmanipulated control 0.497 | UTKFace, no open licence (research use per its own repository), not committed | Detection does not transfer to other manipulation types: cross-tampering is chance level | Merged |
+| 16 | Cairo Junction Vehicle Counter and Classifier | `feat/16-vehicle-counter` | #16 | merged 2026-12-21 | `89ebb6358639a96770bd1f1ce54c46938fe356ee` | 52 | Measured on reconstructed clips: F1 0.881 over 75 crossings, 0.941 precision on tuning clips and 0.912 on held-out clips | BMD-45, CC BY 4.0, not committed; clips are rebuilt from real crops and a real road with synthetic motion | Motion is synthetic, so occlusion and traffic dynamics are not tested | Merged |
+| 17 | Hajj and Umrah Crowd Density Estimator | `feat/17-crowd-density` | #22 | merged 2026-12-21 | `a7f2e948854ef06e93261b6178cc161bd961b667` | 63 (1 skipped) | Measured, real: ShanghaiTech part A MAE 76.2 against 128.1 for a from-scratch model and 303.7 for a constant; part B MAE 32.1 | ShanghaiTech, research-only terms, Kaggle mirror declares "Unknown"; not committed | Single view and single frame: no tracking, no flows; the data is research-only | Merged |
+| 18 | Medical Imaging Screening Classifier | `feat/18-medical-screening` | #21 | merged 2026-12-21 | `24283ab2730b82535d1e52addbd67235d9574af5` | 53 | Measured, real: patient-grouped split, ROC AUC 0.9978, accuracy 0.9783, sensitivity 0.9797, specificity 0.9746, ECE 0.0242 | Chest X-Ray Images (Pneumonia), Mendeley doi:10.17632/rscbjbr9sj, research use only (the page offers no Creative Commons licence), not committed | Not a diagnostic device and not validated outside this dataset; the high scores are consistent with known dataset shortcuts | Merged |
 
-## Status counts (historical baseline; recalculate after each PR update)
+## Status counts
 
-| Status | Implementation | Dataset | Testing | Evaluation | Documentation | Review |
-|---|---|---|---|---|---|---|
-| Completed | 0 | 0 | 0 | 0 | 0 | 0 |
-| Under Review | 1 | 0 | 0 | 0 | 0 | 1 |
-| Revision Required | 0 | 0 | 0 | 0 | 0 | 0 |
-| Testing | 0 | 0 | 1 | 0 | 0 | 0 |
-| In Development | 17 | 0 | 0 | 0 | 18 | 0 |
-| Research | 0 | 18 | 0 | 0 | 0 | 0 |
-| Not Started | 0 | 0 | 17 | 18 | 0 | 17 |
+| Measure | Count |
+|---|---|
+| Projects on `main` | 18 of 18 |
+| Project pull requests merged | 18 |
+| Suites with a measured benchmark | 18 |
+| Suites with real (non-synthetic) data behind the headline number | 12 (02, 04, 05, 06, 07, 09, 10, 12, 13, 14, 17, 18); 16 is measured on clips rebuilt from real crops with synthetic motion |
+| Datasets committed to the repository | 0 |
+| Projects validated on data from outside their own benchmark | 0 |
 
-## Per-project detail behind the statuses (audit snapshot from 20 December 2026; newer PR evidence is summarized in the current PR discussions)
+## What is not done, and why
 
-Project 01 is the only project whose implementation is reviewable. Its branch carries a 295-line implementation, input validation, write-failure handling and 25 synthetic tests that pass. What it lacks is everything that would make it a finished project: real document images, a measured detection rate, corner accuracy, runtime, committed output images, and a resolved technical review.
+- **No project has external validation.** Every headline number is measured on the dataset named in its row, by the project's own script. Nothing here has been run on data collected for this repository, by someone else, on another camera, scanner or site. Project 18 is explicitly not a diagnostic device; projects 02, 06, 07 and 13 lose most of their accuracy on real or shifted data and say so.
+- **Two suites do not pass in a stock OpenCV 4.x environment.** Project 12's calibration tests fail under OpenCV 4.14 because `calibrateCamera` rejects the input format the code passes, which the OpenCV build in CI accepts; project 05's template-render comparison fails locally for the same class of version difference. Both projects are unchanged by this work and both are green in CI. The exact failure is recorded in the final report rather than ticked off.
+- **Nothing is blocked.** The archive-safety workflow is byte-identical on projects 13, 14 and 18 and is scoped so it only runs when one of those projects changes; the three archive-workflow PRs merged without conflict.
 
-Projects 02, 03, 04, 05, 06, 08, 10, 11 and 12 implement part of their stated pipeline and are honest about the parts they do not implement. Projects 07, 09 and 16 implement the simpler half of their pipeline and leave the harder half, temporal reasoning or pose or tracking, absent. Projects 14, 15 and 17 do not implement their stated objective: 14 segments characters without a classifier, 15 extracts face crops without a detector, and 17 visualizes edge density with an explicit disclaimer that it is not a crowd count. Projects 13 and 18 train a model and print training loss, which is not an evaluation.
+## Per-project detail behind the statuses
 
-No project in this repository has produced a single accuracy, precision, recall, runtime or error-rate number on real data. Any statement about project quality in this portfolio is therefore still a statement about code, not about measured performance.
+**01** is merged and has a synthetic benchmark with exact corner ground truth; it has no real document images, so its detection rate is a regression baseline rather than a field number.
 
-## Repository-level work that gates every row
+**02** reports its two halves separately because they fail differently: the lane stage fits both boundaries in 100% of synthetic frames and 92% of KITTI frames, while the vehicle stage finds fewer than one real vehicle in ten. The HOG + linear SVM baseline in the same project shows that the task, not only the geometry, is hard at this size.
 
-The following items are not owned by any single project but block progress across the tracker:
+**03** fails on two of eight HPatches sequences with a degenerate homography rather than returning a wrong panorama, and the failure is reported as a failure.
 
-1. The merged root `.gitignore` and `LICENSE` now exist; the MIT license applies to repository-authored code only, not third-party datasets or assets.
-2. A Python 3.11 workflow is active. After PR #23 it compiles all Python sources, validates all 18 dependency files, installs dependencies and runs the Project 01 tests. Run `50686575183` passed. This is not runtime validation of Projects 02–18.
-3. PR #23 repaired all 18 `requirements.txt` files on `main` and added automated format validation. Feature branches still require reconciliation with current `main` before merge; a passing requirements-format check does not prove every project's dependencies or runtime are correct.
-4. Project 04 still requires verified coin-diameter calibration/configuration before its default command and denomination results can be trusted.
+**04** is the clearest case of a measured result that is not good: detection works on public photos, denomination assignment from coin diameter reaches 1.2% accuracy there, and both numbers are in the README.
 
-These are tracked as Phase 0 of the roadmap in `AUDIT_REPORT.md`.
+**05** separates generated-sheet accuracy (100% on 1,440 questions) from third-party photograph detection (26 of 30 rectified correctly), and states that the thresholds are not validated for handwriting.
 
+**06** is the widest gap between synthetic and real in the repository: 89 of 100 synthetic frames within 8 px, 12 of 44 real detections within 8 px.
 
-## Update after repository CI repair and current project revisions (21 December 2026)
+**07** was re-measured after its bay polygons were rebuilt from camera-days outside the evaluation; the numbers did not move, and the README says so rather than presenting the re-run as an improvement.
 
-- PR #23 merged requirements-file repairs for all 18 projects and extended CI. The passing run is [50686575183](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50686575183).
-- The CI run compiled Python sources, validated dependency-file formatting, installed the Project 01 dependencies and passed its tests. It did not execute the other 17 project pipelines.
-- Project 02 PR #4 now explicitly scopes the implementation to lane-marking detection. It rejects near-horizontal and near-vertical Hough segments and adds synthetic regression cases. No real-road evaluation has been performed.
-- Project 03 PR #5 now bounds panorama canvas allocation (100 million pixels and 30,000 pixels per side) and adds tests for extreme translations, invalid transforms and non-positive dimensions. Its benchmark remains synthetic; the documented low-overlap stress suite includes silent geometric failures.
-- The PR branches are not automatically considered integrated with the latest main merely because repository-level PR #23 passed. Each branch still needs its own CI result and review before merge.
+**09** keeps identity data out of the repository entirely: no tag imagery is committed, and OCR is out of scope.
 
+**10** measures against a known radiance map, so its error figures are against ground truth rather than against another implementation.
 
-## CI evidence update (21 December 2026, latest verified runs)
+**11** reports every ISP stage separately against a LibRaw render, so a wrong stage can be found rather than inferred from the final image.
 
-Project-specific GitHub Actions workflows have now been added to the feature branches for Projects 05–12 and 15–17. The following runs completed successfully, including dependency installation, source compilation, and the existing pytest suite:
+**12** reports the uncalibrated control next to the calibrated result so the value of calibration is visible.
 
-| Project | PR | Workflow run | Result |
-|---|---:|---|---|
-| 05 — Bubble Sheet Grader | #14 | [50688477220](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50688477220) | Passed (51 tests) |
-| 06 — Court Line Detector | #12 | [50688528009](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50688528009) | Passed |
-| 07 — Parking Occupancy | #17 | [50689383650](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689383650) | Passed |
-| 08 — Produce Sizer | #15 | [50689401479](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689401479) | Passed |
-| 09 — Tag Rectifier | #8 | [50689541545](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689541545) | Passed |
-| 10 — HDR Fusion | #11 | [50689659877](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689659877) | Passed after adding pytest to the workflow install step |
-| 11 — ISP Demo | #9 | [50689547710](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689547710) | Passed |
-| 12 — AR Exhibit Guide | #10 | [50689551486](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689551486) | Passed |
-| 15 — Face-Swap Frame Detector | #20 | [50689606701](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689606701) | Passed |
-| 16 — Cairo Vehicle Counter | #16 | [50689664796](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689664796) | Passed after adding pytest to the workflow install step |
-| 17 — Crowd Density Estimator | #22 | [50689614502](https://github.com/mahmoudelsalmy/Computer-Vision-Projects/actions/runs/50689614502) | Passed |
+**13** reports the background-stress number as the headline limitation: 0.9232 clean against 0.7665 with a different background.
 
-Projects 13, 14 and 18 have focused archive-extraction security workflows that passed earlier (runs 50688151237, 50688262983 and 50688238300 respectively). These are narrow security/compilation checks, not full ML model evaluation. Project 01 has 25 synthetic tests reported in its PR discussion; Project 02–04 have prior branch CI evidence (runs 50688027212, 50688032192 and 50688036133 respectively). The repository-wide main-branch workflow also continues to validate source compilation and all 18 requirements files, and tests Project 01 only.
+**14** reports word-level accuracy (0.7100) next to character accuracy (0.9345) because the first is what a user would experience.
 
-**Interpretation:** a passing workflow means the code compiled and the tests present in that branch passed. It does not establish real-scene accuracy, dataset licensing, calibration quality, generalization, or completion of the stated project objective. In particular, Projects 08–12 and 15–17 still have the real-data and scope limitations recorded in their PR discussions above.
+**15** reports the unmanipulated control (0.497) so the in-domain result cannot be read as a general deepfake detector.
 
-**Branch integration blocker:** a fresh comparison against `main` found every open project branch diverged from `main` (8 commits behind, with 2–8 commits ahead depending on project). The GitHub contents/ref operations available here do not provide a safe automatic rebase for these diverged histories. No force update or speculative merge was performed. Each branch must be reconciled and its PR rechecked before merge.
+**16** labels its clips as reconstructions: real vehicle crops and a real road surface, synthetic motion. The example frame is pixelated so no pedestrian or number plate is identifiable.
 
-**PR mapping clarification:** PR #15 is Project 08 (Produce Sizer); Project 15 is PR #20. A correction was posted to PR #15 and the Project 15 CI result was recorded on PR #20.
+**17** reports a constant-prediction baseline (MAE 303.7) next to the model so the gain is visible.
+
+**18** rebuilds the split by patient group before measuring, states that the resulting scores are consistent with dataset shortcuts, and carries the non-diagnostic warning at the top of its README. Its licence statement was corrected to the research-only term the Mendeley page actually states.
