@@ -1,0 +1,1701 @@
+{
+  "benchmark": "BMD-45 reconstructed counting clips",
+  "dataset": "weizhiweide1/BMD-45",
+  "dataset_url": "https://huggingface.co/datasets/weizhiweide1/BMD-45",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "BMD-45 (Bengaluru Mobility Dataset) by Akash Sharma, Chinmay Mhatre, Sankalp Gawali, Ruthvik Bokkasam, Brij Kishore, Vishwajeet Pattanaik, Tarun Rambha, Abdul R. Pinjari, Vijay Kovvali, Anirban Chakraborty, Punit Rathore, Raghu Krishnapuram and Yogesh Simmhan (CVPR Findings 2026), licensed CC BY 4.0",
+  "citation": "@inproceedings{bmd45_2026, title = {BMD-45: Bengaluru Mobility Dataset for Large-Scale Vehicle Detection from Urban CCTV}, author = {Sharma, Akash and Mhatre, Chinmay and Gawali, Sankalp and Bokkasam, Ruthvik and Kishore, Brij and Pattanaik, Vishwajeet and Rambha, Tarun and Pinjari, Abdul R. and Kovvali, Vijay and Chakraborty, Anirban and Rathore, Punit and Krishnapuram, Raghu and Simmhan, Yogesh}, booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Findings (CVPRF26)}, year = {2026}}",
+  "construction": "Backgrounds and vehicle crops are real BMD-45 validation frames; motion is synthetic (straight paths at constant speed) because the dataset has no temporal sequences. See scripts/build_clips.py.",
+  "seed": 45,
+  "fps": 10,
+  "size": [
+    640,
+    360
+  ],
+  "frames_per_clip": 45,
+  "direction": "up",
+  "line_fraction": 0.6,
+  "clips": [
+    {
+      "name": "clip_00",
+      "file": "clip_00.avi",
+      "background": "57.png",
+      "background_boxes_cleared": 4,
+      "line_fraction": 0.6,
+      "line_y": 216.0,
+      "vehicles": [
+        {
+          "id": 1,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "425175.png",
+          "source_box": [
+            710,
+            117,
+            53,
+            35
+          ],
+          "lane": "far",
+          "width": 25,
+          "height": 17,
+          "speed": 3.5,
+          "x_start": 7.2,
+          "drift": -0.197,
+          "start_centre_y": 366.6,
+          "crossing_frame": 43
+        },
+        {
+          "id": 2,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "147433.png",
+          "source_box": [
+            737,
+            300,
+            356,
+            234
+          ],
+          "lane": "middle",
+          "width": 43,
+          "height": 28,
+          "speed": 7.63,
+          "x_start": 101.3,
+          "drift": 0.456,
+          "start_centre_y": 371.4,
+          "crossing_frame": 20
+        },
+        {
+          "id": 3,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "855030.png",
+          "source_box": [
+            660,
+            339,
+            102,
+            61
+          ],
+          "lane": "near",
+          "width": 71,
+          "height": 42,
+          "speed": 4.3,
+          "x_start": 165.0,
+          "drift": -0.228,
+          "start_centre_y": 380.4,
+          "crossing_frame": 38
+        },
+        {
+          "id": 4,
+          "class": "bus_truck",
+          "category": "Bus",
+          "source_image": "691042.png",
+          "source_box": [
+            146,
+            16,
+            268,
+            103
+          ],
+          "lane": "far",
+          "width": 19,
+          "height": 10,
+          "speed": 5.07,
+          "x_start": 194.8,
+          "drift": -0.357,
+          "start_centre_y": 364.9,
+          "crossing_frame": 29
+        },
+        {
+          "id": 5,
+          "class": "motorcycle",
+          "category": "Three-wheeler",
+          "source_image": "629549.png",
+          "source_box": [
+            1745,
+            222,
+            36,
+            43
+          ],
+          "lane": "middle",
+          "width": 42,
+          "height": 50,
+          "speed": 5.6,
+          "x_start": 267.0,
+          "drift": 0.225,
+          "start_centre_y": 383.4,
+          "crossing_frame": 30
+        },
+        {
+          "id": 6,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "20603.png",
+          "source_box": [
+            834,
+            11,
+            44,
+            68
+          ],
+          "lane": "near",
+          "width": 76,
+          "height": 90,
+          "speed": 5.48,
+          "x_start": 343.6,
+          "drift": 0.284,
+          "start_centre_y": 401.3,
+          "crossing_frame": 34
+        },
+        {
+          "id": 7,
+          "class": "car",
+          "category": "LCV",
+          "source_image": "523056.png",
+          "source_box": [
+            199,
+            44,
+            170,
+            247
+          ],
+          "lane": "far",
+          "width": 28,
+          "height": 41,
+          "speed": 4.81,
+          "x_start": 402.7,
+          "drift": 0.132,
+          "start_centre_y": 377.7,
+          "crossing_frame": 34
+        },
+        {
+          "id": 8,
+          "class": "car",
+          "category": "SUV",
+          "source_image": "294504.png",
+          "source_box": [
+            559,
+            85,
+            117,
+            78
+          ],
+          "lane": "middle",
+          "width": 35,
+          "height": 23,
+          "speed": 6.22,
+          "x_start": 449.0,
+          "drift": -0.126,
+          "start_centre_y": 370.9,
+          "crossing_frame": 25
+        },
+        {
+          "id": 9,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "735377.png",
+          "source_box": [
+            1358,
+            178,
+            43,
+            51
+          ],
+          "lane": "near",
+          "width": 52,
+          "height": 62,
+          "speed": 5.12,
+          "x_start": 519.3,
+          "drift": 0.212,
+          "start_centre_y": 390.2,
+          "crossing_frame": 34
+        },
+        {
+          "id": 10,
+          "class": "bus_truck",
+          "category": "Truck",
+          "source_image": "648350.png",
+          "source_box": [
+            116,
+            380,
+            332,
+            304
+          ],
+          "lane": "far",
+          "width": 24,
+          "height": 22,
+          "speed": 3.48,
+          "x_start": 568.4,
+          "drift": -0.045,
+          "start_centre_y": 369.5,
+          "crossing_frame": 44
+        }
+      ],
+      "crossing_frames": [
+        20,
+        25,
+        29,
+        30,
+        34,
+        34,
+        34,
+        38,
+        43,
+        44
+      ],
+      "annotated": 10
+    },
+    {
+      "name": "clip_01",
+      "file": "clip_01.avi",
+      "background": "755568.png",
+      "background_boxes_cleared": 3,
+      "line_fraction": 0.6,
+      "line_y": 216.0,
+      "vehicles": [
+        {
+          "id": 1,
+          "class": "car",
+          "category": "Van",
+          "source_image": "668618.png",
+          "source_box": [
+            696,
+            417,
+            197,
+            198
+          ],
+          "lane": "far",
+          "width": 23,
+          "height": 23,
+          "speed": 3.61,
+          "x_start": 35.7,
+          "drift": 0.48,
+          "start_centre_y": 371.1,
+          "crossing_frame": 43
+        },
+        {
+          "id": 2,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "103482.png",
+          "source_box": [
+            816,
+            62,
+            68,
+            37
+          ],
+          "lane": "middle",
+          "width": 50,
+          "height": 27,
+          "speed": 6.72,
+          "x_start": 80.8,
+          "drift": -0.078,
+          "start_centre_y": 373.4,
+          "crossing_frame": 23
+        },
+        {
+          "id": 3,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "294504.png",
+          "source_box": [
+            961,
+            105,
+            84,
+            76
+          ],
+          "lane": "near",
+          "width": 57,
+          "height": 52,
+          "speed": 5.94,
+          "x_start": 176.5,
+          "drift": 0.176,
+          "start_centre_y": 382.6,
+          "crossing_frame": 28
+        },
+        {
+          "id": 4,
+          "class": "bus_truck",
+          "category": "Bus",
+          "source_image": "103482.png",
+          "source_box": [
+            675,
+            12,
+            52,
+            47
+          ],
+          "lane": "far",
+          "width": 26,
+          "height": 24,
+          "speed": 3.64,
+          "x_start": 221.5,
+          "drift": 0.102,
+          "start_centre_y": 369.9,
+          "crossing_frame": 42
+        },
+        {
+          "id": 5,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "40921.png",
+          "source_box": [
+            1778,
+            462,
+            81,
+            117
+          ],
+          "lane": "middle",
+          "width": 45,
+          "height": 65,
+          "speed": 5.97,
+          "x_start": 291.4,
+          "drift": 0.301,
+          "start_centre_y": 388.9,
+          "crossing_frame": 29
+        },
+        {
+          "id": 6,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "735377.png",
+          "source_box": [
+            167,
+            889,
+            108,
+            163
+          ],
+          "lane": "near",
+          "width": 62,
+          "height": 90,
+          "speed": 6.76,
+          "x_start": 361.8,
+          "drift": 0.28,
+          "start_centre_y": 404.6,
+          "crossing_frame": 28
+        },
+        {
+          "id": 7,
+          "class": "car",
+          "category": "MUV",
+          "source_image": "629549.png",
+          "source_box": [
+            1398,
+            135,
+            31,
+            28
+          ],
+          "lane": "middle",
+          "width": 38,
+          "height": 34,
+          "speed": 8.1,
+          "x_start": 508.5,
+          "drift": -0.431,
+          "start_centre_y": 376.8,
+          "crossing_frame": 20
+        },
+        {
+          "id": 8,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "342456.png",
+          "source_box": [
+            1645,
+            227,
+            237,
+            226
+          ],
+          "lane": "near",
+          "width": 60,
+          "height": 57,
+          "speed": 4.48,
+          "x_start": 571.0,
+          "drift": 0.356,
+          "start_centre_y": 387.3,
+          "crossing_frame": 38
+        }
+      ],
+      "crossing_frames": [
+        20,
+        23,
+        28,
+        28,
+        29,
+        38,
+        42,
+        43
+      ],
+      "annotated": 8
+    },
+    {
+      "name": "clip_02",
+      "file": "clip_02.avi",
+      "background": "319271.png",
+      "background_boxes_cleared": 7,
+      "line_fraction": 0.6,
+      "line_y": 216.0,
+      "vehicles": [
+        {
+          "id": 1,
+          "class": "car",
+          "category": "MUV",
+          "source_image": "978403.png",
+          "source_box": [
+            900,
+            142,
+            175,
+            173
+          ],
+          "lane": "far",
+          "width": 22,
+          "height": 22,
+          "speed": 3.51,
+          "x_start": 24.6,
+          "drift": 0.4,
+          "start_centre_y": 367.1,
+          "crossing_frame": 43
+        },
+        {
+          "id": 2,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "483345.png",
+          "source_box": [
+            821,
+            11,
+            98,
+            68
+          ],
+          "lane": "middle",
+          "width": 34,
+          "height": 24,
+          "speed": 6.2,
+          "x_start": 90.3,
+          "drift": -0.305,
+          "start_centre_y": 368.6,
+          "crossing_frame": 25
+        },
+        {
+          "id": 3,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "209484.png",
+          "source_box": [
+            474,
+            128,
+            78,
+            62
+          ],
+          "lane": "near",
+          "width": 71,
+          "height": 56,
+          "speed": 8.12,
+          "x_start": 133.7,
+          "drift": -0.255,
+          "start_centre_y": 387.1,
+          "crossing_frame": 21
+        },
+        {
+          "id": 4,
+          "class": "bus_truck",
+          "category": "Truck",
+          "source_image": "20603.png",
+          "source_box": [
+            1328,
+            39,
+            396,
+            236
+          ],
+          "lane": "far",
+          "width": 21,
+          "height": 13,
+          "speed": 4.89,
+          "x_start": 192.6,
+          "drift": -0.332,
+          "start_centre_y": 365.4,
+          "crossing_frame": 31
+        },
+        {
+          "id": 5,
+          "class": "motorcycle",
+          "category": "Three-wheeler",
+          "source_image": "147433.png",
+          "source_box": [
+            722,
+            183,
+            171,
+            136
+          ],
+          "lane": "middle",
+          "width": 34,
+          "height": 27,
+          "speed": 7.21,
+          "x_start": 235.4,
+          "drift": 0.445,
+          "start_centre_y": 372.0,
+          "crossing_frame": 22
+        },
+        {
+          "id": 6,
+          "class": "motorcycle",
+          "category": "Three-wheeler",
+          "source_image": "921453.png",
+          "source_box": [
+            976,
+            480,
+            131,
+            138
+          ],
+          "lane": "near",
+          "width": 58,
+          "height": 61,
+          "speed": 7.72,
+          "x_start": 318.4,
+          "drift": -0.112,
+          "start_centre_y": 386.6,
+          "crossing_frame": 22
+        },
+        {
+          "id": 7,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "940321.png",
+          "source_box": [
+            974,
+            471,
+            68,
+            61
+          ],
+          "lane": "middle",
+          "width": 47,
+          "height": 42,
+          "speed": 4.93,
+          "x_start": 436.2,
+          "drift": -0.147,
+          "start_centre_y": 380.3,
+          "crossing_frame": 33
+        },
+        {
+          "id": 8,
+          "class": "car",
+          "category": "SUV",
+          "source_image": "483345.png",
+          "source_box": [
+            942,
+            22,
+            95,
+            104
+          ],
+          "lane": "near",
+          "width": 55,
+          "height": 60,
+          "speed": 6.09,
+          "x_start": 473.6,
+          "drift": -0.395,
+          "start_centre_y": 388.2,
+          "crossing_frame": 28
+        },
+        {
+          "id": 9,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "382394.png",
+          "source_box": [
+            1878,
+            319,
+            36,
+            64
+          ],
+          "lane": "middle",
+          "width": 35,
+          "height": 62,
+          "speed": 6.52,
+          "x_start": 581.4,
+          "drift": 0.089,
+          "start_centre_y": 390.8,
+          "crossing_frame": 27
+        }
+      ],
+      "crossing_frames": [
+        21,
+        22,
+        22,
+        25,
+        27,
+        28,
+        31,
+        33,
+        43
+      ],
+      "annotated": 9
+    },
+    {
+      "name": "clip_03",
+      "file": "clip_03.avi",
+      "background": "294504.png",
+      "background_boxes_cleared": 9,
+      "line_fraction": 0.6,
+      "line_y": 216.0,
+      "vehicles": [
+        {
+          "id": 1,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "735377.png",
+          "source_box": [
+            1358,
+            178,
+            43,
+            51
+          ],
+          "lane": "far",
+          "width": 19,
+          "height": 23,
+          "speed": 3.54,
+          "x_start": 12.1,
+          "drift": 0.021,
+          "start_centre_y": 368.2,
+          "crossing_frame": 43
+        },
+        {
+          "id": 2,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "503481.png",
+          "source_box": [
+            844,
+            11,
+            140,
+            57
+          ],
+          "lane": "middle",
+          "width": 50,
+          "height": 21,
+          "speed": 6.63,
+          "x_start": 80.0,
+          "drift": 0.175,
+          "start_centre_y": 368.9,
+          "crossing_frame": 23
+        },
+        {
+          "id": 3,
+          "class": "car",
+          "category": "MUV",
+          "source_image": "755568.png",
+          "source_box": [
+            1192,
+            21,
+            201,
+            131
+          ],
+          "lane": "near",
+          "width": 72,
+          "height": 47,
+          "speed": 4.73,
+          "x_start": 161.5,
+          "drift": 0.288,
+          "start_centre_y": 379.8,
+          "crossing_frame": 35
+        },
+        {
+          "id": 4,
+          "class": "bus_truck",
+          "category": "Tempo-traveller",
+          "source_image": "629549.png",
+          "source_box": [
+            1767,
+            237,
+            93,
+            85
+          ],
+          "lane": "far",
+          "width": 21,
+          "height": 19,
+          "speed": 5.44,
+          "x_start": 202.0,
+          "drift": 0.192,
+          "start_centre_y": 367.4,
+          "crossing_frame": 28
+        },
+        {
+          "id": 5,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "40921.png",
+          "source_box": [
+            386,
+            377,
+            80,
+            65
+          ],
+          "lane": "middle",
+          "width": 39,
+          "height": 32,
+          "speed": 6.14,
+          "x_start": 268.0,
+          "drift": -0.138,
+          "start_centre_y": 372.1,
+          "crossing_frame": 25
+        },
+        {
+          "id": 6,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "124142.png",
+          "source_box": [
+            623,
+            94,
+            101,
+            150
+          ],
+          "lane": "near",
+          "width": 58,
+          "height": 86,
+          "speed": 7.48,
+          "x_start": 323.4,
+          "drift": -0.11,
+          "start_centre_y": 402.0,
+          "crossing_frame": 25
+        },
+        {
+          "id": 7,
+          "class": "car",
+          "category": "LCV",
+          "source_image": "545337.png",
+          "source_box": [
+            692,
+            50,
+            88,
+            60
+          ],
+          "lane": "far",
+          "width": 19,
+          "height": 13,
+          "speed": 5.55,
+          "x_start": 415.3,
+          "drift": 0.095,
+          "start_centre_y": 363.9,
+          "crossing_frame": 27
+        },
+        {
+          "id": 8,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "483345.png",
+          "source_box": [
+            1658,
+            642,
+            185,
+            183
+          ],
+          "lane": "middle",
+          "width": 46,
+          "height": 46,
+          "speed": 6.01,
+          "x_start": 458.9,
+          "drift": 0.378,
+          "start_centre_y": 381.3,
+          "crossing_frame": 27
+        },
+        {
+          "id": 9,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "40921.png",
+          "source_box": [
+            1718,
+            399,
+            153,
+            100
+          ],
+          "lane": "near",
+          "width": 70,
+          "height": 46,
+          "speed": 8.4,
+          "x_start": 537.0,
+          "drift": -0.445,
+          "start_centre_y": 380.8,
+          "crossing_frame": 20
+        },
+        {
+          "id": 10,
+          "class": "bus_truck",
+          "category": "Bus",
+          "source_image": "209484.png",
+          "source_box": [
+            704,
+            172,
+            266,
+            312
+          ],
+          "lane": "far",
+          "width": 26,
+          "height": 30,
+          "speed": 5.35,
+          "x_start": 589.0,
+          "drift": 0.236,
+          "start_centre_y": 372.4,
+          "crossing_frame": 29
+        }
+      ],
+      "crossing_frames": [
+        20,
+        23,
+        25,
+        25,
+        27,
+        27,
+        28,
+        29,
+        35,
+        43
+      ],
+      "annotated": 10
+    },
+    {
+      "name": "clip_04",
+      "file": "clip_04.avi",
+      "background": "231537.png",
+      "background_boxes_cleared": 4,
+      "line_fraction": 0.6,
+      "line_y": 216.0,
+      "vehicles": [
+        {
+          "id": 1,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "403598.png",
+          "source_box": [
+            992,
+            16,
+            93,
+            90
+          ],
+          "lane": "far",
+          "width": 23,
+          "height": 22,
+          "speed": 3.51,
+          "x_start": 12.3,
+          "drift": -0.376,
+          "start_centre_y": 367.0,
+          "crossing_frame": 43
+        },
+        {
+          "id": 2,
+          "class": "car",
+          "category": "SUV",
+          "source_image": "294504.png",
+          "source_box": [
+            1134,
+            71,
+            65,
+            72
+          ],
+          "lane": "middle",
+          "width": 45,
+          "height": 50,
+          "speed": 7.22,
+          "x_start": 82.4,
+          "drift": -0.329,
+          "start_centre_y": 383.1,
+          "crossing_frame": 23
+        },
+        {
+          "id": 3,
+          "class": "car",
+          "category": "LCV",
+          "source_image": "425175.png",
+          "source_box": [
+            628,
+            153,
+            97,
+            110
+          ],
+          "lane": "near",
+          "width": 64,
+          "height": 73,
+          "speed": 7.62,
+          "x_start": 160.9,
+          "drift": 0.267,
+          "start_centre_y": 393.8,
+          "crossing_frame": 23
+        },
+        {
+          "id": 4,
+          "class": "bus_truck",
+          "category": "Bus",
+          "source_image": "103482.png",
+          "source_box": [
+            675,
+            12,
+            52,
+            47
+          ],
+          "lane": "far",
+          "width": 21,
+          "height": 19,
+          "speed": 3.45,
+          "x_start": 223.1,
+          "drift": -0.086,
+          "start_centre_y": 365.7,
+          "crossing_frame": 43
+        },
+        {
+          "id": 5,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "273963.png",
+          "source_box": [
+            1762,
+            827,
+            86,
+            166
+          ],
+          "lane": "middle",
+          "width": 36,
+          "height": 69,
+          "speed": 5.25,
+          "x_start": 302.8,
+          "drift": 0.071,
+          "start_centre_y": 392.6,
+          "crossing_frame": 34
+        },
+        {
+          "id": 6,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "273963.png",
+          "source_box": [
+            1672,
+            475,
+            45,
+            101
+          ],
+          "lane": "near",
+          "width": 56,
+          "height": 90,
+          "speed": 5.45,
+          "x_start": 384.5,
+          "drift": 0.406,
+          "start_centre_y": 401.4,
+          "crossing_frame": 34
+        },
+        {
+          "id": 7,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "834741.png",
+          "source_box": [
+            497,
+            731,
+            439,
+            301
+          ],
+          "lane": "far",
+          "width": 24,
+          "height": 16,
+          "speed": 4.36,
+          "x_start": 453.1,
+          "drift": 0.248,
+          "start_centre_y": 365.2,
+          "crossing_frame": 34
+        },
+        {
+          "id": 8,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "648350.png",
+          "source_box": [
+            1733,
+            215,
+            147,
+            102
+          ],
+          "lane": "middle",
+          "width": 40,
+          "height": 28,
+          "speed": 4.05,
+          "x_start": 504.7,
+          "drift": -0.18,
+          "start_centre_y": 370.6,
+          "crossing_frame": 38
+        },
+        {
+          "id": 9,
+          "class": "car",
+          "category": "SUV",
+          "source_image": "648350.png",
+          "source_box": [
+            940,
+            14,
+            81,
+            71
+          ],
+          "lane": "near",
+          "width": 63,
+          "height": 55,
+          "speed": 6.57,
+          "x_start": 586.2,
+          "drift": 0.396,
+          "start_centre_y": 383.9,
+          "crossing_frame": 26
+        }
+      ],
+      "crossing_frames": [
+        23,
+        23,
+        26,
+        34,
+        34,
+        34,
+        38,
+        43,
+        43
+      ],
+      "annotated": 9
+    },
+    {
+      "name": "clip_05",
+      "file": "clip_05.avi",
+      "background": "796099.png",
+      "background_boxes_cleared": 4,
+      "line_fraction": 0.6,
+      "line_y": 216.0,
+      "vehicles": [
+        {
+          "id": 1,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "735377.png",
+          "source_box": [
+            28,
+            867,
+            173,
+            182
+          ],
+          "lane": "far",
+          "width": 21,
+          "height": 22,
+          "speed": 3.54,
+          "x_start": 16.6,
+          "drift": 0.489,
+          "start_centre_y": 368.2,
+          "crossing_frame": 43
+        },
+        {
+          "id": 2,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "464097.png",
+          "source_box": [
+            903,
+            278,
+            167,
+            173
+          ],
+          "lane": "middle",
+          "width": 45,
+          "height": 47,
+          "speed": 5.29,
+          "x_start": 69.0,
+          "drift": -0.15,
+          "start_centre_y": 381.5,
+          "crossing_frame": 31
+        },
+        {
+          "id": 3,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "57.png",
+          "source_box": [
+            1458,
+            59,
+            148,
+            150
+          ],
+          "lane": "near",
+          "width": 76,
+          "height": 77,
+          "speed": 5.3,
+          "x_start": 164.0,
+          "drift": -0.083,
+          "start_centre_y": 395.5,
+          "crossing_frame": 34
+        },
+        {
+          "id": 4,
+          "class": "bus_truck",
+          "category": "Bus",
+          "source_image": "855030.png",
+          "source_box": [
+            1216,
+            406,
+            369,
+            183
+          ],
+          "lane": "far",
+          "width": 18,
+          "height": 10,
+          "speed": 6.36,
+          "x_start": 210.6,
+          "drift": 0.308,
+          "start_centre_y": 363.8,
+          "crossing_frame": 23
+        },
+        {
+          "id": 5,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "425175.png",
+          "source_box": [
+            804,
+            215,
+            35,
+            62
+          ],
+          "lane": "middle",
+          "width": 36,
+          "height": 64,
+          "speed": 5.23,
+          "x_start": 268.8,
+          "drift": 0.129,
+          "start_centre_y": 390.1,
+          "crossing_frame": 33
+        },
+        {
+          "id": 6,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "503481.png",
+          "source_box": [
+            972,
+            116,
+            72,
+            112
+          ],
+          "lane": "near",
+          "width": 53,
+          "height": 82,
+          "speed": 4.26,
+          "x_start": 349.9,
+          "drift": -0.305,
+          "start_centre_y": 397.8,
+          "crossing_frame": 43
+        },
+        {
+          "id": 7,
+          "class": "car",
+          "category": "Van",
+          "source_image": "668618.png",
+          "source_box": [
+            696,
+            417,
+            197,
+            198
+          ],
+          "lane": "far",
+          "width": 18,
+          "height": 18,
+          "speed": 5.61,
+          "x_start": 406.9,
+          "drift": 0.143,
+          "start_centre_y": 368.1,
+          "crossing_frame": 27
+        },
+        {
+          "id": 8,
+          "class": "car",
+          "category": "SUV",
+          "source_image": "483345.png",
+          "source_box": [
+            942,
+            22,
+            95,
+            104
+          ],
+          "lane": "middle",
+          "width": 38,
+          "height": 42,
+          "speed": 6.92,
+          "x_start": 474.9,
+          "drift": 0.056,
+          "start_centre_y": 379.4,
+          "crossing_frame": 24
+        },
+        {
+          "id": 9,
+          "class": "car",
+          "category": "SUV",
+          "source_image": "147433.png",
+          "source_box": [
+            229,
+            443,
+            256,
+            269
+          ],
+          "lane": "near",
+          "width": 64,
+          "height": 67,
+          "speed": 7.91,
+          "x_start": 516.8,
+          "drift": 0.417,
+          "start_centre_y": 389.7,
+          "crossing_frame": 22
+        }
+      ],
+      "crossing_frames": [
+        22,
+        23,
+        24,
+        27,
+        31,
+        33,
+        34,
+        43,
+        43
+      ],
+      "annotated": 9
+    },
+    {
+      "name": "clip_06",
+      "file": "clip_06.avi",
+      "background": "342456.png",
+      "background_boxes_cleared": 5,
+      "line_fraction": 0.6,
+      "line_y": 216.0,
+      "vehicles": [
+        {
+          "id": 1,
+          "class": "car",
+          "category": "LCV",
+          "source_image": "713043.png",
+          "source_box": [
+            1255,
+            225,
+            141,
+            112
+          ],
+          "lane": "far",
+          "width": 26,
+          "height": 21,
+          "speed": 3.59,
+          "x_start": 12.6,
+          "drift": -0.386,
+          "start_centre_y": 370.3,
+          "crossing_frame": 43
+        },
+        {
+          "id": 2,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "503481.png",
+          "source_box": [
+            1269,
+            51,
+            68,
+            49
+          ],
+          "lane": "middle",
+          "width": 48,
+          "height": 35,
+          "speed": 5.16,
+          "x_start": 88.5,
+          "drift": 0.36,
+          "start_centre_y": 377.2,
+          "crossing_frame": 31
+        },
+        {
+          "id": 3,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "545337.png",
+          "source_box": [
+            1310,
+            262,
+            193,
+            141
+          ],
+          "lane": "near",
+          "width": 66,
+          "height": 48,
+          "speed": 6.44,
+          "x_start": 132.0,
+          "drift": 0.126,
+          "start_centre_y": 381.7,
+          "crossing_frame": 26
+        },
+        {
+          "id": 4,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "464097.png",
+          "source_box": [
+            1095,
+            232,
+            66,
+            90
+          ],
+          "lane": "middle",
+          "width": 47,
+          "height": 64,
+          "speed": 7.14,
+          "x_start": 266.0,
+          "drift": 0.34,
+          "start_centre_y": 390.4,
+          "crossing_frame": 24
+        },
+        {
+          "id": 5,
+          "class": "motorcycle",
+          "category": "Three-wheeler",
+          "source_image": "169348.png",
+          "source_box": [
+            1098,
+            880,
+            215,
+            172
+          ],
+          "lane": "near",
+          "width": 60,
+          "height": 48,
+          "speed": 4.65,
+          "x_start": 311.0,
+          "drift": -0.416,
+          "start_centre_y": 381.9,
+          "crossing_frame": 36
+        },
+        {
+          "id": 6,
+          "class": "car",
+          "category": "LCV",
+          "source_image": "958751.png",
+          "source_box": [
+            255,
+            51,
+            268,
+            318
+          ],
+          "lane": "far",
+          "width": 19,
+          "height": 23,
+          "speed": 3.95,
+          "x_start": 365.2,
+          "drift": -0.472,
+          "start_centre_y": 371.4,
+          "crossing_frame": 39
+        },
+        {
+          "id": 7,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "103482.png",
+          "source_box": [
+            816,
+            62,
+            68,
+            37
+          ],
+          "lane": "middle",
+          "width": 46,
+          "height": 25,
+          "speed": 4.77,
+          "x_start": 431.2,
+          "drift": -0.353,
+          "start_centre_y": 370.0,
+          "crossing_frame": 32
+        },
+        {
+          "id": 8,
+          "class": "car",
+          "category": "SUV",
+          "source_image": "403598.png",
+          "source_box": [
+            1423,
+            261,
+            200,
+            212
+          ],
+          "lane": "near",
+          "width": 57,
+          "height": 60,
+          "speed": 5.5,
+          "x_start": 482.9,
+          "drift": 0.452,
+          "start_centre_y": 386.2,
+          "crossing_frame": 31
+        },
+        {
+          "id": 9,
+          "class": "bus_truck",
+          "category": "Tempo-traveller",
+          "source_image": "209484.png",
+          "source_box": [
+            1221,
+            335,
+            277,
+            251
+          ],
+          "lane": "far",
+          "width": 28,
+          "height": 25,
+          "speed": 6.36,
+          "x_start": 524.7,
+          "drift": -0.197,
+          "start_centre_y": 368.6,
+          "crossing_frame": 24
+        },
+        {
+          "id": 10,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "816731.png",
+          "source_box": [
+            66,
+            186,
+            81,
+            89
+          ],
+          "lane": "middle",
+          "width": 45,
+          "height": 49,
+          "speed": 7.95,
+          "x_start": 591.3,
+          "drift": 0.241,
+          "start_centre_y": 382.8,
+          "crossing_frame": 21
+        }
+      ],
+      "crossing_frames": [
+        21,
+        24,
+        24,
+        26,
+        31,
+        31,
+        32,
+        36,
+        39,
+        43
+      ],
+      "annotated": 10
+    },
+    {
+      "name": "clip_07",
+      "file": "clip_07.avi",
+      "background": "608088.png",
+      "background_boxes_cleared": 5,
+      "line_fraction": 0.6,
+      "line_y": 216.0,
+      "vehicles": [
+        {
+          "id": 1,
+          "class": "car",
+          "category": "Hatchback",
+          "source_image": "855030.png",
+          "source_box": [
+            660,
+            339,
+            102,
+            61
+          ],
+          "lane": "far",
+          "width": 24,
+          "height": 14,
+          "speed": 3.46,
+          "x_start": 26.3,
+          "drift": -0.231,
+          "start_centre_y": 364.9,
+          "crossing_frame": 43
+        },
+        {
+          "id": 2,
+          "class": "car",
+          "category": "LCV",
+          "source_image": "249940.png",
+          "source_box": [
+            64,
+            256,
+            375,
+            289
+          ],
+          "lane": "middle",
+          "width": 46,
+          "height": 35,
+          "speed": 7.97,
+          "x_start": 82.1,
+          "drift": 0.31,
+          "start_centre_y": 376.3,
+          "crossing_frame": 20
+        },
+        {
+          "id": 3,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "40921.png",
+          "source_box": [
+            1718,
+            399,
+            153,
+            100
+          ],
+          "lane": "near",
+          "width": 72,
+          "height": 47,
+          "speed": 4.38,
+          "x_start": 151.0,
+          "drift": 0.13,
+          "start_centre_y": 382.7,
+          "crossing_frame": 38
+        },
+        {
+          "id": 4,
+          "class": "bus_truck",
+          "category": "Truck",
+          "source_image": "834741.png",
+          "source_box": [
+            1131,
+            80,
+            33,
+            36
+          ],
+          "lane": "far",
+          "width": 23,
+          "height": 25,
+          "speed": 5.96,
+          "x_start": 210.3,
+          "drift": 0.131,
+          "start_centre_y": 368.6,
+          "crossing_frame": 26
+        },
+        {
+          "id": 5,
+          "class": "motorcycle",
+          "category": "Three-wheeler",
+          "source_image": "668618.png",
+          "source_box": [
+            839,
+            247,
+            100,
+            126
+          ],
+          "lane": "middle",
+          "width": 43,
+          "height": 54,
+          "speed": 4.2,
+          "x_start": 264.9,
+          "drift": -0.187,
+          "start_centre_y": 384.6,
+          "crossing_frame": 40
+        },
+        {
+          "id": 6,
+          "class": "motorcycle",
+          "category": "Two-wheeler",
+          "source_image": "425175.png",
+          "source_box": [
+            581,
+            349,
+            147,
+            151
+          ],
+          "lane": "near",
+          "width": 59,
+          "height": 61,
+          "speed": 5.86,
+          "x_start": 324.1,
+          "drift": -0.482,
+          "start_centre_y": 388.8,
+          "crossing_frame": 29
+        },
+        {
+          "id": 7,
+          "class": "car",
+          "category": "Sedan",
+          "source_image": "713043.png",
+          "source_box": [
+            737,
+            455,
+            324,
+            152
+          ],
+          "lane": "far",
+          "width": 26,
+          "height": 12,
+          "speed": 5.48,
+          "x_start": 412.1,
+          "drift": -0.366,
+          "start_centre_y": 363.9,
+          "crossing_frame": 27
+        },
+        {
+          "id": 8,
+          "class": "car",
+          "category": "SUV",
+          "source_image": "273963.png",
+          "source_box": [
+            1102,
+            98,
+            41,
+            40
+          ],
+          "lane": "middle",
+          "width": 38,
+          "height": 37,
+          "speed": 4.68,
+          "x_start": 443.7,
+          "drift": 0.28,
+          "start_centre_y": 377.2,
+          "crossing_frame": 34
+        },
+        {
+          "id": 9,
+          "class": "car",
+          "category": "LCV",
+          "source_image": "425175.png",
+          "source_box": [
+            576,
+            114,
+            52,
+            58
+          ],
+          "lane": "near",
+          "width": 57,
+          "height": 64,
+          "speed": 5.91,
+          "x_start": 538.6,
+          "drift": -0.024,
+          "start_centre_y": 391.8,
+          "crossing_frame": 30
+        },
+        {
+          "id": 10,
+          "class": "bus_truck",
+          "category": "Truck",
+          "source_image": "587188.png",
+          "source_box": [
+            399,
+            58,
+            293,
+            365
+          ],
+          "lane": "far",
+          "width": 22,
+          "height": 27,
+          "speed": 5.12,
+          "x_start": 575.7,
+          "drift": -0.206,
+          "start_centre_y": 372.8,
+          "crossing_frame": 31
+        }
+      ],
+      "crossing_frames": [
+        20,
+        26,
+        27,
+        29,
+        30,
+        31,
+        34,
+        38,
+        40,
+        43
+      ],
+      "annotated": 10
+    }
+  ],
+  "annotated_total": 75
+}

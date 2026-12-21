@@ -1,0 +1,44 @@
+{
+  "dataset": "weizhiweide1/BMD-45",
+  "dataset_url": "https://huggingface.co/datasets/weizhiweide1/BMD-45",
+  "licence": "CC BY 4.0",
+  "attribution": "BMD-45 (Bengaluru Mobility Dataset) by Akash Sharma, Chinmay Mhatre, Sankalp Gawali, Ruthvik Bokkasam, Brij Kishore, Vishwajeet Pattanaik, Tarun Rambha, Abdul R. Pinjari, Vijay Kovvali, Anirban Chakraborty, Punit Rathore, Raghu Krishnapuram and Yogesh Simmhan (CVPR Findings 2026), licensed CC BY 4.0",
+  "retrieved": "2026-12-21",
+  "split": "BMD-45-Val",
+  "frames_downloaded": 48,
+  "image_size": {
+    "width": 1920,
+    "height": 1080
+  },
+  "boxes_in_subset": 455,
+  "boxes_per_frame": {
+    "min": 3,
+    "max": 18,
+    "mean": 9.48
+  },
+  "classes_in_subset": {
+    "Bicycle": 6,
+    "Bus": 16,
+    "Hatchback": 35,
+    "LCV": 30,
+    "MUV": 12,
+    "Mini-bus": 1,
+    "SUV": 24,
+    "Sedan": 25,
+    "Tempo-traveller": 4,
+    "Three-wheeler": 76,
+    "Truck": 12,
+    "Two-wheeler": 212,
+    "Van": 2
+  },
+  "pipeline_class_groups": {
+    "car": 128,
+    "bus_truck": 33,
+    "motorcycle": 294,
+    "other": 0
+  },
+  "notes": [
+    "BMD-45 frames are single stills sampled from long recordings; the dataset has no temporal sequences, so counting is measured on clips reconstructed from these frames (see scripts/build_clips.py).",
+    "The dataset archive is not committed: data/input/ is ignored."
+  ]
+}

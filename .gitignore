@@ -13,6 +13,9 @@ data/output/*
 **/data/ahcd/
 !**/data/input/.gitkeep
 !**/data/output/.gitkeep
+crops*/
+annotation_cards/
+*.zip
 *.pth
 *.pt
 *.onnx
