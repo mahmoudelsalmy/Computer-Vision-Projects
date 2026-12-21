@@ -1,0 +1,27 @@
+name: Project 09 validation
+
+on:
+  push:
+    branches: ["feat/09-tag-rectifier"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install project dependencies
+        working-directory: TIER_2_INTERMEDIATE/09_Pilgrim_ID_Luggage_Tag_Rectifier
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Compile project sources
+        working-directory: TIER_2_INTERMEDIATE/09_Pilgrim_ID_Luggage_Tag_Rectifier
+        run: python -m compileall -q src tests
+      - name: Run test suite
+        working-directory: TIER_2_INTERMEDIATE/09_Pilgrim_ID_Luggage_Tag_Rectifier
+        run: python -m pytest -q

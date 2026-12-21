@@ -1,0 +1,3741 @@
+{
+  "generated_at": "2026-12-20T21:40:05+0200",
+  "command": "python scripts/benchmark.py --cases 120 --seed 20261220 --out docs/results --examples 4",
+  "config": {
+    "cases": 120,
+    "seed": 20261220,
+    "scene_size": [
+      1000,
+      760
+    ],
+    "card_width": 640,
+    "primary_threshold_px": 5.0
+  },
+  "environment": {
+    "python": "3.10.12",
+    "opencv": "5.1.0",
+    "numpy": "2.2.6",
+    "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+    "font": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "package_version": "1.0.0"
+  },
+  "detection": {
+    "cases": 120,
+    "failures": 0,
+    "detection_rate": 1.0,
+    "success_rate": 0.9583333333333334,
+    "thresholds": {
+      "2.0": 109,
+      "5.0": 115,
+      "10.0": 118
+    },
+    "corner_error_px": {
+      "mean": 1.7400625040133795,
+      "median": 1.2542401552200317,
+      "p90": 1.9817848920822143,
+      "max": 15.093817710876465
+    },
+    "per_case": [
+      {
+        "index": 0,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.078,
+          "area_ratio": 0.0939,
+          "fill_ratio": 1.0159,
+          "contrast": 0.3081,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.218,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KARIM HASSAN ID 942206 GROUP B  BUS 33 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 1,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1573,
+          "area_ratio": 0.1898,
+          "fill_ratio": 1.0037,
+          "contrast": 0.2856,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.224,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "OMAR RAMADAN ID 152044 GROUP E  BUS 12 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.025,
+          "cer_after": 0.025
+        }
+      },
+      {
+        "index": 2,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1118,
+          "area_ratio": 0.1297,
+          "fill_ratio": 1.0094,
+          "contrast": 0.3675,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.388,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AMR ELSALMY ID 581364 GROUP B  BUS 14 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.05,
+          "cer_after": 0.025
+        }
+      },
+      {
+        "index": 3,
+        "detection": {
+          "method": "colour-edges",
+          "score": 0.2011,
+          "area_ratio": 0.2058,
+          "fill_ratio": 1.0048,
+          "contrast": 0.4142,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.302,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AHMED RAMADAN ID 723323 GROUP A  BUS 12 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0256,
+          "cer_after": 0.0256
+        }
+      },
+      {
+        "index": 4,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1667,
+          "area_ratio": 0.188,
+          "fill_ratio": 1.0052,
+          "contrast": 0.3492,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.375,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD SHAABAN ID 177508 GROUP B  BUS 12 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0488
+        }
+      },
+      {
+        "index": 5,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1206,
+          "area_ratio": 0.1411,
+          "fill_ratio": 1.0135,
+          "contrast": 0.3118,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.173,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "TAREK SALEH ID 738792 GROUP C  BUS 12 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 6,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1918,
+          "area_ratio": 0.2298,
+          "fill_ratio": 1.0109,
+          "contrast": 0.3456,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.314,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KARIM IBRAHIM ID 324317 GROUP E  BUS 21 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 7,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1175,
+          "area_ratio": 0.1487,
+          "fill_ratio": 1.012,
+          "contrast": 0.3074,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.387,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "RANIA RAMADAN ID 209849 GROUP A  BUS 12 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 8,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1092,
+          "area_ratio": 0.116,
+          "fill_ratio": 1.0154,
+          "contrast": 0.3643,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.037,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD FATHY ID 844682 GROUP C  BUS 21 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.025
+        }
+      },
+      {
+        "index": 9,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1534,
+          "area_ratio": 0.1845,
+          "fill_ratio": 1.0058,
+          "contrast": 0.3077,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.273,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD TAHA ID 557396 GROUP D  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 10,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1135,
+          "area_ratio": 0.1482,
+          "fill_ratio": 1.0165,
+          "contrast": 0.2855,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 2.118,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SALMA MOURAD ID 147600 GROUP E  BUS 14 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 11,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.074,
+          "area_ratio": 0.0916,
+          "fill_ratio": 1.0164,
+          "contrast": 0.2641,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.038,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NOUR HASSAN ID 336862 GROUP C  BUS 33 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.025,
+          "cer_after": 0.05
+        }
+      },
+      {
+        "index": 12,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1532,
+          "area_ratio": 0.1831,
+          "fill_ratio": 1.0128,
+          "contrast": 0.3098,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.142,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "OMAR ELSALMY ID 802035 GROUP C  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 13,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1773,
+          "area_ratio": 0.2122,
+          "fill_ratio": 1.0094,
+          "contrast": 0.3357,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.345,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "RANIA IBRAHIM ID 365902 GROUP D  BUS 21 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 14,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1484,
+          "area_ratio": 0.1534,
+          "fill_ratio": 1.0149,
+          "contrast": 0.4263,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.037,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD TAHA ID 526976 GROUP B  BUS 33 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 15,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1586,
+          "area_ratio": 0.2092,
+          "fill_ratio": 1.0158,
+          "contrast": 0.3105,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.218,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AHMED MANSOUR ID 199058 GROUP C  BUS 14 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.025
+        }
+      },
+      {
+        "index": 16,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0689,
+          "area_ratio": 0.09,
+          "fill_ratio": 1.0188,
+          "contrast": 0.2505,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 0.79,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AHMED HASSAN ID 366820 GROUP B  BUS 12 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.1282,
+          "cer_after": 0.2051
+        }
+      },
+      {
+        "index": 17,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1428,
+          "area_ratio": 0.2232,
+          "fill_ratio": 1.0122,
+          "contrast": 0.206,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.486,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NOUR SALEH ID 318923 GROUP E  BUS 21 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0526
+        }
+      },
+      {
+        "index": 18,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1407,
+          "area_ratio": 0.1936,
+          "fill_ratio": 1.0076,
+          "contrast": 0.2405,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 0.8,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NADER ABDELAZIZ ID 754959 GROUP C  BUS 21 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.4651,
+          "cer_after": 0.0233
+        }
+      },
+      {
+        "index": 19,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1858,
+          "area_ratio": 0.222,
+          "fill_ratio": 1.0106,
+          "contrast": 0.3245,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.111,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MOSTAFA TAHA ID 651183 GROUP E  BUS 07 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0526
+        }
+      },
+      {
+        "index": 20,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0948,
+          "area_ratio": 0.1139,
+          "fill_ratio": 1.0136,
+          "contrast": 0.345,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.051,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AMR FATHY ID 935795 GROUP B  BUS 07 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 21,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0846,
+          "area_ratio": 0.1136,
+          "fill_ratio": 0.9889,
+          "contrast": 0.2326,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 9.363,
+        "used_ground_truth_quad": false,
+        "success": false,
+        "text": "MAHMOUD TAHA ID 727743 GROUP D  BUS 33 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.25,
+          "cer_after": 0.3
+        }
+      },
+      {
+        "index": 22,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1987,
+          "area_ratio": 0.1948,
+          "fill_ratio": 1.0168,
+          "contrast": 0.4328,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.172,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NADER SALEH ID 179362 GROUP E  BUS 12 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 23,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2279,
+          "area_ratio": 0.3193,
+          "fill_ratio": 1.0082,
+          "contrast": 0.2435,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.777,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "RANIA ABDELAZIZ ID 896648 GROUP C  BUS 33 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 24,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1933,
+          "area_ratio": 0.2527,
+          "fill_ratio": 1.0177,
+          "contrast": 0.2541,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.297,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "TAREK RAMADAN ID 845376 GROUP C  BUS 21 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 25,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1864,
+          "area_ratio": 0.2177,
+          "fill_ratio": 1.019,
+          "contrast": 0.3032,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.319,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MOSTAFA IBRAHIM ID 475520 GROUP E  BUS 33 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0244
+        }
+      },
+      {
+        "index": 26,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0888,
+          "area_ratio": 0.1179,
+          "fill_ratio": 1.01,
+          "contrast": 0.272,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.393,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "TAREK SALEH ID 336205 GROUP E  BUS 21 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.027
+        }
+      },
+      {
+        "index": 27,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1454,
+          "area_ratio": 0.1664,
+          "fill_ratio": 1.0102,
+          "contrast": 0.3207,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 0.988,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "RANIA IBRAHIM ID 677465 GROUP B  BUS 21 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.025
+        }
+      },
+      {
+        "index": 28,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1219,
+          "area_ratio": 0.1284,
+          "fill_ratio": 1.0167,
+          "contrast": 0.3958,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.214,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NADER SALEH ID 350472 GROUP B  BUS 07 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 29,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.097,
+          "area_ratio": 0.1427,
+          "fill_ratio": 1.0124,
+          "contrast": 0.2212,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.102,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "OMAR SHAABAN ID 366999 GROUP E  BUS 14 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0263
+        }
+      },
+      {
+        "index": 30,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1512,
+          "area_ratio": 0.1954,
+          "fill_ratio": 1.0063,
+          "contrast": 0.294,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.442,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NADER FATHY ID 856176 GROUP C  BUS 14 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 31,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.086,
+          "area_ratio": 0.1208,
+          "fill_ratio": 1.0075,
+          "contrast": 0.2263,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.014,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KARIM RAMADAN ID 294158 GROUP D  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 32,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1876,
+          "area_ratio": 0.2056,
+          "fill_ratio": 1.0153,
+          "contrast": 0.3424,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.133,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "HASSAN IBRAHIM ID 195391 GROUP B  BUS 12 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0233,
+          "cer_after": 0.0465
+        }
+      },
+      {
+        "index": 33,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1704,
+          "area_ratio": 0.1989,
+          "fill_ratio": 1.0117,
+          "contrast": 0.3228,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.182,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "HASSAN HASSAN ID 404301 GROUP E  BUS 21 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 34,
+        "detection": {
+          "method": "colour-edges",
+          "score": 0.1043,
+          "area_ratio": 0.1235,
+          "fill_ratio": 1.0142,
+          "contrast": 0.291,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 5.359,
+        "used_ground_truth_quad": false,
+        "success": false,
+        "text": "AHMED IBRAHIM ID 246449 GROUP D  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.05,
+          "cer_after": 0.075
+        }
+      },
+      {
+        "index": 35,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0903,
+          "area_ratio": 0.1165,
+          "fill_ratio": 1.0129,
+          "contrast": 0.317,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 3.562,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "HASSAN ABDELAZIZ ID 229869 GROUP D  BUS 33 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0222
+        }
+      },
+      {
+        "index": 36,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1073,
+          "area_ratio": 0.143,
+          "fill_ratio": 1.0017,
+          "contrast": 0.2536,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 5.168,
+        "used_ground_truth_quad": false,
+        "success": false,
+        "text": "SAMIR TAHA ID 374968 GROUP E  BUS 14 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0278
+        }
+      },
+      {
+        "index": 37,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1544,
+          "area_ratio": 0.2018,
+          "fill_ratio": 1.0104,
+          "contrast": 0.2811,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.307,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AMR HASSAN ID 723791 GROUP D  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.027
+        }
+      },
+      {
+        "index": 38,
+        "detection": {
+          "method": "colour-edges",
+          "score": 0.082,
+          "area_ratio": 0.1392,
+          "fill_ratio": 0.9851,
+          "contrast": 0.2069,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.1,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD ELSALMY ID 905972 GROUP E  BUS 07 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 39,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1152,
+          "area_ratio": 0.1458,
+          "fill_ratio": 1.0083,
+          "contrast": 0.2925,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.119,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KARIM FATHY ID 604735 GROUP B  BUS 12 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 40,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2142,
+          "area_ratio": 0.3051,
+          "fill_ratio": 1.0064,
+          "contrast": 0.2736,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.982,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SALMA FATHY ID 650519 GROUP E  BUS 21 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 41,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2295,
+          "area_ratio": 0.2519,
+          "fill_ratio": 1.0087,
+          "contrast": 0.3691,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.265,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "TAREK TAHA ID 329260 GROUP E  BUS 07 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0256
+        }
+      },
+      {
+        "index": 42,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1565,
+          "area_ratio": 0.1833,
+          "fill_ratio": 1.0192,
+          "contrast": 0.3943,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.156,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SAMIR TAHA ID 271585 GROUP A  BUS 12 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 43,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1536,
+          "area_ratio": 0.2032,
+          "fill_ratio": 1.0199,
+          "contrast": 0.2333,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.132,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD HASSAN ID 545551 GROUP A  BUS 33 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.025
+        }
+      },
+      {
+        "index": 44,
+        "detection": {
+          "method": "colour-edges",
+          "score": 0.1017,
+          "area_ratio": 0.1142,
+          "fill_ratio": 0.9913,
+          "contrast": 0.4594,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.008,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AMR FATHY ID 722296 GROUP E  BUS 14 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 45,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2218,
+          "area_ratio": 0.302,
+          "fill_ratio": 1.0132,
+          "contrast": 0.231,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.982,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KARIM SHAABAN ID 221883 GROUP E  BUS 14 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 46,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2019,
+          "area_ratio": 0.2823,
+          "fill_ratio": 1.0048,
+          "contrast": 0.2751,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.696,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AMR RAMADAN ID 362007 GROUP C  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 47,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1722,
+          "area_ratio": 0.2224,
+          "fill_ratio": 1.0198,
+          "contrast": 0.2754,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.184,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "HASSAN TAHA ID 373023 GROUP D  BUS 33 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 48,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1504,
+          "area_ratio": 0.2159,
+          "fill_ratio": 1.0124,
+          "contrast": 0.216,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.476,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD IBRAHIM ID 528389 GROUP C  BUS 33 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0233
+        }
+      },
+      {
+        "index": 49,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1524,
+          "area_ratio": 0.2057,
+          "fill_ratio": 1.0173,
+          "contrast": 0.2266,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.57,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AMR MANSOUR ID 528442 GROUP B  BUS 12 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0541
+        }
+      },
+      {
+        "index": 50,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2717,
+          "area_ratio": 0.2808,
+          "fill_ratio": 1.0101,
+          "contrast": 0.3937,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.255,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "OMAR RAMADAN ID 433451 GROUP A  BUS 33 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 51,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1547,
+          "area_ratio": 0.2057,
+          "fill_ratio": 1.0119,
+          "contrast": 0.2104,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.163,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SALMA HASSAN ID 783845 GROUP A  BUS 14 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0244
+        }
+      },
+      {
+        "index": 52,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1123,
+          "area_ratio": 0.1405,
+          "fill_ratio": 1.0119,
+          "contrast": 0.2847,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.507,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "OMAR HASSAN ID 638033 GROUP A  BUS 21 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 53,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1068,
+          "area_ratio": 0.1412,
+          "fill_ratio": 1.0119,
+          "contrast": 0.2775,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.026,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD TAHA ID 345054 GROUP C  BUS 14 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0256,
+          "cer_after": 0.0513
+        }
+      },
+      {
+        "index": 54,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2636,
+          "area_ratio": 0.2819,
+          "fill_ratio": 1.0112,
+          "contrast": 0.3924,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.35,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "YOUSSEF ABDELAZIZ ID 123562 GROUP E  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0227
+        }
+      },
+      {
+        "index": 55,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.153,
+          "area_ratio": 0.1889,
+          "fill_ratio": 1.0127,
+          "contrast": 0.31,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.085,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "HASSAN MANSOUR ID 772247 GROUP C  BUS 12 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 56,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.145,
+          "area_ratio": 0.1769,
+          "fill_ratio": 1.0112,
+          "contrast": 0.3242,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.153,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SALMA FATHY ID 583178 GROUP C  BUS 14 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 57,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1857,
+          "area_ratio": 0.2414,
+          "fill_ratio": 1.0071,
+          "contrast": 0.282,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.508,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "HASSAN SHAABAN ID 192399 GROUP D  BUS 21 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0244
+        }
+      },
+      {
+        "index": 58,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1619,
+          "area_ratio": 0.2161,
+          "fill_ratio": 1.0149,
+          "contrast": 0.2113,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.825,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "TAREK IBRAHIM ID 762139 GROUP A  BUS 07 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 59,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1149,
+          "area_ratio": 0.1083,
+          "fill_ratio": 1.0126,
+          "contrast": 0.496,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 0.777,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KHALED MOURAD ID 331731 GROUP D  BUS 07 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0244,
+          "cer_after": 0.0244
+        }
+      },
+      {
+        "index": 60,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1158,
+          "area_ratio": 0.1448,
+          "fill_ratio": 1.0104,
+          "contrast": 0.3172,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.041,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "HASSAN IBRAHIM ID 256006 GROUP D  BUS 33 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0244
+        }
+      },
+      {
+        "index": 61,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1313,
+          "area_ratio": 0.1331,
+          "fill_ratio": 1.0064,
+          "contrast": 0.4217,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 0.889,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "OMAR ABDELAZIZ ID 380151 GROUP E  BUS 12 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0233,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 62,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0996,
+          "area_ratio": 0.1231,
+          "fill_ratio": 1.0137,
+          "contrast": 0.3312,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.139,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NADER MANSOUR ID 656196 GROUP E  BUS 21 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 63,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1174,
+          "area_ratio": 0.1309,
+          "fill_ratio": 1.0156,
+          "contrast": 0.3797,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.141,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "TAREK SALEH ID 248261 GROUP B  BUS 12 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0541,
+          "cer_after": 0.0811
+        }
+      },
+      {
+        "index": 64,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2,
+          "area_ratio": 0.2923,
+          "fill_ratio": 1.0096,
+          "contrast": 0.2036,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.466,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SALMA HASSAN ID 876548 GROUP E  BUS 14 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.025
+        }
+      },
+      {
+        "index": 65,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0953,
+          "area_ratio": 0.0902,
+          "fill_ratio": 1.0129,
+          "contrast": 0.4436,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.047,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NADER MANSOUR ID 121989 GROUP B  BUS 21 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 66,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1231,
+          "area_ratio": 0.1459,
+          "fill_ratio": 1.0157,
+          "contrast": 0.3286,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 0.937,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AMR ZAKI ID 771558 GROUP E  BUS 33 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 67,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1824,
+          "area_ratio": 0.2279,
+          "fill_ratio": 1.0115,
+          "contrast": 0.2768,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.48,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SAMIR SHAABAN ID 641633 GROUP E  BUS 12 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0513
+        }
+      },
+      {
+        "index": 68,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0821,
+          "area_ratio": 0.1184,
+          "fill_ratio": 0.9911,
+          "contrast": 0.2282,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 4.475,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "HASSAN RAMADAN ID 706379 GROUP E  BUS 33 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.075,
+          "cer_after": 0.1
+        }
+      },
+      {
+        "index": 69,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1594,
+          "area_ratio": 0.1458,
+          "fill_ratio": 1.0108,
+          "contrast": 0.5149,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.404,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "RANIA RAMADAN ID 231687 GROUP D  BUS 14 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 70,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1569,
+          "area_ratio": 0.2077,
+          "fill_ratio": 1.0128,
+          "contrast": 0.2433,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.215,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KHALED ABDELAZIZ ID 585733 GROUP E  BUS 07 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0238
+        }
+      },
+      {
+        "index": 71,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2077,
+          "area_ratio": 0.2543,
+          "fill_ratio": 1.0048,
+          "contrast": 0.2902,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.704,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "OMAR ABDELAZIZ ID 764108 GROUP C  BUS 33 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0238
+        }
+      },
+      {
+        "index": 72,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1613,
+          "area_ratio": 0.2434,
+          "fill_ratio": 1.0025,
+          "contrast": 0.2475,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.743,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KHALED ELSALMY ID 634005 GROUP E  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 73,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2165,
+          "area_ratio": 0.2179,
+          "fill_ratio": 1.0132,
+          "contrast": 0.4392,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.241,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NADER SALEH ID 757860 GROUP A  BUS 21 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0263
+        }
+      },
+      {
+        "index": 74,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1196,
+          "area_ratio": 0.1222,
+          "fill_ratio": 1.0192,
+          "contrast": 0.4239,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.204,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "TAREK SALEH ID 951269 GROUP B  BUS 12 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 75,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2187,
+          "area_ratio": 0.255,
+          "fill_ratio": 1.0103,
+          "contrast": 0.3631,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.653,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "TAREK FATHY ID 753241 GROUP C  BUS 12 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 76,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2264,
+          "area_ratio": 0.2374,
+          "fill_ratio": 1.0129,
+          "contrast": 0.4114,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.248,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MOSTAFA TAHA ID 227898 GROUP B  BUS 21 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 77,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0657,
+          "area_ratio": 0.1091,
+          "fill_ratio": 0.9748,
+          "contrast": 0.159,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 13.013,
+        "used_ground_truth_quad": false,
+        "success": false,
+        "text": "NOUR ELSALMY ID 604382 GROUP A  BUS 33 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.375,
+          "cer_after": 0.375
+        }
+      },
+      {
+        "index": 78,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.08,
+          "area_ratio": 0.1028,
+          "fill_ratio": 1.0196,
+          "contrast": 0.2614,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 3.479,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "OMAR ZAKI ID 783227 GROUP A  BUS 14 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0541,
+          "cer_after": 0.0811
+        }
+      },
+      {
+        "index": 79,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1473,
+          "area_ratio": 0.1817,
+          "fill_ratio": 1.0129,
+          "contrast": 0.3131,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.071,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SALMA TAHA ID 241186 GROUP D  BUS 14 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0263
+        }
+      },
+      {
+        "index": 80,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0922,
+          "area_ratio": 0.1039,
+          "fill_ratio": 1.0174,
+          "contrast": 0.3522,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 4.358,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD IBRAHIM ID 711035 GROUP E  BUS 12 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.3182,
+          "cer_after": 0.2955
+        }
+      },
+      {
+        "index": 81,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.3531,
+          "area_ratio": 0.33,
+          "fill_ratio": 1.0045,
+          "contrast": 0.4827,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 4.705,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD SALEH ID 583017 GROUP D  BUS 07 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 82,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1647,
+          "area_ratio": 0.2175,
+          "fill_ratio": 1.0106,
+          "contrast": 0.2829,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.359,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NOUR SHAABAN ID 898055 GROUP E  BUS 07 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 83,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0991,
+          "area_ratio": 0.1568,
+          "fill_ratio": 1.0124,
+          "contrast": 0.1868,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.379,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SALMA TAHA ID 130712 GROUP A  BUS 14 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0556
+        }
+      },
+      {
+        "index": 84,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2069,
+          "area_ratio": 0.24,
+          "fill_ratio": 1.0135,
+          "contrast": 0.3874,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.253,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AHMED MANSOUR ID 851538 GROUP E  BUS 21 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0513
+        }
+      },
+      {
+        "index": 85,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2039,
+          "area_ratio": 0.2173,
+          "fill_ratio": 1.0153,
+          "contrast": 0.4475,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 0.901,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "HASSAN FATHY ID 290629 GROUP D  BUS 21 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0256,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 86,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1339,
+          "area_ratio": 0.1825,
+          "fill_ratio": 1.0019,
+          "contrast": 0.2274,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.374,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NOUR ABDELAZIZ ID 609896 GROUP B  BUS 12 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 87,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1072,
+          "area_ratio": 0.1395,
+          "fill_ratio": 1.0178,
+          "contrast": 0.2818,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.141,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "TAREK SALEH ID 650849 GROUP B  BUS 07 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 88,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2837,
+          "area_ratio": 0.3107,
+          "fill_ratio": 1.0079,
+          "contrast": 0.4178,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.442,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "TAREK RAMADAN ID 907920 GROUP E  BUS 21 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 89,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0976,
+          "area_ratio": 0.1287,
+          "fill_ratio": 1.0166,
+          "contrast": 0.2977,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.115,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SALMA ELSALMY ID 875861 GROUP B  BUS 07 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0244
+        }
+      },
+      {
+        "index": 90,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1354,
+          "area_ratio": 0.1599,
+          "fill_ratio": 1.0189,
+          "contrast": 0.3253,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.344,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KHALED SALEH ID 320815 GROUP D  BUS 07 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0263
+        }
+      },
+      {
+        "index": 91,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2013,
+          "area_ratio": 0.2628,
+          "fill_ratio": 0.9939,
+          "contrast": 0.2614,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.892,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AMR IBRAHIM ID 182285 GROUP A  BUS 12 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 92,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1864,
+          "area_ratio": 0.2278,
+          "fill_ratio": 1.0119,
+          "contrast": 0.3087,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.189,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KHALED HASSAN ID 852895 GROUP E  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 93,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.078,
+          "area_ratio": 0.1118,
+          "fill_ratio": 1.0019,
+          "contrast": 0.2609,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 0.946,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KHALED ZAKI ID 248997 GROUP E  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0263,
+          "cer_after": 0.0263
+        }
+      },
+      {
+        "index": 94,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1628,
+          "area_ratio": 0.2351,
+          "fill_ratio": 1.0126,
+          "contrast": 0.239,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.428,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KARIM SHAABAN ID 274646 GROUP E  BUS 21 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0238,
+          "cer_after": 0.0476
+        }
+      },
+      {
+        "index": 95,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1549,
+          "area_ratio": 0.1732,
+          "fill_ratio": 1.0158,
+          "contrast": 0.3354,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.645,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SALMA ABDELAZIZ ID 789950 GROUP A  BUS 21 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0244
+        }
+      },
+      {
+        "index": 96,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1978,
+          "area_ratio": 0.2326,
+          "fill_ratio": 1.0074,
+          "contrast": 0.2875,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.263,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "OMAR MANSOUR ID 856648 GROUP A  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 97,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1205,
+          "area_ratio": 0.1252,
+          "fill_ratio": 1.0118,
+          "contrast": 0.4221,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.075,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SAMIR ELSALMY ID 927103 GROUP C  BUS 12 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0256,
+          "cer_after": 0.0256
+        }
+      },
+      {
+        "index": 98,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0704,
+          "area_ratio": 0.1148,
+          "fill_ratio": 1.0114,
+          "contrast": 0.1375,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.124,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NADER SHAABAN ID 306981 GROUP C  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.05,
+          "cer_after": 0.1
+        }
+      },
+      {
+        "index": 99,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1869,
+          "area_ratio": 0.1887,
+          "fill_ratio": 1.0108,
+          "contrast": 0.4066,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.102,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KHALED MOURAD ID 763303 GROUP C  BUS 12 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 100,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1838,
+          "area_ratio": 0.2188,
+          "fill_ratio": 1.0118,
+          "contrast": 0.2851,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.61,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD SALEH ID 775794 GROUP C  BUS 12 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 101,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1131,
+          "area_ratio": 0.1159,
+          "fill_ratio": 1.0086,
+          "contrast": 0.4138,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 0.826,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SAMIR SALEH ID 821955 GROUP C  BUS 33 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.025,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 102,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1814,
+          "area_ratio": 0.1956,
+          "fill_ratio": 1.0122,
+          "contrast": 0.4246,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.145,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MOSTAFA MANSOUR ID 794180 GROUP B  BUS 33 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0233,
+          "cer_after": 0.0233
+        }
+      },
+      {
+        "index": 103,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.208,
+          "area_ratio": 0.2624,
+          "fill_ratio": 1.0096,
+          "contrast": 0.2641,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.426,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "OMAR HASSAN ID 583363 GROUP C  BUS 14 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0256
+        }
+      },
+      {
+        "index": 104,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1422,
+          "area_ratio": 0.167,
+          "fill_ratio": 1.0114,
+          "contrast": 0.3005,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.004,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NADER RAMADAN ID 902780 GROUP D  BUS 12 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 105,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1009,
+          "area_ratio": 0.1838,
+          "fill_ratio": 1.0114,
+          "contrast": 0.1221,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.518,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MOSTAFA FATHY ID 748517 GROUP C  BUS 12 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0476,
+          "cer_after": 0.0476
+        }
+      },
+      {
+        "index": 106,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1098,
+          "area_ratio": 0.1712,
+          "fill_ratio": 1.0102,
+          "contrast": 0.1975,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.535,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "KHALED SALEH ID 285510 GROUP A  BUS 14 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0256
+        }
+      },
+      {
+        "index": 107,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1778,
+          "area_ratio": 0.2124,
+          "fill_ratio": 1.0157,
+          "contrast": 0.2889,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.094,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MOSTAFA TAHA ID 952777 GROUP A  BUS 12 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0256
+        }
+      },
+      {
+        "index": 108,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1546,
+          "area_ratio": 0.1557,
+          "fill_ratio": 1.0141,
+          "contrast": 0.4144,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.119,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MOSTAFA IBRAHIM ID 471814 GROUP B  BUS 12 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0244,
+          "cer_after": 0.0244
+        }
+      },
+      {
+        "index": 109,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2851,
+          "area_ratio": 0.2797,
+          "fill_ratio": 1.012,
+          "contrast": 0.4525,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.281,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "AMR RAMADAN ID 495653 GROUP D  BUS 21 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.025
+        }
+      },
+      {
+        "index": 110,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.218,
+          "area_ratio": 0.2797,
+          "fill_ratio": 1.0083,
+          "contrast": 0.2824,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.395,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "RANIA IBRAHIM ID 252341 GROUP D  BUS 21 MINA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 111,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1679,
+          "area_ratio": 0.256,
+          "fill_ratio": 0.9708,
+          "contrast": 0.1677,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 15.094,
+        "used_ground_truth_quad": false,
+        "success": false,
+        "text": "AMR ABDELAZIZ ID 439323 GROUP D  BUS 21 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.025,
+          "cer_after": 0.025
+        }
+      },
+      {
+        "index": 112,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1924,
+          "area_ratio": 0.2246,
+          "fill_ratio": 1.012,
+          "contrast": 0.313,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.22,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "OMAR RAMADAN ID 823915 GROUP D  BUS 07 AZIZIA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 113,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2332,
+          "area_ratio": 0.245,
+          "fill_ratio": 1.0104,
+          "contrast": 0.4631,
+          "detail": 1.0,
+          "refined": false
+        },
+        "corner_error": 1.187,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "MAHMOUD MOURAD ID 192456 GROUP C  BUS 33 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 114,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.0823,
+          "area_ratio": 0.1109,
+          "fill_ratio": 1.0154,
+          "contrast": 0.2309,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.082,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "SALMA FATHY ID 289181 GROUP E  BUS 21 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0263,
+          "cer_after": 0.0526
+        }
+      },
+      {
+        "index": 115,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1706,
+          "area_ratio": 0.218,
+          "fill_ratio": 1.0103,
+          "contrast": 0.3202,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.456,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "RANIA ZAKI ID 720511 GROUP A  BUS 14 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.027,
+          "cer_after": 0.027
+        }
+      },
+      {
+        "index": 116,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2293,
+          "area_ratio": 0.2441,
+          "fill_ratio": 1.0059,
+          "contrast": 0.4196,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.238,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "TAREK ABDELAZIZ ID 313283 GROUP A  BUS 33 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 117,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.1169,
+          "area_ratio": 0.1144,
+          "fill_ratio": 1.0118,
+          "contrast": 0.438,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 0.851,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "RANIA ABDELAZIZ ID 913904 GROUP C  BUS 07 JUMAIZA CAMP",
+        "ocr": {
+          "cer_before": 0.0227,
+          "cer_after": 0.0227
+        }
+      },
+      {
+        "index": 118,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2125,
+          "area_ratio": 0.2481,
+          "fill_ratio": 1.0104,
+          "contrast": 0.2964,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.671,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "RANIA TAHA ID 385612 GROUP B  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      },
+      {
+        "index": 119,
+        "detection": {
+          "method": "surface-region",
+          "score": 0.2449,
+          "area_ratio": 0.2438,
+          "fill_ratio": 1.0103,
+          "contrast": 0.4611,
+          "detail": 1.0,
+          "refined": true
+        },
+        "corner_error": 1.498,
+        "used_ground_truth_quad": false,
+        "success": true,
+        "text": "NOUR RAMADAN ID 112750 GROUP E  BUS 07 MECCA CAMP",
+        "ocr": {
+          "cer_before": 0.0,
+          "cer_after": 0.0
+        }
+      }
+    ]
+  },
+  "enhancement": {
+    "baseline": {
+      "rms": 41.74537750879924,
+      "entropy": 5.837358004519448,
+      "michelson": 0.6484585429506782,
+      "cast": 0.24424150513362647
+    },
+    "configurations": [
+      {
+        "label": "rectified only",
+        "white_balance": "none",
+        "flatten": false,
+        "clahe": false,
+        "rms": 41.74537750879924,
+        "entropy": 5.837358004519448,
+        "michelson": 0.6484585429506782,
+        "cast": 0.24424150513362647,
+        "delta": {
+          "rms": 0.0,
+          "entropy": 0.0,
+          "michelson": 0.0,
+          "cast": 0.0
+        },
+        "delta_percent": {
+          "rms": 0.0,
+          "entropy": 0.0,
+          "michelson": 0.0,
+          "cast": 0.0
+        }
+      },
+      {
+        "label": "gray-world",
+        "white_balance": "gray_world",
+        "flatten": false,
+        "clahe": false,
+        "rms": 41.968056964874265,
+        "entropy": 5.827703862952963,
+        "michelson": 0.6508880655858318,
+        "cast": 0.06324740376585589,
+        "delta": {
+          "rms": 0.22267945607502782,
+          "entropy": -0.00965414156648503,
+          "michelson": 0.0024295226351536137,
+          "cast": -0.18099410136777058
+        },
+        "delta_percent": {
+          "rms": 0.5334230263652321,
+          "entropy": -0.16538546306412114,
+          "michelson": 0.37466121181757694,
+          "cast": -74.10456354203488
+        }
+      },
+      {
+        "label": "white-patch",
+        "white_balance": "white_patch",
+        "flatten": false,
+        "clahe": false,
+        "rms": 46.08734844525655,
+        "entropy": 5.871354530460513,
+        "michelson": 0.6489206914992488,
+        "cast": 0.027919234706390784,
+        "delta": {
+          "rms": 4.341970936457315,
+          "entropy": 0.03399652594106506,
+          "michelson": 0.0004621485485706289,
+          "cast": -0.21632227042723567
+        },
+        "delta_percent": {
+          "rms": 10.401081977380848,
+          "entropy": 0.5823957673102109,
+          "michelson": 0.07126878866730883,
+          "cast": -88.56900480894271
+        }
+      },
+      {
+        "label": "shades-of-gray",
+        "white_balance": "shades_of_gray",
+        "flatten": false,
+        "clahe": false,
+        "rms": 41.59225079218547,
+        "entropy": 5.82436301803024,
+        "michelson": 0.6508306388503686,
+        "cast": 0.017208404768927706,
+        "delta": {
+          "rms": -0.15312671661376953,
+          "entropy": -0.012994986489207605,
+          "michelson": 0.0023720958996904518,
+          "cast": -0.22703310036469876
+        },
+        "delta_percent": {
+          "rms": -0.36681119144626956,
+          "entropy": -0.22261760336005634,
+          "michelson": 0.36580532795461584,
+          "cast": -92.95434870518307
+        }
+      },
+      {
+        "label": "flatten only",
+        "white_balance": "none",
+        "flatten": true,
+        "clahe": false,
+        "rms": 40.18171310424805,
+        "entropy": 6.150774393102192,
+        "michelson": 0.6502228516342806,
+        "cast": 0.24848207532854955,
+        "delta": {
+          "rms": -1.56366440455119,
+          "entropy": 0.3134163885827439,
+          "michelson": 0.0017643086836024446,
+          "cast": 0.004240570194923077
+        },
+        "delta_percent": {
+          "rms": -3.7457186827969045,
+          "entropy": 5.369147966256105,
+          "michelson": 0.2720773290416251,
+          "cast": 1.7362201369513455
+        }
+      },
+      {
+        "label": "CLAHE only",
+        "white_balance": "none",
+        "flatten": false,
+        "clahe": true,
+        "rms": 46.40707804361979,
+        "entropy": 6.475177121148679,
+        "michelson": 0.675921364680727,
+        "cast": 0.22567994361683186,
+        "delta": {
+          "rms": 4.661700534820554,
+          "entropy": 0.6378191166292311,
+          "michelson": 0.02746282173004888,
+          "cast": -0.01856156151679461
+        },
+        "delta_percent": {
+          "rms": 11.166986174308626,
+          "entropy": 10.926503327968122,
+          "michelson": 4.235092902791429,
+          "cast": -7.599675373208757
+        }
+      },
+      {
+        "label": "gray-world + flatten",
+        "white_balance": "gray_world",
+        "flatten": true,
+        "clahe": false,
+        "rms": 40.43750438690186,
+        "entropy": 6.181244369854568,
+        "michelson": 0.6529649748899085,
+        "cast": 0.062175875279004006,
+        "delta": {
+          "rms": -1.30787312189738,
+          "entropy": 0.34388636533511985,
+          "michelson": 0.004506431939230282,
+          "cast": -0.18206562985462246
+        },
+        "delta_percent": {
+          "rms": -3.1329771101523805,
+          "entropy": 5.891130286490451,
+          "michelson": 0.6949452649239046,
+          "cast": -74.54328033026692
+        }
+      },
+      {
+        "label": "white-patch + flatten",
+        "white_balance": "white_patch",
+        "flatten": true,
+        "clahe": false,
+        "rms": 44.36953895886739,
+        "entropy": 6.261840745428567,
+        "michelson": 0.6505542005909988,
+        "cast": 0.03060695438883298,
+        "delta": {
+          "rms": 2.6241614500681507,
+          "entropy": 0.4244827409091192,
+          "michelson": 0.002095657640320603,
+          "cast": -0.21363455074479348
+        },
+        "delta_percent": {
+          "rms": 6.286112634901962,
+          "entropy": 7.271829834326979,
+          "michelson": 0.32317526896704,
+          "cast": -87.4685695324029
+        }
+      },
+      {
+        "label": "shades-of-gray + flatten",
+        "white_balance": "shades_of_gray",
+        "flatten": true,
+        "clahe": false,
+        "rms": 40.07173155148824,
+        "entropy": 6.166057475393267,
+        "michelson": 0.6533074212796595,
+        "cast": 0.01880887949544452,
+        "delta": {
+          "rms": -1.6736459573109954,
+          "entropy": 0.32869947087381934,
+          "michelson": 0.004848878328981288,
+          "cast": -0.22543262563818195
+        },
+        "delta_percent": {
+          "rms": -4.009176721322543,
+          "entropy": 5.630963025041995,
+          "michelson": 0.7477545606720604,
+          "cast": -92.2990650237133
+        }
+      },
+      {
+        "label": "gray-world + flatten + CLAHE",
+        "white_balance": "gray_world",
+        "flatten": true,
+        "clahe": true,
+        "rms": 45.79295533498128,
+        "entropy": 6.705714490563174,
+        "michelson": 0.6815888113489235,
+        "cast": 0.05804813716720494,
+        "delta": {
+          "rms": 4.047577826182042,
+          "entropy": 0.8683564860437256,
+          "michelson": 0.03313026839824529,
+          "cast": -0.18619336796642152
+        },
+        "delta_percent": {
+          "rms": 9.695870699286118,
+          "entropy": 14.875847692936075,
+          "michelson": 5.109080412063471,
+          "cast": -76.2333035347754
+        }
+      },
+      {
+        "label": "white-patch + flatten + CLAHE",
+        "white_balance": "white_patch",
+        "flatten": true,
+        "clahe": true,
+        "rms": 48.49826351801554,
+        "entropy": 6.704205332688236,
+        "michelson": 0.6801817640545382,
+        "cast": 0.028775326225754162,
+        "delta": {
+          "rms": 6.752886009216304,
+          "entropy": 0.8668473281687881,
+          "michelson": 0.031723221103860055,
+          "cast": -0.2154661789078723
+        },
+        "delta_percent": {
+          "rms": 16.176368288424047,
+          "entropy": 14.849994252496597,
+          "michelson": 4.892097027438333,
+          "cast": -88.21849455521046
+        }
+      },
+      {
+        "label": "shades-of-gray + flatten + CLAHE",
+        "white_balance": "shades_of_gray",
+        "flatten": true,
+        "clahe": true,
+        "rms": 45.5290784517924,
+        "entropy": 6.701277759649537,
+        "michelson": 0.6812828696126175,
+        "cast": 0.01805825532667999,
+        "delta": {
+          "rms": 3.783700942993164,
+          "entropy": 0.8639197551300892,
+          "michelson": 0.03282432666193935,
+          "cast": -0.22618324980694648
+        },
+        "delta_percent": {
+          "rms": 9.063760274285752,
+          "entropy": 14.79984188842312,
+          "michelson": 5.061900566931998,
+          "cast": -92.60639369348786
+        }
+      }
+    ],
+    "default": "shades-of-gray + flatten + CLAHE"
+  },
+  "ocr": {
+    "available": true,
+    "engine": "tesseract 4.1.1",
+    "cases": 120,
+    "cer_before": {
+      "mean": 0.019704481799370892,
+      "median": 0.0,
+      "p90": 0.02908622908622926,
+      "max": 0.46511627906976744
+    },
+    "cer_after": {
+      "mean": 0.02728412327034965,
+      "median": 0.022727272727272728,
+      "p90": 0.05263157894736842,
+      "max": 0.375
+    },
+    "exact_match_before": 90,
+    "exact_match_after": 58,
+    "per_case": [
+      {
+        "index": 0,
+        "reference": "KARIM HASSAN ID 942206 GROUP B  BUS 33 JUMAIZA CAMP",
+        "before": "KARIM HASSAN | ID 942206 | GROUP B BUS 33 | JUMAIZA CAMP.",
+        "after": "KARIM HASSAN | ID 942206 | GROUP B BUS 33 | JUMAIZA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 1,
+        "reference": "OMAR RAMADAN ID 152044 GROUP E  BUS 12 AZIZIA CAMP",
+        "before": "OMAR RAMADAN | 1D 152044 | GROUP E BUS 12 | AZIZIA CAMP",
+        "after": "OMAR RAMADAN | ID 152044 2 | GROUP E BUS 12 | AZIZIA CAMP",
+        "cer_before": 0.025,
+        "cer_after": 0.025
+      },
+      {
+        "index": 2,
+        "reference": "AMR ELSALMY ID 581364 GROUP B  BUS 14 JUMAIZA CAMP",
+        "before": "AMR ELSALMY |  | tp 581364 | GROUP B BUS 14 | JUMAIZA CAMP",
+        "after": "AMR ELSALMY |  | 'D 581364 | GROUP B BUS 14 | JUMAIZA CAMP",
+        "cer_before": 0.05,
+        "cer_after": 0.025
+      },
+      {
+        "index": 3,
+        "reference": "AHMED RAMADAN ID 723323 GROUP A  BUS 12 MINA CAMP",
+        "before": "AHMED RAMADAN | 1D 723323 |  | GROUP A BUS 12 | MINA CAMP",
+        "after": "AHMED RAMADAN | ID 723323 |  | GROUP A BUS 12 | MINA CAMP E",
+        "cer_before": 0.0256,
+        "cer_after": 0.0256
+      },
+      {
+        "index": 4,
+        "reference": "MAHMOUD SHAABAN ID 177508 GROUP B  BUS 12 MINA CAMP",
+        "before": "MAHMOUD SHAABAN | ID 177508 : | GROUP B BUS 12 | MINA CAMP",
+        "after": "MAHMOUD SHAABAN | ID 177508 ne | GROUP B BUS 12 | MINA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0488
+      },
+      {
+        "index": 5,
+        "reference": "TAREK SALEH ID 738792 GROUP C  BUS 12 MINA CAMP",
+        "before": "TAREK SALEH |  | ID 738792 | GROUP C BUS 12 | MINA CAMP",
+        "after": "TAREK SALEH |  | ID 738792 | GROUP C BUS 12 | MINA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 6,
+        "reference": "KARIM IBRAHIM ID 324317 GROUP E  BUS 21 AZIZIA CAMP",
+        "before": "KARIM IBRAHIM | ID 324317 | GROUP E. BUS 21 | AZIZIA CAMP",
+        "after": "KARIM IBRAHIM | ID 324317- | GROUP E. BUS 21 | AZIZIA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 7,
+        "reference": "RANIA RAMADAN ID 209849 GROUP A  BUS 12 JUMAIZA CAMP",
+        "before": "RANIA. RAMADAN | ID 209849 | GROUP A BUS 12 | JUMAIZA CAMP",
+        "after": "RANIA. RAMADAN | ID 209849 | GROUP A BUS 12 | JUMAIZA \u2018cAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 8,
+        "reference": "MAHMOUD FATHY ID 844682 GROUP C  BUS 21 MECCA CAMP",
+        "before": "MAHMOUD FATHY | ID 844682 | GROUP C BUS 21 | MECCA CAMP",
+        "after": "MAHMOUD FATHY | 1D 844682 | GROUP C BUS 21 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.025
+      },
+      {
+        "index": 9,
+        "reference": "MAHMOUD TAHA ID 557396 GROUP D  BUS 07 MECCA CAMP",
+        "before": "MAHMOUD TAHA | ID 557396 . | GROUP.D BUS 07 | MECCA CAMP",
+        "after": "MAHMOUD TAHA | ID 557396 . |  | GROUP.D BUS 07 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 10,
+        "reference": "SALMA MOURAD ID 147600 GROUP E  BUS 14 MECCA CAMP",
+        "before": "SALMA MOURAD | ID 147600 | GROUP E BUS 14 | MECCA CAMP",
+        "after": "SALMA MOURAD | ID 147600 - | GROUP E BUS 14 | MECCA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 11,
+        "reference": "NOUR HASSAN ID 336862 GROUP C  BUS 33 JUMAIZA CAMP",
+        "before": "NOUR HASSAN | 1D 336862 | GROUP C BUS 33 | JUMAIZA CAMP.",
+        "after": "NOUR HASSAN | 10 336862 | GROUP C BUS 33 | JUMAIZA CAMP.",
+        "cer_before": 0.025,
+        "cer_after": 0.05
+      },
+      {
+        "index": 12,
+        "reference": "OMAR ELSALMY ID 802035 GROUP C  BUS 07 MECCA CAMP",
+        "before": "OMAR ELSALMY | ID 802035 | GROUP C BUS 07 | MECCA CAMP",
+        "after": "OMAR ELSALMY | ID 802035 | GROUP C BUS 07 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 13,
+        "reference": "RANIA IBRAHIM ID 365902 GROUP D  BUS 21 JUMAIZA CAMP",
+        "before": "RANIA IBRAHIM | ID 365902 | GROUP D BUS 21 | JUMAIZA CAMP",
+        "after": "RANIA IBRAHIM | ID 365902 | GROUP D BUS 21 | JUMAIZA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 14,
+        "reference": "MAHMOUD TAHA ID 526976 GROUP B  BUS 33 MECCA CAMP",
+        "before": "MAHMOUD TAHA | ID 526976 | GROUP B BUS 33 | MECCA CAMP",
+        "after": "MAHMOUD TAHA | ID 526976 | GROUP B BUS 33 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 15,
+        "reference": "AHMED MANSOUR ID 199058 GROUP C  BUS 14 MECCA CAMP",
+        "before": "AHMED MANSOUR | ID.199058 |  | GROUP C BUS 14 | MECCA CAMP",
+        "after": "AHMED MANSOUR | 1D-199058_ | GROUP C BUS 14 | MECCA CAMP .",
+        "cer_before": 0.0,
+        "cer_after": 0.025
+      },
+      {
+        "index": 16,
+        "reference": "AHMED HASSAN ID 366820 GROUP B  BUS 12 MECCA CAMP",
+        "before": "AOOSED HASSAN | 10 366820 | GRouP B BUS 12 | MECCA CAMP\u2019",
+        "after": "AOUMED HASEAR | 10 366820 | Group \u00ae SUS 12 | MECCA CAMP\u201d",
+        "cer_before": 0.1282,
+        "cer_after": 0.2051
+      },
+      {
+        "index": 17,
+        "reference": "NOUR SALEH ID 318923 GROUP E  BUS 21 AZIZIA CAMP",
+        "before": "NOUR SALEH | ID 318923' | GROUP E BUS 21 | AZIZIA CAMP",
+        "after": "NOUR SALEH - |  | 1p 318923 | GROUP E BUS 21 | AZIZIACAMP: . __",
+        "cer_before": 0.0,
+        "cer_after": 0.0526
+      },
+      {
+        "index": 18,
+        "reference": "NADER ABDELAZIZ ID 754959 GROUP C  BUS 21 AZIZIA CAMP",
+        "before": "ABDELAZIZ | 54959 . | l IPC BUS 21 | emp",
+        "after": "NADER ABDELAZIZ | 1D 754959 | GROUP C \u2018BUS 21 | AZIZIACAMP",
+        "cer_before": 0.4651,
+        "cer_after": 0.0233
+      },
+      {
+        "index": 19,
+        "reference": "MOSTAFA TAHA ID 651183 GROUP E  BUS 07 MINA CAMP",
+        "before": "MOSTAFA\u2019 TAHA | ID 651183 | GROUP E BUS 07 | MINA CAMP",
+        "after": "MOSTAFA TAHA _ | ID 651183 ~ |  | GROUP E BUS 07 | MINA CAMP ou",
+        "cer_before": 0.0,
+        "cer_after": 0.0526
+      },
+      {
+        "index": 20,
+        "reference": "AMR FATHY ID 935795 GROUP B  BUS 07 MINA CAMP",
+        "before": "AMR FATHY |  | ID 935795 | GROUP B BUS 07 | MINA CAMP",
+        "after": "AMR FATHY |  | ID 935795 | GROUP B BUS 07 | MINA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 21,
+        "reference": "MAHMOUD TAHA ID 727743 GROUP D  BUS 33 AZIZIA CAMP",
+        "before": "MAHMOUD TAHA | \\D 727743 | GROUP D BUS 33 | De eee eae",
+        "after": "MAHMOUD TAHA | 727743 | | GROUP D BUS 33 | 1 nese eee",
+        "cer_before": 0.25,
+        "cer_after": 0.3
+      },
+      {
+        "index": 22,
+        "reference": "NADER SALEH ID 179362 GROUP E  BUS 12 MECCA CAMP",
+        "before": "NADER SALEH |  | ID 179362 | GROUP E BUS 12 | MECCA CAMP",
+        "after": "NADER SALEH |  | ID 179362 | GROUP E BUS 12 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 23,
+        "reference": "RANIA ABDELAZIZ ID 896648 GROUP C  BUS 33 MECCA CAMP",
+        "before": "RANIA ABDELAZIZ | ID 896648 |  | GROUP C BUS 33 | MECCA CAMP :",
+        "after": "RANIA ABDELAZIZ | ID 896648 |  | GROUP C BUS 33 | MECCA CAMP > :",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 24,
+        "reference": "TAREK RAMADAN ID 845376 GROUP C  BUS 21 AZIZIA CAMP",
+        "before": "TAREK RAMADAN | ID 845376 | GROUP C BUS 21 | AZIZIA CAMP",
+        "after": "TAREK RAMADAN | ID 845376 |  | GROUP C BUS 21 | AZIZIACAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 25,
+        "reference": "MOSTAFA IBRAHIM ID 475520 GROUP E  BUS 33 MINA CAMP",
+        "before": "MOSTAFA IBRAHIM | ID 475520 |  | GROUP E BUS 33 | MiNA CAMP",
+        "after": "MOSTAFA IBRAHIM | ID 4755200 | GROUP E BUS 33 | MINA CAMP __",
+        "cer_before": 0.0,
+        "cer_after": 0.0244
+      },
+      {
+        "index": 26,
+        "reference": "TAREK SALEH ID 336205 GROUP E  BUS 21 MINA CAMP",
+        "before": "TAREK SALEH |  | ID 336205 \u2018 | GROUP E BUS 21 | MINA CAMP",
+        "after": "TAREK SALEH |  | ID 336205 s | GROUP E BUS 21 | MINA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.027
+      },
+      {
+        "index": 27,
+        "reference": "RANIA IBRAHIM ID 677465 GROUP B  BUS 21 MECCA CAMP",
+        "before": "RANIA IBRAHIM | ID 677465 | GROUP B BUS 21 | MECCA CAMP",
+        "after": "RANIA IBRAHIM | 1D.677465 | GROUP B BUS 21 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.025
+      },
+      {
+        "index": 28,
+        "reference": "NADER SALEH ID 350472 GROUP B  BUS 07 JUMAIZA CAMP",
+        "before": "NADER SALEH |  | ID 350472 | GROUP B BUS 07 | JUMAIZA CAMP",
+        "after": "NADER SALEH |  | ID 350472 | GROUP B BUS 07 | JUMAIZA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 29,
+        "reference": "OMAR SHAABAN ID 366999 GROUP E  BUS 14 MINA CAMP",
+        "before": "OMAR SHAABAN | ID 366999 | GROUP E BUS 14 | MINA CAMP.",
+        "after": "OMAR SHAABAN | ID 366999 i | GROUP E BUS 14 | MINA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0263
+      },
+      {
+        "index": 30,
+        "reference": "NADER FATHY ID 856176 GROUP C  BUS 14 MECCA CAMP",
+        "before": "NADER FATHY. |  | ID 856176 \u2014 | GROUP C BUS 14 | MECCA CAMP.",
+        "after": "NADER FATHY |  | ID 856176 \u00a9 | GROUP C BUS 14 | MECCA CAMP -",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 31,
+        "reference": "KARIM RAMADAN ID 294158 GROUP D  BUS 07 MECCA CAMP",
+        "before": "KARIM RAMADAN | ID 294158 | GROUP D BUS 07 | MECCA CAMP",
+        "after": "KARIM RAMADAN | ID 294158 | GROUP D BUS 07 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 32,
+        "reference": "HASSAN IBRAHIM ID 195391 GROUP B  BUS 12 JUMAIZA CAMP",
+        "before": "HASSAN IBRAHIM | ID 195391 4 | GROUP B BUS 12 | JUMAIZA CAMP",
+        "after": "HASSAN IBRAHIM | ID 195391 ro | GROUP B BUS 12 | JUMAIZA CAMP.",
+        "cer_before": 0.0233,
+        "cer_after": 0.0465
+      },
+      {
+        "index": 33,
+        "reference": "HASSAN HASSAN ID 404301 GROUP E  BUS 21 MINA CAMP",
+        "before": "HASSAN HASSAN | ID 404301 | GROUP E BUS 21 | MINA CAMP",
+        "after": "HASSAN HASSAN | ID 404301 |  | GROUP E BUS 21 | MINA CAMP \u00a2",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 34,
+        "reference": "AHMED IBRAHIM ID 246449 GROUP D  BUS 07 MECCA CAMP",
+        "before": "ARMED IBRAHIM | \u20181D 246449 | GROUP D BUS 07 | MECCA CAMP",
+        "after": "NAMED IBRAHIM. | \u2018ID 246449. | GROUP D BUS 0; | MECCA CAMP",
+        "cer_before": 0.05,
+        "cer_after": 0.075
+      },
+      {
+        "index": 35,
+        "reference": "HASSAN ABDELAZIZ ID 229869 GROUP D  BUS 33 JUMAIZA CAMP",
+        "before": "HASSAN ABDELAZIZ | ID 229869 |  | GROUP D BUS 33 | JUMAIZA CAMP.",
+        "after": "HASSAN ABDELAZIZ | 1D 229869 |  | GROUP D BUS 33 | JUMAIZA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0222
+      },
+      {
+        "index": 36,
+        "reference": "SAMIR TAHA ID 374968 GROUP E  BUS 14 MINA CAMP",
+        "before": "SAMIR TAHA |. | ID 374968 | | GROUPE BUS 14 | MINA CAMP",
+        "after": "SAMIR TAHA | | 1D 374968 | GROUP.E BUS 14 | MINA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0278
+      },
+      {
+        "index": 37,
+        "reference": "AMR HASSAN ID 723791 GROUP D  BUS 07 MECCA CAMP",
+        "before": "AMR HASSAN |  | ID 723791 | GROUP D BUS 07 | MECCA CAMP",
+        "after": "AMR HASSAN | 1D.723791 | GROUP D BUS 07 | MECCA CAMP\u201d",
+        "cer_before": 0.0,
+        "cer_after": 0.027
+      },
+      {
+        "index": 38,
+        "reference": "MAHMOUD ELSALMY ID 905972 GROUP E  BUS 07 JUMAIZA CAMP",
+        "before": "MAHMOUD ELSALMY | ID 905972 |  | GROUP E: BUS 07 | JUMAIZA CAMP",
+        "after": "MAHMOUD ELSALMY | ID 905972 : | GROUP E BUS 07 \u2014 | JUMAIZA CAMP\u201d",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 39,
+        "reference": "KARIM FATHY ID 604735 GROUP B  BUS 12 MECCA CAMP",
+        "before": "KARIM FATHY |  | ID 604735 | GROUP B BUS 12 | MECCA CAMP",
+        "after": "KARIM FATHY |  | ID 604735 | GROUP B BUS 12 | MECCA CAMP \u2014",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 40,
+        "reference": "SALMA FATHY ID 650519 GROUP E  BUS 21 JUMAIZA CAMP",
+        "before": "SALMA FATHY |  | ID 650519 | GROUPE BUS 21 | JUMAIZA CAMP",
+        "after": "SALMA FATHY |  | ID 650519 \u00a9 | GROUPE BUS 21 | JUMAIZA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 41,
+        "reference": "TAREK TAHA ID 329260 GROUP E  BUS 07 JUMAIZA CAMP",
+        "before": "TAREK TAHA |  | ID 329260 | GROUP E BUS 07 | JUMAIZA CAMP",
+        "after": "TAREK TAHA |  | ID 329260 H | GROUP E BUS 07 | JUMAIZA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0256
+      },
+      {
+        "index": 42,
+        "reference": "SAMIR TAHA ID 271585 GROUP A  BUS 12 MECCA CAMP",
+        "before": "SAMIR TAHA |  | ID 271585 | GROUP A BUS 12 | MECCA CAMP",
+        "after": "SAMIR TAHA |  | ID 271585 | GROUP A BUS 12 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 43,
+        "reference": "MAHMOUD HASSAN ID 545551 GROUP A  BUS 33 MINA CAMP",
+        "before": "MAHMOUD HASSAN | ID 545551 |  | GROUP A BUS 33 | MINA CAMP",
+        "after": "MAHMOUD HASSAN | iD 545551 |  | GROUP A BUS 33 3 | MINA CAMP ;",
+        "cer_before": 0.0,
+        "cer_after": 0.025
+      },
+      {
+        "index": 44,
+        "reference": "AMR FATHY ID 722296 GROUP E  BUS 14 JUMAIZA CAMP",
+        "before": "AMR FATHY |  | ID 722296 | GROUP E. BUS 14 | JUMAIZA CAMP",
+        "after": "AMR FATHY |  | ID 722296 | GROUP E. BUS 14 | JUMAIZA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 45,
+        "reference": "KARIM SHAABAN ID 221883 GROUP E  BUS 14 JUMAIZA CAMP",
+        "before": "KARIM SHAABAN | ID 221883 | GROUPE BUS 14 | JUMAIZA.CAMP",
+        "after": "KARIM SHAABAN | ID 221883 | GROUP E BUS 14 | JUMAIZA.CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 46,
+        "reference": "AMR RAMADAN ID 362007 GROUP C  BUS 07 MECCA CAMP",
+        "before": "AMR RAMADAN | ID 362007 | GROUP C BUS 07 | MECCA CAMP",
+        "after": "AMR RAMADAN | ID 362007 | GROUP C BUS 07 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 47,
+        "reference": "HASSAN TAHA ID 373023 GROUP D  BUS 33 JUMAIZA CAMP",
+        "before": "HASSAN TAHA |  | ID. 373023 | GROUP D BUS 33 | JUMAIZA CAMP",
+        "after": "HASSAN TAHA |  | ID. 373023 \u00a9 | GROUP D BUS 33 | JUMAIZA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 48,
+        "reference": "MAHMOUD IBRAHIM ID 528389 GROUP C  BUS 33 AZIZIA CAMP",
+        "before": "MAHMOUD IBRAHIM | ID 528389 |  | GROUP C BUS 33 | AZIZIA CAMP",
+        "after": "MAHMOUD IBRAHIM | 1D 528389 | GROUP C BUS 33 _ | AZIZIA CAMP.\u201d",
+        "cer_before": 0.0,
+        "cer_after": 0.0233
+      },
+      {
+        "index": 49,
+        "reference": "AMR MANSOUR ID 528442 GROUP B  BUS 12 MINA CAMP",
+        "before": "AMR MANSOUR | ID 528442 | GROUP B. BUS 12 | MINA CAMP",
+        "after": "AMR MANSOUR | 1D5284420 | GROUP B. BUS 12 | MINACAMP ~",
+        "cer_before": 0.0,
+        "cer_after": 0.0541
+      },
+      {
+        "index": 50,
+        "reference": "OMAR RAMADAN ID 433451 GROUP A  BUS 33 MECCA CAMP",
+        "before": "OMAR RAMADAN | ID 433451 | GROUP A BUS 33 | MECCA CAMP",
+        "after": "OMAR RAMADAN | ID 433451 |  | GROUP A BUS 33 | MECCA CAMP __",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 51,
+        "reference": "SALMA HASSAN ID 783845 GROUP A  BUS 14 JUMAIZA CAMP",
+        "before": "SALMA HASSAN | ID 783845 | GROUP A BUS 14 | JUMAIZA CAMP",
+        "after": "SALMA HASSAN | 1D 783845 . | GROUP A BUS 14 | JUMAIZA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0244
+      },
+      {
+        "index": 52,
+        "reference": "OMAR HASSAN ID 638033 GROUP A  BUS 21 MECCA CAMP",
+        "before": "OMAR HASSAN | ID 638033 | GROUP A BUS 21 | MECCA CAMP.",
+        "after": "OMAR HASSAN | ID 638033 | GROUP A BUS 21 | MECCA CAMP:",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 53,
+        "reference": "MAHMOUD TAHA ID 345054 GROUP C  BUS 14 MECCA CAMP",
+        "before": "MAHMOUD TAHA | 1D 345054 | GROUP C BUS 14 | MECCA CAMP",
+        "after": "MAHMOUD TAHA | 1D 345054 \u00e9 | GROUP C BUS 14 | MECCA CAMP",
+        "cer_before": 0.0256,
+        "cer_after": 0.0513
+      },
+      {
+        "index": 54,
+        "reference": "YOUSSEF ABDELAZIZ ID 123562 GROUP E  BUS 07 MECCA CAMP",
+        "before": "YOUSSEF ABDELAZIZ | ID 123562 |  | GROUP E BUS 07 | MECCA CAMP",
+        "after": "YOUSSEF ABDELAZIZ | ID 123562 |  | GROUPE BUSO7 | | MECCA CAMP ~",
+        "cer_before": 0.0,
+        "cer_after": 0.0227
+      },
+      {
+        "index": 55,
+        "reference": "HASSAN MANSOUR ID 772247 GROUP C  BUS 12 AZIZIA CAMP",
+        "before": "HASSAN MANSOUR | ID 772247 |  | GROUP C BUS 12 | AZIZIA CAMP",
+        "after": "HASSAN MANSOUR | ID 772247 : | GROUP C BUS 12 | AZIZIA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 56,
+        "reference": "SALMA FATHY ID 583178 GROUP C  BUS 14 JUMAIZA CAMP",
+        "before": "SALMA FATHY |  | ID 583178 | GROUP C BUS 14 | JUMAIZA CAMP",
+        "after": "SALMA FATHY |  | ID 583178 \u2014 | GROUP C BUS 14 | JUMAIZA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 57,
+        "reference": "HASSAN SHAABAN ID 192399 GROUP D  BUS 21 MECCA CAMP",
+        "before": "HASSAN SHAABAN | ID 192399 |  | GROUP D BUS 21 | MECCA CAMP",
+        "after": "HASSAN SHAABAN | 1D 192399. | GROUP D BUS 21 | MECCACAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0244
+      },
+      {
+        "index": 58,
+        "reference": "TAREK IBRAHIM ID 762139 GROUP A  BUS 07 AZIZIA CAMP",
+        "before": "TAREK.IBRAHIM | ID 762139 | GROUP A BUS 07 | AZIZIA CAMP \u00a9",
+        "after": "TAREK.IBRAHIM | ID 762139. | GROUP A BUS 07 | AZIZIA CAMP \u00a9",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 59,
+        "reference": "KHALED MOURAD ID 331731 GROUP D  BUS 07 AZIZIA CAMP",
+        "before": "KHALED MOURAD | 1D 331731 | GROUP D BUS 07 | \u2018AZIZIA CAMP.",
+        "after": "KHALED MOURAD | 1D 331731 | GROUP D BUS 07 | AZIZIA CAMP.",
+        "cer_before": 0.0244,
+        "cer_after": 0.0244
+      },
+      {
+        "index": 60,
+        "reference": "HASSAN IBRAHIM ID 256006 GROUP D  BUS 33 MECCA CAMP",
+        "before": "HASSAN IBRAHIM | ID 256006 | GROUP D BUS 33 | MECCA CAMP",
+        "after": "HASSAN IBRAHIM | 1D 256006 | GROUP D BUS 33 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0244
+      },
+      {
+        "index": 61,
+        "reference": "OMAR ABDELAZIZ ID 380151 GROUP E  BUS 12 JUMAIZA CAMP",
+        "before": "OMAR ABDELAZIZ | 1D 380151 | GROUP E BUS 12 | JUMAIZA CAMP",
+        "after": "OMAR ABDELAZIZ | ID 380151 | GROUP E BUS 12 | JUMAIZA CAMP.",
+        "cer_before": 0.0233,
+        "cer_after": 0.0
+      },
+      {
+        "index": 62,
+        "reference": "NADER MANSOUR ID 656196 GROUP E  BUS 21 MINA CAMP",
+        "before": "NADER MANSOUR | ID 656196 | GROUP E BUS 21 | MINA CAMP",
+        "after": "NADER MANSOUR | ID 656196 | GROUP E BUS 21 | MINA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 63,
+        "reference": "TAREK SALEH ID 248261 GROUP B  BUS 12 MINA CAMP",
+        "before": "TAREK SALEH |  | 1D 248261 | GROUP B BUS 12 | MINA CAMP 5",
+        "after": "TAREK SALEH |  | 1D 248261 | Group B BUS 12 | MINA CAMP oe",
+        "cer_before": 0.0541,
+        "cer_after": 0.0811
+      },
+      {
+        "index": 64,
+        "reference": "SALMA HASSAN ID 876548 GROUP E  BUS 14 AZIZIA CAMP",
+        "before": "SALMA HASSAN | ID 876548 | GROUP E BUS 14 | AZIZIA CAMP",
+        "after": "SALMA HASSAN | 1D 876548 | GROUP E BUS 14 | AZIZIA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.025
+      },
+      {
+        "index": 65,
+        "reference": "NADER MANSOUR ID 121989 GROUP B  BUS 21 MINA CAMP",
+        "before": "NADER MANSOUR | ID 121989 | GROUP B BUS 21 | MINA CAMP.",
+        "after": "NADER MANSOUR | ID 121989: | GROUP B BUS 21 | MINA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 66,
+        "reference": "AMR ZAKI ID 771558 GROUP E  BUS 33 AZIZIA CAMP",
+        "before": "AMR ZAKI |  | ID 771558 | GROUP E BUS 33 | AZIZIA CAMP",
+        "after": "AMR ZAKI |  | ID 771558 | GROUP E BUS 33 | AZIZIA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 67,
+        "reference": "SAMIR SHAABAN ID 641633 GROUP E  BUS 12 MINA CAMP",
+        "before": "SAMIR SHAABAN | ID 641633 | GROUP E BUS 12 | MINA CAMP",
+        "after": "SAMIR SHAABAN | 1D 641633 |  | GROUP E BUS 12 | MINA CAMP i\u201d",
+        "cer_before": 0.0,
+        "cer_after": 0.0513
+      },
+      {
+        "index": 68,
+        "reference": "HASSAN RAMADAN ID 706379 GROUP E  BUS 33 MINA CAMP",
+        "before": "JASSAN RAMADAN | D 706379 | SROUP-E BUS 33 | MINA CAMP.",
+        "after": "JASSAN RAMADAN | D 706379 |  | SROUP-E BUS 33 | AINA CAMP",
+        "cer_before": 0.075,
+        "cer_after": 0.1
+      },
+      {
+        "index": 69,
+        "reference": "RANIA RAMADAN ID 231687 GROUP D  BUS 14 AZIZIA CAMP",
+        "before": "RANIA-RAMADAN | ID 231687 | GROUP D BUS 14 | AZIZIA CAMP",
+        "after": "RANIA RAMADAN | ID 231687. | GROUP D BUS 14 | AZIZIA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 70,
+        "reference": "KHALED ABDELAZIZ ID 585733 GROUP E  BUS 07 MINA CAMP",
+        "before": "KHALED ABDELAZIZ | ID 585733 |  | GROUP E BUS 07 | MINA CAMP.",
+        "after": "KHALED ABDELAZIZ | in 585733 | GROUP E BUS 07 |  | MINA CAMP.\u201d",
+        "cer_before": 0.0,
+        "cer_after": 0.0238
+      },
+      {
+        "index": 71,
+        "reference": "OMAR ABDELAZIZ ID 764108 GROUP C  BUS 33 AZIZIA CAMP",
+        "before": "OMAR ABDELAZIZ | ID 764108 | GROUP C BUS 33 | AZIZiA CAMP |",
+        "after": "OMAR ABDELAZIZ | ID 764108 | GROUP C BUS 33 | AZIZ1A CAMP \u2014",
+        "cer_before": 0.0,
+        "cer_after": 0.0238
+      },
+      {
+        "index": 72,
+        "reference": "KHALED ELSALMY ID 634005 GROUP E  BUS 07 MECCA CAMP",
+        "before": "KHALED ELSALMY | ID 634005 | GROUP E- BUS 07 | MECCA CAMP",
+        "after": "KHALED ELSALMY | ID 634005 | GROUP E- BUS 07 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 73,
+        "reference": "NADER SALEH ID 757860 GROUP A  BUS 21 MECCA CAMP",
+        "before": "NADER SALEH |  | ID .757860 | GROUP A BUS 21 | MECCA CAMP",
+        "after": "NADER SALEH |  | 1D 757860 | GROUP A BUS 21 | MECCA CAMP |",
+        "cer_before": 0.0,
+        "cer_after": 0.0263
+      },
+      {
+        "index": 74,
+        "reference": "TAREK SALEH ID 951269 GROUP B  BUS 12 AZIZIA CAMP",
+        "before": "TAREK SALEH \u2014 | ID 951269 | GROUP B BUS 12 | AZIZIA CAMP.",
+        "after": "TAREK SALEH ~ | ID 951269 | GROUP B BUS 12 | AZIZIA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 75,
+        "reference": "TAREK FATHY ID 753241 GROUP C  BUS 12 MECCA CAMP",
+        "before": "TAREK FATHY |  | ID 753241 | GROUP C BUS 12 | MECCA CAMP.",
+        "after": "TAREK FATHY |  | ID 753241 | GROUP C BUS 12 | MECCA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 76,
+        "reference": "MOSTAFA TAHA ID 227898 GROUP B  BUS 21 AZIZIA CAMP",
+        "before": "MOSTAFA TAHA | ID 227898. | GROUP B -BUS 21 | AZIZIA CAMP -",
+        "after": "MOSTAFA TAHA | ID 227898. . | GROUP B BUS 21 | AZIZIA CAMP -",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 77,
+        "reference": "NOUR ELSALMY ID 604382 GROUP A  BUS 33 AZIZIA CAMP",
+        "before": "NOUR ELSALMY | Weoa3e2 | | GROUP A BUS 3: | espace a",
+        "after": "NOUR ELSALMY | Weoase2 | | GROUP A BUS 3: | asco aa",
+        "cer_before": 0.375,
+        "cer_after": 0.375
+      },
+      {
+        "index": 78,
+        "reference": "OMAR ZAKI ID 783227 GROUP A  BUS 14 AZIZIA CAMP",
+        "before": "OMAR ZAKI |  | (ID 783227 | GROUP A. BUS 14 | AZIZIA CARD",
+        "after": "OMAR ZAKI |  | 1D 783227 | GROUP A. BUS 14 | AzIziA Cane",
+        "cer_before": 0.0541,
+        "cer_after": 0.0811
+      },
+      {
+        "index": 79,
+        "reference": "SALMA TAHA ID 241186 GROUP D  BUS 14 AZIZIA CAMP",
+        "before": "SALMA TAHA |  | ID. 241186 | GROUP D BUS 14 | AZIZIA CAMP",
+        "after": "SALMA TAHA | ID 241386 | GROUP D Bus 14 | AZIZIA CAMP .",
+        "cer_before": 0.0,
+        "cer_after": 0.0263
+      },
+      {
+        "index": 80,
+        "reference": "MAHMOUD IBRAHIM ID 711035 GROUP E  BUS 12 JUMAIZA CAMP",
+        "before": "eT a Ree | 1D 711035 | GROUP E BUS 12 _ | JUMAIZA CAMP",
+        "after": "ee eee RARE | 1D 711035 | GROUP E BUS 12 | JUMAIZA CAMP",
+        "cer_before": 0.3182,
+        "cer_after": 0.2955
+      },
+      {
+        "index": 81,
+        "reference": "MAHMOUD SALEH ID 583017 GROUP D  BUS 07 MINA CAMP",
+        "before": "MAHMOUD SALEH | ID 583017 | GROUP D \u2018BUS 07 | MINA CAMP",
+        "after": "MAHMOUD SALEH | ID 583017 | | GROUP D BUS 07. | MINA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 82,
+        "reference": "NOUR SHAABAN ID 898055 GROUP E  BUS 07 JUMAIZA CAMP",
+        "before": "NOUR SHAABAN | ID 898055 | GROUP E BUS 07 | JUMAIZA CAMP",
+        "after": "NOUR SHAABAN | ID 898055 | GROUP E BUS 07 | JUMAIZA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 83,
+        "reference": "SALMA TAHA ID 130712 GROUP A  BUS 14 MINA CAMP",
+        "before": "SALMA TAHA * | ID 130712 | GROUP A BUS 14 | MINA CAMP.",
+        "after": "SALMA TAHA 3 | 1D 130712 |  | GROUP A BUS 14 | MINA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0556
+      },
+      {
+        "index": 84,
+        "reference": "AHMED MANSOUR ID 851538 GROUP E  BUS 21 MINA CAMP",
+        "before": "AHMED MANSOUR | ID 851538 |  | GROUP E. BUS 21 | MINA CAMP",
+        "after": "AHMED MANSOUR | ID 851538, |  | GROUP E. BUS 21 | MINA CAMP ee",
+        "cer_before": 0.0,
+        "cer_after": 0.0513
+      },
+      {
+        "index": 85,
+        "reference": "HASSAN FATHY ID 290629 GROUP D  BUS 21 MECCA CAMP",
+        "before": "HASSAN FATHY. | 1D.290629 | GROUP D BUS 21 | MECCA CAMP",
+        "after": "HASSAN FATHY. | ID.290629 | GROUP D BUS 21 | MECCA CAMP",
+        "cer_before": 0.0256,
+        "cer_after": 0.0
+      },
+      {
+        "index": 86,
+        "reference": "NOUR ABDELAZIZ ID 609896 GROUP B  BUS 12 AZIZIA CAMP",
+        "before": "NOUR ABDELAZIZ | ID 609896 | GROUP B BUS 12 | AZIZIA CAMP",
+        "after": "NOUR ABDELAZIZ | ID 609896 | GROUP B BUS 12 | AZIZIA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 87,
+        "reference": "TAREK SALEH ID 650849 GROUP B  BUS 07 MINA CAMP",
+        "before": "TAREK SALEH |  | ID 650849 | GROUP B BUS 07 | MINA CAMP",
+        "after": "TAREK SALEH |  | ID 650849 | GROUP B BUS 07 | MINA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 88,
+        "reference": "TAREK RAMADAN ID 907920 GROUP E  BUS 21 MECCA CAMP",
+        "before": "TAREK RAMADAN | ID 907920 | GROUP E BUS 21 | MECCA CAMP",
+        "after": "TAREK RAMADAN | ID 907920 - | GROUP E BUS 21 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 89,
+        "reference": "SALMA ELSALMY ID 875861 GROUP B  BUS 07 AZIZIA CAMP",
+        "before": "SALMA ELSALMY | ID 875861 | GROUP B BUS 07 | AZIZIA CAMP",
+        "after": "SALMA ELSALMY | 1D 875861 | GROUP B BUS 07 | AZIZIA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0244
+      },
+      {
+        "index": 90,
+        "reference": "KHALED SALEH ID 320815 GROUP D  BUS 07 MINA CAMP",
+        "before": "KHALED SALEH | ID 320815 : | GROUP D BUS 07 | MINA CAMP",
+        "after": "KHALED SALEH | 1D 320815 | GROUP D BUS 07 | MINA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0263
+      },
+      {
+        "index": 91,
+        "reference": "AMR IBRAHIM ID 182285 GROUP A  BUS 12 MINA CAMP",
+        "before": "AMR IBRAHIM |  | ID 182285 | GROUP A BUS 12 | MINA CAMP",
+        "after": "AMR IBRAHIM |  | ID 182285 | GROUP A BUS 12 | MINA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 92,
+        "reference": "KHALED HASSAN ID 852895 GROUP E  BUS 07 MECCA CAMP",
+        "before": "KHALED HASSAN | ID 852895 | GROUP E BUS 07 | MECCA CAMP",
+        "after": "KHALED HASSAN | ID 852895 | GROUP E BUS 07 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 93,
+        "reference": "KHALED ZAKI ID 248997 GROUP E  BUS 07 MECCA CAMP",
+        "before": "KHALED ZAKi | 1D.248997 | GROUP E BUS 07 | MECCA CAMP",
+        "after": "KHALED ZAKi | 1D.248997 | GROUP E Bus, 07 | MECCA CAMP.",
+        "cer_before": 0.0263,
+        "cer_after": 0.0263
+      },
+      {
+        "index": 94,
+        "reference": "KARIM SHAABAN ID 274646 GROUP E  BUS 21 JUMAIZA CAMP",
+        "before": "KARIM SHAABAN | ip 274646 | GROUP E BUS 21 | JUMAIZA CAMP",
+        "after": "KARIM SHAABAN | ip 274646 |  | GROUP E BUS 21 | JUMAIZA CAMP - d",
+        "cer_before": 0.0238,
+        "cer_after": 0.0476
+      },
+      {
+        "index": 95,
+        "reference": "SALMA ABDELAZIZ ID 789950 GROUP A  BUS 21 MINA CAMP",
+        "before": "SALMA ABDELAZIZ | ID 789950 : | GROUP.A BUS 21 | MINA CAMP",
+        "after": "SALMA ABDELAZIZ | 1D 789950 | GROUP.A BUS 21 | MINA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0244
+      },
+      {
+        "index": 96,
+        "reference": "OMAR MANSOUR ID 856648 GROUP A  BUS 07 MECCA CAMP",
+        "before": "OMAR MANSOUR | ID 856648 | GROUP A BUS 07 | MECCA CAMP",
+        "after": "OMAR MANSOUR | ID 856648 : | GROUP.A BUS 07 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 97,
+        "reference": "SAMIR ELSALMY ID 927103 GROUP C  BUS 12 MINA CAMP",
+        "before": "SAMIR ELSALMY | 1D 927103 | GROUP C BUS 12 | MINA CAMP",
+        "after": "SAMIR ELSALMY | 1D 927103 | GROUP C BUS 12 | MINA CAMP",
+        "cer_before": 0.0256,
+        "cer_after": 0.0256
+      },
+      {
+        "index": 98,
+        "reference": "NADER SHAABAN ID 306981 GROUP C  BUS 07 MECCA CAMP",
+        "before": "NADER SHAABAN | 1p 306981 | GROUP C BUS 07. | MECCA CAMP:",
+        "after": "MADER SHAABAN | 1b 306981 |  | GROUP C BUS 07 | MECCA CAME",
+        "cer_before": 0.05,
+        "cer_after": 0.1
+      },
+      {
+        "index": 99,
+        "reference": "KHALED MOURAD ID 763303 GROUP C  BUS 12 MINA CAMP",
+        "before": "KHALED MOURAD | ID 763303 | GROUP C BUS 12 | MINA CAMP",
+        "after": "KHALED MOURAD | ID 763303 | GROUP C BUS. 12 | MINA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 100,
+        "reference": "MAHMOUD SALEH ID 775794 GROUP C  BUS 12 MECCA CAMP",
+        "before": "MAHMOUD SALEH | ID 775794 | GROUP C BUS 12 | MECCA CAMP",
+        "after": "MAHMOUD SALEH | ID 775794 | GROUP C BUS 12 | MECCA CAMP.",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 101,
+        "reference": "SAMIR SALEH ID 821955 GROUP C  BUS 33 JUMAIZA CAMP",
+        "before": "SAMIR SALEH |  | 1D 821955 | GROUP C BUS 33 | JUMAIZA CAMP",
+        "after": "SAMIR SALEH |  | ID 821955 | GROUP C BUS 33 | JUMAIZA CAMP.",
+        "cer_before": 0.025,
+        "cer_after": 0.0
+      },
+      {
+        "index": 102,
+        "reference": "MOSTAFA MANSOUR ID 794180 GROUP B  BUS 33 AZIZIA CAMP",
+        "before": "MOSTAFA MANSOUR | 1D 794180 |  | GROUP B BUS 33 | AZIZIA CAMP",
+        "after": "MOSTAFA MANSOUR | 1D 794180 |  | GROUP B BUS 33 | AZIZIA CAMP",
+        "cer_before": 0.0233,
+        "cer_after": 0.0233
+      },
+      {
+        "index": 103,
+        "reference": "OMAR HASSAN ID 583363 GROUP C  BUS 14 AZIZIA CAMP",
+        "before": "OMAR. HASSAN | ID 583363 | GROUP C BUS 14 | AZIZIA CAMP",
+        "after": "OMAR.-HASSAN ~ | 1D 583363: |  | GROUP C BUS 14 | AZIZIACAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0256
+      },
+      {
+        "index": 104,
+        "reference": "NADER RAMADAN ID 902780 GROUP D  BUS 12 JUMAIZA CAMP",
+        "before": "NADER RAMADAN | ID 902780 | GROUP D BUS 12 | jUMAIZA CAMP",
+        "after": "NADER RAMADAN | ID 902780 | GROUP D BUS 12 | JUMAIZA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 105,
+        "reference": "MOSTAFA FATHY ID 748517 GROUP C  BUS 12 JUMAIZA CAMP",
+        "before": "MOSTAFA FATHY |  | ID 748517 ae | GROUP C BUS 12 | JUMAIZA.CAMP",
+        "after": "MOSTAFA FATHY - | ID 748517 Ae | GROUP C BUS 12 | JUMAIZA CAMP |",
+        "cer_before": 0.0476,
+        "cer_after": 0.0476
+      },
+      {
+        "index": 106,
+        "reference": "KHALED SALEH ID 285510 GROUP A  BUS 14 MECCA CAMP",
+        "before": "KHALED SALEH | ID 285510 | GROUP A BUS 14 | MECCA CAMP",
+        "after": "KHALED SALEH | ID 285510 i | GROUP A BUS 14 | MECCA CAMP -",
+        "cer_before": 0.0,
+        "cer_after": 0.0256
+      },
+      {
+        "index": 107,
+        "reference": "MOSTAFA TAHA ID 952777 GROUP A  BUS 12 MECCA CAMP",
+        "before": "MOSTAFA TAHA | ID 952777. | GROUP A _ BUS 12 | MECCA CAMP",
+        "after": "MOSTAFA TAHA |  | 1D 952777 | GROUP A BUS 12 | MECCA CAMP \u2014",
+        "cer_before": 0.0,
+        "cer_after": 0.0256
+      },
+      {
+        "index": 108,
+        "reference": "MOSTAFA IBRAHIM ID 471814 GROUP B  BUS 12 MINA CAMP",
+        "before": "MOSTAFA IBRAHIM | 1D 471814 |  | GROUP B BUS 12 | MINA CAMP",
+        "after": "MOSTAFA IBRAHIM | 1D 471814 | GROUP B BUS 12 | MINACAMP",
+        "cer_before": 0.0244,
+        "cer_after": 0.0244
+      },
+      {
+        "index": 109,
+        "reference": "AMR RAMADAN ID 495653 GROUP D  BUS 21 JUMAIZA CAMP",
+        "before": "AMR RAMADAN | iD 495653 | GROUP D BUS 21 | JUMAIZA CAMP",
+        "after": "AMR RAMADAN | ip 495653. | GROUP D BUS 21 | JUMAIZA CAMP \u00a9",
+        "cer_before": 0.0,
+        "cer_after": 0.025
+      },
+      {
+        "index": 110,
+        "reference": "RANIA IBRAHIM ID 252341 GROUP D  BUS 21 MINA CAMP",
+        "before": "RANIA IBRAHIM | ID 252341 | GROUP D BUS 21 | MINA CAMP",
+        "after": "RANIA IBRAHIM | ID 252341 | GROUP D BUS 21 | MINA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 111,
+        "reference": "AMR ABDELAZIZ ID 439323 GROUP D  BUS 21 MECCA CAMP",
+        "before": "AMR ABDELAZIZ | 1D 439323 - | GROUP D BUS 21 | MECCA CAMP",
+        "after": "AMR ABDELAZIZ | 1D 439323. | GROUP D BUS 21 | MECCA CAMP.",
+        "cer_before": 0.025,
+        "cer_after": 0.025
+      },
+      {
+        "index": 112,
+        "reference": "OMAR RAMADAN ID 823915 GROUP D  BUS 07 AZIZIA CAMP",
+        "before": "OMAR RAMADAN | ID 823915 | GROUP D BUS 07 | AZIZIA CAMP",
+        "after": "OMAR RAMADAN | ID 823915 | GROUP D BUS 07 | AZIZIA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 113,
+        "reference": "MAHMOUD MOURAD ID 192456 GROUP C  BUS 33 MECCA CAMP",
+        "before": "MAHMOUD MOURAD | ID 192456 |  | GROUP C BUS 33 | MECCA CAMP",
+        "after": "MAHMOUD MOURAD | ID 192456 |  | GROUP C BUS 33 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 114,
+        "reference": "SALMA FATHY ID 289181 GROUP E  BUS 21 MECCA CAMP",
+        "before": "SALMA FATHY |  | ip 289181 | GROUP E BUS 21 | MECCA CAMP",
+        "after": "SALMA FATHY |  | 1p 289181 | GROUP E BUS 21 | MECCA CAMP",
+        "cer_before": 0.0263,
+        "cer_after": 0.0526
+      },
+      {
+        "index": 115,
+        "reference": "RANIA ZAKI ID 720511 GROUP A  BUS 14 MECCA CAMP",
+        "before": "RANIA ZAKI |  | 'D 720511 | GROUP A BUS 14 | MECCA CAMP",
+        "after": "RANIA ZAKI |  | 'D 720511 | GROUP A Bus 14 | MECCA CAMP",
+        "cer_before": 0.027,
+        "cer_after": 0.027
+      },
+      {
+        "index": 116,
+        "reference": "TAREK ABDELAZIZ ID 313283 GROUP A  BUS 33 JUMAIZA CAMP",
+        "before": "TAREK ABDELAZIZ | ID 313283 |  | GROUP A BUS 33 | JUMAIZA CAMP",
+        "after": "TAREK ABDELAZIZ | ID 313283 |  | GROUP A BUS 33. | JUMAIZA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 117,
+        "reference": "RANIA ABDELAZIZ ID 913904 GROUP C  BUS 07 JUMAIZA CAMP",
+        "before": "RANIA ABDELAZIZ | 1D 913904 |  | GROUP C BUS 07 | JUMAIZA CAMP",
+        "after": "RANIA ABDELAZIZ | 1D 913904 |  | GROUP C BUS 07 | JUMAIZA CAMP",
+        "cer_before": 0.0227,
+        "cer_after": 0.0227
+      },
+      {
+        "index": 118,
+        "reference": "RANIA TAHA ID 385612 GROUP B  BUS 07 MECCA CAMP",
+        "before": "RANIA TAHA |  | ID 385612 | GROUP B BUS 07 | MECCA CAMP",
+        "after": "RANIA TAHA |  | ID 385612 | GROUP B BUS 07 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      },
+      {
+        "index": 119,
+        "reference": "NOUR RAMADAN ID 112750 GROUP E  BUS 07 MECCA CAMP",
+        "before": "NOUR RAMADAN | ID 112750 | GROUP E BUS 07 | MECCA CAMP",
+        "after": "NOUR RAMADAN | ID 112750 |  | GROUP E BUS 07 | MECCA CAMP",
+        "cer_before": 0.0,
+        "cer_after": 0.0
+      }
+    ],
+    "evaluated_region": "ground-truth label box of the rectified card"
+  },
+  "examples": [
+    {
+      "index": 0,
+      "corner_error": 1.218,
+      "files": {
+        "input": "docs/results/case_000_input.jpg",
+        "rectified": "docs/results/case_000_rectified.jpg",
+        "enhanced": "docs/results/case_000_enhanced.jpg"
+      },
+      "text": "KARIM HASSAN ID 942206 GROUP B  BUS 33 JUMAIZA CAMP"
+    },
+    {
+      "index": 1,
+      "corner_error": 1.224,
+      "files": {
+        "input": "docs/results/case_001_input.jpg",
+        "rectified": "docs/results/case_001_rectified.jpg",
+        "enhanced": "docs/results/case_001_enhanced.jpg"
+      },
+      "text": "OMAR RAMADAN ID 152044 GROUP E  BUS 12 AZIZIA CAMP"
+    },
+    {
+      "index": 2,
+      "corner_error": 1.388,
+      "files": {
+        "input": "docs/results/case_002_input.jpg",
+        "rectified": "docs/results/case_002_rectified.jpg",
+        "enhanced": "docs/results/case_002_enhanced.jpg"
+      },
+      "text": "AMR ELSALMY ID 581364 GROUP B  BUS 14 JUMAIZA CAMP"
+    },
+    {
+      "index": 3,
+      "corner_error": 1.302,
+      "files": {
+        "input": "docs/results/case_003_input.jpg",
+        "rectified": "docs/results/case_003_rectified.jpg",
+        "enhanced": "docs/results/case_003_enhanced.jpg"
+      },
+      "text": "AHMED RAMADAN ID 723323 GROUP A  BUS 12 MINA CAMP"
+    }
+  ],
+  "runtime_seconds": 93.65
+}
