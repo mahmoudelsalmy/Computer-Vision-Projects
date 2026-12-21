@@ -55,5 +55,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: project-04-oblique-geometry-report
-          path: docs/results/oblique_geometry_ci.json
+          path: TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter/docs/results/oblique_geometry_ci.json
           if-no-files-found: error
