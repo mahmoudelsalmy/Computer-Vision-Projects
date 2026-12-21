@@ -1,0 +1,78 @@
+{
+  "data_root": "data/input/chest_xray",
+  "images": 5856,
+  "counts": {
+    "train/NORMAL": 1341,
+    "train/PNEUMONIA": 3875,
+    "val/NORMAL": 8,
+    "val/PNEUMONIA": 8,
+    "test/NORMAL": 234,
+    "test/PNEUMONIA": 390
+  },
+  "system_files_ignored": [
+    "train/NORMAL/.DS_Store",
+    "train/PNEUMONIA/.DS_Store",
+    "val/NORMAL/.DS_Store",
+    "val/PNEUMONIA/.DS_Store"
+  ],
+  "inferred_groups": 2790,
+  "files_without_group_pattern": 0,
+  "groups_spanning_more_than_one_shipped_split": 264,
+  "images_per_group_by_class": {
+    "NORMAL": {
+      "groups": 1116,
+      "images": 1583,
+      "min": 1,
+      "median": 1,
+      "max": 6,
+      "images_in_single_image_groups": 752
+    },
+    "PNEUMONIA": {
+      "groups": 1674,
+      "images": 4273,
+      "min": 1,
+      "median": 2,
+      "max": 31,
+      "images_in_single_image_groups": 564
+    }
+  },
+  "image_mode_counts": {
+    "L": 5573,
+    "RGB": 283
+  },
+  "image_width": {
+    "min": 384,
+    "median": 1282,
+    "max": 2916
+  },
+  "image_height": {
+    "min": 127,
+    "median": 888,
+    "max": 2713
+  },
+  "byte_identical_duplicate_groups": 30,
+  "images_in_duplicate_groups": 62,
+  "duplicate_groups_spanning_shipped_splits": 0,
+  "example_duplicate_groups": [
+    [
+      "train/NORMAL/NORMAL2-IM-0587-0001-0001.jpeg",
+      "train/NORMAL/NORMAL2-IM-0587-0001-0002.jpeg"
+    ],
+    [
+      "train/PNEUMONIA/person1159_virus_1944.jpeg",
+      "train/PNEUMONIA/person1159_virus_1945.jpeg"
+    ],
+    [
+      "train/PNEUMONIA/person124_virus_246.jpeg",
+      "train/PNEUMONIA/person124_virus_247.jpeg"
+    ],
+    [
+      "train/PNEUMONIA/person1261_virus_2147.jpeg",
+      "train/PNEUMONIA/person1261_virus_2148.jpeg"
+    ],
+    [
+      "train/PNEUMONIA/person1312_bacteria_3317.jpeg",
+      "train/PNEUMONIA/person1312_bacteria_3318.jpeg"
+    ]
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "method": "16x16 average hash (Hamming distance over 256 bits), compared within class, plus whole-file MD5 for exact duplicates",
+  "images_checked": 5856,
+  "images_unreadable": 0,
+  "exact_duplicate_groups": 30,
+  "exact_duplicate_images": 62,
+  "exact_duplicate_groups_spanning_splits": 0,
+  "hash_pairs_by_threshold": {
+    "0": {
+      "cross_split_pairs": 0,
+      "within_split_pairs": 34
+    },
+    "4": {
+      "cross_split_pairs": 1,
+      "within_split_pairs": 36
+    },
+    "8": {
+      "cross_split_pairs": 14,
+      "within_split_pairs": 47
+    },
+    "12": {
+      "cross_split_pairs": 201,
+      "within_split_pairs": 260
+    },
+    "16": {
+      "cross_split_pairs": 1633,
+      "within_split_pairs": 1843
+    },
+    "20": {
+      "cross_split_pairs": 8337,
+      "within_split_pairs": 9198
+    }
+  },
+  "closest_cross_split_pairs": [
+    {
+      "hamming_distance": 4,
+      "left": "train/PNEUMONIA/person1719_bacteria_4541.jpeg",
+      "left_split": "train",
+      "right": "train/PNEUMONIA/person1242_virus_2108.jpeg",
+      "right_split": "test"
+    },
+    {
+      "hamming_distance": 5,
+      "left": "train/PNEUMONIA/person1344_bacteria_3421.jpeg",
+      "left_split": "train",
+      "right": "train/PNEUMONIA/person684_virus_1275.jpeg",
+      "right_split": "test"
+    },
+    {
+      "hamming_distance": 6,
+      "left": "train/PNEUMONIA/person1550_virus_2691.jpeg",
+      "left_split": "train",
+      "right": "train/PNEUMONIA/person1069_virus_1772.jpeg",
+      "right_split": "test"
+    },
+    {
+      "hamming_distance": 7,
+      "left": "train/PNEUMONIA/person549_bacteria_2304.jpeg",
+      "left_split": "train",
+      "right": "train/PNEUMONIA/person26_bacteria_131.jpeg",
+      "right_split": "val"
+    },
+    {
+      "hamming_distance": 7,
+      "left": "train/PNEUMONIA/person924_virus_1581.jpeg",
+      "left_split": "train",
+      "right": "test/PNEUMONIA/person1675_virus_2891.jpeg",
+      "right_split": "val"
+    },
+    {
+      "hamming_distance": 8,
+      "left": "train/NORMAL/IM-0619-0001.jpeg",
+      "left_split": "train",
+      "right": "train/NORMAL/IM-0631-0001-0001.jpeg",
+      "right_split": "test"
+    },
+    {
+      "hamming_distance": 8,
+      "left": "train/NORMAL/IM-0650-0001-0001.jpeg",
+      "left_split": "train",
+      "right": "test/NORMAL/NORMAL2-IM-0323-0001.jpeg",
+      "right_split": "val"
+    },
+    {
+      "hamming_distance": 8,
+      "left": "train/PNEUMONIA/person1402_virus_2405.jpeg",
+      "left_split": "train",
+      "right": "train/PNEUMONIA/person684_virus_1275.jpeg",
+      "right_split": "test"
+    },
+    {
+      "hamming_distance": 8,
+      "left": "train/PNEUMONIA/person1406_virus_2409.jpeg",
+      "left_split": "train",
+      "right": "train/PNEUMONIA/person400_virus_794.jpeg",
+      "right_split": "val"
+    },
+    {
+      "hamming_distance": 8,
+      "left": "train/PNEUMONIA/person319_virus_646.jpeg",
+      "left_split": "train",
+      "right": "train/PNEUMONIA/person1242_virus_2108.jpeg",
+      "right_split": "test"
+    }
+  ],
+  "interpretation": "Pairs inside one split cannot affect held-out numbers. Cross-split pairs can: each is a test image with a near-twin in training or validation. A coarse brightness hash over-reports similarity for radiographs, so these counts are an upper bound; the closest pair listed above was inspected by eye and is two different patients."
+}
