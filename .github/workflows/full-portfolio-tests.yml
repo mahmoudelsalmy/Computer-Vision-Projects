@@ -1,0 +1,89 @@
+name: Full portfolio tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "TIER_1_FOUNDATIONAL/**"
+      - "TIER_2_INTERMEDIATE/**"
+      - "TIER_3_ADVANCED/**"
+      - ".github/workflows/full-portfolio-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "TIER_1_FOUNDATIONAL/**"
+      - "TIER_2_INTERMEDIATE/**"
+      - "TIER_3_ADVANCED/**"
+      - ".github/workflows/full-portfolio-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  project-tests:
+    name: Project ${{ matrix.number }} tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - number: "01"
+            directory: TIER_1_FOUNDATIONAL/01_Automatic_Document_ID_Scanner
+          - number: "02"
+            directory: TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector
+          - number: "03"
+            directory: TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher
+          - number: "04"
+            directory: TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter
+          - number: "05"
+            directory: TIER_1_FOUNDATIONAL/05_Automated_Bubble_Sheet_Exam_Grader
+          - number: "06"
+            directory: TIER_1_FOUNDATIONAL/06_Sports_Court_Line_Detector_Top_Down_Tactical_View
+          - number: "07"
+            directory: TIER_2_INTERMEDIATE/07_Smart_Parking_Occupancy_Counter
+          - number: "08"
+            directory: TIER_2_INTERMEDIATE/08_Photogrammetric_Fruit_Produce_Sizer
+          - number: "09"
+            directory: TIER_2_INTERMEDIATE/09_Pilgrim_ID_Luggage_Tag_Rectifier
+          - number: "10"
+            directory: TIER_2_INTERMEDIATE/10_Multi_Exposure_HDR_Fusion
+          - number: "11"
+            directory: TIER_2_INTERMEDIATE/11_Build_Your_Own_ISP_Demo
+          - number: "12"
+            directory: TIER_2_INTERMEDIATE/12_AR_Museum_Campus_Exhibit_Guide
+          - number: "13"
+            directory: TIER_3_ADVANCED/13_Egyptian_Crop_Leaf_Disease_Classifier
+          - number: "14"
+            directory: TIER_3_ADVANCED/14_Arabic_OCR_Character_Word_Classifier
+          - number: "15"
+            directory: TIER_3_ADVANCED/15_Deepfake_Face_Swap_Frame_Detector
+          - number: "16"
+            directory: TIER_3_ADVANCED/16_Cairo_Junction_Vehicle_Counter_Classifier
+          - number: "17"
+            directory: TIER_3_ADVANCED/17_Hajj_Umrah_Crowd_Density_Estimator
+          - number: "18"
+            directory: TIER_3_ADVANCED/18_Medical_Imaging_Screening_Classifier
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: ${{ matrix.directory }}/requirements.txt
+
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest
+        working-directory: ${{ matrix.directory }}
+
+      - name: Run project test suite
+        run: python -m pytest -q tests
+        working-directory: ${{ matrix.directory }}
