@@ -4,8 +4,8 @@ __pycache__/
 venv/
 .env
 data/input/*
-!data/input/.gitkeep
 data/output/*
+!data/input/.gitkeep
 !data/output/.gitkeep
 crops*/
 annotation_cards/
