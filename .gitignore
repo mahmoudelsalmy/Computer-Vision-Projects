@@ -1,1 +1,14 @@
-__pycache__/\n*.py[cod]\n.venv/\nvenv/\n.env\ndata/input/*\ndata/output/*\n!data/input/.gitkeep\n!data/output/.gitkeep\n*.pth\n*.pt\n*.onnx\n*.mp4\n*.avi\n
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+data/input/*
+data/output/*
+!data/input/.gitkeep
+!data/output/.gitkeep
+*.pth
+*.pt
+*.onnx
+*.mp4
+*.avi
