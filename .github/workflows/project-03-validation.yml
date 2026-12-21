@@ -37,3 +37,39 @@ jobs:
         run: python -m compileall -q src scripts tests
       - name: Run Project 03 test suite
         run: python -m pytest -q tests
+      - name: Run standard ground-truth benchmark
+        run: |
+          python scripts/benchmark.py --seed 2026 --scenes 24 --quiet --output docs/results/benchmark_ci.json
+      - name: Run low-overlap stress benchmark
+        run: |
+          python scripts/benchmark.py --seed 2026 --scenes 12 --overlap-min 0.12 --overlap-max 0.25 --max-rotation 12 --quiet --output docs/results/benchmark_stress_ci.json
+      - name: Validate benchmark reports
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          for name, expected in (("benchmark_ci.json", 24), ("benchmark_stress_ci.json", 12)):
+              path = Path("docs/results") / name
+              report = json.loads(path.read_text(encoding="utf-8"))
+              assert report["scene_count"] == expected, (name, report["scene_count"])
+              for blend, result in report["results"].items():
+                  summary = result["summary"]
+                  assert summary["scenes"] == expected, (name, blend, summary)
+                  assert summary["successful"] + summary["failed"] == expected
+                  print(
+                      f"{name} [{blend}]: "
+                      f"stitched={summary['successful']}/{expected}, "
+                      f"correct={summary['correct']}/{expected}, "
+                      f"mean_error={summary['reprojection_mean_px']:.2f}px, "
+                      f"max_error={summary['reprojection_max_px']:.2f}px"
+                  )
+          PY
+      - name: Upload benchmark reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-03-benchmark-reports
+          path: |
+            TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher/docs/results/benchmark_ci.json
+            TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher/docs/results/benchmark_stress_ci.json
+          if-no-files-found: error
