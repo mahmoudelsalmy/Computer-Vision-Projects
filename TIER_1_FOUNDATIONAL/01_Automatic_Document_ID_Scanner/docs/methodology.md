@@ -36,7 +36,7 @@ Enhancement improves local contrast for many page images but may also emphasize 
 
 ## 7. Validation and reporting
 
-The unit tests use generated pages and cover corner ordering, a normal automatic scan, malformed and degenerate geometry, invalid images, out-of-bounds manual points, no-document failure, blur behavior, and output safety limits.
+The unit tests use generated pages and cover corner ordering, a normal automatic scan, malformed and degenerate geometry, invalid images, out-of-bounds manual points, no-document failure, blur behavior, and output safety limits. A second file covers the real-data helpers: metadata parsing, clip and stride selection, the visibility filter, checksum verification, a full extraction from a small local archive, and the scoring functions. Tests never download the dataset and never need a frame from it.
 
 ## 8. Synthetic benchmark and measured results
 
@@ -46,8 +46,20 @@ Every case is scored on four quantities: whether a quadrilateral was returned; c
 
 With seed 20261220 over 120 cases the detector returned a quadrilateral in 120 cases, succeeded in 120, and reached a mean corner error of 6.14 px, a median of 2.33 px, a mean IoU of 0.9719 and a mean runtime of 31.85 ms per image. The error distribution is heavy-tailed: the 90th percentile is 20.24 px and the worst case 46.41 px. Those cases fail by merging a background object that touches the page into the selected contour, which enlarges the quadrilateral while keeping most of the page inside it.
 
-This is a synthetic benchmark with known ground truth. It uses rendered pages with crisp edges and no motion blur, defocus, occlusion, folded paper, or specular highlights, and no real-world document corpus was evaluated. It is a reproducible regression baseline, not a field-accuracy claim, and a 100 % detection rate on it does not discriminate between a strong and a mediocre detector. OCR character error rate and document-type classification were not measured.
+This is a synthetic benchmark with known ground truth. It uses rendered pages with crisp edges and no motion blur, defocus, occlusion, folded paper, or specular highlights. It is a reproducible regression baseline, not a field-accuracy claim, and a 100 % detection rate on it does not discriminate between a strong and a mediocre detector. OCR character error rate and document-type classification were not measured.
+
+## 9. Real-data evaluation: SmartDoc 2015 Challenge 1
+
+The synthetic benchmark cannot show how the detector behaves on photographs, so the same pipeline is also scored on real frames. The SmartDoc 2015 Challenge 1 collection is 24,889 frames from 150 handheld captures of printed pages, taken with a tablet on five backgrounds, with the page quadrilateral annotated in every frame. It is licensed CC BY 4.0 and is not committed to this repository.
+
+`scripts/fetch_smartdoc.py` streams the 1.0 GB archive once, verifies its published SHA-256, and keeps a bounded subset: one document of each of the six types (`*001`) on all five backgrounds, every tenth frame of a clip considered as a candidate, and within each clip the fully visible frames spread evenly, five per clip. A frame is kept only when its annotated page lies entirely inside the image, because a corner outside the frame cannot be localised. The selection is deterministic and uses no random seed; the resulting manifest records the licence, the attribution, the archive checksum and the exact frames.
+
+`scripts/evaluate_real.py` applies the metrics of section 8 unchanged: detection, corner localisation error after distance-minimising correspondence, IoU by convex clipping, and wall-clock runtime of the whole pipeline. Over 150 frames from 30 clips the detector returned a quadrilateral in 52 frames (34.7 %), succeeded in 51 (34.0 %), and on the successful frames reached a mean corner error of 3.77 px (median 3.74 px, 90th percentile 5.40 px) and a mean IoU of 0.9622. Runtime is 35.5 ms per 1920×1080 frame, against 31.9 ms for the smaller synthetic canvas.
+
+The misses are not evenly distributed. On background03, a dark red surface, the page was found in 24 of 30 frames; on background01 (light wood) and background02 (a desk with a hard window shadow) in 11 and 16; on background04, a plain light table where the white page has almost no edge contrast, in 0 of 30; and on background05, a cluttered desk with a cable, markers, a mug and a magazine over and beside the page, in 1 of 30, where the returned quadrilateral was the CD case at IoU 0.00. Only 7 of the 98 misses are frames whose annotated page covers less than the 8 % area floor, so the floor does not explain the detection loss: the page edge is not being extracted. When the page is found, its geometry is as accurate as in the synthetic set.
+
+The collection annotates the page outline only, so rectification and enhancement quality on real frames were not measured and no OCR was run. The subset is 150 frames from 30 of the 150 clips and excludes frames in which the page leaves the image, so the rates depend on that selection.
 
 ## Known limitations
 
-The detector ranks qualifying candidates by contour area only. It can choose a background quadrilateral instead of the page, and background clutter touching the page enlarges the selected contour. It does not estimate blur or provide a confidence score. Corner ordering assumes ordinary page orientation. Manual selection, Hough-line fitting, batch PDF export, real-world dataset evaluation and dataset-based tuning are not implemented.
+The detector ranks qualifying candidates by contour area only. It can choose a background quadrilateral instead of the page, and background clutter touching the page enlarges the selected contour. It does not estimate blur or provide a confidence score. Corner ordering assumes ordinary page orientation. On real frames it finds the page in 34.7 % of the 150-frame subset, and it fails completely on a low-contrast background. Manual selection, Hough-line fitting, batch PDF export, rectification quality measurement against a reference scan, and dataset-based tuning are not implemented.

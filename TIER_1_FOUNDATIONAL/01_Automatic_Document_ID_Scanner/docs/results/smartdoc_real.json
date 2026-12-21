@@ -1,0 +1,6740 @@
+{
+  "dataset": "SmartDoc 2015 Challenge 1 (smartphone-captured document frames)",
+  "source": "https://github.com/jchazalon/smartdoc15-ch1-dataset",
+  "archive": "https://github.com/jchazalon/smartdoc15-ch1-dataset/releases/download/v2.0.0/frames.tar.gz",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "SmartDoc 2015 Challenge 1 dataset by Jean-Christophe Burie, Joseph Chazalon, Mickael Coustaty, Sebastien Eskenazi, Muhammad Muzzamil Luqman, Maroua Mehri, Nibal Nayef, Jean-Marc Ogier, Sophea Prum and Marcal Rusinol, licensed CC BY 4.0",
+  "citation": "@inproceedings{burie2015smartdoc, title = {ICDAR2015 Competition on Smartphone Document Capture and OCR (SmartDoc)}, author = {Burie, Jean-Christophe and Chazalon, Joseph and Coustaty, Mickael and Eskenazi, Sebastien and Luqman, Muhammad Muzzamil and Mehri, Maroua and Nayef, Nibal and Ogier, Jean-Marc and Prum, Sophea and Rusinol, Marcal}, booktitle = {13th International Conference on Document Analysis and Recognition (ICDAR)}, year = {2015}}",
+  "archive_sha256": "3acb8be143fc86c507d90d298097cba762e91a3abf7e2d35ccd5303e13a79eae",
+  "selection": {
+    "rule": "one model per model type (the *001 model of each of the six types) on all five backgrounds; frames sampled on a fixed stride of the clip; within each clip the fully visible frames are spread evenly",
+    "backgrounds": [
+      "background01",
+      "background02",
+      "background03",
+      "background04",
+      "background05"
+    ],
+    "models": [
+      "datasheet001",
+      "letter001",
+      "magazine001",
+      "paper001",
+      "patent001",
+      "tax001"
+    ],
+    "frame_stride": 10,
+    "candidates_per_clip": 24,
+    "frames_per_clip": 5,
+    "visible_margin_px": 2.0,
+    "clips": 30
+  },
+  "iou_success_threshold": 0.5,
+  "opencv_version": "4.10.0",
+  "numpy_version": "2.2.6",
+  "metrics": {
+    "frames": 150,
+    "detection_rate": 0.3466666666666667,
+    "success_rate": 0.34,
+    "mean_corner_error_px": 3.7729803921568625,
+    "median_corner_error_px": 3.738,
+    "p90_corner_error_px": 5.402,
+    "p95_corner_error_px": 5.764,
+    "max_corner_error_px": 6.635,
+    "mean_iou": 0.9622214038461538,
+    "median_iou": 0.9817309999999999,
+    "mean_runtime_ms": 35.5205,
+    "median_runtime_ms": 33.269999999999996,
+    "p95_runtime_ms": 45.481399999999994,
+    "failures": {
+      "no_detection": 98,
+      "low_iou": 1,
+      "no_detection_below_area_floor": 7
+    },
+    "by_background": {
+      "background01": {
+        "frames": 30,
+        "detected": 11,
+        "detection_rate": 0.36666666666666664,
+        "success_rate": 0.36666666666666664,
+        "mean_iou": 0.9841270909090909,
+        "median_iou": 0.984856,
+        "mean_corner_error_px": 3.3563636363636364,
+        "median_corner_error_px": 3.296
+      },
+      "background02": {
+        "frames": 30,
+        "detected": 16,
+        "detection_rate": 0.5333333333333333,
+        "success_rate": 0.5333333333333333,
+        "mean_iou": 0.9736987500000001,
+        "median_iou": 0.9738899999999999,
+        "mean_corner_error_px": 4.99925,
+        "median_corner_error_px": 5.0024999999999995
+      },
+      "background03": {
+        "frames": 30,
+        "detected": 24,
+        "detection_rate": 0.8,
+        "success_rate": 0.8,
+        "mean_iou": 0.9846222916666667,
+        "median_iou": 0.9841005,
+        "mean_corner_error_px": 3.1464166666666666,
+        "median_corner_error_px": 3.25
+      },
+      "background04": {
+        "frames": 30,
+        "detected": 0,
+        "detection_rate": 0.0,
+        "success_rate": 0.0,
+        "mean_iou": null,
+        "median_iou": null,
+        "mean_corner_error_px": null,
+        "median_corner_error_px": null
+      },
+      "background05": {
+        "frames": 30,
+        "detected": 1,
+        "detection_rate": 0.03333333333333333,
+        "success_rate": 0.0,
+        "mean_iou": 0.0,
+        "median_iou": 0.0,
+        "mean_corner_error_px": null,
+        "median_corner_error_px": null
+      }
+    },
+    "by_model_type": {
+      "datasheet": {
+        "frames": 25,
+        "detected": 6,
+        "detection_rate": 0.24,
+        "success_rate": 0.24,
+        "mean_iou": 0.9820315000000001,
+        "median_iou": 0.9821745,
+        "mean_corner_error_px": 3.784333333333333,
+        "median_corner_error_px": 3.358
+      },
+      "letter": {
+        "frames": 25,
+        "detected": 8,
+        "detection_rate": 0.32,
+        "success_rate": 0.32,
+        "mean_iou": 0.9786065,
+        "median_iou": 0.9794320000000001,
+        "mean_corner_error_px": 4.164875,
+        "median_corner_error_px": 4.3225
+      },
+      "magazine": {
+        "frames": 25,
+        "detected": 10,
+        "detection_rate": 0.4,
+        "success_rate": 0.4,
+        "mean_iou": 0.9851113999999999,
+        "median_iou": 0.9848915,
+        "mean_corner_error_px": 3.0812999999999997,
+        "median_corner_error_px": 2.895
+      },
+      "paper": {
+        "frames": 25,
+        "detected": 11,
+        "detection_rate": 0.44,
+        "success_rate": 0.44,
+        "mean_iou": 0.9790356363636363,
+        "median_iou": 0.979025,
+        "mean_corner_error_px": 3.9563636363636365,
+        "median_corner_error_px": 3.553
+      },
+      "patent": {
+        "frames": 25,
+        "detected": 12,
+        "detection_rate": 0.48,
+        "success_rate": 0.44,
+        "mean_iou": 0.8995941666666667,
+        "median_iou": 0.9809775000000001,
+        "mean_corner_error_px": 3.727909090909091,
+        "median_corner_error_px": 3.893
+      },
+      "tax": {
+        "frames": 25,
+        "detected": 5,
+        "detection_rate": 0.2,
+        "success_rate": 0.2,
+        "mean_iou": 0.9797672000000001,
+        "median_iou": 0.975832,
+        "mean_corner_error_px": 4.211399999999999,
+        "median_corner_error_px": 4.631
+      }
+    }
+  },
+  "frames": [
+    {
+      "image_path": "background01/datasheet001/frame_0010.jpeg",
+      "background": "background01",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 10,
+      "page_area_fraction": 0.16296676150473316,
+      "truth": [
+        [
+          692.6599731445312,
+          208.00999450683594
+        ],
+        [
+          1161.2099609375,
+          196.61000061035156
+        ],
+        [
+          1233.1300048828125,
+          855.780029296875
+        ],
+        [
+          687.5900268554688,
+          879.4600219726562
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 31.147,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/datasheet001/frame_0070.jpeg",
+      "background": "background01",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 70,
+      "page_area_fraction": 0.17280161707564023,
+      "truth": [
+        [
+          699.6199951171875,
+          185.5399932861328
+        ],
+        [
+          1180.010009765625,
+          179.86000061035156
+        ],
+        [
+          1270.6099853515625,
+          856.780029296875
+        ],
+        [
+          712.3900146484375,
+          885.239990234375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.02,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/datasheet001/frame_0120.jpeg",
+      "background": "background01",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 120,
+      "page_area_fraction": 0.15058114718686996,
+      "truth": [
+        [
+          870.02001953125,
+          189.30999755859375
+        ],
+        [
+          1316.5,
+          159.74000549316406
+        ],
+        [
+          1482.4100341796875,
+          780.72998046875
+        ],
+        [
+          968.3400268554688,
+          843.260009765625
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.7,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/datasheet001/frame_0170.jpeg",
+      "background": "background01",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 170,
+      "page_area_fraction": 0.15945477972850347,
+      "truth": [
+        [
+          710.9500122070312,
+          183.58999633789062
+        ],
+        [
+          1173.8299560546875,
+          187.55999755859375
+        ],
+        [
+          1217.489990234375,
+          839.02001953125
+        ],
+        [
+          666.5399780273438,
+          836.6599731445312
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 26.866,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/datasheet001/frame_0230.jpeg",
+      "background": "background01",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 230,
+      "page_area_fraction": 0.1581637233436521,
+      "truth": [
+        [
+          774.52001953125,
+          170.39999389648438
+        ],
+        [
+          1237.739990234375,
+          172.9199981689453
+        ],
+        [
+          1344.3199462890625,
+          803.2100219726562
+        ],
+        [
+          784.72998046875,
+          820.989990234375
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 146.828,
+      "iou": 0.98074,
+      "corner_error_px": 5.004,
+      "detected_corners": [
+        [
+          776.0,
+          164.8000030517578
+        ],
+        [
+          1240.0,
+          168.0
+        ],
+        [
+          1350.4000244140625,
+          803.2000122070312
+        ],
+        [
+          782.4000244140625,
+          822.4000244140625
+        ]
+      ],
+      "display_corners": [
+        [
+          776.0,
+          164.8000030517578
+        ],
+        [
+          1240.0,
+          168.0
+        ],
+        [
+          1350.4000244140625,
+          803.2000122070312
+        ],
+        [
+          782.4000244140625,
+          822.4000244140625
+        ]
+      ]
+    },
+    {
+      "image_path": "background01/letter001/frame_0010.jpeg",
+      "background": "background01",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 10,
+      "page_area_fraction": 0.1598634272870098,
+      "truth": [
+        [
+          610.1900024414062,
+          245.9499969482422
+        ],
+        [
+          1071.9300537109375,
+          229.7899932861328
+        ],
+        [
+          1160.530029296875,
+          875.3699951171875
+        ],
+        [
+          620.9600219726562,
+          918.7000122070312
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 28.366,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/letter001/frame_0050.jpeg",
+      "background": "background01",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 50,
+      "page_area_fraction": 0.13569909948715284,
+      "truth": [
+        [
+          914.010009765625,
+          206.0500030517578
+        ],
+        [
+          1339.72998046875,
+          196.60000610351562
+        ],
+        [
+          1472.2099609375,
+          789.4600219726562
+        ],
+        [
+          975.72998046875,
+          824.3599853515625
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 28.12,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/letter001/frame_0100.jpeg",
+      "background": "background01",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 100,
+      "page_area_fraction": 0.11428429833115472,
+      "truth": [
+        [
+          749.22998046875,
+          260.760009765625
+        ],
+        [
+          1145.22998046875,
+          274.4700012207031
+        ],
+        [
+          1183.1300048828125,
+          818.0599975585938
+        ],
+        [
+          714.0599975585938,
+          813.010009765625
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.685,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/letter001/frame_0150.jpeg",
+      "background": "background01",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 150,
+      "page_area_fraction": 0.15807112498946044,
+      "truth": [
+        [
+          767.8200073242188,
+          198.75999450683594
+        ],
+        [
+          1226.8299560546875,
+          177.6300048828125
+        ],
+        [
+          1360.719970703125,
+          810.2899780273438
+        ],
+        [
+          818.8099975585938,
+          862.4600219726562
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 28.925,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/letter001/frame_0190.jpeg",
+      "background": "background01",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 190,
+      "page_area_fraction": 0.15998289201841634,
+      "truth": [
+        [
+          727.8400268554688,
+          202.94000244140625
+        ],
+        [
+          1189.719970703125,
+          214.6199951171875
+        ],
+        [
+          1273.6600341796875,
+          855.3599853515625
+        ],
+        [
+          719.4600219726562,
+          868.0999755859375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 28.109,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/magazine001/frame_0010.jpeg",
+      "background": "background01",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 10,
+      "page_area_fraction": 0.1141702548474976,
+      "truth": [
+        [
+          706.219970703125,
+          306.5799865722656
+        ],
+        [
+          1100.260009765625,
+          292.0199890136719
+        ],
+        [
+          1207.969970703125,
+          824.52001953125
+        ],
+        [
+          740.239990234375,
+          864.0599975585938
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 42.15,
+      "iou": 0.984856,
+      "corner_error_px": 2.907,
+      "detected_corners": [
+        [
+          704.0,
+          304.0
+        ],
+        [
+          1099.199951171875,
+          291.20001220703125
+        ],
+        [
+          1206.4000244140625,
+          822.4000244140625
+        ],
+        [
+          736.0,
+          864.0
+        ]
+      ],
+      "display_corners": [
+        [
+          704.0,
+          304.0
+        ],
+        [
+          1099.199951171875,
+          291.20001220703125
+        ],
+        [
+          1206.4000244140625,
+          822.4000244140625
+        ],
+        [
+          736.0,
+          864.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background01/magazine001/frame_0060.jpeg",
+      "background": "background01",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 60,
+      "page_area_fraction": 0.11594008820160277,
+      "truth": [
+        [
+          839.4400024414062,
+          276.2799987792969
+        ],
+        [
+          1233.510009765625,
+          244.8300018310547
+        ],
+        [
+          1400.1600341796875,
+          775.1500244140625
+        ],
+        [
+          934.9400024414062,
+          836.7000122070312
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 45.092,
+      "iou": 0.981532,
+      "corner_error_px": 3.794,
+      "detected_corners": [
+        [
+          836.7999877929688,
+          275.20001220703125
+        ],
+        [
+          1240.0,
+          241.60000610351562
+        ],
+        [
+          1398.4000244140625,
+          772.7999877929688
+        ],
+        [
+          932.7999877929688,
+          836.7999877929688
+        ]
+      ],
+      "display_corners": [
+        [
+          836.7999877929688,
+          275.20001220703125
+        ],
+        [
+          1240.0,
+          241.60000610351562
+        ],
+        [
+          1398.4000244140625,
+          772.7999877929688
+        ],
+        [
+          932.7999877929688,
+          836.7999877929688
+        ]
+      ]
+    },
+    {
+      "image_path": "background01/magazine001/frame_0110.jpeg",
+      "background": "background01",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 110,
+      "page_area_fraction": 0.14409142063849786,
+      "truth": [
+        [
+          727.3400268554688,
+          213.0500030517578
+        ],
+        [
+          1168.0,
+          235.86000061035156
+        ],
+        [
+          1180.1400146484375,
+          848.5999755859375
+        ],
+        [
+          642.6400146484375,
+          818.2000122070312
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 49.55,
+      "iou": 0.988906,
+      "corner_error_px": 2.501,
+      "detected_corners": [
+        [
+          723.2000122070312,
+          211.1999969482422
+        ],
+        [
+          1168.0,
+          235.1999969482422
+        ],
+        [
+          1177.5999755859375,
+          846.4000244140625
+        ],
+        [
+          641.5999755859375,
+          819.2000122070312
+        ]
+      ],
+      "display_corners": [
+        [
+          723.2000122070312,
+          211.1999969482422
+        ],
+        [
+          1168.0,
+          235.1999969482422
+        ],
+        [
+          1177.5999755859375,
+          846.4000244140625
+        ],
+        [
+          641.5999755859375,
+          819.2000122070312
+        ]
+      ]
+    },
+    {
+      "image_path": "background01/magazine001/frame_0160.jpeg",
+      "background": "background01",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 160,
+      "page_area_fraction": 0.10935888098197828,
+      "truth": [
+        [
+          856.6099853515625,
+          244.6999969482422
+        ],
+        [
+          1236.68994140625,
+          201.38999938964844
+        ],
+        [
+          1442.9100341796875,
+          707.6799926757812
+        ],
+        [
+          1001.9099731445312,
+          789.5399780273438
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 42.71,
+      "iou": 0.987246,
+      "corner_error_px": 2.374,
+      "detected_corners": [
+        [
+          852.7999877929688,
+          244.8000030517578
+        ],
+        [
+          1236.800048828125,
+          200.0
+        ],
+        [
+          1444.800048828125,
+          708.7999877929688
+        ],
+        [
+          1000.0,
+          790.4000244140625
+        ]
+      ],
+      "display_corners": [
+        [
+          852.7999877929688,
+          244.8000030517578
+        ],
+        [
+          1236.800048828125,
+          200.0
+        ],
+        [
+          1444.800048828125,
+          708.7999877929688
+        ],
+        [
+          1000.0,
+          790.4000244140625
+        ]
+      ]
+    },
+    {
+      "image_path": "background01/magazine001/frame_0210.jpeg",
+      "background": "background01",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 210,
+      "page_area_fraction": 0.10739037045760563,
+      "truth": [
+        [
+          766.9000244140625,
+          216.47000122070312
+        ],
+        [
+          1155.8699951171875,
+          239.35000610351562
+        ],
+        [
+          1159.18994140625,
+          761.1400146484375
+        ],
+        [
+          692.3499755859375,
+          731.0800170898438
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 41.35,
+      "iou": 0.984927,
+      "corner_error_px": 2.832,
+      "detected_corners": [
+        [
+          763.2000122070312,
+          214.39999389648438
+        ],
+        [
+          1156.800048828125,
+          238.39999389648438
+        ],
+        [
+          1156.800048828125,
+          760.0
+        ],
+        [
+          689.5999755859375,
+          729.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          763.2000122070312,
+          214.39999389648438
+        ],
+        [
+          1156.800048828125,
+          238.39999389648438
+        ],
+        [
+          1156.800048828125,
+          760.0
+        ],
+        [
+          689.5999755859375,
+          729.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background01/paper001/frame_0010.jpeg",
+      "background": "background01",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 10,
+      "page_area_fraction": 0.16623470278596084,
+      "truth": [
+        [
+          715.510009765625,
+          196.8800048828125
+        ],
+        [
+          1189.1099853515625,
+          182.6199951171875
+        ],
+        [
+          1259.0999755859375,
+          857.77001953125
+        ],
+        [
+          721.4500122070312,
+          882.2999877929688
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.43,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/paper001/frame_0050.jpeg",
+      "background": "background01",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 50,
+      "page_area_fraction": 0.1589436157883453,
+      "truth": [
+        [
+          624.5800170898438,
+          220.67999267578125
+        ],
+        [
+          1087.6600341796875,
+          204.60000610351562
+        ],
+        [
+          1139.68994140625,
+          863.5599975585938
+        ],
+        [
+          607.6799926757812,
+          885.239990234375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.295,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/paper001/frame_0100.jpeg",
+      "background": "background01",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 100,
+      "page_area_fraction": 0.15756378836521648,
+      "truth": [
+        [
+          616.7899780273438,
+          297.05999755859375
+        ],
+        [
+          1065.760009765625,
+          209.3800048828125
+        ],
+        [
+          1279.0999755859375,
+          823.3800048828125
+        ],
+        [
+          770.5399780273438,
+          961.4000244140625
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 32.528,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/paper001/frame_0150.jpeg",
+      "background": "background01",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 150,
+      "page_area_fraction": 0.11685516229974248,
+      "truth": [
+        [
+          801.989990234375,
+          238.6999969482422
+        ],
+        [
+          1201.530029296875,
+          234.58999633789062
+        ],
+        [
+          1286.550048828125,
+          783.3300170898438
+        ],
+        [
+          815.510009765625,
+          800.8400268554688
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 30.327,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/paper001/frame_0190.jpeg",
+      "background": "background01",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 190,
+      "page_area_fraction": 0.09582649421862259,
+      "truth": [
+        [
+          866.4000244140625,
+          209.10000610351562
+        ],
+        [
+          1220.0899658203125,
+          315.4800109863281
+        ],
+        [
+          1091.0,
+          792.530029296875
+        ],
+        [
+          670.4600219726562,
+          657.1900024414062
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 41.727,
+      "iou": 0.985125,
+      "corner_error_px": 3.553,
+      "detected_corners": [
+        [
+          864.0,
+          208.0
+        ],
+        [
+          1225.5999755859375,
+          313.6000061035156
+        ],
+        [
+          1091.199951171875,
+          790.4000244140625
+        ],
+        [
+          670.4000244140625,
+          660.7999877929688
+        ]
+      ],
+      "display_corners": [
+        [
+          864.0,
+          208.0
+        ],
+        [
+          1225.5999755859375,
+          313.6000061035156
+        ],
+        [
+          1091.199951171875,
+          790.4000244140625
+        ],
+        [
+          670.4000244140625,
+          660.7999877929688
+        ]
+      ]
+    },
+    {
+      "image_path": "background01/patent001/frame_0010.jpeg",
+      "background": "background01",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 10,
+      "page_area_fraction": 0.10503975128055448,
+      "truth": [
+        [
+          718.9400024414062,
+          344.55999755859375
+        ],
+        [
+          1087.3800048828125,
+          269.8299865722656
+        ],
+        [
+          1337.3499755859375,
+          734.3400268554688
+        ],
+        [
+          913.0800170898438,
+          864.3900146484375
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 40.519,
+      "iou": 0.9855,
+      "corner_error_px": 3.296,
+      "detected_corners": [
+        [
+          718.4000244140625,
+          342.3999938964844
+        ],
+        [
+          1084.800048828125,
+          264.0
+        ],
+        [
+          1336.0,
+          736.0
+        ],
+        [
+          915.2000122070312,
+          865.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          718.4000244140625,
+          342.3999938964844
+        ],
+        [
+          1084.800048828125,
+          264.0
+        ],
+        [
+          1336.0,
+          736.0
+        ],
+        [
+          915.2000122070312,
+          865.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background01/patent001/frame_0050.jpeg",
+      "background": "background01",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 50,
+      "page_area_fraction": 0.12083798233607485,
+      "truth": [
+        [
+          431.0799865722656,
+          234.57000732421875
+        ],
+        [
+          844.3300170898438,
+          195.9600067138672
+        ],
+        [
+          918.239990234375,
+          731.6900024414062
+        ],
+        [
+          421.80999755859375,
+          793.5
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 41.721,
+      "iou": 0.983992,
+      "corner_error_px": 3.893,
+      "detected_corners": [
+        [
+          425.6000061035156,
+          235.1999969482422
+        ],
+        [
+          844.7999877929688,
+          192.0
+        ],
+        [
+          916.7999877929688,
+          731.2000122070312
+        ],
+        [
+          417.6000061035156,
+          795.2000122070312
+        ]
+      ],
+      "display_corners": [
+        [
+          425.6000061035156,
+          235.1999969482422
+        ],
+        [
+          844.7999877929688,
+          192.0
+        ],
+        [
+          916.7999877929688,
+          731.2000122070312
+        ],
+        [
+          417.6000061035156,
+          795.2000122070312
+        ]
+      ]
+    },
+    {
+      "image_path": "background01/patent001/frame_0090.jpeg",
+      "background": "background01",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 90,
+      "page_area_fraction": 0.0930083533831205,
+      "truth": [
+        [
+          799.739990234375,
+          314.6199951171875
+        ],
+        [
+          1136.2099609375,
+          218.13999938964844
+        ],
+        [
+          1406.699951171875,
+          654.219970703125
+        ],
+        [
+          1042.6700439453125,
+          801.3099975585938
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 39.343,
+      "iou": 0.977963,
+      "corner_error_px": 3.897,
+      "detected_corners": [
+        [
+          798.4000244140625,
+          312.0
+        ],
+        [
+          1137.5999755859375,
+          214.39999389648438
+        ],
+        [
+          1406.4000244140625,
+          652.7999877929688
+        ],
+        [
+          1040.0,
+          808.0
+        ]
+      ],
+      "display_corners": [
+        [
+          798.4000244140625,
+          312.0
+        ],
+        [
+          1137.5999755859375,
+          214.39999389648438
+        ],
+        [
+          1406.4000244140625,
+          652.7999877929688
+        ],
+        [
+          1040.0,
+          808.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background01/patent001/frame_0140.jpeg",
+      "background": "background01",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 140,
+      "page_area_fraction": 0.10269023604896776,
+      "truth": [
+        [
+          700.2999877929688,
+          211.5399932861328
+        ],
+        [
+          1085.030029296875,
+          237.07000732421875
+        ],
+        [
+          1071.3399658203125,
+          742.1699829101562
+        ],
+        [
+          615.030029296875,
+          712.7000122070312
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 40.532,
+      "iou": 0.984611,
+      "corner_error_px": 2.869,
+      "detected_corners": [
+        [
+          697.5999755859375,
+          208.0
+        ],
+        [
+          1083.199951171875,
+          233.60000610351562
+        ],
+        [
+          1072.0,
+          742.4000244140625
+        ],
+        [
+          612.7999877929688,
+          713.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          697.5999755859375,
+          208.0
+        ],
+        [
+          1083.199951171875,
+          233.60000610351562
+        ],
+        [
+          1072.0,
+          742.4000244140625
+        ],
+        [
+          612.7999877929688,
+          713.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background01/patent001/frame_0180.jpeg",
+      "background": "background01",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 180,
+      "page_area_fraction": 0.12990878191685445,
+      "truth": [
+        [
+          736.739990234375,
+          182.00999450683594
+        ],
+        [
+          1164.8299560546875,
+          182.22000122070312
+        ],
+        [
+          1213.3800048828125,
+          751.8900146484375
+        ],
+        [
+          696.3300170898438,
+          752.3800048828125
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.356,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/tax001/frame_0010.jpeg",
+      "background": "background01",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 10,
+      "page_area_fraction": 0.13087693074318343,
+      "truth": [
+        [
+          725.219970703125,
+          285.2799987792969
+        ],
+        [
+          1143.47998046875,
+          263.3800048828125
+        ],
+        [
+          1252.4200439453125,
+          845.8800048828125
+        ],
+        [
+          766.77001953125,
+          892.3300170898438
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 30.453,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/tax001/frame_0060.jpeg",
+      "background": "background01",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 60,
+      "page_area_fraction": 0.1389524895674111,
+      "truth": [
+        [
+          755.989990234375,
+          187.07000732421875
+        ],
+        [
+          1193.22998046875,
+          186.6300048828125
+        ],
+        [
+          1246.550048828125,
+          798.8800048828125
+        ],
+        [
+          744.8800048828125,
+          802.1799926757812
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 30.44,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/tax001/frame_0110.jpeg",
+      "background": "background01",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 110,
+      "page_area_fraction": 0.12954326741487163,
+      "truth": [
+        [
+          727.8900146484375,
+          220.1699981689453
+        ],
+        [
+          1149.8499755859375,
+          218.49000549316406
+        ],
+        [
+          1223.9100341796875,
+          802.27001953125
+        ],
+        [
+          738.5700073242188,
+          818.9500122070312
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 30.032,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/tax001/frame_0150.jpeg",
+      "background": "background01",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 150,
+      "page_area_fraction": 0.1341311463431734,
+      "truth": [
+        [
+          598.0399780273438,
+          239.39999389648438
+        ],
+        [
+          1027.6600341796875,
+          222.9199981689453
+        ],
+        [
+          1061.5799560546875,
+          822.6799926757812
+        ],
+        [
+          562.510009765625,
+          837.6599731445312
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 30.201,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background01/tax001/frame_0200.jpeg",
+      "background": "background01",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 200,
+      "page_area_fraction": 0.13893437979586495,
+      "truth": [
+        [
+          694.260009765625,
+          164.55999755859375
+        ],
+        [
+          1127.93994140625,
+          128.0
+        ],
+        [
+          1298.9000244140625,
+          713.0599975585938
+        ],
+        [
+          814.4600219726562,
+          796.5599975585938
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 32.579,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/datasheet001/frame_0010.jpeg",
+      "background": "background02",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 10,
+      "page_area_fraction": 0.14775739486057263,
+      "truth": [
+        [
+          642.97998046875,
+          201.24000549316406
+        ],
+        [
+          1095.4200439453125,
+          193.0399932861328
+        ],
+        [
+          1180.97998046875,
+          800.2000122070312
+        ],
+        [
+          648.280029296875,
+          834.22998046875
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 45.257,
+      "iou": 0.972751,
+      "corner_error_px": 6.03,
+      "detected_corners": [
+        [
+          636.7999877929688,
+          201.60000610351562
+        ],
+        [
+          1094.4000244140625,
+          190.39999389648438
+        ],
+        [
+          1185.5999755859375,
+          793.5999755859375
+        ],
+        [
+          641.5999755859375,
+          832.0
+        ]
+      ],
+      "display_corners": [
+        [
+          636.7999877929688,
+          201.60000610351562
+        ],
+        [
+          1094.4000244140625,
+          190.39999389648438
+        ],
+        [
+          1185.5999755859375,
+          793.5999755859375
+        ],
+        [
+          641.5999755859375,
+          832.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/datasheet001/frame_0060.jpeg",
+      "background": "background02",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 60,
+      "page_area_fraction": 0.1231396305231,
+      "truth": [
+        [
+          645.219970703125,
+          195.82000732421875
+        ],
+        [
+          1063.8800048828125,
+          207.8800048828125
+        ],
+        [
+          1087.8199462890625,
+          758.7000122070312
+        ],
+        [
+          585.9400024414062,
+          753.8900146484375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.063,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/datasheet001/frame_0110.jpeg",
+      "background": "background02",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 110,
+      "page_area_fraction": 0.11421579813986704,
+      "truth": [
+        [
+          851.3099975585938,
+          274.3699951171875
+        ],
+        [
+          1252.6700439453125,
+          266.4599914550781
+        ],
+        [
+          1393.3800048828125,
+          783.4299926757812
+        ],
+        [
+          907.5700073242188,
+          816.2100219726562
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.362,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/datasheet001/frame_0170.jpeg",
+      "background": "background02",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 170,
+      "page_area_fraction": 0.1303137943593174,
+      "truth": [
+        [
+          821.5,
+          185.57000732421875
+        ],
+        [
+          1249.239990234375,
+          161.72000122070312
+        ],
+        [
+          1383.1800537109375,
+          721.4199829101562
+        ],
+        [
+          874.6300048828125,
+          766.530029296875
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 28.12,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/datasheet001/frame_0220.jpeg",
+      "background": "background02",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 220,
+      "page_area_fraction": 0.0961748403250812,
+      "truth": [
+        [
+          900.719970703125,
+          184.8300018310547
+        ],
+        [
+          1280.56005859375,
+          234.14999389648438
+        ],
+        [
+          1236.8800048828125,
+          707.5399780273438
+        ],
+        [
+          776.260009765625,
+          636.5
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 26.141,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/letter001/frame_0010.jpeg",
+      "background": "background02",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 10,
+      "page_area_fraction": 0.10461762427409724,
+      "truth": [
+        [
+          779.6900024414062,
+          299.1099853515625
+        ],
+        [
+          1160.510009765625,
+          291.3999938964844
+        ],
+        [
+          1245.9000244140625,
+          802.8900146484375
+        ],
+        [
+          791.030029296875,
+          822.780029296875
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 41.153,
+      "iou": 0.975506,
+      "corner_error_px": 4.249,
+      "detected_corners": [
+        [
+          772.7999877929688,
+          297.6000061035156
+        ],
+        [
+          1163.199951171875,
+          289.6000061035156
+        ],
+        [
+          1246.4000244140625,
+          803.2000122070312
+        ],
+        [
+          785.5999755859375,
+          825.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          772.7999877929688,
+          297.6000061035156
+        ],
+        [
+          1163.199951171875,
+          289.6000061035156
+        ],
+        [
+          1246.4000244140625,
+          803.2000122070312
+        ],
+        [
+          785.5999755859375,
+          825.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/letter001/frame_0060.jpeg",
+      "background": "background02",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 60,
+      "page_area_fraction": 0.11550008830721012,
+      "truth": [
+        [
+          1012.3800048828125,
+          266.2200012207031
+        ],
+        [
+          1408.5,
+          247.05999755859375
+        ],
+        [
+          1545.3399658203125,
+          791.5900268554688
+        ],
+        [
+          1076.4200439453125,
+          818.469970703125
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 26.855,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/letter001/frame_0110.jpeg",
+      "background": "background02",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 110,
+      "page_area_fraction": 0.11254627917910792,
+      "truth": [
+        [
+          668.7999877929688,
+          214.82000732421875
+        ],
+        [
+          1067.3900146484375,
+          206.61000061035156
+        ],
+        [
+          1133.27001953125,
+          737.3300170898438
+        ],
+        [
+          664.4099731445312,
+          758.1799926757812
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 28.613,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/letter001/frame_0160.jpeg",
+      "background": "background02",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 160,
+      "page_area_fraction": 0.11200852016133456,
+      "truth": [
+        [
+          761.010009765625,
+          300.7300109863281
+        ],
+        [
+          1151.8399658203125,
+          260.29998779296875
+        ],
+        [
+          1304.510009765625,
+          772.969970703125
+        ],
+        [
+          835.0499877929688,
+          839.719970703125
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 41.62,
+      "iou": 0.978163,
+      "corner_error_px": 4.396,
+      "detected_corners": [
+        [
+          753.5999755859375,
+          300.79998779296875
+        ],
+        [
+          1152.0,
+          259.20001220703125
+        ],
+        [
+          1302.4000244140625,
+          774.4000244140625
+        ],
+        [
+          828.7999877929688,
+          841.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          753.5999755859375,
+          300.79998779296875
+        ],
+        [
+          1152.0,
+          259.20001220703125
+        ],
+        [
+          1302.4000244140625,
+          774.4000244140625
+        ],
+        [
+          828.7999877929688,
+          841.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/letter001/frame_0210.jpeg",
+      "background": "background02",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 210,
+      "page_area_fraction": 0.10033884517677372,
+      "truth": [
+        [
+          798.1300048828125,
+          214.88999938964844
+        ],
+        [
+          1177.050048828125,
+          188.8000030517578
+        ],
+        [
+          1309.989990234375,
+          670.239990234375
+        ],
+        [
+          857.4600219726562,
+          717.4600219726562
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 40.34,
+      "iou": 0.96189,
+      "corner_error_px": 6.635,
+      "detected_corners": [
+        [
+          788.7999877929688,
+          208.0
+        ],
+        [
+          1177.5999755859375,
+          187.1999969482422
+        ],
+        [
+          1307.199951171875,
+          673.5999755859375
+        ],
+        [
+          849.5999755859375,
+          721.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          788.7999877929688,
+          208.0
+        ],
+        [
+          1177.5999755859375,
+          187.1999969482422
+        ],
+        [
+          1307.199951171875,
+          673.5999755859375
+        ],
+        [
+          849.5999755859375,
+          721.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/magazine001/frame_0010.jpeg",
+      "background": "background02",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 10,
+      "page_area_fraction": 0.09542924901604653,
+      "truth": [
+        [
+          671.9299926757812,
+          325.4599914550781
+        ],
+        [
+          1034.6600341796875,
+          272.32000732421875
+        ],
+        [
+          1203.550048828125,
+          731.3499755859375
+        ],
+        [
+          783.3499755859375,
+          824.8900146484375
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 43.057,
+      "iou": 0.979034,
+      "corner_error_px": 3.738,
+      "detected_corners": [
+        [
+          665.5999755859375,
+          323.20001220703125
+        ],
+        [
+          1032.0,
+          268.79998779296875
+        ],
+        [
+          1203.199951171875,
+          731.2000122070312
+        ],
+        [
+          780.7999877929688,
+          827.2000122070312
+        ]
+      ],
+      "display_corners": [
+        [
+          665.5999755859375,
+          323.20001220703125
+        ],
+        [
+          1032.0,
+          268.79998779296875
+        ],
+        [
+          1203.199951171875,
+          731.2000122070312
+        ],
+        [
+          780.7999877929688,
+          827.2000122070312
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/magazine001/frame_0060.jpeg",
+      "background": "background02",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 60,
+      "page_area_fraction": 0.07359661129299166,
+      "truth": [
+        [
+          867.5700073242188,
+          215.05999755859375
+        ],
+        [
+          1208.219970703125,
+          226.6199951171875
+        ],
+        [
+          1244.489990234375,
+          631.5800170898438
+        ],
+        [
+          830.22998046875,
+          618.6900024414062
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 30.002,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/magazine001/frame_0110.jpeg",
+      "background": "background02",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 110,
+      "page_area_fraction": 0.12107828608732234,
+      "truth": [
+        [
+          785.760009765625,
+          161.14999389648438
+        ],
+        [
+          1197.760009765625,
+          143.1999969482422
+        ],
+        [
+          1271.56005859375,
+          705.5
+        ],
+        [
+          803.25,
+          734.77001953125
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 43.138,
+      "iou": 0.979217,
+      "corner_error_px": 5.024,
+      "detected_corners": [
+        [
+          777.5999755859375,
+          164.8000030517578
+        ],
+        [
+          1196.800048828125,
+          137.60000610351562
+        ],
+        [
+          1270.4000244140625,
+          705.5999755859375
+        ],
+        [
+          800.0,
+          737.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          777.5999755859375,
+          164.8000030517578
+        ],
+        [
+          1196.800048828125,
+          137.60000610351562
+        ],
+        [
+          1270.4000244140625,
+          705.5999755859375
+        ],
+        [
+          800.0,
+          737.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/magazine001/frame_0150.jpeg",
+      "background": "background02",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 150,
+      "page_area_fraction": 0.14898694457219486,
+      "truth": [
+        [
+          943.27001953125,
+          188.0399932861328
+        ],
+        [
+          1392.239990234375,
+          140.9199981689453
+        ],
+        [
+          1523.6600341796875,
+          775.1099853515625
+        ],
+        [
+          1027.739990234375,
+          836.8099975585938
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 28.591,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/magazine001/frame_0200.jpeg",
+      "background": "background02",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 200,
+      "page_area_fraction": 0.14511608849538846,
+      "truth": [
+        [
+          550.3699951171875,
+          226.30999755859375
+        ],
+        [
+          996.489990234375,
+          183.36000061035156
+        ],
+        [
+          1078.550048828125,
+          802.1900024414062
+        ],
+        [
+          575.5999755859375,
+          863.8900146484375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 30.595,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/paper001/frame_0010.jpeg",
+      "background": "background02",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 10,
+      "page_area_fraction": 0.09325432644812134,
+      "truth": [
+        [
+          755.3699951171875,
+          354.010009765625
+        ],
+        [
+          1109.780029296875,
+          281.20001220703125
+        ],
+        [
+          1291.7900390625,
+          734.510009765625
+        ],
+        [
+          877.6799926757812,
+          837.5399780273438
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 41.065,
+      "iou": 0.970601,
+      "corner_error_px": 5.498,
+      "detected_corners": [
+        [
+          748.7999877929688,
+          353.6000061035156
+        ],
+        [
+          1108.800048828125,
+          278.3999938964844
+        ],
+        [
+          1297.5999755859375,
+          731.2000122070312
+        ],
+        [
+          873.5999755859375,
+          841.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          748.7999877929688,
+          353.6000061035156
+        ],
+        [
+          1108.800048828125,
+          278.3999938964844
+        ],
+        [
+          1297.5999755859375,
+          731.2000122070312
+        ],
+        [
+          873.5999755859375,
+          841.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/paper001/frame_0070.jpeg",
+      "background": "background02",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 70,
+      "page_area_fraction": 0.08518306667636756,
+      "truth": [
+        [
+          848.3599853515625,
+          261.739990234375
+        ],
+        [
+          1202.469970703125,
+          296.4100036621094
+        ],
+        [
+          1216.550048828125,
+          751.47998046875
+        ],
+        [
+          794.4600219726562,
+          713.1900024414062
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 42.525,
+      "iou": 0.973927,
+      "corner_error_px": 4.822,
+      "detected_corners": [
+        [
+          841.5999755859375,
+          262.3999938964844
+        ],
+        [
+          1203.199951171875,
+          294.3999938964844
+        ],
+        [
+          1217.5999755859375,
+          750.4000244140625
+        ],
+        [
+          788.7999877929688,
+          720.0
+        ]
+      ],
+      "display_corners": [
+        [
+          841.5999755859375,
+          262.3999938964844
+        ],
+        [
+          1203.199951171875,
+          294.3999938964844
+        ],
+        [
+          1217.5999755859375,
+          750.4000244140625
+        ],
+        [
+          788.7999877929688,
+          720.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/paper001/frame_0130.jpeg",
+      "background": "background02",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 130,
+      "page_area_fraction": 0.08735065897978114,
+      "truth": [
+        [
+          825.3400268554688,
+          399.70001220703125
+        ],
+        [
+          1152.8699951171875,
+          293.260009765625
+        ],
+        [
+          1440.56005859375,
+          684.6900024414062
+        ],
+        [
+          1066.9599609375,
+          842.2899780273438
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 40.089,
+      "iou": 0.979025,
+      "corner_error_px": 3.295,
+      "detected_corners": [
+        [
+          820.7999877929688,
+          398.3999938964844
+        ],
+        [
+          1152.0,
+          292.79998779296875
+        ],
+        [
+          1441.5999755859375,
+          684.7999877929688
+        ],
+        [
+          1064.0,
+          848.0
+        ]
+      ],
+      "display_corners": [
+        [
+          820.7999877929688,
+          398.3999938964844
+        ],
+        [
+          1152.0,
+          292.79998779296875
+        ],
+        [
+          1441.5999755859375,
+          684.7999877929688
+        ],
+        [
+          1064.0,
+          848.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/paper001/frame_0180.jpeg",
+      "background": "background02",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 180,
+      "page_area_fraction": 0.0779680863623978,
+      "truth": [
+        [
+          894.1400146484375,
+          325.0
+        ],
+        [
+          1244.260009765625,
+          302.2300109863281
+        ],
+        [
+          1381.0400390625,
+          699.3099975585938
+        ],
+        [
+          941.2899780273438,
+          733.4199829101562
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 36.988,
+      "iou": 0.972329,
+      "corner_error_px": 4.586,
+      "detected_corners": [
+        [
+          886.4000244140625,
+          323.20001220703125
+        ],
+        [
+          1246.4000244140625,
+          302.3999938964844
+        ],
+        [
+          1380.800048828125,
+          700.7999877929688
+        ],
+        [
+          936.0,
+          737.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          886.4000244140625,
+          323.20001220703125
+        ],
+        [
+          1246.4000244140625,
+          302.3999938964844
+        ],
+        [
+          1380.800048828125,
+          700.7999877929688
+        ],
+        [
+          936.0,
+          737.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/paper001/frame_0240.jpeg",
+      "background": "background02",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 240,
+      "page_area_fraction": 0.08485967689717025,
+      "truth": [
+        [
+          863.5599975585938,
+          291.7699890136719
+        ],
+        [
+          1215.469970703125,
+          279.9800109863281
+        ],
+        [
+          1307.9200439453125,
+          727.3300170898438
+        ],
+        [
+          886.0900268554688,
+          749.1199951171875
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 39.585,
+      "iou": 0.97312,
+      "corner_error_px": 5.402,
+      "detected_corners": [
+        [
+          854.4000244140625,
+          292.79998779296875
+        ],
+        [
+          1214.4000244140625,
+          276.79998779296875
+        ],
+        [
+          1308.800048828125,
+          728.0
+        ],
+        [
+          878.4000244140625,
+          747.2000122070312
+        ]
+      ],
+      "display_corners": [
+        [
+          854.4000244140625,
+          292.79998779296875
+        ],
+        [
+          1214.4000244140625,
+          276.79998779296875
+        ],
+        [
+          1308.800048828125,
+          728.0
+        ],
+        [
+          878.4000244140625,
+          747.2000122070312
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/patent001/frame_0010.jpeg",
+      "background": "background02",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 10,
+      "page_area_fraction": 0.07556173046100738,
+      "truth": [
+        [
+          865.3499755859375,
+          312.7099914550781
+        ],
+        [
+          1199.93994140625,
+          316.7099914550781
+        ],
+        [
+          1257.6800537109375,
+          741.8499755859375
+        ],
+        [
+          859.0900268554688,
+          742.6199951171875
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 26.276,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/patent001/frame_0050.jpeg",
+      "background": "background02",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 50,
+      "page_area_fraction": 0.08200926176193106,
+      "truth": [
+        [
+          945.8800048828125,
+          280.07000732421875
+        ],
+        [
+          1285.1300048828125,
+          234.11000061035156
+        ],
+        [
+          1458.1700439453125,
+          663.260009765625
+        ],
+        [
+          1063.469970703125,
+          732.2100219726562
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 37.019,
+      "iou": 0.971413,
+      "corner_error_px": 5.217,
+      "detected_corners": [
+        [
+          942.4000244140625,
+          280.0
+        ],
+        [
+          1283.199951171875,
+          230.39999389648438
+        ],
+        [
+          1464.0,
+          660.7999877929688
+        ],
+        [
+          1059.199951171875,
+          737.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          942.4000244140625,
+          280.0
+        ],
+        [
+          1283.199951171875,
+          230.39999389648438
+        ],
+        [
+          1464.0,
+          660.7999877929688
+        ],
+        [
+          1059.199951171875,
+          737.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/patent001/frame_0090.jpeg",
+      "background": "background02",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 90,
+      "page_area_fraction": 0.09321308966369003,
+      "truth": [
+        [
+          871.5700073242188,
+          233.0800018310547
+        ],
+        [
+          1238.010009765625,
+          232.32000732421875
+        ],
+        [
+          1274.5899658203125,
+          722.760009765625
+        ],
+        [
+          851.4600219726562,
+          721.8499755859375
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 38.346,
+      "iou": 0.973853,
+      "corner_error_px": 5.245,
+      "detected_corners": [
+        [
+          862.4000244140625,
+          233.60000610351562
+        ],
+        [
+          1236.800048828125,
+          228.8000030517578
+        ],
+        [
+          1272.0,
+          721.5999755859375
+        ],
+        [
+          846.4000244140625,
+          723.2000122070312
+        ]
+      ],
+      "display_corners": [
+        [
+          862.4000244140625,
+          233.60000610351562
+        ],
+        [
+          1236.800048828125,
+          228.8000030517578
+        ],
+        [
+          1272.0,
+          721.5999755859375
+        ],
+        [
+          846.4000244140625,
+          723.2000122070312
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/patent001/frame_0120.jpeg",
+      "background": "background02",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 120,
+      "page_area_fraction": 0.10777236867869996,
+      "truth": [
+        [
+          833.4299926757812,
+          295.17999267578125
+        ],
+        [
+          1220.0400390625,
+          271.1600036621094
+        ],
+        [
+          1320.8199462890625,
+          796.0800170898438
+        ],
+        [
+          877.5800170898438,
+          836.239990234375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 26.342,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/patent001/frame_0160.jpeg",
+      "background": "background02",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 160,
+      "page_area_fraction": 0.08029585263433008,
+      "truth": [
+        [
+          889.22998046875,
+          307.69000244140625
+        ],
+        [
+          1222.43994140625,
+          251.57000732421875
+        ],
+        [
+          1405.0899658203125,
+          669.9400024414062
+        ],
+        [
+          1018.6599731445312,
+          754.010009765625
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 38.231,
+      "iou": 0.967091,
+      "corner_error_px": 6.239,
+      "detected_corners": [
+        [
+          880.0,
+          308.79998779296875
+        ],
+        [
+          1219.199951171875,
+          246.39999389648438
+        ],
+        [
+          1404.800048828125,
+          672.0
+        ],
+        [
+          1011.2000122070312,
+          753.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          880.0,
+          308.79998779296875
+        ],
+        [
+          1219.199951171875,
+          246.39999389648438
+        ],
+        [
+          1404.800048828125,
+          672.0
+        ],
+        [
+          1011.2000122070312,
+          753.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/tax001/frame_0010.jpeg",
+      "background": "background02",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 10,
+      "page_area_fraction": 0.07366456486915227,
+      "truth": [
+        [
+          816.9199829101562,
+          357.79998779296875
+        ],
+        [
+          1150.22998046875,
+          346.8500061035156
+        ],
+        [
+          1258.6500244140625,
+          752.6500244140625
+        ],
+        [
+          861.739990234375,
+          780.5800170898438
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 31.178,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/tax001/frame_0030.jpeg",
+      "background": "background02",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 30,
+      "page_area_fraction": 0.07367410130007129,
+      "truth": [
+        [
+          927.9600219726562,
+          239.8800048828125
+        ],
+        [
+          1262.2099609375,
+          228.13999938964844
+        ],
+        [
+          1385.8499755859375,
+          637.1599731445312
+        ],
+        [
+          996.8300170898438,
+          665.1799926757812
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 30.969,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/tax001/frame_0060.jpeg",
+      "background": "background02",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 60,
+      "page_area_fraction": 0.054563111786110875,
+      "truth": [
+        [
+          687.0900268554688,
+          332.8399963378906
+        ],
+        [
+          981.739990234375,
+          332.6000061035156
+        ],
+        [
+          1022.4299926757812,
+          679.989990234375
+        ],
+        [
+          677.5800170898438,
+          692.530029296875
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 30.274,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background02/tax001/frame_0090.jpeg",
+      "background": "background02",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 90,
+      "page_area_fraction": 0.08047505001709901,
+      "truth": [
+        [
+          803.6199951171875,
+          242.83999633789062
+        ],
+        [
+          1149.3199462890625,
+          199.6300048828125
+        ],
+        [
+          1340.530029296875,
+          602.1599731445312
+        ],
+        [
+          938.1500244140625,
+          679.9099731445312
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 42.373,
+      "iou": 0.975428,
+      "corner_error_px": 4.981,
+      "detected_corners": [
+        [
+          798.4000244140625,
+          243.1999969482422
+        ],
+        [
+          1152.0,
+          198.39999389648438
+        ],
+        [
+          1342.4000244140625,
+          606.4000244140625
+        ],
+        [
+          931.2000122070312,
+          678.4000244140625
+        ]
+      ],
+      "display_corners": [
+        [
+          798.4000244140625,
+          243.1999969482422
+        ],
+        [
+          1152.0,
+          198.39999389648438
+        ],
+        [
+          1342.4000244140625,
+          606.4000244140625
+        ],
+        [
+          931.2000122070312,
+          678.4000244140625
+        ]
+      ]
+    },
+    {
+      "image_path": "background02/tax001/frame_0110.jpeg",
+      "background": "background02",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 110,
+      "page_area_fraction": 0.1131374713278651,
+      "truth": [
+        [
+          839.760009765625,
+          190.6199951171875
+        ],
+        [
+          1246.0799560546875,
+          194.19000244140625
+        ],
+        [
+          1413.8800048828125,
+          695.7100219726562
+        ],
+        [
+          920.1199951171875,
+          724.6699829101562
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 45.665,
+      "iou": 0.975832,
+      "corner_error_px": 4.631,
+      "detected_corners": [
+        [
+          838.4000244140625,
+          188.8000030517578
+        ],
+        [
+          1248.0,
+          190.39999389648438
+        ],
+        [
+          1416.0,
+          696.0
+        ],
+        [
+          910.4000244140625,
+          726.4000244140625
+        ]
+      ],
+      "display_corners": [
+        [
+          838.4000244140625,
+          188.8000030517578
+        ],
+        [
+          1248.0,
+          190.39999389648438
+        ],
+        [
+          1416.0,
+          696.0
+        ],
+        [
+          910.4000244140625,
+          726.4000244140625
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/datasheet001/frame_0010.jpeg",
+      "background": "background03",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 10,
+      "page_area_fraction": 0.13321215962382701,
+      "truth": [
+        [
+          707.8200073242188,
+          250.80999755859375
+        ],
+        [
+          1131.3199462890625,
+          214.4600067138672
+        ],
+        [
+          1276.6800537109375,
+          788.9600219726562
+        ],
+        [
+          788.2899780273438,
+          861.1300048828125
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 45.896,
+      "iou": 0.98463,
+      "corner_error_px": 3.302,
+      "detected_corners": [
+        [
+          704.0,
+          251.1999969482422
+        ],
+        [
+          1131.199951171875,
+          212.8000030517578
+        ],
+        [
+          1276.800048828125,
+          788.7999877929688
+        ],
+        [
+          780.7999877929688,
+          860.7999877929688
+        ]
+      ],
+      "display_corners": [
+        [
+          704.0,
+          251.1999969482422
+        ],
+        [
+          1131.199951171875,
+          212.8000030517578
+        ],
+        [
+          1276.800048828125,
+          788.7999877929688
+        ],
+        [
+          780.7999877929688,
+          860.7999877929688
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/datasheet001/frame_0060.jpeg",
+      "background": "background03",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 60,
+      "page_area_fraction": 0.10701842272856645,
+      "truth": [
+        [
+          781.530029296875,
+          218.3300018310547
+        ],
+        [
+          1173.1500244140625,
+          224.92999267578125
+        ],
+        [
+          1218.9300537109375,
+          738.4600219726562
+        ],
+        [
+          748.489990234375,
+          734.6500244140625
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 40.69,
+      "iou": 0.989719,
+      "corner_error_px": 1.79,
+      "detected_corners": [
+        [
+          780.7999877929688,
+          216.0
+        ],
+        [
+          1174.4000244140625,
+          224.0
+        ],
+        [
+          1219.199951171875,
+          737.5999755859375
+        ],
+        [
+          747.2000122070312,
+          732.7999877929688
+        ]
+      ],
+      "display_corners": [
+        [
+          780.7999877929688,
+          216.0
+        ],
+        [
+          1174.4000244140625,
+          224.0
+        ],
+        [
+          1219.199951171875,
+          737.5999755859375
+        ],
+        [
+          747.2000122070312,
+          732.7999877929688
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/datasheet001/frame_0110.jpeg",
+      "background": "background03",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 110,
+      "page_area_fraction": 0.12118169634684212,
+      "truth": [
+        [
+          797.3900146484375,
+          210.27999877929688
+        ],
+        [
+          1207.510009765625,
+          197.1699981689453
+        ],
+        [
+          1304.030029296875,
+          749.1500244140625
+        ],
+        [
+          822.1500244140625,
+          779.25
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 26.693,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background03/datasheet001/frame_0160.jpeg",
+      "background": "background03",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 160,
+      "page_area_fraction": 0.10162989907192241,
+      "truth": [
+        [
+          745.239990234375,
+          317.8800048828125
+        ],
+        [
+          1130.25,
+          331.739990234375
+        ],
+        [
+          1168.8199462890625,
+          813.4000244140625
+        ],
+        [
+          681.02001953125,
+          801.239990234375
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 40.441,
+      "iou": 0.980778,
+      "corner_error_px": 3.414,
+      "detected_corners": [
+        [
+          742.4000244140625,
+          315.20001220703125
+        ],
+        [
+          1128.0,
+          328.0
+        ],
+        [
+          1166.4000244140625,
+          812.7999877929688
+        ],
+        [
+          678.4000244140625,
+          800.0
+        ]
+      ],
+      "display_corners": [
+        [
+          742.4000244140625,
+          315.20001220703125
+        ],
+        [
+          1128.0,
+          328.0
+        ],
+        [
+          1166.4000244140625,
+          812.7999877929688
+        ],
+        [
+          678.4000244140625,
+          800.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/datasheet001/frame_0210.jpeg",
+      "background": "background03",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 210,
+      "page_area_fraction": 0.11124616105541048,
+      "truth": [
+        [
+          820.510009765625,
+          241.0800018310547
+        ],
+        [
+          1209.6500244140625,
+          201.27000427246094
+        ],
+        [
+          1353.449951171875,
+          726.6799926757812
+        ],
+        [
+          906.3499755859375,
+          790.5999755859375
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 40.117,
+      "iou": 0.983571,
+      "corner_error_px": 3.166,
+      "detected_corners": [
+        [
+          819.2000122070312,
+          236.8000030517578
+        ],
+        [
+          1211.199951171875,
+          198.39999389648438
+        ],
+        [
+          1355.199951171875,
+          728.0
+        ],
+        [
+          904.0,
+          792.0
+        ]
+      ],
+      "display_corners": [
+        [
+          819.2000122070312,
+          236.8000030517578
+        ],
+        [
+          1211.199951171875,
+          198.39999389648438
+        ],
+        [
+          1355.199951171875,
+          728.0
+        ],
+        [
+          904.0,
+          792.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/letter001/frame_0010.jpeg",
+      "background": "background03",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 10,
+      "page_area_fraction": 0.15180753456406998,
+      "truth": [
+        [
+          654.25,
+          239.39999389648438
+        ],
+        [
+          1106.3699951171875,
+          220.10000610351562
+        ],
+        [
+          1234.6500244140625,
+          828.8900146484375
+        ],
+        [
+          695.9600219726562,
+          887.989990234375
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 49.703,
+      "iou": 0.983155,
+      "corner_error_px": 3.751,
+      "detected_corners": [
+        [
+          649.5999755859375,
+          238.39999389648438
+        ],
+        [
+          1107.199951171875,
+          217.60000610351562
+        ],
+        [
+          1233.5999755859375,
+          828.7999877929688
+        ],
+        [
+          689.5999755859375,
+          886.4000244140625
+        ]
+      ],
+      "display_corners": [
+        [
+          649.5999755859375,
+          238.39999389648438
+        ],
+        [
+          1107.199951171875,
+          217.60000610351562
+        ],
+        [
+          1233.5999755859375,
+          828.7999877929688
+        ],
+        [
+          689.5999755859375,
+          886.4000244140625
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/letter001/frame_0050.jpeg",
+      "background": "background03",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 50,
+      "page_area_fraction": 0.12400993867935069,
+      "truth": [
+        [
+          769.52001953125,
+          277.989990234375
+        ],
+        [
+          1183.260009765625,
+          260.9800109863281
+        ],
+        [
+          1346.719970703125,
+          791.1099853515625
+        ],
+        [
+          838.47998046875,
+          845.489990234375
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 44.256,
+      "iou": 0.98193,
+      "corner_error_px": 4.102,
+      "detected_corners": [
+        [
+          768.0,
+          273.6000061035156
+        ],
+        [
+          1184.0,
+          257.6000061035156
+        ],
+        [
+          1345.5999755859375,
+          792.0
+        ],
+        [
+          832.0,
+          843.2000122070312
+        ]
+      ],
+      "display_corners": [
+        [
+          768.0,
+          273.6000061035156
+        ],
+        [
+          1184.0,
+          257.6000061035156
+        ],
+        [
+          1345.5999755859375,
+          792.0
+        ],
+        [
+          832.0,
+          843.2000122070312
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/letter001/frame_0100.jpeg",
+      "background": "background03",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 100,
+      "page_area_fraction": 0.09047315962214741,
+      "truth": [
+        [
+          727.9299926757812,
+          299.1700134277344
+        ],
+        [
+          1095.300048828125,
+          292.510009765625
+        ],
+        [
+          1206.1700439453125,
+          734.9299926757812
+        ],
+        [
+          753.260009765625,
+          765.4099731445312
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 40.456,
+      "iou": 0.993228,
+      "corner_error_px": 1.088,
+      "detected_corners": [
+        [
+          728.0,
+          299.20001220703125
+        ],
+        [
+          1096.0,
+          289.6000061035156
+        ],
+        [
+          1206.4000244140625,
+          734.4000244140625
+        ],
+        [
+          753.5999755859375,
+          764.7999877929688
+        ]
+      ],
+      "display_corners": [
+        [
+          728.0,
+          299.20001220703125
+        ],
+        [
+          1096.0,
+          289.6000061035156
+        ],
+        [
+          1206.4000244140625,
+          734.4000244140625
+        ],
+        [
+          753.5999755859375,
+          764.7999877929688
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/letter001/frame_0150.jpeg",
+      "background": "background03",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 150,
+      "page_area_fraction": 0.10482079896093233,
+      "truth": [
+        [
+          800.8800048828125,
+          183.77000427246094
+        ],
+        [
+          1173.7099609375,
+          194.66000366210938
+        ],
+        [
+          1320.72998046875,
+          715.0599975585938
+        ],
+        [
+          911.47998046875,
+          762.8800048828125
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 41.527,
+      "iou": 0.980701,
+      "corner_error_px": 4.701,
+      "detected_corners": [
+        [
+          801.5999755859375,
+          180.8000030517578
+        ],
+        [
+          1174.4000244140625,
+          190.39999389648438
+        ],
+        [
+          1320.0,
+          718.4000244140625
+        ],
+        [
+          904.0,
+          760.0
+        ]
+      ],
+      "display_corners": [
+        [
+          801.5999755859375,
+          180.8000030517578
+        ],
+        [
+          1174.4000244140625,
+          190.39999389648438
+        ],
+        [
+          1320.0,
+          718.4000244140625
+        ],
+        [
+          904.0,
+          760.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/letter001/frame_0190.jpeg",
+      "background": "background03",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 190,
+      "page_area_fraction": 0.09041032536893055,
+      "truth": [
+        [
+          795.780029296875,
+          354.4700012207031
+        ],
+        [
+          1155.0400390625,
+          322.29998779296875
+        ],
+        [
+          1279.6199951171875,
+          771.75
+        ],
+        [
+          838.7100219726562,
+          824.4299926757812
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 41.675,
+      "iou": 0.974279,
+      "corner_error_px": 4.397,
+      "detected_corners": [
+        [
+          788.7999877929688,
+          352.0
+        ],
+        [
+          1156.800048828125,
+          320.0
+        ],
+        [
+          1281.5999755859375,
+          772.7999877929688
+        ],
+        [
+          835.2000122070312,
+          820.7999877929688
+        ]
+      ],
+      "display_corners": [
+        [
+          788.7999877929688,
+          352.0
+        ],
+        [
+          1156.800048828125,
+          320.0
+        ],
+        [
+          1281.5999755859375,
+          772.7999877929688
+        ],
+        [
+          835.2000122070312,
+          820.7999877929688
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/magazine001/frame_0010.jpeg",
+      "background": "background03",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 10,
+      "page_area_fraction": 0.11395716103335063,
+      "truth": [
+        [
+          764.77001953125,
+          301.0400085449219
+        ],
+        [
+          1159.699951171875,
+          277.3800048828125
+        ],
+        [
+          1287.43994140625,
+          801.5
+        ],
+        [
+          813.9299926757812,
+          850.530029296875
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 32.608,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background03/magazine001/frame_0050.jpeg",
+      "background": "background03",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 50,
+      "page_area_fraction": 0.09455757100138187,
+      "truth": [
+        [
+          656.010009765625,
+          261.1000061035156
+        ],
+        [
+          1022.2899780273438,
+          256.9200134277344
+        ],
+        [
+          1054.739990234375,
+          746.5800170898438
+        ],
+        [
+          625.780029296875,
+          757.6500244140625
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 42.101,
+      "iou": 0.988176,
+      "corner_error_px": 2.883,
+      "detected_corners": [
+        [
+          654.4000244140625,
+          259.20001220703125
+        ],
+        [
+          1022.4000244140625,
+          252.8000030517578
+        ],
+        [
+          1052.800048828125,
+          745.5999755859375
+        ],
+        [
+          627.2000122070312,
+          760.0
+        ]
+      ],
+      "display_corners": [
+        [
+          654.4000244140625,
+          259.20001220703125
+        ],
+        [
+          1022.4000244140625,
+          252.8000030517578
+        ],
+        [
+          1052.800048828125,
+          745.5999755859375
+        ],
+        [
+          627.2000122070312,
+          760.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/magazine001/frame_0100.jpeg",
+      "background": "background03",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 100,
+      "page_area_fraction": 0.13039449395456235,
+      "truth": [
+        [
+          769.2899780273438,
+          239.88999938964844
+        ],
+        [
+          1189.4200439453125,
+          239.52000427246094
+        ],
+        [
+          1284.1199951171875,
+          821.1500244140625
+        ],
+        [
+          798.2000122070312,
+          848.2100219726562
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 42.436,
+      "iou": 0.994537,
+      "corner_error_px": 1.513,
+      "detected_corners": [
+        [
+          769.5999755859375,
+          240.0
+        ],
+        [
+          1190.4000244140625,
+          236.8000030517578
+        ],
+        [
+          1281.5999755859375,
+          820.7999877929688
+        ],
+        [
+          798.4000244140625,
+          848.0
+        ]
+      ],
+      "display_corners": [
+        [
+          769.5999755859375,
+          240.0
+        ],
+        [
+          1190.4000244140625,
+          236.8000030517578
+        ],
+        [
+          1281.5999755859375,
+          820.7999877929688
+        ],
+        [
+          798.4000244140625,
+          848.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/magazine001/frame_0150.jpeg",
+      "background": "background03",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 150,
+      "page_area_fraction": 0.07823165949027847,
+      "truth": [
+        [
+          864.8599853515625,
+          343.07000732421875
+        ],
+        [
+          1208.4100341796875,
+          298.8599853515625
+        ],
+        [
+          1283.4100341796875,
+          718.0700073242188
+        ],
+        [
+          860.0700073242188,
+          761.9299926757812
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 25.638,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background03/magazine001/frame_0190.jpeg",
+      "background": "background03",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 190,
+      "page_area_fraction": 0.0912681701483618,
+      "truth": [
+        [
+          591.719970703125,
+          247.88999938964844
+        ],
+        [
+          953.6599731445312,
+          241.35000610351562
+        ],
+        [
+          1123.260009765625,
+          691.6699829101562
+        ],
+        [
+          714.7000122070312,
+          753.9299926757812
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 39.641,
+      "iou": 0.982683,
+      "corner_error_px": 3.247,
+      "detected_corners": [
+        [
+          590.4000244140625,
+          248.0
+        ],
+        [
+          952.0,
+          238.39999389648438
+        ],
+        [
+          1121.5999755859375,
+          691.2000122070312
+        ],
+        [
+          708.7999877929688,
+          756.7999877929688
+        ]
+      ],
+      "display_corners": [
+        [
+          590.4000244140625,
+          248.0
+        ],
+        [
+          952.0,
+          238.39999389648438
+        ],
+        [
+          1121.5999755859375,
+          691.2000122070312
+        ],
+        [
+          708.7999877929688,
+          756.7999877929688
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/paper001/frame_0010.jpeg",
+      "background": "background03",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 10,
+      "page_area_fraction": 0.1071719808051587,
+      "truth": [
+        [
+          659.010009765625,
+          360.17999267578125
+        ],
+        [
+          1013.52001953125,
+          233.6199951171875
+        ],
+        [
+          1317.1099853515625,
+          685.8699951171875
+        ],
+        [
+          951.1599731445312,
+          878.1300048828125
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 44.322,
+      "iou": 0.978115,
+      "corner_error_px": 4.28,
+      "detected_corners": [
+        [
+          654.4000244140625,
+          356.79998779296875
+        ],
+        [
+          1012.7999877929688,
+          232.0
+        ],
+        [
+          1318.4000244140625,
+          684.7999877929688
+        ],
+        [
+          944.0,
+          881.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          654.4000244140625,
+          356.79998779296875
+        ],
+        [
+          1012.7999877929688,
+          232.0
+        ],
+        [
+          1318.4000244140625,
+          684.7999877929688
+        ],
+        [
+          944.0,
+          881.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/paper001/frame_0050.jpeg",
+      "background": "background03",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 50,
+      "page_area_fraction": 0.08852559716697732,
+      "truth": [
+        [
+          653.1900024414062,
+          378.9200134277344
+        ],
+        [
+          1007.1400146484375,
+          321.3399963378906
+        ],
+        [
+          1168.97998046875,
+          756.5700073242188
+        ],
+        [
+          754.5499877929688,
+          848.1799926757812
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 37.153,
+      "iou": 0.981962,
+      "corner_error_px": 3.354,
+      "detected_corners": [
+        [
+          652.7999877929688,
+          374.3999938964844
+        ],
+        [
+          1004.7999877929688,
+          318.3999938964844
+        ],
+        [
+          1168.0,
+          760.0
+        ],
+        [
+          755.2000122070312,
+          849.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          652.7999877929688,
+          374.3999938964844
+        ],
+        [
+          1004.7999877929688,
+          318.3999938964844
+        ],
+        [
+          1168.0,
+          760.0
+        ],
+        [
+          755.2000122070312,
+          849.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/paper001/frame_0090.jpeg",
+      "background": "background03",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 90,
+      "page_area_fraction": 0.12377335601421882,
+      "truth": [
+        [
+          695.2100219726562,
+          233.8800048828125
+        ],
+        [
+          1098.4599609375,
+          136.9600067138672
+        ],
+        [
+          1302.31005859375,
+          684.5999755859375
+        ],
+        [
+          878.52001953125,
+          819.1900024414062
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 46.089,
+      "iou": 0.985319,
+      "corner_error_px": 3.536,
+      "detected_corners": [
+        [
+          689.5999755859375,
+          236.8000030517578
+        ],
+        [
+          1097.5999755859375,
+          134.39999389648438
+        ],
+        [
+          1302.4000244140625,
+          688.0
+        ],
+        [
+          876.7999877929688,
+          819.2000122070312
+        ]
+      ],
+      "display_corners": [
+        [
+          689.5999755859375,
+          236.8000030517578
+        ],
+        [
+          1097.5999755859375,
+          134.39999389648438
+        ],
+        [
+          1302.4000244140625,
+          688.0
+        ],
+        [
+          876.7999877929688,
+          819.2000122070312
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/paper001/frame_0140.jpeg",
+      "background": "background03",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 140,
+      "page_area_fraction": 0.0890376548107474,
+      "truth": [
+        [
+          791.9600219726562,
+          390.4200134277344
+        ],
+        [
+          1146.1300048828125,
+          351.1499938964844
+        ],
+        [
+          1252.3900146484375,
+          812.1199951171875
+        ],
+        [
+          828.780029296875,
+          862.47998046875
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 36.951,
+      "iou": 0.983348,
+      "corner_error_px": 2.919,
+      "detected_corners": [
+        [
+          790.4000244140625,
+          387.20001220703125
+        ],
+        [
+          1145.5999755859375,
+          350.3999938964844
+        ],
+        [
+          1251.199951171875,
+          816.0
+        ],
+        [
+          828.7999877929688,
+          865.5999755859375
+        ]
+      ],
+      "display_corners": [
+        [
+          790.4000244140625,
+          387.20001220703125
+        ],
+        [
+          1145.5999755859375,
+          350.3999938964844
+        ],
+        [
+          1251.199951171875,
+          816.0
+        ],
+        [
+          828.7999877929688,
+          865.5999755859375
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/paper001/frame_0180.jpeg",
+      "background": "background03",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 180,
+      "page_area_fraction": 0.08523187917128656,
+      "truth": [
+        [
+          656.9299926757812,
+          408.3500061035156
+        ],
+        [
+          1006.1500244140625,
+          376.5199890136719
+        ],
+        [
+          1178.780029296875,
+          800.2899780273438
+        ],
+        [
+          769.6099853515625,
+          876.2100219726562
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 38.815,
+      "iou": 0.986521,
+      "corner_error_px": 2.275,
+      "detected_corners": [
+        [
+          654.4000244140625,
+          406.3999938964844
+        ],
+        [
+          1006.4000244140625,
+          374.3999938964844
+        ],
+        [
+          1179.199951171875,
+          800.0
+        ],
+        [
+          766.4000244140625,
+          876.7999877929688
+        ]
+      ],
+      "display_corners": [
+        [
+          654.4000244140625,
+          406.3999938964844
+        ],
+        [
+          1006.4000244140625,
+          374.3999938964844
+        ],
+        [
+          1179.199951171875,
+          800.0
+        ],
+        [
+          766.4000244140625,
+          876.7999877929688
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/patent001/frame_0010.jpeg",
+      "background": "background03",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 10,
+      "page_area_fraction": 0.07958785073875334,
+      "truth": [
+        [
+          812.52001953125,
+          408.9599914550781
+        ],
+        [
+          1173.6199951171875,
+          401.2699890136719
+        ],
+        [
+          1332.6700439453125,
+          782.6300048828125
+        ],
+        [
+          854.25,
+          806.4000244140625
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 41.667,
+      "iou": 0.992315,
+      "corner_error_px": 1.51,
+      "detected_corners": [
+        [
+          811.2000122070312,
+          406.3999938964844
+        ],
+        [
+          1172.800048828125,
+          400.0
+        ],
+        [
+          1331.199951171875,
+          782.4000244140625
+        ],
+        [
+          854.4000244140625,
+          806.4000244140625
+        ]
+      ],
+      "display_corners": [
+        [
+          811.2000122070312,
+          406.3999938964844
+        ],
+        [
+          1172.800048828125,
+          400.0
+        ],
+        [
+          1331.199951171875,
+          782.4000244140625
+        ],
+        [
+          854.4000244140625,
+          806.4000244140625
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/patent001/frame_0060.jpeg",
+      "background": "background03",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 60,
+      "page_area_fraction": 0.06546805431143801,
+      "truth": [
+        [
+          859.2000122070312,
+          419.9200134277344
+        ],
+        [
+          1199.6500244140625,
+          432.9700012207031
+        ],
+        [
+          1228.1600341796875,
+          782.0700073242188
+        ],
+        [
+          780.0700073242188,
+          757.02001953125
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.071,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background03/patent001/frame_0110.jpeg",
+      "background": "background03",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 110,
+      "page_area_fraction": 0.1382961780891303,
+      "truth": [
+        [
+          814.969970703125,
+          241.74000549316406
+        ],
+        [
+          1240.8699951171875,
+          191.91000366210938
+        ],
+        [
+          1437.280029296875,
+          771.1799926757812
+        ],
+        [
+          939.7100219726562,
+          857.3200073242188
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 43.505,
+      "iou": 0.97471,
+      "corner_error_px": 5.003,
+      "detected_corners": [
+        [
+          808.0,
+          240.0
+        ],
+        [
+          1244.800048828125,
+          190.39999389648438
+        ],
+        [
+          1440.0,
+          769.5999755859375
+        ],
+        [
+          934.4000244140625,
+          856.0
+        ]
+      ],
+      "display_corners": [
+        [
+          808.0,
+          240.0
+        ],
+        [
+          1244.800048828125,
+          190.39999389648438
+        ],
+        [
+          1440.0,
+          769.5999755859375
+        ],
+        [
+          934.4000244140625,
+          856.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/patent001/frame_0160.jpeg",
+      "background": "background03",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 160,
+      "page_area_fraction": 0.1334230946660974,
+      "truth": [
+        [
+          819.780029296875,
+          294.45001220703125
+        ],
+        [
+          1240.27001953125,
+          256.989990234375
+        ],
+        [
+          1397.739990234375,
+          830.6599731445312
+        ],
+        [
+          890.8499755859375,
+          890.2000122070312
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 44.228,
+      "iou": 0.995511,
+      "corner_error_px": 1.001,
+      "detected_corners": [
+        [
+          819.2000122070312,
+          294.3999938964844
+        ],
+        [
+          1241.5999755859375,
+          256.0
+        ],
+        [
+          1398.4000244140625,
+          830.4000244140625
+        ],
+        [
+          891.2000122070312,
+          891.2000122070312
+        ]
+      ],
+      "display_corners": [
+        [
+          819.2000122070312,
+          294.3999938964844
+        ],
+        [
+          1241.5999755859375,
+          256.0
+        ],
+        [
+          1398.4000244140625,
+          830.4000244140625
+        ],
+        [
+          891.2000122070312,
+          891.2000122070312
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/patent001/frame_0210.jpeg",
+      "background": "background03",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 210,
+      "page_area_fraction": 0.14986278879942252,
+      "truth": [
+        [
+          752.27001953125,
+          194.77999877929688
+        ],
+        [
+          1204.239990234375,
+          165.44000244140625
+        ],
+        [
+          1335.3900146484375,
+          771.260009765625
+        ],
+        [
+          783.2000122070312,
+          815.02001953125
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 45.108,
+      "iou": 0.988171,
+      "corner_error_px": 2.837,
+      "detected_corners": [
+        [
+          748.7999877929688,
+          192.0
+        ],
+        [
+          1204.800048828125,
+          164.8000030517578
+        ],
+        [
+          1334.4000244140625,
+          769.5999755859375
+        ],
+        [
+          779.2000122070312,
+          816.0
+        ]
+      ],
+      "display_corners": [
+        [
+          748.7999877929688,
+          192.0
+        ],
+        [
+          1204.800048828125,
+          164.8000030517578
+        ],
+        [
+          1334.4000244140625,
+          769.5999755859375
+        ],
+        [
+          779.2000122070312,
+          816.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/tax001/frame_0010.jpeg",
+      "background": "background03",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 10,
+      "page_area_fraction": 0.16716316383828217,
+      "truth": [
+        [
+          696.8900146484375,
+          163.75
+        ],
+        [
+          1171.5899658203125,
+          143.22999572753906
+        ],
+        [
+          1327.3399658203125,
+          787.02001953125
+        ],
+        [
+          783.3400268554688,
+          859.02001953125
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 54.295,
+      "iou": 0.989078,
+      "corner_error_px": 2.743,
+      "detected_corners": [
+        [
+          696.0,
+          161.60000610351562
+        ],
+        [
+          1172.800048828125,
+          139.1999969482422
+        ],
+        [
+          1328.0,
+          788.7999877929688
+        ],
+        [
+          780.7999877929688,
+          859.2000122070312
+        ]
+      ],
+      "display_corners": [
+        [
+          696.0,
+          161.60000610351562
+        ],
+        [
+          1172.800048828125,
+          139.1999969482422
+        ],
+        [
+          1328.0,
+          788.7999877929688
+        ],
+        [
+          780.7999877929688,
+          859.2000122070312
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/tax001/frame_0070.jpeg",
+      "background": "background03",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 70,
+      "page_area_fraction": 0.15500351948404173,
+      "truth": [
+        [
+          781.280029296875,
+          122.87999725341797
+        ],
+        [
+          1242.449951171875,
+          119.9000015258789
+        ],
+        [
+          1332.030029296875,
+          752.4099731445312
+        ],
+        [
+          795.030029296875,
+          775.6799926757812
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 50.29,
+      "iou": 0.986828,
+      "corner_error_px": 3.253,
+      "detected_corners": [
+        [
+          777.5999755859375,
+          121.5999984741211
+        ],
+        [
+          1243.199951171875,
+          113.5999984741211
+        ],
+        [
+          1334.4000244140625,
+          752.0
+        ],
+        [
+          795.2000122070312,
+          776.0
+        ]
+      ],
+      "display_corners": [
+        [
+          777.5999755859375,
+          121.5999984741211
+        ],
+        [
+          1243.199951171875,
+          113.5999984741211
+        ],
+        [
+          1334.4000244140625,
+          752.0
+        ],
+        [
+          795.2000122070312,
+          776.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/tax001/frame_0120.jpeg",
+      "background": "background03",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 120,
+      "page_area_fraction": 0.10903833430559633,
+      "truth": [
+        [
+          792.0,
+          308.7799987792969
+        ],
+        [
+          1183.3299560546875,
+          299.2099914550781
+        ],
+        [
+          1264.8900146484375,
+          813.22998046875
+        ],
+        [
+          789.3599853515625,
+          835.2000122070312
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.278,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background03/tax001/frame_0170.jpeg",
+      "background": "background03",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 170,
+      "page_area_fraction": 0.10325883388103883,
+      "truth": [
+        [
+          795.1400146484375,
+          293.6000061035156
+        ],
+        [
+          1170.5,
+          302.1300048828125
+        ],
+        [
+          1384.510009765625,
+          786.5599975585938
+        ],
+        [
+          942.280029296875,
+          837.8400268554688
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 44.0,
+      "iou": 0.97167,
+      "corner_error_px": 5.449,
+      "detected_corners": [
+        [
+          788.7999877929688,
+          291.20001220703125
+        ],
+        [
+          1169.5999755859375,
+          299.20001220703125
+        ],
+        [
+          1384.0,
+          787.2000122070312
+        ],
+        [
+          932.7999877929688,
+          832.0
+        ]
+      ],
+      "display_corners": [
+        [
+          788.7999877929688,
+          291.20001220703125
+        ],
+        [
+          1169.5999755859375,
+          299.20001220703125
+        ],
+        [
+          1384.0,
+          787.2000122070312
+        ],
+        [
+          932.7999877929688,
+          832.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background03/tax001/frame_0230.jpeg",
+      "background": "background03",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 230,
+      "page_area_fraction": 0.09839867930311205,
+      "truth": [
+        [
+          902.9199829101562,
+          261.82000732421875
+        ],
+        [
+          1285.5400390625,
+          261.0
+        ],
+        [
+          1316.2900390625,
+          744.719970703125
+        ],
+        [
+          843.4299926757812,
+          731.719970703125
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 25.513,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/datasheet001/frame_0010.jpeg",
+      "background": "background04",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 10,
+      "page_area_fraction": 0.17868733876830828,
+      "truth": [
+        [
+          540.4099731445312,
+          755.7999877929688
+        ],
+        [
+          578.010009765625,
+          253.39999389648438
+        ],
+        [
+          1292.780029296875,
+          284.92999267578125
+        ],
+        [
+          1330.530029296875,
+          767.4000244140625
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.744,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/datasheet001/frame_0050.jpeg",
+      "background": "background04",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 50,
+      "page_area_fraction": 0.15138350308520618,
+      "truth": [
+        [
+          588.3400268554688,
+          653.6500244140625
+        ],
+        [
+          682.4500122070312,
+          220.36000061035156
+        ],
+        [
+          1346.97998046875,
+          299.7699890136719
+        ],
+        [
+          1338.52001953125,
+          741.8800048828125
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 28.189,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/datasheet001/frame_0090.jpeg",
+      "background": "background04",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 90,
+      "page_area_fraction": 0.16604443472004166,
+      "truth": [
+        [
+          743.0499877929688,
+          721.4099731445312
+        ],
+        [
+          768.3499755859375,
+          239.88999938964844
+        ],
+        [
+          1458.22998046875,
+          289.6099853515625
+        ],
+        [
+          1516.43994140625,
+          751.0800170898438
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.108,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/datasheet001/frame_0120.jpeg",
+      "background": "background04",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 120,
+      "page_area_fraction": 0.16359232852495215,
+      "truth": [
+        [
+          705.280029296875,
+          749.9500122070312
+        ],
+        [
+          724.1400146484375,
+          272.4800109863281
+        ],
+        [
+          1409.1199951171875,
+          295.1400146484375
+        ],
+        [
+          1475.18994140625,
+          751.0800170898438
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 28.061,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/datasheet001/frame_0160.jpeg",
+      "background": "background04",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 160,
+      "page_area_fraction": 0.13738026771009673,
+      "truth": [
+        [
+          651.1599731445312,
+          625.260009765625
+        ],
+        [
+          715.1199951171875,
+          216.1699981689453
+        ],
+        [
+          1360.4200439453125,
+          256.1199951171875
+        ],
+        [
+          1383.4200439453125,
+          671.6400146484375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.591,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/letter001/frame_0010.jpeg",
+      "background": "background04",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 10,
+      "page_area_fraction": 0.1379282389883596,
+      "truth": [
+        [
+          1307.25,
+          269.4599914550781
+        ],
+        [
+          1471.6300048828125,
+          662.9199829101562
+        ],
+        [
+          779.969970703125,
+          802.52001953125
+        ],
+        [
+          694.0599975585938,
+          364.1600036621094
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.168,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/letter001/frame_0040.jpeg",
+      "background": "background04",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 40,
+      "page_area_fraction": 0.12187939712188067,
+      "truth": [
+        [
+          1363.030029296875,
+          391.6300048828125
+        ],
+        [
+          1430.1500244140625,
+          775.3499755859375
+        ],
+        [
+          704.510009765625,
+          768.530029296875
+        ],
+        [
+          756.2999877929688,
+          393.4599914550781
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.766,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/letter001/frame_0070.jpeg",
+      "background": "background04",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 70,
+      "page_area_fraction": 0.12816037136543956,
+      "truth": [
+        [
+          1364.8499755859375,
+          269.3999938964844
+        ],
+        [
+          1537.8299560546875,
+          637.7999877929688
+        ],
+        [
+          842.6500244140625,
+          780.989990234375
+        ],
+        [
+          764.5,
+          377.6000061035156
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.059,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/letter001/frame_0110.jpeg",
+      "background": "background04",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 110,
+      "page_area_fraction": 0.13191518089123153,
+      "truth": [
+        [
+          1230.68994140625,
+          271.739990234375
+        ],
+        [
+          1323.7099609375,
+          675.25
+        ],
+        [
+          622.9400024414062,
+          753.4400024414062
+        ],
+        [
+          615.0,
+          336.80999755859375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 26.996,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/letter001/frame_0140.jpeg",
+      "background": "background04",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 140,
+      "page_area_fraction": 0.22052004572174255,
+      "truth": [
+        [
+          1336.1199951171875,
+          193.60000610351562
+        ],
+        [
+          1500.3299560546875,
+          711.6500244140625
+        ],
+        [
+          656.3499755859375,
+          884.0800170898438
+        ],
+        [
+          567.530029296875,
+          313.7799987792969
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 31.272,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/magazine001/frame_0010.jpeg",
+      "background": "background04",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 10,
+      "page_area_fraction": 0.17345606184632034,
+      "truth": [
+        [
+          1572.8399658203125,
+          327.9100036621094
+        ],
+        [
+          1546.239990234375,
+          812.9500122070312
+        ],
+        [
+          768.2000122070312,
+          641.780029296875
+        ],
+        [
+          884.4500122070312,
+          177.0800018310547
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 31.142,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/magazine001/frame_0050.jpeg",
+      "background": "background04",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 50,
+      "page_area_fraction": 0.12034972771828001,
+      "truth": [
+        [
+          1389.3699951171875,
+          455.3900146484375
+        ],
+        [
+          1319.969970703125,
+          841.4099731445312
+        ],
+        [
+          630.5399780273438,
+          650.739990234375
+        ],
+        [
+          802.4299926757812,
+          316.8999938964844
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.33,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/magazine001/frame_0080.jpeg",
+      "background": "background04",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 80,
+      "page_area_fraction": 0.13233213042873776,
+      "truth": [
+        [
+          1445.6400146484375,
+          368.0400085449219
+        ],
+        [
+          1458.199951171875,
+          787.9000244140625
+        ],
+        [
+          760.4600219726562,
+          692.4000244140625
+        ],
+        [
+          832.7100219726562,
+          283.0299987792969
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.108,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/magazine001/frame_0110.jpeg",
+      "background": "background04",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 110,
+      "page_area_fraction": 0.13052972066613677,
+      "truth": [
+        [
+          1287.5999755859375,
+          356.57000732421875
+        ],
+        [
+          1179.6300048828125,
+          788.0700073242188
+        ],
+        [
+          545.7100219726562,
+          613.2899780273438
+        ],
+        [
+          698.6099853515625,
+          224.85000610351562
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.862,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/magazine001/frame_0150.jpeg",
+      "background": "background04",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 150,
+      "page_area_fraction": 0.12528330032228222,
+      "truth": [
+        [
+          1284.1300048828125,
+          445.5400085449219
+        ],
+        [
+          1252.3399658203125,
+          835.8400268554688
+        ],
+        [
+          576.6799926757812,
+          623.6199951171875
+        ],
+        [
+          711.739990234375,
+          237.49000549316406
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.873,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/paper001/frame_0010.jpeg",
+      "background": "background04",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 10,
+      "page_area_fraction": 0.13243032600613208,
+      "truth": [
+        [
+          660.0700073242188,
+          696.9199829101562
+        ],
+        [
+          744.5900268554688,
+          296.1300048828125
+        ],
+        [
+          1362.780029296875,
+          360.989990234375
+        ],
+        [
+          1371.030029296875,
+          778.219970703125
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.351,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/paper001/frame_0040.jpeg",
+      "background": "background04",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 40,
+      "page_area_fraction": 0.10606736083603378,
+      "truth": [
+        [
+          542.6699829101562,
+          644.6400146484375
+        ],
+        [
+          750.5,
+          362.32000732421875
+        ],
+        [
+          1305.5400390625,
+          523.0800170898438
+        ],
+        [
+          1197.77001953125,
+          867.6599731445312
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.614,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/paper001/frame_0070.jpeg",
+      "background": "background04",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 70,
+      "page_area_fraction": 0.12567715664483353,
+      "truth": [
+        [
+          730.2899780273438,
+          662.6699829101562
+        ],
+        [
+          764.7100219726562,
+          263.29998779296875
+        ],
+        [
+          1374.4100341796875,
+          293.489990234375
+        ],
+        [
+          1428.27001953125,
+          692.1599731445312
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.179,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/paper001/frame_0090.jpeg",
+      "background": "background04",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 90,
+      "page_area_fraction": 0.14378853065011765,
+      "truth": [
+        [
+          657.239990234375,
+          675.75
+        ],
+        [
+          769.9099731445312,
+          259.9800109863281
+        ],
+        [
+          1403.43994140625,
+          340.44000244140625
+        ],
+        [
+          1348.489990234375,
+          799.1400146484375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.989,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/paper001/frame_0120.jpeg",
+      "background": "background04",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 120,
+      "page_area_fraction": 0.11804649315361777,
+      "truth": [
+        [
+          653.0900268554688,
+          633.5999755859375
+        ],
+        [
+          769.2999877929688,
+          266.70001220703125
+        ],
+        [
+          1349.280029296875,
+          285.20001220703125
+        ],
+        [
+          1291.3599853515625,
+          708.6400146484375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 28.026,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/patent001/frame_0010.jpeg",
+      "background": "background04",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 10,
+      "page_area_fraction": 0.1509954846963583,
+      "truth": [
+        [
+          1297.530029296875,
+          393.9700012207031
+        ],
+        [
+          1439.27001953125,
+          811.5900268554688
+        ],
+        [
+          694.989990234375,
+          881.5
+        ],
+        [
+          652.97998046875,
+          408.5199890136719
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.52,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/patent001/frame_0040.jpeg",
+      "background": "background04",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 40,
+      "page_area_fraction": 0.1552609438675952,
+      "truth": [
+        [
+          1372.239990234375,
+          323.0299987792969
+        ],
+        [
+          1416.0,
+          794.0999755859375
+        ],
+        [
+          677.5599975585938,
+          809.8300170898438
+        ],
+        [
+          712.9600219726562,
+          359.8500061035156
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 26.654,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/patent001/frame_0070.jpeg",
+      "background": "background04",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 70,
+      "page_area_fraction": 0.18129709789853088,
+      "truth": [
+        [
+          1328.31005859375,
+          316.4200134277344
+        ],
+        [
+          1415.0400390625,
+          798.0900268554688
+        ],
+        [
+          676.489990234375,
+          862.219970703125
+        ],
+        [
+          639.8699951171875,
+          293.6700134277344
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.373,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/patent001/frame_0090.jpeg",
+      "background": "background04",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 90,
+      "page_area_fraction": 0.1923723806137764,
+      "truth": [
+        [
+          1389.22998046875,
+          312.1300048828125
+        ],
+        [
+          1505.5899658203125,
+          809.7100219726562
+        ],
+        [
+          754.9199829101562,
+          939.8599853515625
+        ],
+        [
+          676.97998046875,
+          371.9800109863281
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 29.968,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/patent001/frame_0120.jpeg",
+      "background": "background04",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 120,
+      "page_area_fraction": 0.127345537747369,
+      "truth": [
+        [
+          1356.050048828125,
+          376.3500061035156
+        ],
+        [
+          1389.2900390625,
+          775.989990234375
+        ],
+        [
+          666.8200073242188,
+          730.4500122070312
+        ],
+        [
+          739.010009765625,
+          343.82000732421875
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 27.752,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/tax001/frame_0010.jpeg",
+      "background": "background04",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 10,
+      "page_area_fraction": 0.1568948217191832,
+      "truth": [
+        [
+          1411.5400390625,
+          412.07000732421875
+        ],
+        [
+          1542.6400146484375,
+          859.47998046875
+        ],
+        [
+          814.6199951171875,
+          878.97998046875
+        ],
+        [
+          777.6599731445312,
+          367.7799987792969
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 36.335,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/tax001/frame_0030.jpeg",
+      "background": "background04",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 30,
+      "page_area_fraction": 0.1594021049232236,
+      "truth": [
+        [
+          1343.949951171875,
+          344.2099914550781
+        ],
+        [
+          1425.0899658203125,
+          786.3599853515625
+        ],
+        [
+          617.739990234375,
+          766.3800048828125
+        ],
+        [
+          666.760009765625,
+          316.8999938964844
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 32.302,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/tax001/frame_0060.jpeg",
+      "background": "background04",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 60,
+      "page_area_fraction": 0.15596914533905087,
+      "truth": [
+        [
+          1380.760009765625,
+          283.1300048828125
+        ],
+        [
+          1404.239990234375,
+          753.3599853515625
+        ],
+        [
+          618.5999755859375,
+          752.8200073242188
+        ],
+        [
+          713.0999755859375,
+          330.5899963378906
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 31.448,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/tax001/frame_0090.jpeg",
+      "background": "background04",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 90,
+      "page_area_fraction": 0.17851212573377465,
+      "truth": [
+        [
+          1470.6300048828125,
+          252.8800048828125
+        ],
+        [
+          1492.8900146484375,
+          755.0
+        ],
+        [
+          733.8699951171875,
+          727.030029296875
+        ],
+        [
+          766.239990234375,
+          217.80999755859375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 33.435,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background04/tax001/frame_0110.jpeg",
+      "background": "background04",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 110,
+      "page_area_fraction": 0.15861715724894399,
+      "truth": [
+        [
+          1268.2099609375,
+          347.239990234375
+        ],
+        [
+          1306.3900146484375,
+          803.6500244140625
+        ],
+        [
+          609.7000122070312,
+          790.3200073242188
+        ],
+        [
+          629.239990234375,
+          260.3299865722656
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 32.503,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/datasheet001/frame_0010.jpeg",
+      "background": "background05",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 10,
+      "page_area_fraction": 0.1343035010360854,
+      "truth": [
+        [
+          779.7000122070312,
+          260.2300109863281
+        ],
+        [
+          1203.9200439453125,
+          236.9499969482422
+        ],
+        [
+          1344.1199951171875,
+          815.9600219726562
+        ],
+        [
+          837.47998046875,
+          862.97998046875
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 32.753,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/datasheet001/frame_0030.jpeg",
+      "background": "background05",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 30,
+      "page_area_fraction": 0.1280842986204664,
+      "truth": [
+        [
+          676.9099731445312,
+          268.2900085449219
+        ],
+        [
+          1082.7900390625,
+          192.2100067138672
+        ],
+        [
+          1335.7099609375,
+          720.7000122070312
+        ],
+        [
+          879.5399780273438,
+          858.9400024414062
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 36.139,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/datasheet001/frame_0050.jpeg",
+      "background": "background05",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 50,
+      "page_area_fraction": 0.13581650158289954,
+      "truth": [
+        [
+          730.1400146484375,
+          220.24000549316406
+        ],
+        [
+          1160.550048828125,
+          222.02999877929688
+        ],
+        [
+          1219.0999755859375,
+          810.6300048828125
+        ],
+        [
+          697.1599731445312,
+          814.4600219726562
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 33.922,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/datasheet001/frame_0070.jpeg",
+      "background": "background05",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 70,
+      "page_area_fraction": 0.13012261098128133,
+      "truth": [
+        [
+          730.780029296875,
+          288.260009765625
+        ],
+        [
+          1149.0699462890625,
+          271.8999938964844
+        ],
+        [
+          1325.75,
+          821.5499877929688
+        ],
+        [
+          817.9299926757812,
+          882.0999755859375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 32.689,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/datasheet001/frame_0090.jpeg",
+      "background": "background05",
+      "model": "datasheet001",
+      "model_type": "datasheet",
+      "frame_index": 90,
+      "page_area_fraction": 0.13765371810005927,
+      "truth": [
+        [
+          624.530029296875,
+          293.0199890136719
+        ],
+        [
+          1053.989990234375,
+          254.1699981689453
+        ],
+        [
+          1235.6300048828125,
+          814.8099975585938
+        ],
+        [
+          718.780029296875,
+          902.1300048828125
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 35.799,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/letter001/frame_0010.jpeg",
+      "background": "background05",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 10,
+      "page_area_fraction": 0.12843962952682178,
+      "truth": [
+        [
+          811.3699951171875,
+          219.24000549316406
+        ],
+        [
+          1233.3199462890625,
+          239.44000244140625
+        ],
+        [
+          1213.52001953125,
+          817.47998046875
+        ],
+        [
+          699.1900024414062,
+          769.4099731445312
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 32.796,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/letter001/frame_0030.jpeg",
+      "background": "background05",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 30,
+      "page_area_fraction": 0.11974912300135893,
+      "truth": [
+        [
+          748.2100219726562,
+          231.8000030517578
+        ],
+        [
+          1154.6099853515625,
+          211.47999572753906
+        ],
+        [
+          1306.1400146484375,
+          743.0700073242188
+        ],
+        [
+          818.22998046875,
+          793.3400268554688
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 33.314,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/letter001/frame_0050.jpeg",
+      "background": "background05",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 50,
+      "page_area_fraction": 0.13154381685105443,
+      "truth": [
+        [
+          657.6400146484375,
+          186.85000610351562
+        ],
+        [
+          1077.02001953125,
+          205.82000732421875
+        ],
+        [
+          1217.760009765625,
+          777.3200073242188
+        ],
+        [
+          732.6900024414062,
+          816.8099975585938
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 33.894,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/letter001/frame_0070.jpeg",
+      "background": "background05",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 70,
+      "page_area_fraction": 0.13711821884977257,
+      "truth": [
+        [
+          709.97998046875,
+          281.7799987792969
+        ],
+        [
+          1137.489990234375,
+          253.57000732421875
+        ],
+        [
+          1277.68994140625,
+          835.25
+        ],
+        [
+          766.6300048828125,
+          893.6799926757812
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 32.485,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/letter001/frame_0090.jpeg",
+      "background": "background05",
+      "model": "letter001",
+      "model_type": "letter",
+      "frame_index": 90,
+      "page_area_fraction": 0.12938996875852207,
+      "truth": [
+        [
+          755.030029296875,
+          286.42999267578125
+        ],
+        [
+          1164.75,
+          201.0500030517578
+        ],
+        [
+          1225.25,
+          808.489990234375
+        ],
+        [
+          727.8699951171875,
+          857.1799926757812
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 33.065,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/magazine001/frame_0010.jpeg",
+      "background": "background05",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 10,
+      "page_area_fraction": 0.15154014719570227,
+      "truth": [
+        [
+          676.72998046875,
+          231.25999450683594
+        ],
+        [
+          1124.5,
+          189.61000061035156
+        ],
+        [
+          1310.3399658203125,
+          802.5499877929688
+        ],
+        [
+          820.010009765625,
+          906.9500122070312
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 35.27,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/magazine001/frame_0030.jpeg",
+      "background": "background05",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 30,
+      "page_area_fraction": 0.13648320785499465,
+      "truth": [
+        [
+          843.030029296875,
+          304.0400085449219
+        ],
+        [
+          1273.3900146484375,
+          256.94000244140625
+        ],
+        [
+          1316.6500244140625,
+          875.47998046875
+        ],
+        [
+          808.7100219726562,
+          891.3900146484375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 31.684,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/magazine001/frame_0050.jpeg",
+      "background": "background05",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 50,
+      "page_area_fraction": 0.1356419590783543,
+      "truth": [
+        [
+          653.6900024414062,
+          306.5400085449219
+        ],
+        [
+          1084.219970703125,
+          262.70001220703125
+        ],
+        [
+          1238.3199462890625,
+          818.4099731445312
+        ],
+        [
+          712.7100219726562,
+          899.6300048828125
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 36.678,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/magazine001/frame_0070.jpeg",
+      "background": "background05",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 70,
+      "page_area_fraction": 0.13739602247742277,
+      "truth": [
+        [
+          561.8699951171875,
+          300.9700012207031
+        ],
+        [
+          983.52001953125,
+          215.10000610351562
+        ],
+        [
+          1292.56005859375,
+          727.4600219726562
+        ],
+        [
+          833.489990234375,
+          907.3499755859375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 35.419,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/magazine001/frame_0090.jpeg",
+      "background": "background05",
+      "model": "magazine001",
+      "model_type": "magazine",
+      "frame_index": 90,
+      "page_area_fraction": 0.12252673999118323,
+      "truth": [
+        [
+          819.8099975585938,
+          271.6199951171875
+        ],
+        [
+          1220.8800048828125,
+          198.3000030517578
+        ],
+        [
+          1425.5699462890625,
+          735.0399780273438
+        ],
+        [
+          967.989990234375,
+          843.6799926757812
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 37.478,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/paper001/frame_0010.jpeg",
+      "background": "background05",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 10,
+      "page_area_fraction": 0.14226080256471943,
+      "truth": [
+        [
+          685.4400024414062,
+          251.00999450683594
+        ],
+        [
+          1126.760009765625,
+          231.89999389648438
+        ],
+        [
+          1217.25,
+          831.6699829101562
+        ],
+        [
+          693.5599975585938,
+          868.2999877929688
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 36.02,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/paper001/frame_0030.jpeg",
+      "background": "background05",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 30,
+      "page_area_fraction": 0.12708154368763308,
+      "truth": [
+        [
+          772.8599853515625,
+          288.2099914550781
+        ],
+        [
+          1187.699951171875,
+          218.72999572753906
+        ],
+        [
+          1271.510009765625,
+          789.2899780273438
+        ],
+        [
+          762.510009765625,
+          848.3800048828125
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 32.823,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/paper001/frame_0040.jpeg",
+      "background": "background05",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 40,
+      "page_area_fraction": 0.13415256516468133,
+      "truth": [
+        [
+          803.719970703125,
+          309.6000061035156
+        ],
+        [
+          1223.43994140625,
+          232.00999450683594
+        ],
+        [
+          1315.4000244140625,
+          836.8400268554688
+        ],
+        [
+          810.969970703125,
+          894.3099975585938
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 40.565,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/paper001/frame_0050.jpeg",
+      "background": "background05",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 50,
+      "page_area_fraction": 0.1513922744826845,
+      "truth": [
+        [
+          764.8699951171875,
+          290.4200134277344
+        ],
+        [
+          1213.699951171875,
+          244.6699981689453
+        ],
+        [
+          1334.550048828125,
+          877.719970703125
+        ],
+        [
+          815.0800170898438,
+          935.8400268554688
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 33.523,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/paper001/frame_0070.jpeg",
+      "background": "background05",
+      "model": "paper001",
+      "model_type": "paper",
+      "frame_index": 70,
+      "page_area_fraction": 0.12813438647012654,
+      "truth": [
+        [
+          693.75,
+          290.510009765625
+        ],
+        [
+          1099.219970703125,
+          216.60000610351562
+        ],
+        [
+          1331.8699951171875,
+          757.6699829101562
+        ],
+        [
+          888.9099731445312,
+          895.3900146484375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 36.928,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/patent001/frame_0010.jpeg",
+      "background": "background05",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 10,
+      "page_area_fraction": 0.14333237692125575,
+      "truth": [
+        [
+          803.6699829101562,
+          248.85000610351562
+        ],
+        [
+          1240.4100341796875,
+          310.3999938964844
+        ],
+        [
+          1177.719970703125,
+          924.7000122070312
+        ],
+        [
+          656.9400024414062,
+          845.3300170898438
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 35.426,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/patent001/frame_0030.jpeg",
+      "background": "background05",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 30,
+      "page_area_fraction": 0.12392847864409563,
+      "truth": [
+        [
+          894.469970703125,
+          253.36000061035156
+        ],
+        [
+          1307.5899658203125,
+          296.510009765625
+        ],
+        [
+          1196.8900146484375,
+          874.6799926757812
+        ],
+        [
+          717.97998046875,
+          784.6400146484375
+        ]
+      ],
+      "detected": true,
+      "runtime_ms": 43.59,
+      "iou": 0.0,
+      "corner_error_px": 772.656,
+      "detected_corners": [
+        [
+          424.0,
+          168.0
+        ],
+        [
+          75.19999694824219,
+          292.79998779296875
+        ],
+        [
+          507.20001220703125,
+          566.4000244140625
+        ],
+        [
+          97.5999984741211,
+          712.0
+        ]
+      ],
+      "display_corners": [
+        [
+          75.19999694824219,
+          292.79998779296875
+        ],
+        [
+          424.0,
+          168.0
+        ],
+        [
+          507.20001220703125,
+          566.4000244140625
+        ],
+        [
+          97.5999984741211,
+          712.0
+        ]
+      ]
+    },
+    {
+      "image_path": "background05/patent001/frame_0050.jpeg",
+      "background": "background05",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 50,
+      "page_area_fraction": 0.13319488377511232,
+      "truth": [
+        [
+          763.8200073242188,
+          167.63999938964844
+        ],
+        [
+          1187.3399658203125,
+          251.0
+        ],
+        [
+          1179.6199951171875,
+          828.2000122070312
+        ],
+        [
+          675.3300170898438,
+          766.0900268554688
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 33.947,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/patent001/frame_0070.jpeg",
+      "background": "background05",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 70,
+      "page_area_fraction": 0.13168333204506175,
+      "truth": [
+        [
+          766.8400268554688,
+          221.32000732421875
+        ],
+        [
+          1184.8900146484375,
+          293.8699951171875
+        ],
+        [
+          1188.050048828125,
+          872.1900024414062
+        ],
+        [
+          686.0399780273438,
+          819.5700073242188
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 33.401,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/patent001/frame_0090.jpeg",
+      "background": "background05",
+      "model": "patent001",
+      "model_type": "patent",
+      "frame_index": 90,
+      "page_area_fraction": 0.12226262476316342,
+      "truth": [
+        [
+          798.9600219726562,
+          230.8300018310547
+        ],
+        [
+          1212.02001953125,
+          282.8999938964844
+        ],
+        [
+          1124.93994140625,
+          832.6799926757812
+        ],
+        [
+          622.4500122070312,
+          749.8400268554688
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 33.431,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/tax001/frame_0010.jpeg",
+      "background": "background05",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 10,
+      "page_area_fraction": 0.1502341496385863,
+      "truth": [
+        [
+          664.1900024414062,
+          264.2900085449219
+        ],
+        [
+          1109.550048828125,
+          199.8000030517578
+        ],
+        [
+          1305.219970703125,
+          794.75
+        ],
+        [
+          787.6300048828125,
+          905.3699951171875
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 33.226,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/tax001/frame_0030.jpeg",
+      "background": "background05",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 30,
+      "page_area_fraction": 0.13663821602910448,
+      "truth": [
+        [
+          776.1599731445312,
+          235.63999938964844
+        ],
+        [
+          1204.5999755859375,
+          140.0500030517578
+        ],
+        [
+          1327.719970703125,
+          727.2999877929688
+        ],
+        [
+          805.780029296875,
+          811.9199829101562
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 37.087,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/tax001/frame_0040.jpeg",
+      "background": "background05",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 40,
+      "page_area_fraction": 0.1474891924277117,
+      "truth": [
+        [
+          687.1599731445312,
+          256.8500061035156
+        ],
+        [
+          1120.1500244140625,
+          136.61000061035156
+        ],
+        [
+          1263.9000244140625,
+          762.4199829101562
+        ],
+        [
+          747.5800170898438,
+          870.5700073242188
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 35.952,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/tax001/frame_0050.jpeg",
+      "background": "background05",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 50,
+      "page_area_fraction": 0.14551609116393435,
+      "truth": [
+        [
+          677.739990234375,
+          236.9199981689453
+        ],
+        [
+          1120.1800537109375,
+          153.27000427246094
+        ],
+        [
+          1288.3900146484375,
+          744.6400146484375
+        ],
+        [
+          766.5700073242188,
+          847.52001953125
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 37.856,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    },
+    {
+      "image_path": "background05/tax001/frame_0070.jpeg",
+      "background": "background05",
+      "model": "tax001",
+      "model_type": "tax",
+      "frame_index": 70,
+      "page_area_fraction": 0.13943157316044955,
+      "truth": [
+        [
+          431.69000244140625,
+          179.35000610351562
+        ],
+        [
+          873.4600219726562,
+          156.39999389648438
+        ],
+        [
+          1084.72998046875,
+          714.0800170898438
+        ],
+        [
+          612.8599853515625,
+          828.489990234375
+        ]
+      ],
+      "detected": false,
+      "runtime_ms": 40.101,
+      "iou": 0.0,
+      "corner_error_px": null,
+      "detected_corners": null,
+      "display_corners": null
+    }
+  ]
+}

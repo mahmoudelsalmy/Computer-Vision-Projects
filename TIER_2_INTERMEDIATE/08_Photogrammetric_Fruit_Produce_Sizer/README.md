@@ -61,6 +61,8 @@ only valid for a perpendicular view.
 ## Data
 Fruit next to a ruler/reference card on a flat plane. `data/input/` is for your
 own photographs and `data/output/` for generated results; neither is committed.
+The capture protocol in `docs/real-data.md` states exactly how to photograph them
+so that the result is measurable against caliper readings.
 
 ## Setup
 Python 3.10+. From this directory:
@@ -175,12 +177,17 @@ around 1.5-2.5 mm rather than 0.5 mm; the comparison between the two columns is
 what matters, and it is on identical images.
 
 ### What is synthetic and what is real
-Every number above comes from synthetic images. Nothing in the Results section is
-a real-world measurement: there is no photographed produce and no physically
-measured reference behind any figure in this README. The scenes model a pinhole
+Every number in the size tables above comes from synthetic images. No figure in
+this README is a real-world measurement: there is no photographed produce and no
+physically measured reference behind any number here. The scenes model a pinhole
 camera, a planar surface, printed markers and flat-shaded produce with a colour
 gradient and noise. They do not model lens distortion, real fruit shape, waxy
 specular highlights, motion blur or a real cloth background.
+
+A real-data evaluation was searched for and could not be built from published
+data; the next section states what was found, what was rejected and why, and the
+ten-minute capture protocol that closes the gap with the owner's own
+photographs.
 
 ### Limitations
 - A single planar scale is only valid when the produce lies on the reference
@@ -204,6 +211,49 @@ specular highlights, motion blur or a real cloth background.
   on wide-angle phone lenses.
 - The tilt estimate is an approximation (see above) and is not used for
   measurement.
+- No real-photograph number exists yet. Published datasets with a printed
+  reference and per-item measured sizes were searched for and none was both
+  licensed for this use and downloadable; `docs/real-data.md` records the search,
+  the rejections and the ten-minute capture protocol that replaces them.
+
+### Real photographs: no licensed dataset, and the capture protocol
+
+A dataset that would give this project a real-data number has to hold real
+photographs of produce on a plane, a reference of known physical size in the same
+frame, per-item measured sizes for this project's own metric, a licence readable
+at the source, and a download that works. Six candidates were examined on
+21 December 2026 and each one failed on at least one of those points:
+
+| Dataset | Why it cannot be used here |
+| --- | --- |
+| PFuji-Size (Dataverse, CC BY 4.0) | diameters belong to per-apple 3D point clouds from structure-from-motion; no planar photograph and no printed marker |
+| PApple_RGB-D-Size and AmodalAppleSize_RGB-D | scale comes from a depth sensor, not a printed marker; both Zenodo records answered HTTP 403 to this network |
+| PMDS-YOLO citrus (ScienceDB, CC BY 4.0) | caliper diameters for 100 fruits and a 25 mm coin, but the coin is a circle so only the scalar fallback applies, the ground truth covers 100 of 1,287 images with no file mapping, and the download is behind an account login |
+| ECUSTFD (CC BY 4.0) | a 25 mm coin in every frame, but the ground truth is volume and weight, not linear size; the item rests on a plate, not on the reference plane |
+| Strawberry Database (Dryad, CC0 1.0) | 89.98 GB of pictures and 3D scans, no printed reference in the photographs |
+| RPC, Fruits-360, MinneApple, DeepFruits | class labels or boxes only, no physical size ground truth |
+
+No unlicensed substitute was used and no real-photograph number is claimed.
+`docs/real-data.md` records the search, the licence as stated at each source, the
+download attempt and the full rejection reasons.
+
+The gap closes with ten photographs taken by the owner: print the default 50 mm
+ArUco marker at 100 % scale, put it flat on a matte surface whose colour differs
+from the produce, measure eight to ten items with a caliper (longest dimension and
+the perpendicular one), photograph one item per frame with the whole marker
+inside the frame, record the sizes in `data/input/capture/measurements.csv`, and
+run
+
+```bash
+python scripts/evaluate_capture.py --captures data/input/capture
+```
+
+The script writes `docs/results/real_capture.json` and
+`docs/results/real_capture.md` with per-item errors, mean and median absolute
+error, MAPE and bias. Neither file exists yet: until the captures are taken, this
+project has no real-data number, and the README says so. `docs/real-data.md`
+carries the protocol step by step, including what breaks calibration and what the
+resulting numbers will and will not show.
 
 ### Real-image check (one image, qualitative)
 
@@ -254,13 +304,15 @@ separate assets.
 python -m pytest -q
 ```
 
-48 tests covering scale recovery from a known marker, sub-pixel corner accuracy,
+56 tests covering scale recovery from a known marker, sub-pixel corner accuracy,
 plane/image round trips, square-marker and manual calibration, tilt estimation,
 metric rectification, measurement of rectangles and ellipses of known size,
 rotated items, multiple items, touching items, small-speck rejection, missing
 marker, empty and unreadable input, invalid arguments, and the end-to-end CLI
-including its exit codes. Every test builds its own images; no test needs a file
-from the repository.
+including its exit codes. Eight further tests cover the capture evaluation: CSV
+validation, a rendered scene scored against its known true size, a missing marker,
+an unreadable file, and the error aggregates. Every test builds its own images; no
+test needs a file from the repository or a photograph.
 
 ## Layout
 - `src/calibration.py`: marker detection, plane homography, rectification, tilt.
@@ -270,8 +322,11 @@ from the repository.
 - `src/cli.py`: command line interface; `src/main.py` is a compatibility shim.
 - `scripts/synthetic_scene.py`: the synthetic scene renderer.
 - `scripts/benchmark.py`: the benchmark and its aggregates.
+- `scripts/evaluate_capture.py`: scores the pipeline against caliper measurements
+  in the owner's own photographs.
 - `tests/`: pytest suite.
 - `docs/methodology.md`: method notes and the experiment log.
+- `docs/real-data.md`: the dataset search, the rejections and the capture protocol.
 - `docs/results/`: benchmark artifacts and example outputs.
 - `data/input/`, `data/output/`: local data, not committed.
 
