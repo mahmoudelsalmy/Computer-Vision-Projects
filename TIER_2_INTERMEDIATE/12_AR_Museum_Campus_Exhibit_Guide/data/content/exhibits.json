@@ -1,0 +1,17 @@
+{
+  "0": {
+    "title": "Main Hall",
+    "body": "The hall was built in 1908 as the reading room of the university library.",
+    "accent": [150, 96, 44]
+  },
+  "1": {
+    "title": "Astrolabe, 14th c.",
+    "body": "Brass astrolabe used for timekeeping and navigation. Lent by the faculty collection.",
+    "accent": [60, 90, 150]
+  },
+  "2": {
+    "title": "Courtyard",
+    "body": "Open to visitors until sunset. The fountain runs from April to October.",
+    "accent": [70, 130, 80]
+  }
+}

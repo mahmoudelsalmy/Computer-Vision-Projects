@@ -1,0 +1,142 @@
+{
+  "source": {
+    "origin": "OpenCV project, opencv_extra testdata/cv/aruco",
+    "url": "https://github.com/opencv/opencv_extra/tree/4.x/testdata/cv/aruco",
+    "licence": "Apache License 2.0",
+    "note": "Five real photographs published with the ArUco module. They are the only real marker photographs with a clear licence that this project can ship. Five photographs are not a benchmark: they cannot give a detection rate, and none of them has a known pose."
+  },
+  "images_directory": "data/real_images",
+  "control_dictionary": "DICT_4X4_50",
+  "what_this_is_not": "a benchmark: five photographs, no known poses, no detection rate",
+  "images": [
+    {
+      "image": "chocclusion_original.jpg",
+      "width": 640,
+      "height": 480,
+      "dictionary": "DICT_6X6_250",
+      "markers_detected": 13,
+      "marker_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        15
+      ],
+      "duplicate_ids": [],
+      "side_length_px_min": 20.3,
+      "side_length_px_max": 29.9,
+      "control_dictionary": "DICT_4X4_50",
+      "control_markers_detected": 0,
+      "control_marker_ids": [],
+      "note": null,
+      "capture": null
+    },
+    {
+      "image": "choriginal.jpg",
+      "width": 640,
+      "height": 480,
+      "dictionary": "DICT_6X6_250",
+      "markers_detected": 17,
+      "marker_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "duplicate_ids": [],
+      "side_length_px_min": 20.1,
+      "side_length_px_max": 30.9,
+      "control_dictionary": "DICT_4X4_50",
+      "control_markers_detected": 0,
+      "control_marker_ids": [],
+      "note": null,
+      "capture": null
+    },
+    {
+      "image": "diamondmarkers.jpg",
+      "width": 640,
+      "height": 480,
+      "dictionary": "DICT_4X4_50",
+      "markers_detected": 0,
+      "marker_ids": [],
+      "duplicate_ids": [],
+      "side_length_px_min": null,
+      "side_length_px_max": null,
+      "control_dictionary": "DICT_4X4_50",
+      "control_markers_detected": 0,
+      "control_marker_ids": [],
+      "note": "ChArUco diamond boards. Each diamond is four markers around a black square, so the markers have no white quiet zone between them and the square-marker detector does not see them. Detecting these needs the diamond detector, which this project does not use.",
+      "capture": null
+    },
+    {
+      "image": "gboriginal.jpg",
+      "width": 640,
+      "height": 480,
+      "dictionary": "DICT_4X4_50",
+      "markers_detected": 0,
+      "marker_ids": [],
+      "duplicate_ids": [],
+      "side_length_px_min": null,
+      "side_length_px_max": null,
+      "control_dictionary": "DICT_4X4_50",
+      "control_markers_detected": 0,
+      "control_marker_ids": [],
+      "note": "A printed sheet of markers photographed at an angle. No predefined OpenCV dictionary identifies any of them at the project's parameters. Loosening the detector until it returned something produced two candidates that both claimed marker id 0, which is the signature of a false positive, so the row stays at zero rather than being tuned up.",
+      "capture": null
+    },
+    {
+      "image": "singlemarkersoriginal.jpg",
+      "width": 640,
+      "height": 480,
+      "dictionary": "DICT_6X6_250",
+      "markers_detected": 6,
+      "marker_ids": [
+        23,
+        40,
+        62,
+        98,
+        124,
+        203
+      ],
+      "duplicate_ids": [],
+      "side_length_px_min": 29.9,
+      "side_length_px_max": 43.9,
+      "control_dictionary": "DICT_4X4_50",
+      "control_markers_detected": 1,
+      "control_marker_ids": [
+        17
+      ],
+      "note": null,
+      "capture": null
+    }
+  ],
+  "captures": [],
+  "known_dictionaries": {
+    "choriginal.jpg": "DICT_6X6_250",
+    "chocclusion_original.jpg": "DICT_6X6_250",
+    "singlemarkersoriginal.jpg": "DICT_6X6_250",
+    "diamondmarkers.jpg": "DICT_4X4_50",
+    "gboriginal.jpg": "DICT_4X4_50"
+  }
+}
