@@ -96,6 +96,18 @@ jobs:
       - name: Install and test Project 02
         if: github.ref != 'refs/heads/main'
         run: |
+          base_sha="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [[ -n "$base_sha" && "$base_sha" != "0000000000000000000000000000000000000000" ]]; then
+            git fetch --no-tags --depth=1 origin "$base_sha"
+            if git diff --quiet "$base_sha" "$GITHUB_SHA" -- TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector; then
+              echo "No Project 02 changes; skipping its tests."
+              exit 0
+            fi
+          fi
+          if [[ ! -d TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/tests ]]; then
+            echo "Project 02 tests are not present in this branch; skipping."
+            exit 0
+          fi
           python -m pip install -r TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/requirements.txt
           cd TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector
           python -m pytest -q tests
@@ -103,6 +115,18 @@ jobs:
       - name: Install and test Project 03
         if: github.event_name == 'pull_request'
         run: |
+          base_sha="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [[ -n "$base_sha" && "$base_sha" != "0000000000000000000000000000000000000000" ]]; then
+            git fetch --no-tags --depth=1 origin "$base_sha"
+            if git diff --quiet "$base_sha" "$GITHUB_SHA" -- TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher; then
+              echo "No Project 03 changes; skipping its tests."
+              exit 0
+            fi
+          fi
+          if [[ ! -d TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher/tests ]]; then
+            echo "Project 03 tests are not present in this branch; skipping."
+            exit 0
+          fi
           python -m pip install -r TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher/requirements.txt pytest
           cd TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher
           python -m pytest -q tests
@@ -110,6 +134,18 @@ jobs:
       - name: Install and test Project 04
         if: github.event_name == 'pull_request'
         run: |
+          base_sha="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [[ -n "$base_sha" && "$base_sha" != "0000000000000000000000000000000000000000" ]]; then
+            git fetch --no-tags --depth=1 origin "$base_sha"
+            if git diff --quiet "$base_sha" "$GITHUB_SHA" -- TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter; then
+              echo "No Project 04 changes; skipping its tests."
+              exit 0
+            fi
+          fi
+          if [[ ! -d TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter/tests ]]; then
+            echo "Project 04 tests are not present in this branch; skipping."
+            exit 0
+          fi
           python -m pip install -r TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter/requirements.txt pytest
           cd TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter
           python -m pytest -q tests
