@@ -211,6 +211,13 @@ The script downloads a public Kaggle mirror
 (`tthien/shanghaitech`) over the plain HTTP API, verifies the archive size and
 SHA-256, unpacks it to `data/input/ShanghaiTech`, and prints the licence note.
 
+Unpacking does not use `ZipFile.extractall`: every member is checked before
+anything is written, and absolute paths, `..` traversal, symlink members and
+special files are refused. The checksum is not optional in practice. Passing
+`--skip-verify` alone stops with an error instead of extracting an unchecked
+archive; extracting one anyway takes both `--skip-verify` and the explicit
+`--allow-unverified`, which prints a warning first.
+
 ### Licence position
 
 ShanghaiTech was released for academic research use and the authors ask that it
