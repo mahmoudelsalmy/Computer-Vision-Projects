@@ -142,3 +142,25 @@ def test_write_image_raises_when_opencv_write_fails(tmp_path, monkeypatch):
     monkeypatch.setattr(cv2, "imwrite", lambda *_args, **_kwargs: False)
     with pytest.raises(OSError, match="Could not write output image"):
         _write_image(tmp_path / "failed.png", image)
+
+
+
+@pytest.mark.parametrize("points", [
+    # A page rotated clockwise and counter-clockwise relative to the image axes.
+    [[210, 80], [540, 230], [390, 560], [60, 410]],
+    [[120, 260], [430, 90], [600, 400], [290, 570]],
+    # A steeply tilted page where the top-left corner is not the leftmost point.
+    [[330, 45], [610, 360], [300, 620], [20, 305]],
+])
+def test_order_points_keeps_rotated_quadrilaterals_convex_for_any_input_order(points):
+    expected_area = abs(cv2.contourArea(np.asarray(points, dtype=np.float32)))
+    for permutation in (points, points[1:] + points[:1],
+                        [points[2], points[0], points[3], points[1]]):
+        ordered = order_points(permutation)
+        assert ordered.shape == (4, 2)
+        assert len(np.unique(ordered, axis=0)) == 4
+        assert abs(cv2.contourArea(ordered)) == pytest.approx(expected_area)
+        edges = np.roll(ordered, -1, axis=0) - ordered
+        crosses = (edges[:, 0] * np.roll(edges, -1, axis=0)[:, 1]
+                   - edges[:, 1] * np.roll(edges, -1, axis=0)[:, 0])
+        assert np.all(crosses > 0) or np.all(crosses < 0)
