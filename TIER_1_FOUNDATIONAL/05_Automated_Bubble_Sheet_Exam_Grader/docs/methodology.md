@@ -72,8 +72,10 @@ the calibration block is disjoint from both.
 other answer-sheet layouts and have no answer key, so only detection and rectification are
 measured. OMRChecker carries a single repository licence, the MIT licence (Copyright (c)
 2024-present Udayraj Deshmukh and other contributors), and no separate licence for the sample
-photographs, which are community-contributed scans. `evaluation/fetch_real_photos.py` downloads
-them at run time; they are not committed to this repository.
+photographs, which are community-contributed scans of real answer sheets. Because a scan can
+carry a student's name or roll number, `evaluation/fetch_real_photos.py` downloads nothing unless
+`--accept-identifier-risk` is passed, `run_evaluation.py` only runs the phase when `--real-dir` is
+given, and neither the photographs nor crops of them are committed to this repository.
 Rectification correctness cannot be computed without a reference, so each rectified output was
 inspected against its original and the verdict recorded in `evaluation/real_photo_labels.json`
 (whole sheet captured, upright, no skew; and separately whether the text reads the right way up).

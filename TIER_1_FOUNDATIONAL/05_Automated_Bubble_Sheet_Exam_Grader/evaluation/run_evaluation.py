@@ -318,7 +318,9 @@ def to_markdown(payload: Dict) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="docs/results")
-    parser.add_argument("--real-dir", default="data/real_photos")
+    parser.add_argument("--real-dir", default=None,
+                        help="third-party photographs to test detection on; nothing is "
+                             "downloaded here and the phase is skipped unless this is given")
     parser.add_argument("--labels", default="evaluation/real_photo_labels.json")
     parser.add_argument("--eval-sheets", type=int, default=40)
     parser.add_argument("--clean-sheets", type=int, default=20)
@@ -328,6 +330,8 @@ def main() -> int:
     parser.add_argument("--only", choices=["generated", "real", "calibration"], default=None,
                         help="Run one phase and merge into the existing metrics file.")
     parser.add_argument("--examples", action="store_true", default=True)
+    parser.add_argument("--real-examples", action="store_true",
+                        help="also write crops of the third-party photographs into --out")
     args = parser.parse_args()
 
     out_dir = Path(args.out)
@@ -341,8 +345,17 @@ def main() -> int:
     payload.setdefault("thresholds", {"min_fill": args.min_fill, "review_ratio": args.review_ratio})
 
     run_generated_phase = args.only in (None, "generated")
-    run_real_phase = args.only in (None, "real") and Path(args.real_dir).is_dir()
+    run_real_phase = (
+        args.only in (None, "real")
+        and args.real_dir is not None
+        and Path(args.real_dir).is_dir()
+    )
     run_calibration = args.calibrate or args.only == "calibration"
+
+    if args.only == "real" and not run_real_phase:
+        print("--only real needs an existing --real-dir; no photographs are fetched by "
+              "this script (see evaluation/fetch_real_photos.py)", file=sys.stderr)
+        return 1
 
     if run_calibration:
         calibration = calibrate(range(0, 10))
@@ -360,7 +373,9 @@ def main() -> int:
 
     if run_real_phase:
         print("real photographs ...")
-        payload["real_photos"] = run_real_photos(Path(args.real_dir), Path(args.labels), out_dir)
+        payload["real_photos"] = run_real_photos(
+            Path(args.real_dir), Path(args.labels), out_dir if args.real_examples else None
+        )
 
     metrics_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     (out_dir / "summary.md").write_text(to_markdown(payload), encoding="utf-8")

@@ -146,18 +146,28 @@ cleaner than human marks, so these thresholds are not validated for real handwri
 ### Reproduce
 
 ```bash
-python evaluation/fetch_real_photos.py --out-dir data/real_photos
+# optional, and only if you accept the identifier risk described below
+python evaluation/fetch_real_photos.py --accept-identifier-risk --out-dir data/real_photos
 python evaluation/run_evaluation.py --only generated --eval-sheets 24 --clean-sheets 12
-python evaluation/run_evaluation.py --only real
+python evaluation/run_evaluation.py --only real --real-dir data/real_photos
 python evaluation/run_evaluation.py --only calibration
 ```
+
+The third-party phase is opt-in twice over: `fetch_real_photos.py` downloads
+nothing without `--accept-identifier-risk`, and `run_evaluation.py` skips the
+phase unless `--real-dir` is given. The scans are photographs of real, filled
+answer sheets, so a name, roll number, class or exam code may be readable on the
+page, and the students in them did not agree to appear in this repository. That
+is why the download is not the default, why no photograph or crop of one is
+committed (the example images are generated sheets the project renders itself),
+and why the phase is reported separately from the generated-sheet numbers.
 
 Each phase merges into `docs/results/metrics.json` and rewrites `docs/results/summary.md`.
 `docs/results/example_input.png`, `example_rectified.png` and `example_scored.png` show one
 captured sheet, its rectified form, and the scoring overlay. Those three come from a sheet the
 project renders itself. The photograph pair `real_input.png` and `real_rectified.png` is written
-by `--only real` after `fetch_real_photos.py` has downloaded the OMRChecker samples; it is not
-committed, because the photographs are third-party files.
+into the `--out` directory only when `--only real` is run with `--real-examples`; neither file is
+committed, and a run without that flag writes no crop of a third-party photograph at all.
 
 ## Test
 
