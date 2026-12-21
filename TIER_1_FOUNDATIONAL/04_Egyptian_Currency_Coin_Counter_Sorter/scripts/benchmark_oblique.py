@@ -92,7 +92,7 @@ def run(angles, diameters, seed):
         summary[f"{angle:g}"] = {}
         for method, key in (("hough", "hough_abs_error_px"), ("ellipse_major", "ellipse_major_abs_error_px")):
             values = [r[key] for r in subset if r[key] is not None]
-            summary[str(angle)][method] = {
+            summary[f"{angle:g}"][method] = {
                 "measured": len(values),
                 "total": len(subset),
                 "mae_px": round(float(np.mean(values)), 3) if values else None,
