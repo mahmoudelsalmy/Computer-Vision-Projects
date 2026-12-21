@@ -56,6 +56,11 @@ SEQUENCES: tuple[SequenceSpec, ...] = (
     SequenceSpec("ufpr04_2013-01-21_sunny", "test", "UFPR04_2013-01-21", "UFPR04", "sunny", "evaluation", 40),
     SequenceSpec("ufpr05_2013-03-12_cloudy", "test", "UFPR05_2013-03-12", "UFPR05", "cloudy", "evaluation", 40),
     SequenceSpec("ufpr05_2013-04-14_sunny", "test", "UFPR05_2013-04-14", "UFPR05", "sunny", "evaluation", 40),
+    # Geometry-only camera-days: never evaluated, used to fix the bay polygons on
+    # frames that take no part in any reported result.
+    SequenceSpec("pucpr_2012-09-12_sunny", "train", "PUCPR_2012-09-12", "PUCPR", "sunny", "geometry", 12),
+    SequenceSpec("ufpr04_2013-01-16_sunny", "train", "UFPR04_2013-01-16", "UFPR04", "sunny", "geometry", 12),
+    SequenceSpec("ufpr05_2013-03-05_cloudy", "train", "UFPR05_2013-03-05", "UFPR05", "cloudy", "geometry", 12),
 )
 
 

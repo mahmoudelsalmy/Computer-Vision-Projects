@@ -14,6 +14,10 @@ clustered by centre distance (10 px tolerance) across all downloaded frames of a
 camera, and each cluster becomes one quadrilateral from its median box. Bays are
 ordered top to bottom and left to right and named `bay_001`, `bay_002`, ...
 
+Bay polygons come only from camera-days whose role is `calibration` or `geometry`,
+i.e. frames that are not part of any reported evaluation; clustering the boxes
+of the evaluated frames would fit the geometry to the labels being predicted.
+
 Ground truth per frame is the category of the annotation box that falls on a bay
 (nearest box within the same 10 px tolerance). A frame without a box for a bay
 leaves that bay-frame unlabelled, and unlabelled bay-frames are excluded from

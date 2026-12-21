@@ -75,13 +75,23 @@ label for a bay is the category of the box that lands on it. 99.2-99.9 % of
 bay-frames end up labelled; the remainder are frames where the annotation has no
 box for that bay.
 
-Downloaded subset:
+The bay polygons are built only from camera-days that take no part in the
+reported evaluation. Measuring a bay outline on the frames the detector is then
+scored on is evaluation leakage: the outline would be fitted to the very boxes
+whose labels are being predicted. `prepare_pklot.py` therefore clusters boxes
+from sequences whose role is `calibration` or `geometry`, and refuses to build
+ROIs for a camera that has neither. The geometry frames are `pucpr_2012-09-12`
+(12 frames, with the `pucpr_2012-09-17` calibration day), `ufpr04_2013-01-16`
+(12) and `ufpr05_2013-03-05` (12); none of them is evaluated, and each is a
+different camera-day from the ones in the tables below.
+
+Downloaded subset (356 frames, 99 MB; `*` marks the geometry-only days):
 
 | camera | sequences | frames | bays |
 | --- | --- | --- | --- |
-| PUCPR | 2012-09-17 sunny, 2012-09-20 sunny, 2012-10-29 sunny | 120 | 100 |
-| UFPR04 | 2013-01-17 sunny, 2013-01-20 cloudy, 2013-01-21 sunny | 120 | 28 |
-| UFPR05 | 2013-03-12 cloudy, 2013-04-14 sunny | 80 | 40 |
+| PUCPR | 2012-09-17 sunny (calibration), 2012-09-20 sunny, 2012-10-29 sunny, 2012-09-12 sunny * | 132 | 100 |
+| UFPR04 | 2013-01-17 sunny, 2013-01-20 cloudy, 2013-01-21 sunny, 2013-01-16 sunny * | 132 | 28 |
+| UFPR05 | 2013-03-12 cloudy, 2013-04-14 sunny, 2013-03-05 cloudy * | 92 | 40 |
 
 ## Results
 
@@ -90,6 +100,16 @@ Detector calibrated on `pucpr_2012-09-17_sunny` (3,998 labelled bay-frames,
 `5.60`. Metrics are computed on the frames after the smoothing warm-up; the
 false-flip rate counts prediction changes during stretches where the ground
 truth did not change for at least one smoothing window.
+
+Every number below was re-measured after the bay polygons were rebuilt from
+geometry-only camera-days (see [Data](#data)). The earlier revision clustered
+the polygons over all downloaded frames of each camera, including the evaluated
+ones. Rebuilding them from frames outside the evaluation changed nothing that
+this table reports: accuracy, balanced accuracy, precision, recall and
+false-flip rates are identical to four decimal places, and the fitted weights,
+threshold and score scale differ only in the last few bits of float arithmetic.
+That is the honest outcome of the fix, not a reason to skip it: the leakage was
+in how the geometry was obtained, and the measured result is unchanged.
 
 ### Same camera, held-out days
 

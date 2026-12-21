@@ -7,7 +7,11 @@ camera-day. This script turns that property into the two artefacts the
 pipeline needs:
 
 * ``rois.json`` - one fixed polygon per bay, from the median box of the bay
-  across every downloaded frame of that camera;
+  across the frames of that camera's geometry-only camera-days. Those frames
+  take no part in any reported evaluation: a bay outline measured on the frames
+  the detector is then scored on is evaluation leakage, so the geometry comes
+  from ``calibration`` and ``geometry`` sequences only, and the script refuses
+  to run for a camera that has neither;
 * ``ground_truth.json`` - per frame, per bay, the label of the box that
   occupies that bay, or ``null`` when the frame has no box for it.
 
@@ -143,6 +147,9 @@ def main(argv: list[str] | None = None) -> int:
                         help="max vertical distance in px for bays to share a row (default: 25)")
     parser.add_argument("--min-support", type=float, default=0.5,
                         help="fraction of frames a bay must appear in to be kept (default: 0.5)")
+    parser.add_argument("--roi-roles", default="calibration,geometry",
+                        help="sequence roles whose frames define the bay polygons (default: "
+                             "calibration,geometry; evaluated sequences are never used)")
     args = parser.parse_args(argv)
 
     sequences = load_sequences(args.data_dir)
@@ -150,10 +157,23 @@ def main(argv: list[str] | None = None) -> int:
     for sequence in sequences:
         by_camera.setdefault(sequence["camera"], []).append(sequence)
 
+    geometry_roles = {role.strip() for role in args.roi_roles.split(",") if role.strip()}
+
     for camera, camera_sequences in sorted(by_camera.items()):
-        clusters = cluster_boxes(camera_sequences, args.centre_tolerance)
-        frame_names = {frame["file_name"] for sequence in camera_sequences
+        geometry_sequences = [sequence for sequence in camera_sequences
+                              if sequence["role"] in geometry_roles]
+        if not geometry_sequences:
+            raise SystemExit(
+                f"{camera}: no sequence with role in {sorted(geometry_roles)}; the bay "
+                "polygons would have to come from frames that are part of the reported "
+                "evaluation. Fetch a geometry-only camera-day with scripts/fetch_pklot.py."
+            )
+        clusters = cluster_boxes(geometry_sequences, args.centre_tolerance)
+        frame_names = {frame["file_name"] for sequence in geometry_sequences
                        for frame in sequence["frames"]}
+        print(f"{camera}: bay geometry from "
+              f"{', '.join(sequence['sequence'] for sequence in geometry_sequences)} "
+              f"({len(frame_names)} frames)")
         kept = [cluster for cluster in clusters
                 if len(cluster.frames) >= args.min_support * len(frame_names)]
         dropped = len(clusters) - len(kept)
@@ -169,6 +189,7 @@ def main(argv: list[str] | None = None) -> int:
         positives = 0
         ground_truth = {"camera": camera,
                         "source": "PKLot per-frame space annotations",
+                        "roi_source": [sequence["sequence"] for sequence in geometry_sequences],
                         "bays": [bay_id for bay_id, _ in bays],
                         "sequences": {}}
         for sequence in camera_sequences:

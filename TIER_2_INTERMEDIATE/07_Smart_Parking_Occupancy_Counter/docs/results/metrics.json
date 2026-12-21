@@ -9,9 +9,9 @@
     "strong_margin": 0.5
   },
   "classifier": {
-    "threshold": 0.14965632360339498,
+    "threshold": 0.14965632712031862,
     "polarity": ">",
-    "scale": 5.597454592025861
+    "scale": 5.597454600445753
   },
   "model": {
     "feature_names": [
@@ -21,21 +21,21 @@
       "intensity_p90"
     ],
     "weights": [
-      -1.1280051665534903,
-      6.154958775570672,
-      2.589704188861804,
-      -3.596333346195298
+      -1.1280051604888686,
+      6.154958791793972,
+      2.5897041761445894,
+      -3.5963333496747643
     ],
-    "bias": 2.3240072515174846,
+    "bias": 2.3240072560288096,
     "mean": [
       0.1271742716667511,
-      82.23460057045354,
+      82.23460059693123,
       42.323789165190874,
       185.8065032516258
     ],
     "scale": [
       0.05763122550404391,
-      43.06441051577524,
+      43.06441056903474,
       19.86914042907195,
       60.29970165547067
     ]
@@ -3055,9 +3055,9 @@
     {
       "calibration_sequence": "ufpr04_2013-01-17_sunny",
       "classifier": {
-        "threshold": -1.1567287099536134,
+        "threshold": -1.156728703450968,
         "polarity": ">",
-        "scale": 4.346172173527573
+        "scale": 4.346172165761885
       },
       "provenance": {
         "calibration_sequence": "ufpr04_2013-01-17_sunny",
@@ -3362,9 +3362,9 @@
     {
       "calibration_sequence": "ufpr05_2013-04-14_sunny",
       "classifier": {
-        "threshold": -0.7532192812615417,
+        "threshold": -0.7532192874958845,
         "polarity": ">",
-        "scale": 4.625964698910415
+        "scale": 4.625964702713373
       },
       "provenance": {
         "calibration_sequence": "ufpr05_2013-04-14_sunny",
@@ -3765,14 +3765,17 @@
   },
   "data": {
     "source": "PKLot (CC BY 4.0), Hugging Face mirror dronefreak/PKLot",
-    "frames_used": 320,
+    "frames_used": 356,
     "sequences": [
+      "pucpr_2012-09-12_sunny",
       "pucpr_2012-09-17_sunny",
       "pucpr_2012-09-20_sunny",
       "pucpr_2012-10-29_sunny",
+      "ufpr04_2013-01-16_sunny",
       "ufpr04_2013-01-17_sunny",
       "ufpr04_2013-01-20_cloudy",
       "ufpr04_2013-01-21_sunny",
+      "ufpr05_2013-03-05_cloudy",
       "ufpr05_2013-03-12_cloudy",
       "ufpr05_2013-04-14_sunny"
     ]
