@@ -19,13 +19,21 @@ threshold chosen before the test set was touched?
 ## Dataset
 
 Chest X-Ray Images (Pneumonia), Kermany et al., *Cell* 2018/2020. The dataset's
-own release, on Mendeley Data (doi:10.17632/rscbjbr9sj), is licensed CC BY 4.0:
-DataCite records the rights as "Creative Commons Attribution 4.0 International"
-(`cc-by-4.0`). This project downloads the Kaggle mirror
+own release is on Mendeley Data (doi:10.17632/rscbjbr9sj, version 3). The
+Mendeley page states the terms plainly: "This repository of images is made
+available for use in research only" (checked 21 December 2026 at
+https://data.mendeley.com/datasets/rscbjbr9sj/3). It does not offer a Creative
+Commons licence, and this README does not claim one. The DataCite metadata for
+version 2 does carry a `cc-by-4.0` rights field, which contradicts the page's
+research-only statement; where the two disagree, the stricter statement on the
+page is the one this project follows. This project downloads the Kaggle mirror
 `paultimothymooney/chest-xray-pneumonia`, whose listing records the licence as
-"Other (specified in description)" rather than CC BY 4.0, so the Mendeley release
-is the licence this README relies on. The download endpoint is the public Kaggle
+"Other (specified in description)". The download endpoint is the public Kaggle
 HTTP API and needs no account, API token or data-use agreement.
+
+So the images are used here for research and education only, they are not
+redistributed with this repository, and anyone reusing this code has to satisfy
+the dataset's own terms themselves.
 
 ```bash
 python src/fetch_data.py --dest data/input --inspect --report docs/results/dataset_report.json

@@ -1,7 +1,9 @@
 """Dataset acquisition and inspection for the chest X-ray screening project.
 
 Source: Chest X-Ray Images (Pneumonia), Khandaker et al., Cell 2020,
-distributed on Kaggle as `paultimothymooney/chest-xray-pneumonia` under CC BY 4.0.
+distributed on Kaggle as `paultimothymooney/chest-xray-pneumonia`. The authors'
+Mendeley release (doi:10.17632/rscbjbr9sj) states the images are made available
+for research use only, which is the term this project follows.
 The download endpoint used here is the public Kaggle HTTP API and requires no
 account, API token or data-use agreement.
 

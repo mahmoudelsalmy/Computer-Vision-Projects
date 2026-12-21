@@ -9,8 +9,9 @@
 ## Input format and acquisition
 
 Chest radiographs from the public Chest X-Ray Images (Pneumonia) corpus (Kermany
-et al., Cell 2018; CC BY 4.0), fetched with `src/fetch_data.py` from the Kaggle
-HTTP API without credentials. Images are single-channel JPEGs of variable size
+et al., Cell 2018; the Mendeley release states the images are for research use
+only), fetched with `src/fetch_data.py` from the Kaggle HTTP API without
+credentials. Images are single-channel JPEGs of variable size
 (median 1282x888 px, 5573 grayscale and 283 RGB), plus 4 macOS `.DS_Store` files
 that are ignored. The 283 RGB files are converted to RGB on load after
 grayscale-to-RGB expansion; no colour information is used.
@@ -59,7 +60,7 @@ rather than fabricated.
 
 | Run | Dataset/version | Parameters | Metric | Notes |
 |---|---|---|---|---|
-| 1 | chest-xray-pneumonia (Kaggle, CC BY 4.0), 5856 images, grouped split seed 42 | ResNet-18 ImageNet, 160 px, batch 16, AdamW lr 3e-4, wd 1e-4, class-weighted CE, 4 epochs, CPU 1 core | Test AUC 0.9978, accuracy 0.9783, sensitivity 0.9797, specificity 0.9746, F1 0.9851 at threshold 0.2652 (Youden on validation); ECE 0.0242; training 27.2 min | Shipped val (16 images) unused. 264 of 2790 patient groups span the shipped folders, which is why the split was rebuilt. High scores are consistent with this dataset's known shortcuts, not with clinical usefulness. |
+| 1 | chest-xray-pneumonia (Kaggle mirror; research use only), 5856 images, grouped split seed 42 | ResNet-18 ImageNet, 160 px, batch 16, AdamW lr 3e-4, wd 1e-4, class-weighted CE, 4 epochs, CPU 1 core | Test AUC 0.9978, accuracy 0.9783, sensitivity 0.9797, specificity 0.9746, F1 0.9851 at threshold 0.2652 (Youden on validation); ECE 0.0242; training 27.2 min | Shipped val (16 images) unused. 264 of 2790 patient groups span the shipped folders, which is why the split was rebuilt. High scores are consistent with this dataset's known shortcuts, not with clinical usefulness. |
 
 ## Failure cases
 
