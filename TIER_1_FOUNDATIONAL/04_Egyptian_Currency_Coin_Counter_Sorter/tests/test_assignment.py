@@ -79,3 +79,8 @@ def test_invalid_inputs_are_rejected():
         assign_denomination(0.0, DENOMINATIONS)
     with pytest.raises(ValueError):
         assign_denomination(-21.0, DENOMINATIONS)
+
+@pytest.mark.parametrize("measured_mm", [float("nan"), float("inf"), float("-inf")])
+def test_non_finite_measurements_are_rejected(measured_mm):
+    with pytest.raises(ValueError, match="finite and positive"):
+        assign_denomination(measured_mm, DENOMINATIONS)
