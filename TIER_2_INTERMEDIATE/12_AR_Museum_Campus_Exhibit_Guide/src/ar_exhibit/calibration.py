@@ -149,9 +149,13 @@ def board_object_points(
         raise ValueError("a chessboard needs at least 3x3 inner corners")
     if not np.isfinite(square_size) or square_size <= 0.0:
         raise ValueError("square_size must be a positive length in metres")
-    grid = np.zeros((board_cols * board_rows, 3), dtype=np.float64)
+    # ``cv2.calibrateCamera`` takes the object points as ``Point3f``; a
+    # float64 array is rejected by the 4.13 and 4.14 bindings with
+    # "objectPoints should contain vector of vectors of points of type
+    # Point3f", so the grid is kept in single precision.
+    grid = np.zeros((board_cols * board_rows, 3), dtype=np.float32)
     grid[:, :2] = np.mgrid[0:board_cols, 0:board_rows].T.reshape(-1, 2)
-    return grid * float(square_size)
+    return grid * np.float32(square_size)
 
 
 def find_board_corners(
@@ -220,7 +224,9 @@ def calibrate_from_views(
         if corners is None:
             continue
         object_points.append(object_template.copy())
-        image_points.append(corners.astype(np.float64))
+        # Same reason as the object points: the image points go to
+        # ``cv2.calibrateCamera`` as ``Point2f``.
+        image_points.append(corners.astype(np.float32))
 
     if len(object_points) < min_views:
         raise ValueError(

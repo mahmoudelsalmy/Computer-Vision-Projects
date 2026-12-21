@@ -70,7 +70,7 @@ jobs:
           fi
 
           python -m pip install --upgrade pip
-          python -m pip install pytest numpy Pillow opencv-contrib-python
+          python -m pip install pytest "numpy>=2.0" "opencv-contrib-python>=5.1,<5.2" Pillow
           for folder in src scripts tests; do
             if [[ -d "$PROJECT/$folder" ]]; then
               python -m compileall -q "$PROJECT/$folder"

@@ -46,6 +46,23 @@ pip install -r requirements.txt
 
 Projects that train a model need more disk and time than the rest: 13, 14, 15, 17 and 18 install PyTorch, and 17 and 18 download datasets of 0.1-2.5 GB.
 
+### Dependencies
+
+Every `requirements.txt` asks for the same OpenCV package, within one bounded range:
+
+```
+opencv-contrib-python>=5.1,<5.2
+```
+
+No project installs `opencv-python` alongside it. Both packages provide the `cv2` module and installing the two together is undefined behaviour, so the repository standardises on `opencv-contrib-python`, the superset, which the projects that use ArUco and the contrib trackers need anyway.
+
+The range is bounded because all eighteen suites were run against it on a clean install, and two of them are sensitive to the exact release:
+
+- Project 05 compares its committed `assets/answer_sheet_template.png` against a fresh render. OpenCV 4.13 and 4.14 antialias that drawing differently from 5.1, by a mean of 0.97 of one grey level, which fails `test_committed_template_matches_the_renderer`. The committed asset is a 5.1 render, so 5.1 is the version that reproduces it.
+- Project 12 calibrates through `cv2.calibrateCamera`, which takes object and image points as `Point3f` and `Point2f`. The 4.13 and 4.14 bindings enforce that type and raise `objectPoints should contain vector of vectors of points of type Point3f`; the project now builds those arrays in single precision, so it passes on 4.13, 4.14 and 5.1 alike.
+
+NumPy is bounded below at 2.0 because OpenCV 5.1 requires NumPy 2 on Python 3.9 and newer; the suites pass on 2.0 and on 2.2. Matplotlib, Pillow, SciPy, scikit-learn and PyTorch are unpinned apart from the floors each project already declared, because no suite asserts on their version-specific output.
+
 ## Run a project
 
 Each project README has the exact commands, inputs and outputs. The shape is the same everywhere:

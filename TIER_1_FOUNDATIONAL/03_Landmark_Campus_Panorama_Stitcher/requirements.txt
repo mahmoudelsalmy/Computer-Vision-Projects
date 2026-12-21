@@ -1,4 +1,4 @@
-opencv-contrib-python
-numpy
+opencv-contrib-python>=5.1,<5.2
+numpy>=2.0
 matplotlib
 pytest>=7.0
