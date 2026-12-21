@@ -116,6 +116,11 @@ annotations and 48 frames chosen on an even stride (455 boxes), and writes
 
 ![BMD-45 annotated frame](docs/results/bmd45/bmd45_annotated_frame.png)
 
+BMD-45 is operational CCTV, so the published frame keeps the box geometry and the
+class groups but not the photographic detail: the image is pixelated before the
+boxes are drawn, so no pedestrian or number plate is readable. `scripts/make_figures.py`
+renders it the same way.
+
 The 14 classes collapse onto the pipeline's three groups as follows: Hatchback,
 Sedan, SUV, MUV, Van and LCV become `car`; Bus, Truck, Mini-bus and
 Tempo-traveller become `bus_truck`; Two-wheeler, Three-wheeler and Bicycle become

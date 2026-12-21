@@ -265,20 +265,28 @@ class VehicleClassifier:
 
     # -- persistence --------------------------------------------------------
     def save(self, path: str) -> None:
+        """Write the model as plain arrays.
+
+        The class names go in as a fixed-width unicode array, so the archive
+        holds no Python objects and loading it never has to unpickle anything.
+        """
         np.savez(
             path,
             weights=self.weights,
             bias=self.bias,
             mean=self.mean,
             scale=self.scale,
-            classes=np.array(self.classes, dtype=object),
-            feature_version=np.array(self.feature_version),
+            classes=np.asarray(self.classes, dtype=str),
+            feature_version=np.asarray(self.feature_version, dtype=str),
             perspective=self.perspective.as_array(),
         )
 
     @classmethod
     def load(cls, path: str) -> "VehicleClassifier":
-        with np.load(path, allow_pickle=True) as data:
+        # allow_pickle stays off: a model file is data, and unpickling one runs
+        # whatever code it names. An archive written by the old saver (object
+        # arrays) fails here instead of being loaded, and has to be retrained.
+        with np.load(path, allow_pickle=False) as data:
             return cls(
                 weights=data["weights"],
                 bias=data["bias"],

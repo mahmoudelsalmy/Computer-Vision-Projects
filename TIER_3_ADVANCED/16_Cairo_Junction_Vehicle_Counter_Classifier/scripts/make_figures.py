@@ -4,7 +4,9 @@ Two figures, both derived from the BMD-45 subset:
 
 * ``bmd45_annotated_frame.png`` - a real validation frame with the dataset's own
   box annotations and the pipeline's three class groups, so the reader can see
-  what the boxes actually look like.
+  what the boxes actually look like. The frame is pixelated before the boxes are
+  drawn: BMD-45 is operational CCTV and the source frame shows pedestrians and
+  readable number plates.
 * ``clip_crossing.png`` - one frame of a reconstructed clip with the pipeline's
   live tracks, the counting line and the running count drawn on it.
 
@@ -39,6 +41,23 @@ COLOURS: Dict[str, tuple] = {
     "other": (200, 200, 200),
 }
 
+# BMD-45 is operational CCTV: a frame shows pedestrians and readable number
+# plates. The published figure keeps the box geometry and the class groups but
+# not the photographic detail, so the frame is pixelated before the boxes are
+# drawn. Anyone re-rendering the figure gets the same treatment.
+PIXEL_BLOCK = 14
+
+
+def pixelate(image, block: int = PIXEL_BLOCK):
+    """Downscale then upscale with nearest neighbours, destroying fine detail."""
+    height, width = image.shape[:2]
+    small = cv2.resize(
+        image,
+        (max(1, width // block), max(1, height // block)),
+        interpolation=cv2.INTER_AREA,
+    )
+    return cv2.resize(small, (width, height), interpolation=cv2.INTER_NEAREST)
+
 
 def annotated_frame() -> Path:
     paths = bmd45.subset_paths(ROOT)
@@ -53,6 +72,7 @@ def annotated_frame() -> Path:
     image = cv2.imread(str(paths["images"] / entry["local_file"]))
     scale = 960.0 / image.shape[1]
     image = cv2.resize(image, (int(image.shape[1] * scale), int(image.shape[0] * scale)))
+    image = pixelate(image)
 
     for box in grouped.get(int(entry["id"]), []):
         group = bmd45.CLASS_GROUPS.get(str(box["category"]), "other")
@@ -74,14 +94,30 @@ def annotated_frame() -> Path:
         )
     cv2.putText(
         image,
-        f"BMD-45 {entry['file_name']} - {len(grouped.get(int(entry['id']), []))} annotated boxes (CC BY 4.0)",
-        (10, image.shape[0] - 12),
+        f"BMD-45 {entry['file_name']} - {len(grouped.get(int(entry['id']), []))} annotated boxes",
+        (10, image.shape[0] - 36),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.55,
         (255, 255, 255),
         2,
         cv2.LINE_AA,
     )
+    cv2.putText(
+        image,
+        "photograph pixelated so no pedestrian or number plate is readable",
+        (10, image.shape[0] - 21),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.45,
+        (200, 200, 200),
+        1,
+        cv2.LINE_AA,
+    )
+    x = 10
+    for group, colour in COLOURS.items():
+        cv2.rectangle(image, (x, image.shape[0] - 13), (x + 16, image.shape[0] - 5), colour, -1)
+        cv2.putText(image, group, (x + 22, image.shape[0] - 5), cv2.FONT_HERSHEY_SIMPLEX,
+                    0.45, colour, 1, cv2.LINE_AA)
+        x += 30 + 9 * len(group)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     target = OUT_DIR / "bmd45_annotated_frame.png"
     cv2.imwrite(str(target), image)
