@@ -1,4 +1,4 @@
-"""ORB feature detection and reciprocal ratio-test descriptor matching."""
+"""SIFT feature detection and reciprocal ratio-test descriptor matching."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import numpy as np
 from src.errors import StitchingError
 
 DEFAULT_N_FEATURES = 4000
-DEFAULT_RATIO = 0.75
+DEFAULT_RATIO = 0.72
 
 
 @dataclass
@@ -59,16 +59,22 @@ def to_gray(image: np.ndarray) -> np.ndarray:
 
 
 def detect_features(image: np.ndarray, n_features: int = DEFAULT_N_FEATURES) -> FeatureSet:
-    """Detect ORB keypoints and compute their descriptors."""
+    """Detect scale- and rotation-invariant SIFT keypoints and descriptors."""
     if n_features < 1:
         raise ValueError("n_features must be positive")
     gray = to_gray(image)
-    orb = cv2.ORB_create(nfeatures=int(n_features), scaleFactor=1.2, nlevels=8, fastThreshold=12)
-    keypoints, descriptors = orb.detectAndCompute(gray, None)
+    sift = cv2.SIFT_create(
+        nfeatures=int(n_features),
+        nOctaveLayers=3,
+        contrastThreshold=0.025,
+        edgeThreshold=10,
+        sigma=1.6,
+    )
+    keypoints, descriptors = sift.detectAndCompute(gray, None)
     if descriptors is None or len(keypoints) == 0:
         return FeatureSet(points=np.empty((0, 2), dtype=np.float32), descriptors=None, keypoints=())
     points = np.asarray([kp.pt for kp in keypoints], dtype=np.float32)
-    return FeatureSet(points=points, descriptors=descriptors, keypoints=tuple(keypoints))
+    return FeatureSet(points=points, descriptors=descriptors.astype(np.float32, copy=False), keypoints=tuple(keypoints))
 
 
 def _ratio_matches(candidates, ratio: float) -> dict[int, object]:
@@ -89,13 +95,11 @@ def match_features(
     ratio: float = DEFAULT_RATIO,
     mutual: bool = True,
 ) -> Correspondence:
-    """Match ORB descriptors with Lowe's ratio test and reciprocal consistency.
+    """Match SIFT descriptors with Lowe's ratio test and reciprocal consistency.
 
     A match is retained only when it passes the ratio test in both directions
     and the reverse nearest neighbour points back to the original descriptor.
-    This mutual check removes one-way descriptor collisions common around
-    repeated windows, bricks and other periodic textures.
-    Set mutual=False only for controlled comparisons with the old matcher.
+    This suppresses one-way descriptor collisions before geometric estimation.
     """
     if not 0.0 < ratio < 1.0:
         raise ValueError("ratio must be between 0 and 1 (exclusive)")
@@ -104,7 +108,8 @@ def match_features(
     if len(source) < 2 or len(target) < 2:
         return empty_correspondence()
 
-    matcher = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=False)
+    norm = cv2.NORM_L2 if source.descriptors.dtype.kind == "f" else cv2.NORM_HAMMING
+    matcher = cv2.BFMatcher(norm, crossCheck=False)
     forward = _ratio_matches(
         matcher.knnMatch(source.descriptors, target.descriptors, k=2), ratio
     )
