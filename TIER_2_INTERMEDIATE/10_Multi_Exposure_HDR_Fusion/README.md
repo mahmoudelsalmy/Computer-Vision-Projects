@@ -145,7 +145,7 @@ reference.
   1.5 to 3 stops apart.
 - Camera model: sRGB response, Poisson-Gaussian sensor noise, 8-bit quantisation,
   JPEG quality 94, exposure times written to EXIF and read back by the pipeline.
-- Runtime: about 13 s on one core (Python 3.10.12, NumPy 2.2.6, OpenCV 4.10.0).
+- Runtime: about 13 s on one core (Python 3.10.12, NumPy 2.2.6, OpenCV 5.1.0).
 - Full per-scene records: `docs/results/benchmark.json`. Table:
   `docs/results/benchmark.md`.
 
