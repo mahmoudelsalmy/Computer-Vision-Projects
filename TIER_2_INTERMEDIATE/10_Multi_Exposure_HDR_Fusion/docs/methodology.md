@@ -177,7 +177,7 @@ Run on 30 synthetic scenes, seed 20261220, 320x240, tolerance 0.5 stops:
 python scripts/benchmark.py --scenes 30 --seed 20261220 --width 320 --height 240
 ```
 
-Runtime about 13 s on one core, Python 3.10.12, NumPy 2.2.6, OpenCV 4.10.0. Full per-scene
+Runtime about 13 s on one core, Python 3.10.12, NumPy 2.2.6, OpenCV 5.1.0. Full per-scene
 records are in `docs/results/benchmark.json`.
 
 Brackets rendered (mean ± std over 30 scenes):
