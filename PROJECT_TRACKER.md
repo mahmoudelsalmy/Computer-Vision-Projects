@@ -2,9 +2,9 @@
 
 Repository: https://github.com/mahmoudelsalmy/Computer-Vision-Projects
 Tracker date: 22 December 2026.
-State reflected: `main` after all 18 project branches were merged on 21 December 2026 and the Project 04
-oblique-geometry diagnostic follow-up (PR #33) was merged on 22 December 2026. The table records the
-original project merge commit and subsequent follow-ups where relevant.
+State reflected: `main` after all 18 project branches were merged on 21 December 2026 and follow-ups #33,
+#34 and #35 were merged on 22 December 2026. The table records original project merge commits and
+subsequent follow-ups where relevant.
 
 This tracker records what is actually in the repository, not what is planned. A row is `Merged` only when the project is implemented, its test suite runs, its results are measured on stated data, its README states its limitations, and its work is on `main`.
 
@@ -22,7 +22,7 @@ Test counts are from `python -m pytest -q tests` in each project directory at th
 |---|---|---|---|---|---|---|---|---|---|---|
 | 01 | Automatic Document and ID Scanner | `feat/real-data-evaluations` | #26 | merged 2026-12-21 | `7da9961cd12007a1a03e66abd4f3b07bbf1114ce` | 44 | Measured, synthetic and real: 120 rendered cases with known corners, median corner error 2.33 px; 150 real SmartDoc 2015 frames, detection 34.7 %, success at IoU 0.50 in 34.0 %, median corner error 3.74 px and median IoU 0.9817 on the frames it detects | SmartDoc 2015 Challenge 1, CC BY 4.0, licence read at the source and stated in the README; subset downloaded by script, not committed | Detection on real frames is 34.7 %: 0 of 30 on a plain light table and 1 of 30 on a cluttered desk, where the detected quadrilateral was a CD case; OCR and identity checks are out of scope | Merged |
 | 02 | Ring-Road Lane and Vehicle-Edge Detector | `feat/02-lane-vehicle-edge-detector` | #4 | merged 2026-12-21 | `b03822585228d6c26c35fa0097e8cd04a88e5c58` | 108 | Measured, synthetic and real: synthetic lanes 99% within 0.25 m and 2 degrees; KITTI lanes median 32 px, vehicles precision 0.37 recall 0.076 against 0.35 / 0.238 for a HOG+SVM baseline | KITTI, CC BY-NC-SA 3.0, non-commercial evaluation, not committed | Real-footage vehicle recall is far too low to use; lanes are not lane-accurate | Merged |
-| 03 | Landmark and Campus Panorama Stitcher | `feat/03-panorama-stitcher` | #5 | merged 2026-12-21 | `0c7481509f49b3df5dc57403979324aa726d41da` | 47 | Measured, synthetic and real: standard synthetic 24/24 within 5 px (mean 1.365 px); post-gate low-overlap stress 5/12 within 5 px, 11/12 stitched, mean 48.029 px, max 875.863 px; HPatches 5/8 sequences stitched, 3 within 5 px, mean 4.39 px | HPatches, MIT licence per the dataset; not committed, and only the derived panoramas are shipped | Low-overlap scenes still produce six geometrically wrong panoramas out of twelve returned; the spatial-support gate rejects one locally supported transform but does not catch all false matches | Merged |
+| 03 | Landmark and Campus Panorama Stitcher | `feat/03-panorama-stitcher` | #5; SIFT follow-up #35 | merged 2026-12-21; SIFT follow-up merged 2026-12-22 | original `0c7481509f49b3df5dc57403979324aa726d41da`; follow-up `bfa9ee5dce9709a6cddf89c4e93d284a6c85b7e4` | 50 | Measured, synthetic and real baseline: SIFT standard 24/24 within 5 px (mean 0.128 px, max 2.826 px); low-overlap stress 12/12 stitched, 11/12 within 5 px (mean 1.180 px, max 25.786 px); HPatches 5/8 sequences stitched with the prior ORB matcher, not re-evaluated with SIFT | HPatches, MIT licence per the dataset; not committed, and only the derived panoramas are shipped | One of twelve low-overlap synthetic cases remains above 5 px; HPatches SIFT transfer still needs evaluation | Merged |
 | 04 | Egyptian Currency Coin Counter and Sorter | `feat/04-coin-counter` | #6; follow-up #33 | merged 2026-12-21; diagnostic follow-up merged 2026-12-22 | `6b9c8cae8f4d55399d04be071cb6b24e22d18ce6` | 67 | Measured, real and synthetic: 13 held-out public photos, denomination accuracy 1.2% with box scale and 20.5% with fitted scale (44.6% unassigned in the latter); synthetic fronto-parallel scenes 87.5% denomination accuracy; PR #33 adds a 25-case synthetic oblique-geometry diagnostic comparing Hough and ellipse-major measurements | Kaggle `osamaomargaweesh/egyptian-coins` (CC BY 4.0) and `amrable/egyptian-coins` (no stated licence, unlabelled); not committed | Real-photo denomination accuracy remains poor; the oblique benchmark is controlled synthetic geometry, not evidence of real-photo accuracy | Merged |
 | 05 | Automated Bubble-Sheet Exam Grader | `feat/05-bubble-sheet-grader` | #14 | merged 2026-12-21 | `1d8f2c041238907ddafd25094ccd2a9786476813` | 53 | Measured: 12 clean and 24 captured generated sheets, 100% question accuracy over 1,440 questions, mean score error 0; 30 third-party photographs detected, 26 correctly rectified | Template rendered by this repository; OMRChecker community scans (MIT repository licence) are opt-in and none is committed | Thresholds were calibrated on generated marks and are not validated for handwriting | Merged |
 | 06 | Sports Court Line Detector and Top-Down View | `feat/06-court-line-detector` | #12 | merged 2026-12-21 | `8d99eaf02c61ac685122b1ed3622d5e308ff50c2` | 53 | Measured, synthetic and real: 100 synthetic frames, court found 100/100, 89 within 8 px; 60 real photographs, 44 found, 12 within 8 px, median corner error 68.3 px | Kaggle Tennis Court Keypoints, CDLA-Permissive-1.0 as claimed by that listing, not committed | Line grouping is not reliable on cluttered backgrounds | Merged |
@@ -44,7 +44,8 @@ Test counts are from `python -m pytest -q tests` in each project directory at th
 | Measure | Count |
 |---|---|
 | Projects on `main` | 18 of 18 |
-| Project pull requests merged | 18 |
+| Original project pull requests merged | 18 |
+| Follow-up pull requests merged | 3 (#33, #34, #35) |
 | Suites with a measured benchmark | 18 |
 | Suites with real (non-synthetic) data behind the headline number | 12 (02, 04, 05, 06, 07, 09, 10, 12, 13, 14, 17, 18); 16 is measured on clips rebuilt from real crops with synthetic motion |
 | Datasets committed to the repository | 0 |
@@ -55,7 +56,7 @@ Test counts are from `python -m pytest -q tests` in each project directory at th
 - **External validation remains outstanding.** The projects have measured results on named public or synthetic datasets, but none has been independently validated on data collected for this repository by another operator, camera, scanner or site. This is distinct from the real-dataset evaluations documented in individual projects.
 - **Project 01 has a real-data result, but weak detection coverage.** PR #26 added 150 SmartDoc 2015 frames. Detection is 34.7% (52/150), and successful detections have median corner error 3.74 px and median IoU 0.9817. The misses are concentrated on plain-light-table and cluttered-desk scenes; do not present this as a field-ready scanner.
 - **Project 08 has no suitable licensed real-photo size dataset.** PR #26 documents six rejected candidates and adds a capture/evaluation protocol. The real-capture result files are intentionally absent until measured caliper-labelled captures are collected; no real-photo accuracy is claimed.
-- **Project 03 still has a known geometric failure mode.** The spatial-support gate rejects a low-overlap scene whose inliers cover too little of the matched image, but the post-gate stress benchmark still has only 5 of 12 scenes within 5 px; six returned panoramas are geometrically wrong. Producing a panorama is not proof of correct geometry.
+- **Project 03 is substantially improved but not fully solved.** PR #35 replaces ORB with reciprocal SIFT matching and adds pairwise photometric/geometry diagnostics. The standard synthetic suite is 24/24 within 5 px; the 12-scene low-overlap suite improves from 5/12 to 11/12 within 5 px, with mean error 1.18 px. One four-view case remains at 7.03 px mean and 25.79 px maximum. HPatches has not yet been re-evaluated with SIFT. Producing a panorama is not proof of correct geometry.
 - **The supported dependency environment is now explicit.** PR #27 pins all eighteen projects to `opencv-contrib-python>=5.1,<5.2` and `numpy>=2.0`, fixes Project 12's float-point input defect, and records clean-environment test results for all eighteen suites. Project 05's committed template is renderer-specific, which is why the OpenCV range remains bounded.
 - **No clinical, safety or operational readiness is claimed.** Project 18 is not a diagnostic device; projects 02, 06, 07, 13, 15, 16 and 17 retain the dataset-shift, recall, baseline or transfer limitations stated in their project READMEs.
 
@@ -65,7 +66,7 @@ Test counts are from `python -m pytest -q tests` in each project directory at th
 
 **02** reports its two halves separately because they fail differently: the lane stage fits both boundaries in 100% of synthetic frames and 92% of KITTI frames, while the vehicle stage finds fewer than one real vehicle in ten. The HOG + linear SVM baseline in the same project shows that the task, not only the geometry, is hard at this size.
 
-**03** fails on two of eight HPatches sequences with a degenerate homography. The spatial-support gate rejects one low-overlap synthetic scene, but six of the eleven returned stress panoramas remain geometrically wrong (only five of twelve scenes are within 5 px).
+**03** now uses SIFT reciprocal matching. Its standard synthetic benchmark is 24/24 within 5 px, and low-overlap stress is 11/12 within 5 px (mean 1.18 px); one four-view case remains above tolerance. The HPatches table still reflects the earlier ORB matcher and has not yet been re-evaluated with SIFT.
 
 **04** is the clearest case of a measured result that is not good: detection works on public photos, denomination assignment from coin diameter reaches 1.2% accuracy there, and both numbers are in the README.
 
