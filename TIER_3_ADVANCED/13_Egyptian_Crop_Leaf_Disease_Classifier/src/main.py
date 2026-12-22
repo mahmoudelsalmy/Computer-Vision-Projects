@@ -26,7 +26,14 @@ def _log(message: str) -> None:
 
 
 def load_records(raw_dir: str) -> Tuple[List[Dict[str, str]], List[str], Dict[str, int]]:
-    records = splits.read_manifest(os.path.join(raw_dir, "split_manifest.csv"))
+    manifest_path = os.path.join(raw_dir, "split_manifest.csv")
+    if not os.path.isfile(manifest_path):
+        raise SystemExit(
+            "PlantVillage is not present; fetch it first:\n"
+            "  python -m src.fetch_data --out data/raw\n"
+            f"missing: {manifest_path}"
+        )
+    records = splits.read_manifest(manifest_path)
     classes = sorted({row["class_name"] for row in records})
     class_to_index = {name: index for index, name in enumerate(classes)}
     return records, classes, class_to_index

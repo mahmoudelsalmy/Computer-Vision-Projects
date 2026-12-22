@@ -64,7 +64,8 @@ Torch is installed without a CUDA pin, so the same requirements file works on a 
 ## Running the experiment
 
 ```bash
-# 1. download PlantVillage and materialise the split
+# 1. download PlantVillage and materialise the split (required: nothing runs without it)
+#    without it, every stage exits with this command in the message
 python -m src.fetch_data --out data/raw
 
 # 2. features, classical baselines, region probes, CNN fine-tune, stress sets, evaluation

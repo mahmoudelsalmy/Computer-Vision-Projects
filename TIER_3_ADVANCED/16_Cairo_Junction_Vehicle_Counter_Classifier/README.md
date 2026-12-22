@@ -41,6 +41,8 @@ and every miss, is in `docs/results/counting_metrics.json` and
 `docs/results/counting_metrics.md`; reproduce with:
 
 ```bash
+# the clips are not in the repository; fetch them first or this exits with that instruction
+python scripts/fetch_bmd45.py --frames 48
 python scripts/evaluate_counting.py
 ```
 
