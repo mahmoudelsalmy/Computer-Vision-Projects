@@ -2,9 +2,9 @@
 
 Repository: https://github.com/mahmoudelsalmy/Computer-Vision-Projects
 Tracker date: 22 December 2026.
-State reflected: `main` after all 18 project branches were merged on 21 December 2026 and follow-ups #33,
-#34, #35, #36, #37, #39 and #40 were merged on 22 December 2026. The table records original project merge
-commits and subsequent follow-ups where relevant.
+State reflected: `main` after all 18 project branches were merged on 21 December 2026 and follow-ups #33–#46
+were merged on 22 December 2026. The table records original project merge commits and subsequent follow-ups
+where relevant.
 
 This tracker records what is actually in the repository, not what is planned. A row is `Merged` only when the project is implemented, its test suite runs, its results are measured on stated data, its README states its limitations, and its work is on `main`.
 
@@ -30,11 +30,11 @@ Test counts are from `python -m pytest -q tests` in each project directory at th
 | 08 | Photogrammetric Fruit and Produce Sizer | `feat/real-data-evaluations` | #26 | merged 2026-12-21 | `7da9961cd12007a1a03e66abd4f3b07bbf1114ce` | 56 | Measured, synthetic only: 120 rendered scenes, 298 matched items, size MAE 1.84 mm and MAPE 3.41%; no real-photograph number, because no licensed dataset with per-item physical size exists for this metric | No external data; six licensed candidates were searched for, examined and rejected with the reason and the licence as stated at each source in `docs/real-data.md` | Partial occlusion dominates the error (6.43 mm MAE occluded against 0.67 mm unoccluded), and there are still no real photographs: a ten-minute capture protocol and a scoring script are in place, and the results files appear only when captures exist | Merged |
 | 09 | Pilgrim ID and Luggage Tag Rectifier | `feat/09-tag-rectifier` | #8 | merged 2026-12-21 | `f682256e89348521f8e86a751537c78544d64766` | 65 (3 skipped) | Measured, synthetic and real: 120 rendered scenes, 95.8% rectified within 5 px of the true corners; 370 annotated lines from 40 CORD v2 receipts | CORD v2, CC BY 4.0, not committed | No tag imagery is committed or needed; OCR is out of scope, so identity data is not handled at all | Merged |
 | 10 | Multi-Exposure HDR Fusion | `feat/10-hdr-fusion` | #11 | merged 2026-12-21 | `3f62f75e207de9e7e95bf49fa979f528383a7c68` | 118 | Measured, synthetic and real: 30 synthetic scenes against known radiance; 4 Cambridge deghosting scenes with real EXIF exposure times | Cambridge multi-exposure stacks, CC BY 4.0, not committed | Handheld stacks ghost where motion is not corrected; the synthetic scenes have no real camera | Merged |
-| 11 | Build Your Own ISP Demo | `feat/11-isp-demo` | #9 | merged 2026-12-21 | `282d33eab2f354dd8d4f25c90c4487bed32a53e1` | 145 | Measured: stage-by-stage PSNR, SSIM, Delta-E 76 and MAE against a LibRaw render, plus synthetic Bayer ground truth | CC0 raw sample downloaded from raw.pixls.us, not committed; derived figures only | One raw sample and synthetic data; no sensor-level validation | Merged |
+| 11 | Build Your Own ISP Demo | `feat/11-isp-demo` | #9; follow-up #45 | merged 2026-12-21; held-out colour metrics and stage timings corrected in #45 (merged 2026-12-22) | `282d33eab2f354dd8d4f25c90c4487bed32a53e1` | 145 | Measured: stage-by-stage PSNR, SSIM, Delta-E 76 and MAE against a LibRaw render, plus synthetic Bayer ground truth | CC0 raw sample downloaded from raw.pixls.us, not committed; derived figures only | One raw sample and synthetic data; no sensor-level validation | Merged |
 | 12 | AR Museum and Campus Exhibit Guide | `feat/12-ar-exhibit-guide` | #10 | merged 2026-12-21 | `18085ed0a4d3d276b66fb337abc3748432ff6228` | 108 | Measured, synthetic and real: rotation error 0.199 degrees and reprojection error 0.032 px with calibration, 122.81 degrees uncalibrated; RMS 0.046 px on real marker images | Generated markers; AprilTag assets (BSD-2) are not committed | Calibration is validated on synthetic poses and marker images, not on an exhibit floor | Merged |
 | 13 | Egyptian Crop Leaf Disease Classifier | `feat/13-crop-leaf-classifier` | #19 | merged 2026-12-21 | `f6c6e6d6dbfead34b81961f36f74f9dcb4e733db` | 43 | Measured, real: CNN 0.9232 accuracy clean, 0.8968 under lighting stress, 0.7665 under background stress | PlantVillage, CC BY-SA 3.0 as declared by the authors, not committed | Accuracy collapses when the background changes, so it is not field-ready | Merged |
 | 14 | Arabic OCR Character and Word Classifier | `feat/14-arabic-ocr-classifier` | #18 | merged 2026-12-21 | `a9fc6075bc681b57e45bb3a5b7bc77827e02bb19` | 42 | Measured, real: 0.9345 character accuracy and macro F1 0.9343; 0.7100 end-to-end accuracy including segmentation | AHCD, ODbL 1.0 for the database and DbCL 1.0 for the contents, not committed | End-to-end word accuracy is 0.71, well below the per-character number | Merged |
-| 15 | Deepfake Face-Swap Frame Detector | `feat/15-deepfake-detector` | #20 | merged 2026-12-21 | `410a6548208eb96f8081a8e1050d27060951d8fc` | 35 | Measured, real faces with generated manipulations: in-domain accuracy 0.808 and AUC 0.898; cross-generator AUC 0.756; cross-tampering AUC 0.518; unmanipulated control 0.497 | UTKFace, no open licence (research use per its own repository), not committed | Detection does not transfer to other manipulation types: cross-tampering is chance level | Merged |
+| 15 | Deepfake Face-Swap Frame Detector | `feat/15-deepfake-detector` | #20; follow-up #46 | merged 2026-12-21; evaluation video count corrected in #46 (merged 2026-12-22) | `410a6548208eb96f8081a8e1050d27060951d8fc` | 35 | Measured, real faces with generated manipulations: in-domain accuracy 0.808 and AUC 0.898; cross-generator AUC 0.756; cross-tampering AUC 0.518; unmanipulated control 0.497 | UTKFace, no open licence (research use per its own repository), not committed | Detection does not transfer to other manipulation types: cross-tampering is chance level | Merged |
 | 16 | Cairo Junction Vehicle Counter and Classifier | `feat/16-vehicle-counter` | #16 | merged 2026-12-21 | `89ebb6358639a96770bd1f1ce54c46938fe356ee` | 52 | Measured on reconstructed clips: F1 0.881 over 75 crossings, 0.941 precision on tuning clips and 0.912 on held-out clips | BMD-45, CC BY 4.0, not committed; clips are rebuilt from real crops and a real road with synthetic motion | Motion is synthetic, so occlusion and traffic dynamics are not tested | Merged |
 | 17 | Hajj and Umrah Crowd Density Estimator | `feat/17-crowd-density` | #22 | merged 2026-12-21 | `a7f2e948854ef06e93261b6178cc161bd961b667` | 63 (1 skipped) | Measured, real: ShanghaiTech part A MAE 76.2 against 128.1 for a from-scratch model and 303.7 for a constant; part B MAE 32.1 | ShanghaiTech, research-only terms, Kaggle mirror declares "Unknown"; not committed | Single view and single frame: no tracking, no flows; the data is research-only | Merged |
 | 18 | Medical Imaging Screening Classifier | `feat/18-medical-screening` | #21 | merged 2026-12-21 | `24283ab2730b82535d1e52addbd67235d9574af5` | 53 | Measured, real: patient-grouped split, ROC AUC 0.9978, accuracy 0.9783, sensitivity 0.9797, specificity 0.9746, ECE 0.0242 | Chest X-Ray Images (Pneumonia), Mendeley doi:10.17632/rscbjbr9sj, research use only (the page offers no Creative Commons licence), not committed | Not a diagnostic device and not validated outside this dataset; the high scores are consistent with known dataset shortcuts | Merged |
@@ -45,11 +45,17 @@ Test counts are from `python -m pytest -q tests` in each project directory at th
 |---|---|
 | Projects on `main` | 18 of 18 |
 | Original project pull requests merged | 18 |
-| Follow-up pull requests merged | 5 (#33, #34, #35, #36, #37) |
+| Follow-up pull requests merged | 14 (#33–#46) |
 | Suites with a measured benchmark | 18 |
 | Suites with real (non-synthetic) data behind the headline number | 12 (02, 04, 05, 06, 07, 09, 10, 12, 13, 14, 17, 18); 16 is measured on clips rebuilt from real crops with synthetic motion |
 | Datasets committed to the repository | 0 |
 | Projects validated on data from outside their own benchmark | 0 |
+
+## Follow-up corrections merged on 22 December 2026
+
+- **#38–#44:** tracker count, Project 02/05/07/10 documentation and protocol corrections were merged; no benchmark scores were changed by the documentation-only corrections.
+- **#45 (Project 11):** README held-out bottom-half colour baseline corrected to MAE 10.13 and Delta-E 76 10.52; stage timings aligned with the committed benchmark (full pipeline 3.00 ms).
+- **#46 (Project 15):** README evaluation total corrected to 144 videos (three test families × 48); per-family scored counts and model metrics were unchanged.
 
 ## What is not done, and why
 
@@ -80,7 +86,7 @@ Test counts are from `python -m pytest -q tests` in each project directory at th
 
 **10** measures against a known radiance map, so its error figures are against ground truth rather than against another implementation.
 
-**11** reports every ISP stage separately against a LibRaw render, so a wrong stage can be found rather than inferred from the final image.
+**11** reports every ISP stage separately against a LibRaw render, so a wrong stage can be found rather than inferred from the final image. Follow-up #45 aligns the held-out colour baseline and per-stage timing table with the committed result files.
 
 **12** reports the uncalibrated control next to the calibrated result so the value of calibration is visible.
 
@@ -88,7 +94,7 @@ Test counts are from `python -m pytest -q tests` in each project directory at th
 
 **14** reports word-level accuracy (0.7100) next to character accuracy (0.9345) because the first is what a user would experience.
 
-**15** reports the unmanipulated control (0.497) so the in-domain result cannot be read as a general deepfake detector.
+**15** reports the unmanipulated control (0.497) so the in-domain result cannot be read as a general deepfake detector. Follow-up #46 corrects the evaluation video total to 144 across the three test families.
 
 **16** labels its clips as reconstructions: real vehicle crops and a real road surface, synthetic motion. The example frame is pixelated so no pedestrian or number plate is identifiable.
 
