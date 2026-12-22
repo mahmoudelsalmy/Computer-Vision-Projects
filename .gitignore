@@ -12,6 +12,7 @@ data/output/*
 **/data/output/*
 **/data/ahcd/
 !**/data/input/.gitkeep
+!**/data/input/sample.jpg
 !**/data/output/.gitkeep
 crops*/
 annotation_cards/

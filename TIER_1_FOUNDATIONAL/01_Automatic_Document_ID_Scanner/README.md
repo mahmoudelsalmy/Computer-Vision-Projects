@@ -32,8 +32,14 @@ pip install -r requirements.txt
 From this project directory:
 
 ```bash
+# a synthetic sample ships with the project, so this runs on a fresh clone
 python src/main.py data/input/sample.jpg
 ```
+
+`data/input/sample.jpg` is rendered by `scripts/make_sample.py`: a fictional page
+with no real names or identity data, projected onto a desk with a lighting gradient
+and sensor noise. Re-render it with `python scripts/make_sample.py`, or point the
+command at your own photograph.
 
 Outputs are written to `data/output/`:
 
