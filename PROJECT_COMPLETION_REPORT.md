@@ -33,7 +33,7 @@ result, and what it cannot do. It does not treat existing code as evidence of co
 | 11 | Build Your Own ISP | IMPLEMENTED BUT NOT FULLY VALIDATED | None; synthetic by design | Per-stage comparison against the ideal image | 145 passed |
 | 12 | AR Exhibit Guide | IMPLEMENTED BUT NOT FULLY VALIDATED | 5 real photographs | 3 of 5 carry markers, 36 markers detected; calibration checked against known intrinsics | 108 passed |
 | 13 | Crop Leaf Disease Classifier | COMPLETE AND VERIFIED (species task) | PlantVillage 8,141 images; EgyPLI 3,588 images | PlantVillage clean 0.9278 with flip TTA; EgyPLI species accuracy 0.9208, macro F1 0.9125 | 59 passed |
-| 14 | Arabic OCR | IMPLEMENTED BUT NOT FULLY VALIDATED | AHCD, 13,440 train and 3,360 test | One epoch smoke run: validation accuracy 0.6674 in 25.5 s; documented run is ten epochs | 42 passed |
+| 14 | Arabic OCR | COMPLETE AND VERIFIED | AHCD, 13,440 train and 3,360 test | Ten-epoch run reproduced from a clean environment: test accuracy 0.9473, macro F1 0.9472 against the original 0.9345; synthetic line accuracy 0.7300 | 42 passed |
 | 15 | Deepfake Frame Detector | BLOCKED BY EXTERNAL DATA OR HARDWARE | UTKFace is research-only, no open licence | None claimed | 35 passed |
 | 16 | Cairo Junction Vehicle Counter | COMPLETE AND VERIFIED | BMD-45, 48 frames, 75 crossings | Baseline precision 0.952 / recall 0.787; improved 0.925 / 0.827 | 54 passed |
 | 17 | Crowd Density Estimator | IMPLEMENTED BUT NOT FULLY VALIDATED | ShanghaiTech mirror, part A and part B | 20-step smoke run only; documented run is 1,500 steps | 63 passed, 1 skipped |
@@ -74,7 +74,7 @@ fetch command and limitations.
 - Project 13: PlantVillage clean, lighting and background evaluations with and without flip TTA; EgyPLI species classification on a group-aware split, six epochs, seed 42.
 - Project 16: BMD-45 clip reconstruction and counting evaluation, 75 annotated crossings.
 - Project 02: threshold sweep on a dev seed, reported on a disjoint test seed.
-- Project 14: one epoch on AHCD as a pipeline check.
+- Project 14: the full ten-epoch training and the official test evaluation, reproduced from a clean environment with a different PyTorch build (test accuracy 0.9473 against the original 0.9345).
 - Project 17: 20 steps on ShanghaiTech part A as a pipeline check.
 
 Published literature numbers are kept separate from these measurements everywhere.
