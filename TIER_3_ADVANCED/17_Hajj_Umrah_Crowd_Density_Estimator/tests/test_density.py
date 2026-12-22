@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+from dataset import choose_crop_origin
 from density import (
     adaptive_sigma,
     crop_points,
@@ -9,6 +10,26 @@ from density import (
     points_to_density_map,
     upsample_density,
 )
+
+
+def test_density_aware_crop_sampler_prefers_dense_candidate_regions():
+    points = np.asarray([[x, y] for x in range(5, 45, 5) for y in range(5, 45, 5)],
+                        dtype=np.float64)
+    uniform = choose_crop_origin(100, 100, 30, points, np.random.default_rng(7))
+    dense = choose_crop_origin(100, 100, 30, points, np.random.default_rng(7),
+                               density_aware=True, candidates=24)
+    def count(origin):
+        x0, y0 = origin
+        return int(((points[:, 0] >= x0) & (points[:, 0] < x0 + 30)
+                    & (points[:, 1] >= y0) & (points[:, 1] < y0 + 30)).sum())
+    assert count(dense) >= count(uniform)
+
+
+def test_density_aware_crop_sampler_is_reproducible():
+    points = np.asarray([[10, 10], [12, 12], [50, 50], [52, 52]], dtype=np.float64)
+    first = choose_crop_origin(80, 80, 24, points, np.random.default_rng(3), True)
+    second = choose_crop_origin(80, 80, 24, points, np.random.default_rng(3), True)
+    assert first == second
 
 
 def test_known_points_integrate_to_the_point_count():
