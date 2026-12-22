@@ -132,12 +132,24 @@ IoU 0.706, line F1 top-down 0.515). Neither is merged:
 
 Both attempts attacked the ranking, and the candidate-level analysis shows ranking
 is not the dominant problem: the doubles boundary is often missing from the
-candidate set. The next step is therefore candidate generation, not scoring:
-raise `MAX_LINES` so a partly occluded doubles sideline survives merging (the cost
-is combinatorial, C(24, 4) = 10 626 line subsets against C(16, 4) = 1 820, so the
-search has to be pruned at the same time, for example by grouping lines into two
-families before enumerating quads), and add the service-line positions of the
-rectified image as a hard constraint rather than a soft score term.
+candidate set. Widening the line window was therefore tried next, and it made
+things worse on its own:
+
+3. **`MAX_LINES` 16 -> 24 with a support pre-filter** (four lines must carry at
+   least 55 % of the support of the four strongest together, so the wider window
+   stays affordable). On the first 15 clips this gave 19 detected and 3 successes
+   against a 24 / 6 baseline, mean error 94.1 px against 95.3 px and median 93.8 px
+   against 74.3 px. Raising `SHORTLIST_SIZE` from 60 to 200 changed nothing on a
+   ten-frame subset, so the shortlist is not the binding constraint either.
+
+The useful conclusion is narrower than the one above: neither re-ranking nor a
+wider line window is enough, because the extra lines do not produce a better
+quadrilateral by edge support and area. The next attempt should change how
+candidates are *generated*, not how many lines feed them: enumerate quads from
+two line families fitted to the detected paint (a court always has two dominant
+directions in the rectified frame even when a strongly oblique view mixes them in
+the image), and use the service-line positions of the rectified image as a hard
+constraint rather than a soft score term.
 
 
 The failures share one mechanism: a quad whose edges are all on paint but which
