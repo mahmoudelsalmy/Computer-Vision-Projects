@@ -63,6 +63,7 @@ def main(argv=None):
     outcome = cnn.train(
         train_rows, val_rows, str(Path(args.images)), class_to_index, str(out),
         config=config, variant=".", resume=not args.no_resume,
+        pretrained=not args.no_pretrained,
     )
     if not outcome.get("completed"):
         print(json.dumps({
