@@ -8,6 +8,8 @@ on:
       - "TIER_2_INTERMEDIATE/**"
       - "TIER_3_ADVANCED/**"
       - ".github/workflows/full-portfolio-tests.yml"
+      - "README.md"
+      - "RESULTS.md"
   pull_request:
     branches: [main]
     paths:
