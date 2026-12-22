@@ -81,6 +81,22 @@ random affine augmentation (rotation +-10 degrees, translation +-2 px, scale
 
 ## Results
 
+**Reproduction run (23 December 2026, torch 2.14.1+cpu).** The ten-epoch training and the
+official test evaluation were re-run from a clean virtual environment on a machine with a
+different PyTorch build from the original run:
+
+| Metric | Original run | Reproduction |
+|---|---|---|
+| Test accuracy (3,360 images) | 0.9345 | **0.9473** |
+| Macro F1 | 0.9343 | **0.9472** |
+| Best validation accuracy | 0.9286 (epoch 6) | 0.9501 (epoch 8) |
+| Synthetic line character accuracy | reported below | 0.7300 (20 lines) |
+
+The two runs agree to within about one point, which is what to expect from a different
+framework build on the same split. Records: `docs/results/metrics_reproduction_torch2_14.json`
+and `docs/results/synthetic_line_eval_reproduction_torch2_14.json`. The original numbers
+below are kept as the primary result.
+
 Measured on the official AHCD test split (3,360 images, 120 per class). The test
 split is never used for training or model selection: the official training split
 is divided into 12,096 training and 1,344 validation images by a stratified split

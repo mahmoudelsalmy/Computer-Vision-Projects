@@ -1,0 +1,80 @@
+{
+  "lines": 20,
+  "characters_per_line": 5,
+  "characters_total": 100,
+  "character_accuracy": 0.73,
+  "lines_with_matching_unit_count": 19,
+  "note": "rendered isolated characters, not cursive words; measures segmentation + classification",
+  "example_failures": [
+    {
+      "line": 0,
+      "expected_rtl": "دلضظس",
+      "predicted": "قلصظس",
+      "units_detected": 5,
+      "components": 5
+    },
+    {
+      "line": 1,
+      "expected_rtl": "ناضفق",
+      "predicted": "ناصفف",
+      "units_detected": 5,
+      "components": 5
+    },
+    {
+      "line": 3,
+      "expected_rtl": "غخشصغ",
+      "predicted": "خخشصع",
+      "units_detected": 5,
+      "components": 6
+    },
+    {
+      "line": 5,
+      "expected_rtl": "بغعما",
+      "predicted": "هبععما",
+      "units_detected": 6,
+      "components": 6
+    },
+    {
+      "line": 6,
+      "expected_rtl": "يزعغض",
+      "predicted": "يزعغس",
+      "units_detected": 5,
+      "components": 5
+    },
+    {
+      "line": 8,
+      "expected_rtl": "اقخصد",
+      "predicted": "افخصه",
+      "units_detected": 5,
+      "components": 5
+    },
+    {
+      "line": 9,
+      "expected_rtl": "زشتيت",
+      "predicted": "هشبيت",
+      "units_detected": 5,
+      "components": 6
+    },
+    {
+      "line": 10,
+      "expected_rtl": "يقذصح",
+      "predicted": "يقدصح",
+      "units_detected": 5,
+      "components": 6
+    },
+    {
+      "line": 12,
+      "expected_rtl": "فرحغي",
+      "predicted": "فرحخي",
+      "units_detected": 5,
+      "components": 5
+    },
+    {
+      "line": 13,
+      "expected_rtl": "يوفوه",
+      "predicted": "يودوه",
+      "units_detected": 5,
+      "components": 5
+    }
+  ]
+}
