@@ -109,10 +109,10 @@ def box_scale(truth: Sequence[Dict], denominations) -> float:
 def fitted_scale(pairs: Sequence[Tuple[Dict, Dict]], denominations) -> float:
     """Least-squares mm/pixel over matched (detection, coin) pairs."""
     numerator = sum(
-        prediction["radius_px"] * denominations[truth["label"]].diameter_mm
+        0.5 * prediction["diameter_px"] * denominations[truth["label"]].diameter_mm
         for prediction, truth in pairs
     )
-    denominator = 2.0 * sum(prediction["radius_px"] ** 2 for prediction, _ in pairs)
+    denominator = 0.5 * sum(prediction["diameter_px"] ** 2 for prediction, _ in pairs)
     if denominator <= 0:
         raise ValueError("cannot fit a scale from zero radii")
     return numerator / denominator
@@ -126,7 +126,7 @@ def _diameter_block(
 ) -> Dict:
     errors, correct, evaluated, unassigned, predicted = [], 0, 0, 0, 0.0
     for prediction, truth in pairs:
-        measured = 2.0 * prediction["radius_px"] * scale
+        measured = prediction["diameter_px"] * scale
         nominal = denominations[truth["label"]].diameter_mm
         assignment = assign_denomination(measured, denominations)
         errors.append(measured - nominal)
@@ -160,7 +160,12 @@ def evaluate_image(
     result = count_coins(image, base_scale, denominations, params)
 
     predictions = [
-        {"x": coin.circle.x, "y": coin.circle.y, "radius_px": coin.circle.radius}
+        {
+            "x": coin.circle.x,
+            "y": coin.circle.y,
+            "radius_px": coin.circle.radius,
+            "diameter_px": coin.circle.diameter_px,
+        }
         for coin in result.coins
     ]
     pairs, false_positives, false_negatives = match_by_center(predictions, truth)
@@ -251,6 +256,11 @@ def main(argv=None) -> int:
     )
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument(
+        "--no-refine",
+        action="store_true",
+        help="disable the sub-pixel circle refinement (reproduces the pre-refinement measurement)",
+    )
+    parser.add_argument(
         "--examples",
         default=str(PROJECT_ROOT / "docs" / "results"),
         help="directory for annotated examples (empty string to skip)",
@@ -269,6 +279,7 @@ def main(argv=None) -> int:
         blur_ksize=args.blur,
         dp=args.dp,
         param1=args.param1,
+        refine_subpixel=not args.no_refine,
     )
     splits = args.split or ["valid", "test"]
     examples = Path(args.examples) if args.examples else None
@@ -285,6 +296,7 @@ def main(argv=None) -> int:
             "min_radius": params.min_radius,
             "max_radius": params.max_radius,
             "blur_ksize": params.blur_ksize,
+            "refine_subpixel": params.refine_subpixel,
         },
         "splits": {},
     }

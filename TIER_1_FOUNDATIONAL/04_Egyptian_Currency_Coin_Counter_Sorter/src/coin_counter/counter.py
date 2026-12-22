@@ -81,7 +81,7 @@ def count_coins(
     coins: List[DetectedCoin] = []
     total = 0.0
     for circle in circles:
-        measured = diameter_mm(circle.radius, mm_per_pixel)
+        measured = diameter_mm(circle.effective_radius, mm_per_pixel)
         assignment = assign_denomination(measured, denominations)
         if assignment.accepted:
             total += assignment.value

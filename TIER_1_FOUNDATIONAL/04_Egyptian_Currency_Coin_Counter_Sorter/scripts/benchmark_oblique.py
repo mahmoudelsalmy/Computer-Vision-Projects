@@ -12,8 +12,14 @@ import json
 import time
 from pathlib import Path
 
+import sys
+
 import cv2
 import numpy as np
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+from coin_counter.detection import detect_circles  # noqa: E402
 
 
 def render_coin(diameter_px: int, angle_deg: float, rng: np.random.Generator):
@@ -68,6 +74,18 @@ def measure_hough(image: np.ndarray):
     return float(2 * radius)
 
 
+def measure_pipeline(image: np.ndarray):
+    """Diameter the package pipeline reports for the centred coin, in pixels."""
+    circles = detect_circles(cv2.cvtColor(image, cv2.COLOR_GRAY2BGR))
+    if not circles:
+        return None
+    centre = np.array([image.shape[1] / 2.0, image.shape[0] / 2.0])
+    best = min(circles, key=lambda c: float(np.linalg.norm(np.array([c.x, c.y]) - centre)))
+    if np.linalg.norm(np.array([best.x, best.y]) - centre) > 12:
+        return None
+    return float(best.diameter_px)
+
+
 def run(angles, diameters, seed):
     rng = np.random.default_rng(seed)
     records = []
@@ -76,11 +94,14 @@ def run(angles, diameters, seed):
             image, radius, scale_y = render_coin(diameter, angle, rng)
             ellipse = measure_ellipse(image)
             hough = measure_hough(image)
+            pipeline = measure_pipeline(image)
             records.append({
                 "angle_deg": float(angle),
                 "ground_truth_diameter_px": float(2 * radius),
                 "projected_minor_axis_px": round(float(2 * radius * scale_y), 3),
                 "hough_diameter_px": None if hough is None else round(hough, 3),
+                "pipeline_diameter_px": None if pipeline is None else round(pipeline, 3),
+                "pipeline_abs_error_px": None if pipeline is None else round(abs(pipeline - 2 * radius), 3),
                 "ellipse_major_diameter_px": None if ellipse is None else round(ellipse[0], 3),
                 "ellipse_minor_diameter_px": None if ellipse is None else round(ellipse[1], 3),
                 "hough_abs_error_px": None if hough is None else round(abs(hough - 2 * radius), 3),
@@ -90,7 +111,9 @@ def run(angles, diameters, seed):
     for angle in angles:
         subset = [r for r in records if r["angle_deg"] == float(angle)]
         summary[f"{angle:g}"] = {}
-        for method, key in (("hough", "hough_abs_error_px"), ("ellipse_major", "ellipse_major_abs_error_px")):
+        for method, key in (("hough", "hough_abs_error_px"),
+                            ("ellipse_major", "ellipse_major_abs_error_px"),
+                            ("pipeline", "pipeline_abs_error_px")):
             values = [r[key] for r in subset if r[key] is not None]
             summary[f"{angle:g}"][method] = {
                 "measured": len(values),
@@ -103,7 +126,7 @@ def run(angles, diameters, seed):
         "angles_deg": [float(a) for a in angles],
         "diameters_px": [int(d) for d in diameters],
         "rendered_diameters_px": sorted({2 * (int(d) // 2) for d in diameters}),
-        "note": "Synthetic isolated coins; odd requested diameters are rasterized to the nearest lower even pixel diameter (see rendered_diameters_px and per-record ground_truth_diameter_px). Ellipse major axis is expected to preserve diameter under orthographic tilt. Not a real-photo accuracy claim.",
+        "note": "Synthetic isolated coins; the pipeline column is the diameter the package reports (sub-pixel circle fit, major axis when the outline is clearly foreshortened); odd requested diameters are rasterized to the nearest lower even pixel diameter (see rendered_diameters_px and per-record ground_truth_diameter_px). Ellipse major axis is expected to preserve diameter under orthographic tilt. Not a real-photo accuracy claim.",
         "summary": summary,
         "records": records,
     }

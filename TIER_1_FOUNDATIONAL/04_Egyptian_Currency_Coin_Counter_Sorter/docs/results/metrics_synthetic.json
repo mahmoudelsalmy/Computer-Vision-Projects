@@ -27,22 +27,22 @@
         "recall": 1.0,
         "f1": 1.0,
         "gt_total_value": 46.7,
-        "predicted_total_value": 41.7,
-        "value_mae_per_image": 0.25,
-        "value_mean_abs_relative_error": 0.1007,
-        "value_mean_signed_relative_error": -0.1007
+        "predicted_total_value": 46.6,
+        "value_mae_per_image": 0.005,
+        "value_mean_abs_relative_error": 0.0036,
+        "value_mean_signed_relative_error": -0.0036
       },
       "diameter": {
         "evaluated": 120,
-        "diameter_mae_mm": 0.405,
-        "diameter_median_abs_mm": 0.2,
-        "diameter_p90_abs_mm": 0.8,
-        "diameter_bias_mm": -0.322,
-        "denomination_correct": 105,
-        "denomination_accuracy": 0.875,
-        "denomination_accuracy_all_gt": 0.875,
-        "unassigned": 7,
-        "unassigned_fraction": 0.0583
+        "diameter_mae_mm": 0.304,
+        "diameter_median_abs_mm": 0.269,
+        "diameter_p90_abs_mm": 0.51,
+        "diameter_bias_mm": -0.251,
+        "denomination_correct": 118,
+        "denomination_accuracy": 0.9833,
+        "denomination_accuracy_all_gt": 0.9833,
+        "unassigned": 1,
+        "unassigned_fraction": 0.0083
       },
       "records": [
         {
@@ -54,35 +54,35 @@
           "gt_value": 1.95,
           "box_scale": {
             "diameter_errors_mm": [
-              0.2,
-              -0.6,
-              -0.6,
-              -0.8,
-              -0.8,
-              -0.6
+              0.157,
+              -0.249,
+              -0.479,
+              0.156,
+              -0.459,
+              -0.471
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 1.9,
-            "value_error": -0.05,
-            "value_relative_error": -0.0256
+            "predicted_value": 1.95,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.2,
-              -0.6,
-              -0.6,
-              -0.8,
-              -0.8,
-              -0.6
+              0.157,
+              -0.249,
+              -0.479,
+              0.156,
+              -0.459,
+              -0.471
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 1.9,
-            "value_error": -0.05,
-            "value_relative_error": -0.0256
+            "predicted_value": 1.95,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 0
         },
@@ -95,12 +95,12 @@
           "gt_value": 0.85,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.0,
-              0.0,
-              0.0,
-              0.2,
-              -0.2
+              -0.349,
+              -0.459,
+              -0.227,
+              -0.344,
+              -0.189,
+              0.106
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -111,12 +111,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.0,
-              0.0,
-              0.0,
-              0.2,
-              -0.2
+              -0.349,
+              -0.459,
+              -0.227,
+              -0.344,
+              -0.189,
+              0.106
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -136,35 +136,35 @@
           "gt_value": 1.3,
           "box_scale": {
             "diameter_errors_mm": [
-              0.2,
-              0.2,
-              -0.2,
-              -0.2,
-              -0.6,
-              -0.6
+              -0.473,
+              -0.082,
+              0.099,
+              -0.496,
+              0.16,
+              -0.376
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 1.25,
-            "value_error": -0.05,
-            "value_relative_error": -0.0385
+            "predicted_value": 1.3,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.2,
-              0.2,
-              -0.2,
-              -0.2,
-              -0.6,
-              -0.6
+              -0.473,
+              -0.082,
+              0.099,
+              -0.496,
+              0.16,
+              -0.376
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 1.25,
-            "value_error": -0.05,
-            "value_relative_error": -0.0385
+            "predicted_value": 1.3,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 2
         },
@@ -177,35 +177,35 @@
           "gt_value": 1.05,
           "box_scale": {
             "diameter_errors_mm": [
-              0.2,
-              0.2,
-              -0.2,
-              -0.6,
-              -0.4,
-              -2.8
+              0.166,
+              0.03,
+              -0.105,
+              -0.355,
+              -0.448,
+              -1.689
             ],
-            "label_correct": 4,
+            "label_correct": 5,
             "label_evaluated": 6,
             "unassigned": 1,
-            "predicted_value": 0.95,
-            "value_error": -0.1,
-            "value_relative_error": -0.0952
+            "predicted_value": 1.0,
+            "value_error": -0.05,
+            "value_relative_error": -0.0476
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.2,
-              0.2,
-              -0.2,
-              -0.6,
-              -0.4,
-              -2.8
+              0.166,
+              0.03,
+              -0.105,
+              -0.355,
+              -0.448,
+              -1.689
             ],
-            "label_correct": 4,
+            "label_correct": 5,
             "label_evaluated": 6,
             "unassigned": 1,
-            "predicted_value": 0.95,
-            "value_error": -0.1,
-            "value_relative_error": -0.0952
+            "predicted_value": 1.0,
+            "value_error": -0.05,
+            "value_relative_error": -0.0476
           },
           "scene": 3
         },
@@ -218,12 +218,12 @@
           "gt_value": 2.25,
           "box_scale": {
             "diameter_errors_mm": [
-              0.0,
-              -0.2,
-              -0.2,
-              0.0,
-              -0.4,
-              -0.2
+              -0.083,
+              -0.778,
+              -0.349,
+              -0.277,
+              -0.254,
+              -0.219
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -234,12 +234,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.0,
-              -0.2,
-              -0.2,
-              0.0,
-              -0.4,
-              -0.2
+              -0.083,
+              -0.778,
+              -0.349,
+              -0.277,
+              -0.254,
+              -0.219
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -259,35 +259,35 @@
           "gt_value": 2.45,
           "box_scale": {
             "diameter_errors_mm": [
-              0.2,
-              0.2,
-              0.2,
-              -0.2,
-              -1.0,
-              -0.2
+              -0.102,
+              0.059,
+              0.017,
+              -0.673,
+              0.017,
+              -0.054
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 1.45,
-            "value_error": -1.0,
-            "value_relative_error": -0.4082
+            "unassigned": 0,
+            "predicted_value": 2.45,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.2,
-              0.2,
-              0.2,
-              -0.2,
-              -1.0,
-              -0.2
+              -0.102,
+              0.059,
+              0.017,
+              -0.673,
+              0.017,
+              -0.054
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 1.45,
-            "value_error": -1.0,
-            "value_relative_error": -0.4082
+            "unassigned": 0,
+            "predicted_value": 2.45,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 5
         },
@@ -300,35 +300,35 @@
           "gt_value": 2.2,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.6,
-              -0.2,
-              -1.0,
-              0.2,
-              -0.6,
-              -0.6
+              -0.263,
+              -0.51,
+              -0.265,
+              -0.673,
+              0.091,
+              -0.463
             ],
-            "label_correct": 4,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 1.15,
-            "value_error": -1.05,
-            "value_relative_error": -0.4773
+            "unassigned": 0,
+            "predicted_value": 2.2,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.6,
-              -0.2,
-              -1.0,
-              0.2,
-              -0.6,
-              -0.6
+              -0.263,
+              -0.51,
+              -0.265,
+              -0.673,
+              0.091,
+              -0.463
             ],
-            "label_correct": 4,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 1.15,
-            "value_error": -1.05,
-            "value_relative_error": -0.4773
+            "unassigned": 0,
+            "predicted_value": 2.2,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 6
         },
@@ -341,12 +341,12 @@
           "gt_value": 2.15,
           "box_scale": {
             "diameter_errors_mm": [
-              0.2,
-              -0.4,
-              0.2,
-              -0.8,
-              -0.4,
-              -0.6
+              0.154,
+              -0.676,
+              -0.348,
+              0.254,
+              0.075,
+              -0.486
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -357,12 +357,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.2,
-              -0.4,
-              0.2,
-              -0.8,
-              -0.4,
-              -0.6
+              0.154,
+              -0.676,
+              -0.348,
+              0.254,
+              0.075,
+              -0.486
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -382,35 +382,35 @@
           "gt_value": 1.9,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              -0.2,
-              0.2,
-              -1.2,
-              -0.2,
-              -0.6
+              -0.402,
+              0.048,
+              -0.853,
+              -0.242,
+              -0.533,
+              -0.035
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 1.85,
-            "value_error": -0.05,
-            "value_relative_error": -0.0263
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              -0.2,
-              0.2,
-              -1.2,
-              -0.2,
-              -0.6
+              -0.402,
+              0.048,
+              -0.853,
+              -0.242,
+              -0.533,
+              -0.035
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 1.85,
-            "value_error": -0.05,
-            "value_relative_error": -0.0263
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 8
         },
@@ -423,35 +423,35 @@
           "gt_value": 2.25,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.0,
-              -0.6,
-              -0.6,
-              -0.2,
-              -0.6
+              -0.522,
+              -0.461,
+              -0.057,
+              -0.269,
+              -0.262,
+              -0.338
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 2.2,
-            "value_error": -0.05,
-            "value_relative_error": -0.0222
+            "predicted_value": 2.25,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.0,
-              -0.6,
-              -0.6,
-              -0.2,
-              -0.6
+              -0.522,
+              -0.461,
+              -0.057,
+              -0.269,
+              -0.262,
+              -0.338
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 2.2,
-            "value_error": -0.05,
-            "value_relative_error": -0.0222
+            "predicted_value": 2.25,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 9
         },
@@ -464,35 +464,35 @@
           "gt_value": 1.9,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.2,
-              -0.6,
-              -0.6,
-              -0.4,
-              -0.2
+              -0.27,
+              -0.345,
+              0.081,
+              -0.456,
+              -0.442,
+              -0.033
             ],
             "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
             "predicted_value": 1.9,
-            "value_error": 0.0,
-            "value_relative_error": 0.0
+            "value_error": -0.0,
+            "value_relative_error": -0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.2,
-              -0.6,
-              -0.6,
-              -0.4,
-              -0.2
+              -0.27,
+              -0.345,
+              0.081,
+              -0.456,
+              -0.442,
+              -0.033
             ],
             "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
             "predicted_value": 1.9,
-            "value_error": 0.0,
-            "value_relative_error": 0.0
+            "value_error": -0.0,
+            "value_relative_error": -0.0
           },
           "scene": 10
         },
@@ -505,12 +505,12 @@
           "gt_value": 3.65,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.2,
-              0.2,
-              -0.4,
-              -0.6,
-              -0.2
+              -0.243,
+              -0.139,
+              0.118,
+              -0.537,
+              -0.043,
+              0.151
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -521,12 +521,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.2,
-              0.2,
-              -0.4,
-              -0.6,
-              -0.2
+              -0.243,
+              -0.139,
+              0.118,
+              -0.537,
+              -0.043,
+              0.151
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -546,35 +546,35 @@
           "gt_value": 3.2,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.6,
-              -0.6,
-              -0.2,
-              -1.0,
-              -0.6,
-              -1.0
+              -0.503,
+              -0.678,
+              -0.277,
+              -0.067,
+              -0.693,
+              -0.44
             ],
-            "label_correct": 3,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 2,
-            "predicted_value": 1.15,
-            "value_error": -2.05,
-            "value_relative_error": -0.6406
+            "unassigned": 0,
+            "predicted_value": 3.2,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.6,
-              -0.6,
-              -0.2,
-              -1.0,
-              -0.6,
-              -1.0
+              -0.503,
+              -0.678,
+              -0.277,
+              -0.067,
+              -0.693,
+              -0.44
             ],
-            "label_correct": 3,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 2,
-            "predicted_value": 1.15,
-            "value_error": -2.05,
-            "value_relative_error": -0.6406
+            "unassigned": 0,
+            "predicted_value": 3.2,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 12
         },
@@ -587,12 +587,12 @@
           "gt_value": 3.8,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.2,
-              -0.2,
-              -0.8,
-              -0.2,
-              -0.6
+              -0.347,
+              -0.235,
+              0.109,
+              -0.482,
+              -0.078,
+              -0.453
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -603,12 +603,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.2,
-              -0.2,
-              -0.8,
-              -0.2,
-              -0.6
+              -0.347,
+              -0.235,
+              0.109,
+              -0.482,
+              -0.078,
+              -0.453
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -628,12 +628,12 @@
           "gt_value": 3.55,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              -0.8,
-              -0.2,
-              -0.6,
-              0.2,
-              -0.6
+              -0.28,
+              -0.07,
+              -0.282,
+              -0.467,
+              0.131,
+              -0.285
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -644,12 +644,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              -0.8,
-              -0.2,
-              -0.6,
-              0.2,
-              -0.6
+              -0.28,
+              -0.07,
+              -0.282,
+              -0.467,
+              0.131,
+              -0.285
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -669,12 +669,12 @@
           "gt_value": 2.1,
           "box_scale": {
             "diameter_errors_mm": [
-              0.2,
-              -0.2,
-              -0.8,
-              -0.2,
-              -0.4,
-              -0.2
+              -0.496,
+              0.124,
+              -0.305,
+              -0.258,
+              -0.075,
+              -0.045
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -685,12 +685,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.2,
-              -0.2,
-              -0.8,
-              -0.2,
-              -0.4,
-              -0.2
+              -0.496,
+              0.124,
+              -0.305,
+              -0.258,
+              -0.075,
+              -0.045
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -710,35 +710,35 @@
           "gt_value": 2.1,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.6,
-              -0.6,
-              -1.0,
-              -0.6,
-              -0.6,
-              -0.6
+              -0.45,
+              -0.651,
+              -0.258,
+              -0.503,
+              -0.456,
+              -0.461
             ],
-            "label_correct": 4,
+            "label_correct": 5,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 1.55,
-            "value_error": -0.55,
-            "value_relative_error": -0.2619
+            "unassigned": 0,
+            "predicted_value": 2.05,
+            "value_error": -0.05,
+            "value_relative_error": -0.0238
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.6,
-              -0.6,
-              -1.0,
-              -0.6,
-              -0.6,
-              -0.6
+              -0.45,
+              -0.651,
+              -0.258,
+              -0.503,
+              -0.456,
+              -0.461
             ],
-            "label_correct": 4,
+            "label_correct": 5,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 1.55,
-            "value_error": -0.55,
-            "value_relative_error": -0.2619
+            "unassigned": 0,
+            "predicted_value": 2.05,
+            "value_error": -0.05,
+            "value_relative_error": -0.0238
           },
           "scene": 16
         },
@@ -751,35 +751,35 @@
           "gt_value": 2.7,
           "box_scale": {
             "diameter_errors_mm": [
-              0.2,
-              0.2,
-              -0.2,
-              -0.6,
-              -0.2,
-              -0.2
+              -0.055,
+              0.152,
+              -0.463,
+              -0.307,
+              0.109,
+              -0.059
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 2.65,
-            "value_error": -0.05,
-            "value_relative_error": -0.0185
+            "predicted_value": 2.7,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.2,
-              0.2,
-              -0.2,
-              -0.6,
-              -0.2,
-              -0.2
+              -0.055,
+              0.152,
+              -0.463,
+              -0.307,
+              0.109,
+              -0.059
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 2.65,
-            "value_error": -0.05,
-            "value_relative_error": -0.0185
+            "predicted_value": 2.7,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 17
         },
@@ -792,12 +792,12 @@
           "gt_value": 2.8,
           "box_scale": {
             "diameter_errors_mm": [
-              0.2,
-              -0.2,
-              0.2,
-              0.2,
-              -0.4,
-              -0.6
+              -0.058,
+              0.172,
+              -0.429,
+              -0.463,
+              0.165,
+              0.126
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -808,12 +808,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.2,
-              -0.2,
-              0.2,
-              0.2,
-              -0.4,
-              -0.6
+              -0.058,
+              0.172,
+              -0.429,
+              -0.463,
+              0.165,
+              0.126
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -833,12 +833,12 @@
           "gt_value": 2.55,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.2,
-              -0.6,
-              -0.4,
-              -0.2,
-              -0.6
+              -0.214,
+              0.132,
+              -0.509,
+              -0.394,
+              -0.232,
+              -0.288
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -849,12 +849,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.2,
-              0.2,
-              -0.6,
-              -0.4,
-              -0.2,
-              -0.6
+              -0.214,
+              0.132,
+              -0.509,
+              -0.394,
+              -0.232,
+              -0.288
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -883,22 +883,22 @@
         "recall": 1.0,
         "f1": 1.0,
         "gt_total_value": 46.7,
-        "predicted_total_value": 42.25,
-        "value_mae_per_image": 0.222,
-        "value_mean_abs_relative_error": 0.1176,
-        "value_mean_signed_relative_error": -0.1176
+        "predicted_total_value": 46.35,
+        "value_mae_per_image": 0.017,
+        "value_mean_abs_relative_error": 0.0132,
+        "value_mean_signed_relative_error": -0.0132
       },
       "diameter": {
         "evaluated": 120,
-        "diameter_mae_mm": 0.426,
-        "diameter_median_abs_mm": 0.296,
-        "diameter_p90_abs_mm": 0.864,
-        "diameter_bias_mm": -0.3,
-        "denomination_correct": 104,
-        "denomination_accuracy": 0.8667,
-        "denomination_accuracy_all_gt": 0.8667,
-        "unassigned": 8,
-        "unassigned_fraction": 0.0667
+        "diameter_mae_mm": 0.313,
+        "diameter_median_abs_mm": 0.244,
+        "diameter_p90_abs_mm": 0.599,
+        "diameter_bias_mm": -0.254,
+        "denomination_correct": 113,
+        "denomination_accuracy": 0.9417,
+        "denomination_accuracy_all_gt": 0.9417,
+        "unassigned": 1,
+        "unassigned_fraction": 0.0083
       },
       "records": [
         {
@@ -910,12 +910,12 @@
           "gt_value": 1.95,
           "box_scale": {
             "diameter_errors_mm": [
-              0.216,
-              -0.52,
-              -1.048,
-              -0.864,
-              0.36,
-              0.664
+              0.183,
+              0.071,
+              -0.193,
+              -0.36,
+              0.225,
+              -0.683
             ],
             "label_correct": 5,
             "label_evaluated": 6,
@@ -926,12 +926,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.216,
-              -0.52,
-              -1.048,
-              -0.864,
-              0.36,
-              0.664
+              0.183,
+              0.071,
+              -0.193,
+              -0.36,
+              0.225,
+              -0.683
             ],
             "label_correct": 5,
             "label_evaluated": 6,
@@ -951,12 +951,12 @@
           "gt_value": 0.85,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.232,
-              -0.456,
-              -0.456,
-              -0.048,
-              -0.64,
-              -0.56
+              -0.465,
+              -0.503,
+              -0.369,
+              -0.12,
+              -0.244,
+              -0.513
             ],
             "label_correct": 5,
             "label_evaluated": 6,
@@ -967,12 +967,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.232,
-              -0.456,
-              -0.456,
-              -0.048,
-              -0.64,
-              -0.56
+              -0.465,
+              -0.503,
+              -0.369,
+              -0.12,
+              -0.244,
+              -0.513
             ],
             "label_correct": 5,
             "label_evaluated": 6,
@@ -992,12 +992,12 @@
           "gt_value": 1.3,
           "box_scale": {
             "diameter_errors_mm": [
-              0.176,
-              0.216,
-              -0.56,
-              0.216,
-              -0.64,
-              -0.232
+              -0.106,
+              0.127,
+              0.075,
+              -0.445,
+              -0.51,
+              0.155
             ],
             "label_correct": 5,
             "label_evaluated": 6,
@@ -1008,12 +1008,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.176,
-              0.216,
-              -0.56,
-              0.216,
-              -0.64,
-              -0.232
+              -0.106,
+              0.127,
+              0.075,
+              -0.445,
+              -0.51,
+              0.155
             ],
             "label_correct": 5,
             "label_evaluated": 6,
@@ -1033,35 +1033,35 @@
           "gt_value": 1.05,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.968,
-              -0.232,
-              -1.048,
-              0.216,
-              -0.864,
+              -0.553,
+              -0.618,
+              -0.078,
+              -0.687,
+              0.134,
               -2.904
             ],
-            "label_correct": 3,
+            "label_correct": 4,
             "label_evaluated": 6,
-            "unassigned": 2,
-            "predicted_value": 0.45,
-            "value_error": -0.6,
-            "value_relative_error": -0.5714
+            "unassigned": 1,
+            "predicted_value": 0.95,
+            "value_error": -0.1,
+            "value_relative_error": -0.0952
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.968,
-              -0.232,
-              -1.048,
-              0.216,
-              -0.864,
+              -0.553,
+              -0.618,
+              -0.078,
+              -0.687,
+              0.134,
               -2.904
             ],
-            "label_correct": 3,
+            "label_correct": 4,
             "label_evaluated": 6,
-            "unassigned": 2,
-            "predicted_value": 0.45,
-            "value_error": -0.6,
-            "value_relative_error": -0.5714
+            "unassigned": 1,
+            "predicted_value": 0.95,
+            "value_error": -0.1,
+            "value_relative_error": -0.0952
           },
           "scene": 3
         },
@@ -1074,12 +1074,12 @@
           "gt_value": 2.25,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.112,
-              -0.52,
-              -0.048,
-              -0.048,
-              -1.048,
-              0.36
+              -0.167,
+              -0.434,
+              -0.187,
+              -0.276,
+              -0.168,
+              -0.707
             ],
             "label_correct": 5,
             "label_evaluated": 6,
@@ -1090,12 +1090,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.112,
-              -0.52,
-              -0.048,
-              -0.048,
-              -1.048,
-              0.36
+              -0.167,
+              -0.434,
+              -0.187,
+              -0.276,
+              -0.168,
+              -0.707
             ],
             "label_correct": 5,
             "label_evaluated": 6,
@@ -1115,12 +1115,12 @@
           "gt_value": 2.45,
           "box_scale": {
             "diameter_errors_mm": [
-              0.216,
-              0.256,
-              -0.152,
-              -0.52,
-              0.176,
-              -0.232
+              0.028,
+              -0.085,
+              -0.027,
+              -0.407,
+              0.158,
+              0.037
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1131,12 +1131,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.216,
-              0.256,
-              -0.152,
-              -0.52,
-              0.176,
-              -0.232
+              0.028,
+              -0.085,
+              -0.027,
+              -0.407,
+              0.158,
+              0.037
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1156,12 +1156,12 @@
           "gt_value": 2.2,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.112,
-              -0.192,
-              0.176,
-              0.176,
-              -0.6,
-              0.256
+              -0.176,
+              -0.283,
+              0.059,
+              -0.146,
+              0.08,
+              -0.422
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1172,12 +1172,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.112,
-              -0.192,
-              0.176,
-              0.176,
-              -0.6,
-              0.256
+              -0.176,
+              -0.283,
+              0.059,
+              -0.146,
+              0.08,
+              -0.422
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1197,35 +1197,35 @@
           "gt_value": 2.15,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.048,
-              -0.152,
-              -0.928,
-              -0.968,
-              -0.456,
-              -0.864
+              -0.328,
+              -0.05,
+              -0.599,
+              0.202,
+              -0.604,
+              -0.66
             ],
-            "label_correct": 4,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 2,
-            "predicted_value": 0.65,
-            "value_error": -1.5,
-            "value_relative_error": -0.6977
+            "unassigned": 0,
+            "predicted_value": 2.15,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.048,
-              -0.152,
-              -0.928,
-              -0.968,
-              -0.456,
-              -0.864
+              -0.328,
+              -0.05,
+              -0.599,
+              0.202,
+              -0.604,
+              -0.66
             ],
-            "label_correct": 4,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 2,
-            "predicted_value": 0.65,
-            "value_error": -1.5,
-            "value_relative_error": -0.6977
+            "unassigned": 0,
+            "predicted_value": 2.15,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 7
         },
@@ -1238,35 +1238,35 @@
           "gt_value": 1.9,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.56,
-              0.256,
-              -0.864,
-              0.176,
-              -0.6,
-              -0.968
+              -0.428,
+              0.11,
+              -0.509,
+              -0.634,
+              0.097,
+              -0.479
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 1.4,
-            "value_error": -0.5,
-            "value_relative_error": -0.2632
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.56,
-              0.256,
-              -0.864,
-              0.176,
-              -0.6,
-              -0.968
+              -0.428,
+              0.11,
+              -0.509,
+              -0.634,
+              0.097,
+              -0.479
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 1.4,
-            "value_error": -0.5,
-            "value_relative_error": -0.2632
+            "unassigned": 0,
+            "predicted_value": 1.9,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 8
         },
@@ -1279,35 +1279,35 @@
           "gt_value": 2.25,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.152,
-              -0.52,
-              -0.232,
-              -0.56,
-              -0.64,
-              -0.456
+              -0.481,
+              -0.358,
+              -0.089,
+              -0.382,
+              -0.376,
+              -0.478
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 2.2,
-            "value_error": -0.05,
-            "value_relative_error": -0.0222
+            "predicted_value": 2.25,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.152,
-              -0.52,
-              -0.232,
-              -0.56,
-              -0.64,
-              -0.456
+              -0.481,
+              -0.358,
+              -0.089,
+              -0.382,
+              -0.376,
+              -0.478
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 2.2,
-            "value_error": -0.05,
-            "value_relative_error": -0.0222
+            "predicted_value": 2.25,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 9
         },
@@ -1320,12 +1320,12 @@
           "gt_value": 1.9,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.112,
-              0.216,
-              0.176,
-              -0.6,
-              -0.192,
-              -0.456
+              -0.463,
+              -0.181,
+              -0.395,
+              0.142,
+              0.054,
+              -0.239
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1336,12 +1336,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.112,
-              0.216,
-              0.176,
-              -0.6,
-              -0.192,
-              -0.456
+              -0.463,
+              -0.181,
+              -0.395,
+              0.142,
+              0.054,
+              -0.239
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1361,35 +1361,35 @@
           "gt_value": 3.65,
           "box_scale": {
             "diameter_errors_mm": [
-              0.296,
-              -0.112,
-              -0.52,
-              -0.968,
-              0.176,
-              -0.456
+              -0.22,
+              0.222,
+              -0.62,
+              0.06,
+              -0.162,
+              -0.385
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 3.15,
-            "value_error": -0.5,
-            "value_relative_error": -0.137
+            "unassigned": 0,
+            "predicted_value": 3.65,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.296,
-              -0.112,
-              -0.52,
-              -0.968,
-              0.176,
-              -0.456
+              -0.22,
+              0.222,
+              -0.62,
+              0.06,
+              -0.162,
+              -0.385
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
-            "unassigned": 1,
-            "predicted_value": 3.15,
-            "value_error": -0.5,
-            "value_relative_error": -0.137
+            "unassigned": 0,
+            "predicted_value": 3.65,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 11
         },
@@ -1402,35 +1402,35 @@
           "gt_value": 3.2,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.52,
-              -0.152,
-              -0.64,
-              -0.232,
-              -0.52,
-              0.664
+              -0.291,
+              -0.391,
+              0.302,
+              -0.492,
+              -0.073,
+              -0.371
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 3.15,
-            "value_error": -0.05,
-            "value_relative_error": -0.0156
+            "predicted_value": 3.2,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.52,
-              -0.152,
-              -0.64,
-              -0.232,
-              -0.52,
-              0.664
+              -0.291,
+              -0.391,
+              0.302,
+              -0.492,
+              -0.073,
+              -0.371
             ],
-            "label_correct": 5,
+            "label_correct": 6,
             "label_evaluated": 6,
             "unassigned": 0,
-            "predicted_value": 3.15,
-            "value_error": -0.05,
-            "value_relative_error": -0.0156
+            "predicted_value": 3.2,
+            "value_error": 0.0,
+            "value_relative_error": 0.0
           },
           "scene": 12
         },
@@ -1443,12 +1443,12 @@
           "gt_value": 3.8,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.192,
-              0.296,
-              -0.56,
-              -0.112,
-              -0.52,
-              -0.456
+              -0.448,
+              -0.234,
+              0.207,
+              -0.494,
+              -0.237,
+              -0.381
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1459,12 +1459,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.192,
-              0.296,
-              -0.56,
-              -0.112,
-              -0.52,
-              -0.456
+              -0.448,
+              -0.234,
+              0.207,
+              -0.494,
+              -0.237,
+              -0.381
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1484,12 +1484,12 @@
           "gt_value": 3.55,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.112,
-              -0.152,
-              -0.152,
-              0.256,
-              0.296,
-              -0.864
+              -0.326,
+              -0.172,
+              -0.026,
+              0.057,
+              -0.423,
+              0.218
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1500,12 +1500,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.112,
-              -0.152,
-              -0.152,
-              0.256,
-              0.296,
-              -0.864
+              -0.326,
+              -0.172,
+              -0.026,
+              0.057,
+              -0.423,
+              0.218
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1525,12 +1525,12 @@
           "gt_value": 2.1,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.456,
-              0.216,
-              -0.864,
-              -0.52,
-              -0.152,
-              -0.192
+              -0.514,
+              0.142,
+              -0.454,
+              -0.024,
+              -0.382,
+              -0.027
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1541,12 +1541,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.456,
-              0.216,
-              -0.864,
-              -0.52,
-              -0.152,
-              -0.192
+              -0.514,
+              0.142,
+              -0.454,
+              -0.024,
+              -0.382,
+              -0.027
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1566,35 +1566,35 @@
           "gt_value": 2.1,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.968,
-              -0.968,
-              0.256,
-              -0.6,
-              -0.6,
-              -1.048
+              -0.625,
+              -0.611,
+              0.026,
+              -0.691,
+              -0.43,
+              -0.424
             ],
-            "label_correct": 3,
+            "label_correct": 5,
             "label_evaluated": 6,
-            "unassigned": 2,
-            "predicted_value": 1.05,
-            "value_error": -1.05,
-            "value_relative_error": -0.5
+            "unassigned": 0,
+            "predicted_value": 2.05,
+            "value_error": -0.05,
+            "value_relative_error": -0.0238
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.968,
-              -0.968,
-              0.256,
-              -0.6,
-              -0.6,
-              -1.048
+              -0.625,
+              -0.611,
+              0.026,
+              -0.691,
+              -0.43,
+              -0.424
             ],
-            "label_correct": 3,
+            "label_correct": 5,
             "label_evaluated": 6,
-            "unassigned": 2,
-            "predicted_value": 1.05,
-            "value_error": -1.05,
-            "value_relative_error": -0.5
+            "unassigned": 0,
+            "predicted_value": 2.05,
+            "value_error": -0.05,
+            "value_relative_error": -0.0238
           },
           "scene": 16
         },
@@ -1607,12 +1607,12 @@
           "gt_value": 2.7,
           "box_scale": {
             "diameter_errors_mm": [
-              0.176,
-              -0.232,
-              -0.112,
-              -0.192,
-              -0.112,
-              -0.192
+              0.091,
+              -0.229,
+              -0.053,
+              -0.387,
+              -0.248,
+              -0.027
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1623,12 +1623,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.176,
-              -0.232,
-              -0.112,
-              -0.192,
-              -0.112,
-              -0.192
+              0.091,
+              -0.229,
+              -0.053,
+              -0.387,
+              -0.248,
+              -0.027
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1648,12 +1648,12 @@
           "gt_value": 2.8,
           "box_scale": {
             "diameter_errors_mm": [
-              0.216,
-              0.216,
-              -0.112,
-              -0.192,
-              -0.112,
-              -0.048
+              -0.191,
+              0.193,
+              0.12,
+              -0.208,
+              -0.039,
+              -0.335
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1664,12 +1664,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              0.216,
-              0.216,
-              -0.112,
-              -0.192,
-              -0.112,
-              -0.048
+              -0.191,
+              0.193,
+              0.12,
+              -0.208,
+              -0.039,
+              -0.335
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1689,12 +1689,12 @@
           "gt_value": 2.55,
           "box_scale": {
             "diameter_errors_mm": [
-              -0.56,
-              -0.456,
-              -0.192,
-              -0.52,
-              -0.6,
-              -0.152
+              -0.464,
+              -0.44,
+              -0.028,
+              -0.242,
+              -0.202,
+              -0.428
             ],
             "label_correct": 6,
             "label_evaluated": 6,
@@ -1705,12 +1705,12 @@
           },
           "fitted_scale": {
             "diameter_errors_mm": [
-              -0.56,
-              -0.456,
-              -0.192,
-              -0.52,
-              -0.6,
-              -0.152
+              -0.464,
+              -0.44,
+              -0.028,
+              -0.242,
+              -0.202,
+              -0.428
             ],
             "label_correct": 6,
             "label_evaluated": 6,
