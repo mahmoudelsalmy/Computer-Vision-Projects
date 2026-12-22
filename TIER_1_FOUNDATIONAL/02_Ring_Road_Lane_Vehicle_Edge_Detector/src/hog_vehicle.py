@@ -7,17 +7,17 @@ labelled data instead of designed by hand.
 - **Features**: a HOG descriptor over a 64x48 window (8x8 cells, 2x2 blocks, 8 px
   block stride, 9 orientation bins), 1260 values per window. A vehicle box is
   resized to the window, so the descriptor sees appearance, not geometry.
-- **Classifier**: a linear support vector machine (OpenCV's SMO solver, C tuned
-  on the dev frames). The weight vector is recovered from the model exactly, by
+- **Classifier**: a linear support vector machine (OpenCV's SMO solver, fixed
+  C = 0.01). The weight vector is recovered from the model exactly, by
   reading the raw decision value of each unit vector, and is divided by its norm
   so a decision value is a distance from the hyperplane in margin units.
 - **Proposals**: a sliding window over a scale pyramid, scored for every window
   position in one matrix multiply per scale, followed by greedy non-maximum
   suppression.
 
-The detector is trained from KITTI training frames and evaluated on frames it has
-never seen; see ``scripts/train_hog_vehicle.py`` and
-``scripts/evaluate_kitti_road.py``.
+The detector is trained from KITTI training frames and evaluated on held-out
+frames by ``scripts/evaluate_kitti_road.py``; that script owns the training,
+validation-threshold selection and evaluation protocol.
 """
 
 from __future__ import annotations
