@@ -17,8 +17,15 @@ explains why.
 4. Assign the nearest configured denomination, accepted only within a tolerance.
 5. Sum the accepted values and write an annotated image.
 
-The detection algorithm is unchanged from the project baseline. What changed is
-that it is now split into modules, validated, and measured.
+The default Hough settings now use the operating point selected by
+`scripts/tune_params.py` on the training split (blur 5, dp 1.5, minimum centre
+distance 110 px, accumulator threshold 35, radius 35–110 px). These are the
+same settings recorded in the public evaluation report; validation and test
+images were not used to select them. You can still override every setting from
+the command line.
+
+The detector remains classical Hough-circle detection; sub-pixel and
+foreshortening-aware diameter refinements are applied after candidate detection.
 
 ## Setup
 
