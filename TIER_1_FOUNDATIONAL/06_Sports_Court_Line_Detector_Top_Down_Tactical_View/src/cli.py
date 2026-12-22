@@ -29,6 +29,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="scale of the top-down canvas")
     parser.add_argument("--debug-dir", default=None,
                         help="write the detected-line overlay here as well")
+    parser.add_argument("--line-selection", choices=("support", "balanced"), default="support",
+                        help="candidate line budget strategy; balanced is experimental")
     parser.add_argument("--json", action="store_true", help="print a JSON result")
     return parser.parse_args(argv)
 
@@ -61,7 +63,10 @@ def main(argv: list[str] | None = None) -> int:
             detection = detect.detection_from_corners(
                 parse_corners(args.corners), image.shape[:2], args.px_per_metre)
         else:
-            detection = detect.detect_court(image, pixels_per_metre=args.px_per_metre)
+            detection = detect.detect_court(
+                image, pixels_per_metre=args.px_per_metre,
+                line_selection=args.line_selection,
+            )
     except (ValueError, geometry.CourtGeometryError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

@@ -33,6 +33,7 @@ def _batch_tensor(
     train: bool,
     generator: torch.Generator,
     input_size: int = 0,
+    robust_augment: bool = False,
 ) -> torch.Tensor:
     batch = x[index].astype(np.float32) / 255.0
     tensor = torch.from_numpy(batch).permute(0, 3, 1, 2).contiguous()
@@ -43,6 +44,20 @@ def _batch_tensor(
             tensor = torch.flip(tensor, dims=[3])
         gain = 0.9 + 0.2 * torch.rand(len(index), 1, 1, 1, generator=generator)
         tensor = (tensor * gain).clamp(0.0, 1.0)
+        if robust_augment:
+            original_size = tensor.shape[-2:]
+            scale = 0.55 + 0.40 * torch.rand(1, generator=generator).item()
+            reduced = tuple(max(8, int(round(size * scale))) for size in original_size)
+            tensor = F.interpolate(tensor, size=reduced, mode="bilinear", align_corners=False)
+            tensor = F.interpolate(tensor, size=original_size, mode="bilinear", align_corners=False)
+            if torch.rand(1, generator=generator).item() < 0.5:
+                tensor = F.avg_pool2d(F.pad(tensor, (1, 1, 1, 1), mode="reflect"), 3, stride=1)
+            levels = int(torch.randint(32, 128, (1,), generator=generator).item())
+            tensor = torch.round(tensor * (levels - 1)) / float(levels - 1)
+            noise = torch.randn(tensor.shape, generator=generator) * (
+                0.003 + 0.012 * torch.rand(1, generator=generator).item()
+            )
+            tensor = (tensor + noise).clamp(0.0, 1.0)
     return (tensor - 0.5) / 0.5
 
 
@@ -86,6 +101,7 @@ def train(
     per_call_budget: float = 85.0,
     total_budget: float = 420.0,
     resume: bool = True,
+    robust_augment: bool = False,
 ) -> Dict[str, object]:
     torch.set_num_threads(1)
     torch.manual_seed(seed)
@@ -136,7 +152,10 @@ def train(
             index = order[start:start + batch_size]
             if len(index) < 2:
                 continue
-            tensor = _batch_tensor(x_train, index, True, generator, input_size)
+            tensor = _batch_tensor(
+                x_train, index, True, generator, input_size,
+                robust_augment=robust_augment,
+            )
             target = torch.from_numpy(y_train[index].astype(np.int64))
             optimizer.zero_grad()
             logits = net(tensor)
@@ -201,6 +220,7 @@ def train(
             "batch_size": batch_size,
             "learning_rate": learning_rate,
             "weight_decay": weight_decay,
+            "robust_augment": bool(robust_augment),
             "seed": seed,
             "training_seconds": round(history[-1]["elapsed_seconds"], 1),
             "best_val_auc": best_auc,
@@ -229,6 +249,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--per-call-budget", type=float, default=85.0)
     parser.add_argument("--total-budget", type=float, default=420.0)
     parser.add_argument("--no-resume", action="store_true")
+    parser.add_argument("--robust-augment", action="store_true",
+                        help="apply random down/up-sampling, mild blur, quantisation and sensor noise during training")
     args = parser.parse_args(argv)
     train(
         data_dir=args.data,
@@ -241,6 +263,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         per_call_budget=args.per_call_budget,
         total_budget=args.total_budget,
         resume=not args.no_resume,
+        robust_augment=args.robust_augment,
     )
     return 0
 

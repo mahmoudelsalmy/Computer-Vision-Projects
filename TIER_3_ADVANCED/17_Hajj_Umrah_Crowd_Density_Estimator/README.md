@@ -261,6 +261,15 @@ default PyTorch build; on a CPU-only machine the CPU wheel is smaller:
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 ```
 
+## Density-aware crop experiment
+
+The training command accepts `--density-aware-crops` to sample several candidate
+crops from each selected training image and choose randomly among the densest
+quartile. This increases exposure to crowded regions, the main error region in
+the current evaluation. Validation and test images do not influence crop
+selection. The option is off by default until a held-out comparison confirms
+that it improves overall MAE without harming low- and medium-density scenes.
+
 ## Reproduce
 
 All commands run from this project directory.

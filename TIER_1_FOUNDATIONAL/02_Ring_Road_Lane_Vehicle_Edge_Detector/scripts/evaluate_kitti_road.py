@@ -85,6 +85,7 @@ from hog_vehicle import (  # noqa: E402
     train_linear_svm,
 )
 from vehicle_edges import (  # noqa: E402
+    SCORE_THRESHOLD,
     VEHICLE_WIDTH_M,
     box_iou,
     detect_vehicle_edges,
@@ -106,6 +107,7 @@ HOG_MINING_THRESHOLD = 0.5
 
 VEHICLE_CLASSES = ("Car", "Van", "Truck")
 MATCH_IOU = 0.5
+VEHICLE_THRESHOLD_CANDIDATES = (0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60)
 MIN_GT_WIDTH_PX = 30
 MIN_GT_HEIGHT_PX = 30
 MAX_TRUNCATION = 0.3
@@ -228,6 +230,14 @@ def match_boxes(
     return matches
 
 
+def choose_vehicle_threshold(rows: list[dict]) -> dict:
+    """Choose the highest-F1 dev operating point, breaking ties toward a higher threshold."""
+    usable = [row for row in rows if row.get("f1") is not None]
+    if not usable:
+        raise ValueError("no usable threshold rows")
+    return max(usable, key=lambda row: (float(row["f1"]), float(row["threshold"])))
+
+
 def summarise(rows: list[dict], runtimes_ms: list[float]) -> dict:
     """Aggregate per-frame rows into the reported metrics."""
     gt_total = sum(row["gt"] for row in rows)
@@ -259,12 +269,61 @@ def summarise(rows: list[dict], runtimes_ms: list[float]) -> dict:
 # ---------------------------------------------------------------------------
 
 
+def select_vehicle_threshold(
+    images_dir: Path,
+    labels_dir: Path,
+    dev_frame_list: Path,
+    candidates=VEHICLE_THRESHOLD_CANDIDATES,
+) -> dict:
+    """Select the handcrafted detector threshold on the separate KITTI dev list."""
+    frames, labels_per_frame = load_labelled_frames(images_dir, labels_dir, dev_frame_list)
+    cached = []
+    for frame, labels in zip(frames, labels_per_frame):
+        detection = detect_vehicle_edges(
+            cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), score_threshold=-1.0,
+            horizon_row=KITTI_PRINCIPAL_Y, camera_height_m=KITTI_CAMERA_HEIGHT_M,
+            vehicle_width_m=VEHICLE_WIDTH_M, bottom_tolerance_frac=BOTTOM_TOLERANCE_FRAC,
+        )
+        ignored = dont_care_boxes(labels)
+        pairs = [(box, score) for box, score in zip(detection.boxes, detection.scores)
+                 if not any(centre_inside(box, region) for region in ignored)]
+        cached.append((pairs, qualifying_vehicles(labels)))
+
+    rows = []
+    for threshold in candidates:
+        gt_total = predictions = true_positives = 0
+        for pairs, labels in cached:
+            selected = [(box, score) for box, score in pairs if score >= threshold]
+            boxes = [box for box, _ in selected]
+            scores = [score for _, score in selected]
+            ground_truth = [label["box"] for label in labels]
+            matches = match_boxes(ground_truth, boxes, scores)
+            gt_total += len(ground_truth)
+            predictions += len(boxes)
+            true_positives += len(matches)
+        fp, fn = predictions - true_positives, gt_total - true_positives
+        precision = true_positives / predictions if predictions else 0.0
+        recall = true_positives / gt_total if gt_total else 0.0
+        denominator = 2 * true_positives + fp + fn
+        f1 = 2 * true_positives / denominator if denominator else 0.0
+        rows.append({"threshold": float(threshold), "precision": precision,
+                     "recall": recall, "f1": f1, "predictions": predictions,
+                     "ground_truth": gt_total, "true_positives": true_positives})
+    selected = choose_vehicle_threshold(rows)
+    return {"dataset": "KITTI dev frames only", "dev_frames": len(frames),
+            "selection_metric": "maximum F1; ties prefer the higher threshold",
+            "module_default_threshold": SCORE_THRESHOLD,
+            "selected_threshold": selected["threshold"], "selected": selected,
+            "sweep": rows}
+
+
 def evaluate_vehicles(
     images_dir: Path,
     labels_dir: Path,
     frame_list: Path,
     out_dir: Path | None = None,
     save_examples: int = 0,
+    score_threshold: float = SCORE_THRESHOLD,
 ) -> dict:
     """Run the vehicle-edge detector on the listed KITTI frames."""
     frame_ids = [line.strip() for line in Path(frame_list).read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -293,6 +352,7 @@ def evaluate_vehicles(
             camera_height_m=KITTI_CAMERA_HEIGHT_M,
             vehicle_width_m=VEHICLE_WIDTH_M,
             bottom_tolerance_frac=BOTTOM_TOLERANCE_FRAC,
+            score_threshold=score_threshold,
         )
         runtimes_ms.append((time.perf_counter() - start) * 1000.0)
 
@@ -342,12 +402,16 @@ def evaluate_vehicles(
         "primary": summarise(rows, runtimes_ms),
         "all_vehicles": summarise(secondary_all, runtimes_ms),
         "rear_facing_only": summarise(secondary_rear, runtimes_ms),
+        "score_threshold": score_threshold,
         "examples": saved,
     }
     return report
 
 
-def evaluate_empty_frames(images_dir: Path, labels_dir: Path, frame_list: Path) -> dict:
+def evaluate_empty_frames(
+    images_dir: Path, labels_dir: Path, frame_list: Path,
+    score_threshold: float = SCORE_THRESHOLD,
+) -> dict:
     """False-positive rate on KITTI frames that contain no vehicle label at all."""
     frame_ids = [line.strip() for line in Path(frame_list).read_text(encoding="utf-8").splitlines() if line.strip()]
     rows: list[dict] = []
@@ -365,6 +429,7 @@ def evaluate_empty_frames(images_dir: Path, labels_dir: Path, frame_list: Path) 
             camera_height_m=KITTI_CAMERA_HEIGHT_M,
             vehicle_width_m=VEHICLE_WIDTH_M,
             bottom_tolerance_frac=BOTTOM_TOLERANCE_FRAC,
+            score_threshold=score_threshold,
         )
         runtimes_ms.append((time.perf_counter() - start) * 1000.0)
         predictions = [box for box in detection.boxes if not any(centre_inside(box, region) for region in ignored)]
@@ -711,6 +776,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--report-path", default=str(PROJECT_ROOT / "docs" / "results" / "kitti_road_report.json"))
     parser.add_argument("--out-dir", default=str(RESULTS_DIR))
     parser.add_argument("--examples", type=int, default=0, help="derived overlay figures to save")
+    parser.add_argument("--vehicle-threshold", type=float, default=None,
+                        help="override the vehicle score threshold; default selects it on KITTI dev frames")
     return parser
 
 
@@ -729,17 +796,25 @@ def main(argv: list[str] | None = None) -> int:
         out_dir.mkdir(parents=True, exist_ok=True)
 
     if args.part in ("vehicles", "both", "all"):
+        if args.vehicle_threshold is None:
+            threshold_selection = select_vehicle_threshold(
+                Path(args.images_dir), Path(args.labels_dir), Path(args.dev_frame_list)
+            )
+            vehicle_threshold = float(threshold_selection["selected_threshold"])
+            report["vehicles_threshold_selection"] = threshold_selection
+        else:
+            vehicle_threshold = float(args.vehicle_threshold)
+        report["vehicles_threshold"] = vehicle_threshold
         report["vehicles"] = evaluate_vehicles(
-            Path(args.images_dir),
-            Path(args.labels_dir),
-            Path(args.frame_list),
-            out_dir=out_dir,
-            save_examples=args.examples,
+            Path(args.images_dir), Path(args.labels_dir), Path(args.frame_list),
+            out_dir=out_dir, save_examples=args.examples,
+            score_threshold=vehicle_threshold,
         )
         empty_path = Path(args.empty_frame_list)
         if empty_path.exists():
             report["vehicles_empty"] = evaluate_empty_frames(
-                Path(args.images_dir), Path(args.labels_dir), empty_path
+                Path(args.images_dir), Path(args.labels_dir), empty_path,
+                score_threshold=vehicle_threshold,
             )
     if args.part in ("hog", "both", "all"):
         svm, training_stats = train_hog_detector(

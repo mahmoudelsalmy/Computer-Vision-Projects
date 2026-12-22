@@ -28,13 +28,15 @@ class DetectionParams:
     ``param2`` the accumulator threshold (lower finds more, weaker circles).
     """
 
+    # Selected on the training split by scripts/tune_params.py; matches the
+    # operating point recorded in docs/results/metrics_public.json.
     blur_ksize: int = 5
-    dp: float = 1.2
-    min_dist: float = 35.0
+    dp: float = 1.5
+    min_dist: float = 110.0
     param1: float = 100.0
     param2: float = 35.0
-    min_radius: int = 12
-    max_radius: int = 180
+    min_radius: int = 35
+    max_radius: int = 110
     refine_subpixel: bool = True
 
     def __post_init__(self) -> None:

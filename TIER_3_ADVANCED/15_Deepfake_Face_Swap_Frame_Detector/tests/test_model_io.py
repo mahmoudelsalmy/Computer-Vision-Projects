@@ -6,6 +6,7 @@ import numpy as np
 import torch
 
 from src import model as model_lib
+from src import train as train_lib
 
 
 def test_forward_output_shape():
@@ -35,6 +36,22 @@ def test_save_load_round_trip(tmp_path):
         expected = net(probe)
         actual = loaded(probe)
     assert torch.allclose(expected, actual, atol=1e-6)
+
+
+def test_robust_training_augmentation_is_deterministic_and_preserves_shape():
+    images = np.random.default_rng(4).integers(0, 256, (3, 96, 96, 3), dtype=np.uint8)
+    index = np.arange(3)
+    first = train_lib._batch_tensor(
+        images, index, True, torch.Generator().manual_seed(9), 64,
+        robust_augment=True,
+    )
+    second = train_lib._batch_tensor(
+        images, index, True, torch.Generator().manual_seed(9), 64,
+        robust_augment=True,
+    )
+    assert first.shape == (3, 3, 64, 64)
+    assert torch.allclose(first, second)
+    assert torch.isfinite(first).all()
 
 
 def test_predict_batch_returns_probabilities():

@@ -362,6 +362,11 @@ Run B and run C of the lane benchmark use the same command with
 including the camera parameters and library versions, is written to
 `docs/results/benchmark_report.json` and `docs/results/vehicle_benchmark_report.json`.
 
+The real-footage evaluator selects the handcrafted vehicle score threshold
+on the dedicated 30-frame dev list by F1, then freezes it before evaluating the
+separate held-out frame list and vehicle-free frames. Pass `--vehicle-threshold`
+only to override a fixed operating point; otherwise dev-only selection is automatic.
+
 The real-footage numbers come from a local KITTI download (see
 `docs/dataset.md`); the frame lists are committed so the numbers can be re-derived
 without redistributing the images:

@@ -127,6 +127,16 @@ Total CNN training time: **337.6 seconds** for four epochs on 3,800 images. Per-
 | logistic regression | background stress | 0.1461 | 0.1150 | 0.2362 | 0.1341 | 2,758 |
 | kNN | background stress | 0.1084 | 0.0818 | 0.1176 | 0.0995 | 2,758 |
 
+### Training-only background-swap augmentation (opt-in)
+
+The CNN runner accepts `--background-augment-fraction 0.5` to add generated
+training samples in which segmented leaves are composited onto backdrop patches
+sampled only from training photographs. Original training images remain in the
+mix; validation and test images are untouched. Generated files go under the
+working directory and never overwrite the source dataset. This is an experiment,
+not a measured improvement: rerun clean and background-stress evaluations
+before changing any published metrics.
+
 ### Inference-time flip averaging (opt-in)
 
 `--tta` averages the logits of the image and its horizontal flip, which is a valid
