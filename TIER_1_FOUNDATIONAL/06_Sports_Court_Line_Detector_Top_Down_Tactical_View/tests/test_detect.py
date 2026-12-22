@@ -26,10 +26,39 @@ def test_detection_recovers_the_court_on_a_synthetic_frame(seed):
     assert detection.template_score > 0.5
 
 
+def test_balanced_line_subset_preserves_a_weaker_second_direction():
+    lines = [
+        detect.line_utils.Line(theta=0.02 + i * 0.001, rho=float(i * 10),
+                               support=float(500 - i))
+        for i in range(12)
+    ] + [
+        detect.line_utils.Line(theta=np.pi / 2 + i * 0.001, rho=float(i * 12),
+                               support=float(90 - i))
+        for i in range(4)
+    ]
+    selected = detect.balanced_line_subset(lines, max_lines=8)
+    first_family = sum(abs(line.theta) < 0.2 for line in selected)
+    second_family = sum(abs(line.theta - np.pi / 2) < 0.2 for line in selected)
+    assert len(selected) == 8
+    assert first_family >= 3
+    assert second_family >= 3
+
+
+def test_balanced_line_subset_rejects_invalid_budget():
+    with pytest.raises(ValueError):
+        detect.balanced_line_subset([], max_lines=0)
+
+
 def test_detection_returns_none_when_there_are_no_lines():
     image = np.full((480, 640, 3), 70, dtype=np.uint8)
     image += np.random.default_rng(0).integers(0, 6, image.shape, dtype=np.uint8)
     assert detect.detect_court(image) is None
+
+
+def test_balanced_line_selection_keeps_an_easy_synthetic_court_detectable():
+    scene = synth.render_scene(808, difficulty="easy")
+    detection = detect.detect_court(scene.image, line_selection="balanced")
+    assert detection is not None
 
 
 def test_detection_returns_none_on_pure_noise():
