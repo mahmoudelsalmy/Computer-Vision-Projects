@@ -266,3 +266,17 @@ def test_candidate_ranking_prefers_edge_supported_quadrilateral():
     detected = find_document_contour(image)
     assert detected is not None
     assert _quad_iou(detected, np.float32(target)) > 0.85
+
+
+def test_committed_sample_runs_the_documented_command():
+    """The sample that ships with the project must scan without arguments."""
+    sample = Path(__file__).resolve().parents[1] / "data" / "input" / "sample.jpg"
+    assert sample.is_file(), "data/input/sample.jpg is missing; run scripts/make_sample.py"
+    image = cv2.imread(str(sample))
+    assert image is not None and image.shape[:2] == (1000, 760)
+    color, binary, _, corners = scan_document(image)
+    assert color.size > 0 and binary.ndim == 2
+    # The sample is rendered from known corners; the detector must land near them.
+    expected = np.float32([[120, 60], [650, 96], [616, 936], [96, 892]])
+    assert np.max(np.linalg.norm(np.sort(corners, axis=0) - np.sort(expected, axis=0),
+                                 axis=1)) < 6.0
