@@ -27,8 +27,8 @@ with the data rather than against a detector's own output:
 
     Two secondary numbers are reported next to the headline pair because they
     explain it: the same metrics over *every* Car/Van/Truck box including small
-    and truncated ones, and over the rear-facing subset (|yaw| <= 25 degrees),
-    which is the geometry this detector assumes.
+    and truncated ones, and over the rear-facing subset (absolute KITTI `rotation_y` within 25 degrees
+    of 90 degrees), which is the geometry this detector assumes.
 
 ``lanes``
     Lane-marking detection on the KITTI Road training frames, compared with the
@@ -336,7 +336,8 @@ def evaluate_vehicles(
             "max_truncation": MAX_TRUNCATION,
             "match_iou": MATCH_IOU,
             "dont_care_ignored": True,
-            "rear_facing_max_yaw_deg": REAR_FACING_MAX_YAW_DEG,
+            "rear_facing_yaw_center_deg": 90.0,
+            "rear_facing_max_yaw_deviation_deg": REAR_FACING_MAX_YAW_DEG,
         },
         "primary": summarise(rows, runtimes_ms),
         "all_vehicles": summarise(secondary_all, runtimes_ms),

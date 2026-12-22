@@ -277,6 +277,12 @@ Vehicles, 70 KITTI object frames at 1242x375, 27.2 ms per frame:
 | Recall | 0.076 |
 | Recall over the 170 qualifying rear-facing vehicles | 0.094 |
 | Recall over all 310 vehicles | 0.052 |
+
+The rear-facing subset is defined using KITTI `rotation_y`: the absolute yaw
+angle is within 25° of 90° (not within 25° of zero). This selects vehicles
+whose rear face is presented to the camera, matching the detector's assumed
+1.8 m-wide rear silhouette. The evaluation report records both the 90° centre
+and the 25° tolerance explicitly.
 | Mean IoU of the 16 matches | 0.73 |
 | False positives per frame | 0.39 |
 | False positives per frame on 20 vehicle-free frames | 0.95 |

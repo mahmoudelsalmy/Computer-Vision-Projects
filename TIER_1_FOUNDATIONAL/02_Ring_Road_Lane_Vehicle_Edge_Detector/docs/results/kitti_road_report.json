@@ -13,7 +13,8 @@
       "max_truncation": 0.3,
       "match_iou": 0.5,
       "dont_care_ignored": true,
-      "rear_facing_max_yaw_deg": 25
+      "rear_facing_yaw_center_deg": 90,
+      "rear_facing_max_yaw_deviation_deg": 25
     },
     "primary": {
       "frames": 70,
