@@ -1,0 +1,70 @@
+# EgyPLI external benchmark intake
+
+## Why this is a separate benchmark
+
+EgyPLI is a real Egyptian field dataset collected in Abu-Mustafa Village,
+Kafr El-Sheikh, Egypt, during July–August 2024. The published release contains
+3,588 RGB images at 256×256 across eight species: Apple, Berry, Fig, Guava,
+Orange, Plum, Persimmon and Tomato. Its annotations include species and
+healthy/diseased status, but no bounding boxes or segmentation masks.
+
+**It is not a replacement for PlantVillage's 38 fine-grained crop-condition
+classes.** The project therefore retains the original PlantVillage results and
+adds two independent EgyPLI tasks:
+1. 8-way plant-species classification.
+2. Binary healthy-vs-diseased classification.
+
+The paper reports its own models and metrics; those are literature results,
+not results produced by this repository.
+
+## Source and licence
+
+- Dataset DOI: https://doi.org/10.34740/kaggle/dsv/9782525
+- Data descriptor: Sarhan & Shaheen, *Scientific Data* 13, 203 (2026),
+  https://doi.org/10.1038/s41597-025-06539-8
+- Licence stated by the data descriptor: CC BY 4.0.
+- Collection: Abu-Mustafa Village, Kafr El-Sheikh, Egypt; July–August 2024.
+
+Download the archive from the DOI/Kaggle landing page. Kaggle may require
+sign-in. Keep the archive and extracted images outside Git history.
+
+## Annotation CSV
+
+The published data card describes species and health labels. The downloaded
+archive layout shown in the paper groups files by species. Do not infer health
+status from image appearance or invent disease subtype labels. Export/prepare
+the annotations as a CSV with these columns:
+
+```csv
+relative_path,species,health,group_id
+Apple/img1.jpg,apple,healthy,apple-plant-001
+Apple/img2.jpg,apple,diseased,apple-plant-002
+```
+
+The rows above are schema examples only, not actual EgyPLI labels. Use the
+author-provided labels for every real row. `group_id` should identify the same
+plant/leaf/capture session where multiple images are related. If the archive
+does not provide enough information to populate health labels or group IDs,
+pause and request the official annotation table rather than guessing.
+
+## Validate and build leakage-aware manifests
+
+From this project directory:
+
+```bash
+python -m src.prepare_egypli --images /path/to/EgyPLIDataset \
+  --annotations /path/to/egypli_annotations.csv \
+  --out data/external/egypli
+```
+
+The intake script validates paths, labels, image decodability, duplicate
+content and group isolation. It writes separate species and health manifests
+with deterministic grouped train/validation/test splits, plus a dataset summary.
+It never copies the images into Git and never modifies PlantVillage manifests.
+
+## Evaluation status
+
+No EgyPLI accuracy is published by this repository until the official archive
+and its authoritative per-image annotations are available locally and the
+two held-out evaluations have actually run. Keep the existing PlantVillage
+38-class metrics in their own table.
