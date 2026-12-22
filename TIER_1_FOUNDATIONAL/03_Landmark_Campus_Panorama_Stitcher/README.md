@@ -116,6 +116,10 @@ pip install -r requirements.txt
 python src/main.py data/input/left.jpg data/input/middle.jpg data/input/right.jpg -o data/output/panorama.jpg
 ```
 
+The three input views are committed, so the command above runs on a fresh clone. They are
+scene A from `scripts/export_examples.py` (three overlapping views of the same rendered scene),
+not photographs; regenerate the set with that script if you want different geometry.
+
 Options: `--blend {feather,multiband}`, `--multiband-levels`, `--ratio`, `--features`, `--ransac-threshold`, `--max-dim` (downscale inputs), `--no-crop`, `-q`.
 
 The same entry point is available as a module: `python -m src.cli ...`.
