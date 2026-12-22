@@ -71,6 +71,22 @@ def test_dataset_propagates_an_unreadable_image(synthetic_root, class_to_index):
         dataset[0]
 
 
+def test_dataset_supports_a_generated_root_override(tmp_path, class_to_index):
+    from PIL import Image
+    generated = tmp_path / "generated"
+    generated.mkdir()
+    Image.fromarray(np.full((16, 16, 3), 127, dtype=np.uint8)).save(generated / "sample.png")
+    dataset = data.ManifestDataset(
+        [{"class_name": "Crop___healthy", "split": "train", "path": "sample.png",
+          "root_override": str(generated)}],
+        str(tmp_path / "unused"), "color", class_to_index,
+        transform=lambda value: torch.from_numpy(np.asarray(value).copy()).permute(2, 0, 1),
+    )
+    tensor, label = dataset[0]
+    assert tensor.shape == (3, 16, 16)
+    assert label == class_to_index["Crop___healthy"]
+
+
 def test_dataset_length_matches_the_manifest(synthetic_root, class_to_index):
     classes, _ = splits.scan_class_dirs(str(synthetic_root))
     records = splits.build_split(classes, seed=2)
