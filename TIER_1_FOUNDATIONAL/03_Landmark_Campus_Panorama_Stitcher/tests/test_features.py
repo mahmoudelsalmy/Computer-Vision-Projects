@@ -63,8 +63,8 @@ def test_mutual_ratio_test_rejects_one_way_descriptor_collisions(monkeypatch):
 def test_detect_features_returns_points_and_descriptors():
     features = detect_features(textured_scene(400, 300, seed=2), n_features=1500)
     assert len(features) > 100
-    assert features.descriptors.shape == (len(features), 32)
-    assert features.descriptors.dtype == np.uint8
+    assert features.descriptors.shape == (len(features), 128)
+    assert features.descriptors.dtype == np.float32
     assert features.points.shape == (len(features), 2)
 
 
