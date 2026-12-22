@@ -79,6 +79,7 @@ def train(
     config: TrainConfig | None = None,
     variant: str = "color",
     resume: bool = True,
+    pretrained: bool = True,
 ) -> Dict[str, object]:
     """Fine-tune, selecting the epoch with the best validation macro F1.
 
@@ -137,7 +138,7 @@ def train(
         model.load_state_dict(state["model_state"])
         print(f"resuming at epoch {start_epoch} ({previous_seconds:.1f}s already spent)", flush=True)
     else:
-        model = build_model(len(labels), pretrained=True)
+        model = build_model(len(labels), pretrained=pretrained)
 
     criterion = nn.CrossEntropyLoss()
     started = time.time()
