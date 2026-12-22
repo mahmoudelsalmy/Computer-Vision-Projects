@@ -16,43 +16,43 @@ every frame is the ground truth. No dataset file is committed.
 | measure | value |
 | ------- | ----- |
 | frames | 150 |
-| detection rate | 34.7 % (52 / 150) |
-| success rate (IoU >= 0.50) | 34.0 % |
-| mean corner error (successful) | 3.77 px |
-| median corner error (successful) | 3.74 px |
-| 90th percentile corner error | 5.40 px |
-| worst corner error | 6.63 px |
-| mean IoU (detected) | 0.9622 |
-| median IoU (detected) | 0.9817 |
-| mean runtime | 35.52 ms |
-| 95th percentile runtime | 45.48 ms |
+| detection rate | 80.0 % (120 / 150) |
+| success rate (IoU >= 0.50) | 70.7 % |
+| mean corner error (successful) | 4.99 px |
+| median corner error (successful) | 2.34 px |
+| 90th percentile corner error | 8.97 px |
+| worst corner error | 55.00 px |
+| mean IoU (detected) | 0.8904 |
+| median IoU (detected) | 0.9865 |
+| mean runtime | 71.16 ms |
+| 95th percentile runtime | 85.46 ms |
 
 ## By background
 
 | background | frames | detection | success | mean IoU | mean corner error |
 | ---------- | ------ | --------- | ------- | -------- | ----------------- |
-| background01 | 30 | 36.7 % | 36.7 % | 0.9841 | 3.36 px |
-| background02 | 30 | 53.3 % | 53.3 % | 0.9737 | 5.00 px |
-| background03 | 30 | 80.0 % | 80.0 % | 0.9846 | 3.15 px |
-| background04 | 30 | 0.0 % | 0.0 % | n/a | n/a px |
-| background05 | 30 | 3.3 % | 0.0 % | 0.0000 | n/a px |
+| background01 | 30 | 93.3 % | 86.7 % | 0.9468 | 2.12 px |
+| background02 | 30 | 100.0 % | 100.0 % | 0.9839 | 3.11 px |
+| background03 | 30 | 100.0 % | 100.0 % | 0.9910 | 1.80 px |
+| background04 | 30 | 86.7 % | 66.7 % | 0.8056 | 16.35 px |
+| background05 | 30 | 20.0 % | 0.0 % | 0.0243 | n/a px |
 
 ## By document type
 
 | document type | frames | detection | success | mean IoU | mean corner error |
 | ------------- | ------ | --------- | ------- | -------- | ----------------- |
-| datasheet | 25 | 24.0 % | 24.0 % | 0.9820 | 3.78 px |
-| letter | 25 | 32.0 % | 32.0 % | 0.9786 | 4.16 px |
-| magazine | 25 | 40.0 % | 40.0 % | 0.9851 | 3.08 px |
-| paper | 25 | 44.0 % | 44.0 % | 0.9790 | 3.96 px |
-| patent | 25 | 48.0 % | 44.0 % | 0.8996 | 3.73 px |
-| tax | 25 | 20.0 % | 20.0 % | 0.9798 | 4.21 px |
+| datasheet | 25 | 80.0 % | 52.0 % | 0.7805 | 2.50 px |
+| letter | 25 | 80.0 % | 80.0 % | 0.9843 | 3.48 px |
+| magazine | 25 | 80.0 % | 72.0 % | 0.8981 | 4.15 px |
+| paper | 25 | 72.0 % | 64.0 % | 0.8746 | 3.20 px |
+| patent | 25 | 88.0 % | 80.0 % | 0.9021 | 3.64 px |
+| tax | 25 | 80.0 % | 76.0 % | 0.9001 | 12.03 px |
 
 ## Failures
 
-- no quadrilateral returned: 98 frames
-- quadrilateral returned with IoU below 0.50: 1 frames
-- of the frames with no detection, 7 have an annotated page covering less than 8 % of the frame, which the detector rejects by construction before it looks at shape
+- no quadrilateral returned: 30 frames
+- quadrilateral returned with IoU below 0.50: 14 frames
+- of the frames with no detection, 0 have an annotated page covering less than 8 % of the frame, which the detector rejects by construction before it looks at shape
 
 ## Example frames
 

@@ -4,7 +4,9 @@ A classical computer vision scanner that detects a photographed page, rectifies 
 
 ## Features
 
-- Contour-based page detection on grayscale and CLAHE-normalized edge maps, using fixed and image-adaptive Canny thresholds.
+- Page detection from seven edge and region maps: luminance and CLAHE Canny maps with fixed and image-adaptive thresholds, a per-channel colour edge map, and Otsu region masks on blurred luminance and saturation. The region masks recover pages whose border is broken by blur, glare or an object lying on the page.
+- Candidate ranking by edge support: each convex four-corner candidate is scored by the fraction of its perimeter that lies on a real image edge, weighted by its area, so a large background rectangle no longer outranks the page. Candidates whose corner angles are implausible for a page are rejected, and a candidate whose perimeter does not follow image edges is reported as no detection instead of as a page.
+- Corner refinement: each side of the winning quadrilateral is refitted to the edge pixels along it, and neighbouring lines are intersected, which removes the outward bias of the dilated edge band.
 - Convex quadrilateral checks and deterministic corner ordering.
 - Four-point perspective correction with bounds checks and output-size safety limits.
 - LAB luminance enhancement with CLAHE and adaptive Gaussian thresholding.
@@ -64,7 +66,7 @@ pytest -q
 
 The tests use generated images and exercise normal scanning, corner validation, malformed inputs, out-of-bounds corners, no-document failure, and warp size limits. They do not establish dataset performance.
 
-Current result on this revision: `44 passed` (`python -m pytest -q`, Python 3.10.12, OpenCV 4.10.0, NumPy 2.2.6).
+Current result on this revision: `50 passed` (`python -m pytest -q`, Python 3.10.12, OpenCV 5.1.0, NumPy 2.2.6). Six of the tests were added with the detector change: page on a plain light background, page with an occluding object, corner accuracy after refinement, cluttered background with no page, flat image, and ranking of an edge-free rectangle against a page-like quadrilateral.
 
 ## Evaluation
 
@@ -85,19 +87,19 @@ A case counts as a success when the detector returns a quadrilateral with IoU �
 
 ### Results
 
-120 cases, seed `20261220`, Python 3.11, OpenCV 4.10.0, NumPy 2.2.6, CPU only.
+120 cases, seed `20261220`, Python 3.10.12, OpenCV 5.1.0, NumPy 2.2.6, CPU only.
 
 | Metric | Value |
 | --- | --- |
 | Cases | 120 |
 | Detection rate | 100.0 % (120 / 120) |
 | Success rate (IoU ≥ 0.50) | 100.0 % (120 / 120) |
-| Mean corner error | 6.14 px |
-| Median corner error | 2.33 px |
-| Mean IoU | 0.9719 |
-| Median IoU | 0.9896 |
-| Mean runtime per image | 31.85 ms |
-| 95th percentile runtime | 37.59 ms |
+| Mean corner error | 2.66 px |
+| Median corner error | 0.24 px |
+| Mean IoU | 0.9855 |
+| Median IoU | 0.9987 |
+| Mean runtime per image | 92.4 ms |
+| 95th percentile runtime | 103.4 ms |
 
 Reproduce with:
 
@@ -109,11 +111,11 @@ The command rewrites `docs/results/benchmark_results.json`, which holds the per-
 
 ### Error distribution
 
-Corner error has a long tail. The median is 2.33 px, the 90th percentile 20.24 px, the 95th percentile 24.73 px, and the worst case 46.41 px (IoU 0.814). 13 of 120 cases exceed 20 px of mean corner error.
+Corner error has a long tail. The median is 0.24 px and the 90th percentile 2.95 px, but the 95th percentile is 22.09 px and the worst case 27.88 px: 10 of 120 cases exceed 20 px of mean corner error. Every case is still detected and still above IoU 0.50.
 
 ![Corner error histogram](docs/results/corner_error_histogram.png)
 
-The worst cases share one failure mode: a background object touching the page is merged into the selected contour, so the returned quadrilateral extends past the page edge while still keeping most of the page inside it. That is the area-ranking limitation described in `docs/methodology.md`, not a corner-ordering error.
+The worst cases share one failure mode: a strong background edge touching the page merges with the page edge in the edge map, so the selected quadrilateral extends past the page edge while still keeping most of the page inside it. That is the remaining limitation described in `docs/methodology.md`, not a corner-ordering error.
 
 ### Example outputs
 
@@ -160,31 +162,35 @@ The first command streams the 1.0 GB archive once, verifies the published SHA-25
 
 #### Results on real frames
 
-150 frames, 30 clips, Python 3.10.12, OpenCV 4.10.0, NumPy 2.2.6, CPU only.
+150 frames, 30 clips, Python 3.10.12, OpenCV 5.1.0, NumPy 2.2.6, CPU only.
 
 | Metric | Value |
 | --- | --- |
 | Frames | 150 |
-| Detection rate | 34.7 % (52 / 150) |
-| Success rate (IoU ≥ 0.50) | 34.0 % (51 / 150) |
-| Mean corner error (successful) | 3.77 px |
-| Median corner error (successful) | 3.74 px |
-| 90th percentile corner error | 5.40 px |
-| Worst corner error | 6.63 px |
-| Mean IoU (detected) | 0.9622 |
-| Median IoU (detected) | 0.9817 |
-| Mean runtime per frame | 35.5 ms |
-| 95th percentile runtime | 45.5 ms |
+| Detection rate | 80.0 % (120 / 150) |
+| Success rate (IoU ≥ 0.50) | 70.7 % (106 / 150) |
+| Mean corner error (successful) | 4.99 px |
+| Median corner error (successful) | 2.34 px |
+| 90th percentile corner error | 8.97 px |
+| Worst corner error | 55.00 px |
+| Mean IoU (detected) | 0.8904 |
+| Median IoU (detected) | 0.9865 |
+| Mean runtime per frame | 71.2 ms |
+| 95th percentile runtime | 85.5 ms |
 
 | Background | Scene | Frames | Detection | Mean IoU | Mean corner error |
 | --- | --- | --- | --- | --- | --- |
-| background01 | light wooden table | 30 | 36.7 % | 0.9841 | 3.36 px |
-| background02 | desk with strong window light and shadow | 30 | 53.3 % | 0.9737 | 5.00 px |
-| background03 | dark red surface | 30 | 80.0 % | 0.9846 | 3.15 px |
-| background04 | plain light table | 30 | 0.0 % | n/a | n/a |
-| background05 | cluttered desk with cables, markers, a mug and a magazine | 30 | 3.3 % | 0.0000 | n/a |
+| background01 | light wooden table | 30 | 93.3 % | 0.9468 | 2.12 px |
+| background02 | desk with strong window light and shadow | 30 | 100.0 % | 0.9839 | 3.11 px |
+| background03 | dark red surface | 30 | 100.0 % | 0.9910 | 1.80 px |
+| background04 | plain light table | 30 | 86.7 % | 0.8056 | 16.35 px |
+| background05 | cluttered desk with cables, markers, a mug and a magazine | 30 | 20.0 % | 0.0243 | n/a |
 
-The detector is accurate when it finds the page and unreliable about finding it. When a quadrilateral is returned, the median corner error is 3.74 px and the median IoU 0.98, close to the synthetic figures. Detection, however, drops from 100 % on rendered pages to 34.7 % on real frames, and the misses are not spread evenly: they concentrate on the two backgrounds where the page has almost no edge contrast with the surface (background04, 0 of 30) or where objects lie on and around it (background05, 1 of 30). The one background05 detection is the CD case beside the page, at IoU 0.00, which is the area-ranking failure described in `docs/methodology.md` showing up on real data. Only 7 of the 98 misses are frames whose annotated page covers less than the 8 % of the frame area the detector requires, so the area floor does not explain the rest: the page edge itself is not being found. Frames are 1920 × 1080 and are resized to 1200 px for detection, so a page occupies fewer pixels here than in the synthetic cases, which is part of why the runtime is 35.5 ms rather than 31.9 ms.
+On this revision detection is 80.0 % and success at IoU ≥ 0.50 is 70.7 %, against 34.7 % and 34.0 % for the previous single-source contour detector measured on the same 150 frames. The gain comes from two changes: region masks on blurred luminance and saturation recover the page outline where the edge map is broken, which is what fixed the plain light table (0 of 30 detections before, 26 of 30 now) and the wooden table (11 of 30 before, 28 of 30 now); and ranking candidates by edge support instead of by area alone keeps a large background rectangle from outranking the page.
+
+When a quadrilateral is returned, the median corner error is 2.34 px and the median IoU 0.9865. The error tail is heavier than on rendered pages: the mean is 4.99 px and the worst successful frame is 55.00 px, because on a low-contrast surface the selected quadrilateral can follow the page shadow rather than the paper edge.
+
+One background is still unsolved. On the cluttered desk (background05) the detector returns a quadrilateral in 6 of 30 frames and none of them is the page: the sheet is partly covered by a highlighter and a marker, a cable crosses it, and the stack of sheets under it has almost the same colour, so neither the edge maps nor the region masks produce a closed page outline. That is a real limitation, not a threshold to tune: a line-based or model-based page detector would be needed.
 
 Corner error on the successful detections:
 
@@ -217,4 +223,4 @@ The only external data used here is the SmartDoc 2015 Challenge 1 subset, which 
 
 ## Limitations
 
-The detector is a contour-based heuristic. It can fail when page edges are occluded, very blurred, low contrast, folded, or confused with strong background edges; the error tail in [Evaluation](#evaluation) shows background clutter touching the page pulling the detected quadrilateral outward. The real-frame results show the same weakness from the other side: on a plain light table the page is missed in 30 of 30 frames, and on a cluttered desk the largest qualifying contour is a CD case. Manual corners are available as a fallback. CLAHE and adaptive thresholding can amplify paper texture, shadows, and noise. This educational scanner does not verify identity documents.
+The detector is a contour-and-region heuristic. It still fails when the page outline is genuinely broken, which is the cluttered-desk case in [Evaluation](#evaluation): 0 of 30 frames succeeded there, against 20 of 30 on the plain light table it used to miss entirely. It can also follow a strong shadow instead of the paper edge on a low-contrast surface, which is where the real-frame error tail comes from (worst successful frame 55.00 px). A page smaller than 4 % of the frame area is not considered at all. Manual corners are available as a fallback. CLAHE and adaptive thresholding can amplify paper texture, shadows, and noise. This educational scanner does not verify identity documents.
