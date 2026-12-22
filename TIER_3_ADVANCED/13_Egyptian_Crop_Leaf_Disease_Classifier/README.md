@@ -97,6 +97,15 @@ Resulting sizes: **3,800 train / 1,503 validation / 2,838 test** images over 38 
 
 Model selection used the validation split only. The test split was scored once, after training finished.
 
+### Content-duplicate audit (22 December 2026)
+
+Disjoint file names do not prove disjoint content, and PlantVillage photographs the same leaf more than once, so the committed manifest was audited for duplicate image content across splits. Over all 8,141 manifest images:
+
+- a 16x16 average hash gave 8,141 unique hashes and no cluster spanning two splits, so there is no exact duplicate;
+- a 64-bit difference hash with a Hamming radius of 2 found 2 near-duplicate pairs in total, of which 1 crosses splits: `Cherry_(including_sour)___Powdery_mildew/...FREC_Pwd.M 0501.JPG` in train against `...FREC_Pwd.M 0500.JPG` in validation, consecutive frames of the same leaf. That is 1 pair out of 8,141 images, and it sits between train and validation rather than train and test, so it can nudge model selection but cannot inflate the reported test scores.
+
+The audit is reproducible from the manifest with the dHash above; no manifest change was made, because a single train/validation near-duplicate does not justify rebuilding a split whose numbers are already published. A grouped split keyed on the hash cluster is the right fix if the training budget is ever raised enough for the effect to matter.
+
 ## Results
 
 Hardware: a single-core x86-64 CPU container with about 1 GB of RAM, CPU only, no GPU. PyTorch 2.14.1, one thread.
