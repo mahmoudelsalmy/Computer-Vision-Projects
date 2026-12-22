@@ -185,7 +185,7 @@ exponent.
 |---|---|---|
 | before correction, full frame | 9.35 | 9.84 |
 | fitted on the same pixels | 6.53 | 6.30 |
-| before correction, bottom half only | 7.99 | 8.35 |
+| before correction, bottom half only | 10.13 | 10.52 |
 | fitted on the top half, evaluated on the bottom half | 7.28 | 7.04 |
 
 The held-out rows are the honest ones: fitting a 3x3 matrix on the top half of
