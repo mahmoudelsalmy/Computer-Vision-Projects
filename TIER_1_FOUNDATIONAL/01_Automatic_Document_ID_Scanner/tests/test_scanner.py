@@ -8,6 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from main import (  # noqa: E402
+    find_document_contour,
     order_points,
     parse_manual_corners,
     perspective_warp,
@@ -164,3 +165,104 @@ def test_order_points_keeps_rotated_quadrilaterals_convex_for_any_input_order(po
         crosses = (edges[:, 0] * np.roll(edges, -1, axis=0)[:, 1]
                    - edges[:, 1] * np.roll(edges, -1, axis=0)[:, 0])
         assert np.all(crosses > 0) or np.all(crosses < 0)
+
+
+def _project_page(background, page, target, size):
+    """Warp a page image onto a background and return the image and its corners."""
+    height, width = page.shape[:2]
+    source = np.float32([[0, 0], [width - 1, 0], [width - 1, height - 1], [0, height - 1]])
+    transform = cv2.getPerspectiveTransform(source, np.float32(target))
+    warped = cv2.warpPerspective(page, transform, size)
+    mask = cv2.warpPerspective(np.full((height, width), 255, np.uint8), transform, size)
+    canvas = background.copy()
+    canvas[mask > 0] = warped[mask > 0]
+    return canvas, np.float32(target)
+
+
+def _text_page(height=520, width=380, fill=244):
+    page = np.full((height, width, 3), fill, dtype=np.uint8)
+    cv2.rectangle(page, (24, 24), (width - 24, height - 24), (95, 95, 95), 2)
+    for row in range(16):
+        y = 60 + row * 26
+        cv2.line(page, (36, y), (width - 60 - (row % 5) * 14, y), (70, 70, 70), 2)
+    return page
+
+
+def _quad_iou(first, second):
+    first = np.asarray(first, dtype=np.float32).reshape(-1, 1, 2)
+    second = np.asarray(second, dtype=np.float32).reshape(-1, 1, 2)
+    overlap, _ = cv2.intersectConvexConvex(first, second)
+    union = abs(cv2.contourArea(first)) + abs(cv2.contourArea(second)) - overlap
+    return float(overlap / union) if union > 0 else 0.0
+
+
+def _corner_error(detected, truth):
+    import itertools
+    detected = np.asarray(detected, dtype=np.float64)
+    truth = np.asarray(truth, dtype=np.float64)
+    return min(float(np.mean(np.linalg.norm(detected[list(order)] - truth, axis=1)))
+               for order in itertools.permutations(range(4)))
+
+
+def test_detects_page_on_plain_light_background():
+    """A white page on a near-uniform light table is the case the detector used to miss."""
+    background = np.full((760, 1000, 3), 208, dtype=np.uint8)
+    target = [[210, 90], [760, 120], [730, 660], [180, 620]]
+    image, corners = _project_page(background, _text_page(), target, (1000, 760))
+    detected = find_document_contour(image)
+    assert detected is not None
+    assert _quad_iou(detected, corners) > 0.9
+
+
+def test_detects_page_with_occluding_object():
+    """A marker lying across one page edge must not stop detection."""
+    background = np.full((760, 1000, 3), 120, dtype=np.uint8)
+    target = [[230, 80], [770, 110], [740, 650], [200, 620]]
+    image, corners = _project_page(background, _text_page(), target, (1000, 760))
+    cv2.line(image, (240, 300), (560, 330), (40, 200, 60), 18)
+    detected = find_document_contour(image)
+    assert detected is not None
+    assert _quad_iou(detected, corners) > 0.85
+
+
+def test_refined_corners_are_within_three_pixels_of_the_truth():
+    background = np.full((760, 1000, 3), 150, dtype=np.uint8)
+    target = [[210, 90], [780, 120], [750, 660], [180, 620]]
+    image, corners = _project_page(background, _text_page(), target, (1000, 760))
+    detected = find_document_contour(image)
+    assert detected is not None
+    assert _corner_error(detected, corners) < 3.0
+
+
+def test_cluttered_background_without_page_returns_none():
+    """Background clutter alone must not be reported as a document."""
+    background = np.full((760, 1000, 3), 70, dtype=np.uint8)
+    for index in range(14):
+        x = 60 + index * 65
+        cv2.rectangle(background, (x, 120 + index * 7), (x + 48, 260 + index * 9),
+                      (150, 90, 60), -1)
+        cv2.line(background, (x, 400), (x + 120, 700), (30, 190, 210), 3)
+    detected = find_document_contour(background)
+    assert detected is None
+
+
+def test_flat_image_returns_none():
+    """A uniform image has no edges, so there is no document to report."""
+    assert find_document_contour(np.full((400, 500, 3), 128, dtype=np.uint8)) is None
+
+
+def test_candidate_ranking_prefers_edge_supported_quadrilateral():
+    """A large edge-free rectangle must not outrank a smaller page-like quad."""
+    image = np.full((700, 900, 3), 55, dtype=np.uint8)
+    cv2.rectangle(image, (40, 40), (860, 660), (60, 60, 60), -1)  # faint, no edges
+    target = [[300, 150], [640, 170], [620, 520], [280, 500]]
+    page = _text_page()
+    height, width = page.shape[:2]
+    source = np.float32([[0, 0], [width - 1, 0], [width - 1, height - 1], [0, height - 1]])
+    transform = cv2.getPerspectiveTransform(source, np.float32(target))
+    warped = cv2.warpPerspective(page, transform, (900, 700))
+    mask = cv2.warpPerspective(np.full((height, width), 255, np.uint8), transform, (900, 700))
+    image[mask > 0] = warped[mask > 0]
+    detected = find_document_contour(image)
+    assert detected is not None
+    assert _quad_iou(detected, np.float32(target)) > 0.85
