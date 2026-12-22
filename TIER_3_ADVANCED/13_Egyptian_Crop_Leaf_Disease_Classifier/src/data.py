@@ -103,7 +103,8 @@ class ManifestDataset(Dataset):
 
     def __getitem__(self, index: int):
         record = self.records[index]
-        path = os.path.join(self.root, record["path"])
+        image_root = record.get("root_override", self.root)
+        path = os.path.join(image_root, record["path"])
         try:
             image = Image.open(path)
             image = image.convert("RGB")
