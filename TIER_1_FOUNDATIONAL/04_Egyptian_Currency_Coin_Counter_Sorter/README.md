@@ -300,6 +300,31 @@ photos, which are downloaded rather than redistributed here, so
 it against the fetched dataset. The committed metric files name the same images
 and are reproducible from the commands above.
 
+## Does appearance carry information the diameter misses?
+
+Measured 23 December 2026. On the public photographs the diameter alone reaches 17 to 24 %
+label accuracy, because the diameter error is about 3 mm against denomination gaps of 1 to
+2 mm. The coins are distinguishable by eye: nickel-plated 25 piastres, brass-plated
+50 piastres and the bimetallic 1 pound have different faces.
+
+`scripts/analyse_appearance.py` adds one cheap feature, the mean saturation inside the coin
+face, and compares three things:
+
+| Comparison | Test split (25 coins) | Leave-one-out (83 coins) |
+|---|---|---|
+| Nearest nominal diameter (the shipped assignment) | 0.4400 | 0.4940 |
+| Nearest centroid on diameter and saturation | 0.6800 | 0.6145 |
+| Saturation alone | 0.6400 | not computed |
+
+The feature carries real signal: leave-one-out over every matched coin rises from 0.4940 to
+0.6145. It is also a small sample. The 99 images are 42 source photographs augmented three
+times, 83 coins survive matching, and the test split is 25 coins, so every difference in
+that table is a handful of coins.
+
+**No change to the shipped assignment follows from this.** The analysis is committed, with
+its numbers, so that a future change can be measured against it on more data instead of
+being asserted. Records: `docs/results/appearance_analysis.json`.
+
 ## Tests
 
 ```bash
