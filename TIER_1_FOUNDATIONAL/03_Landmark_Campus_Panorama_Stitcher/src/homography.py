@@ -15,6 +15,7 @@ DEFAULT_RANSAC_THRESHOLD = 4.0
 MAX_SCALE = 5.0
 MIN_SCALE = 1.0 / MAX_SCALE
 MIN_INLIER_SPATIAL_COVERAGE = 0.015
+MIN_INLIER_RATIO = 0.30
 
 
 @dataclass
@@ -90,6 +91,7 @@ def estimate_homography(
     min_inliers: int = MIN_MATCHES,
     refine: bool = True,
     min_spatial_coverage: float = MIN_INLIER_SPATIAL_COVERAGE,
+    min_inlier_ratio: float = MIN_INLIER_RATIO,
 ) -> HomographyResult:
     """Estimate the source-to-target homography with RANSAC.
 
@@ -102,6 +104,8 @@ def estimate_homography(
         raise ValueError("ransac_threshold must be positive")
     if not 0.0 <= min_spatial_coverage < 1.0:
         raise ValueError("min_spatial_coverage must be in [0, 1)")
+    if not 0.0 <= min_inlier_ratio <= 1.0:
+        raise ValueError("min_inlier_ratio must be in [0, 1]")
     if len(correspondence) < min_matches:
         raise StitchingError(
             f"Only {len(correspondence)} matches survived the ratio test; "
@@ -125,6 +129,12 @@ def estimate_homography(
         raise StitchingError(
             f"Homography has only {inliers} inliers out of {len(correspondence)} matches "
             f"(at least {min_inliers} required); the views probably do not overlap enough"
+        )
+    inlier_ratio = inliers / float(len(correspondence))
+    if inlier_ratio < min_inlier_ratio:
+        raise StitchingError(
+            f"Homography inlier ratio {inlier_ratio:.3f} is below the required "
+            f"{min_inlier_ratio:.3f}; refusing a weakly supported transform"
         )
     if not is_valid_homography(matrix):
         raise StitchingError("Estimated homography is degenerate or implausibly scaled")
@@ -152,7 +162,7 @@ def estimate_homography(
         inlier_mask=inlier_mask,
         matches=len(correspondence),
         inliers=inliers,
-        inlier_ratio=inliers / float(len(correspondence)),
+        inlier_ratio=inlier_ratio,
     )
 
 
