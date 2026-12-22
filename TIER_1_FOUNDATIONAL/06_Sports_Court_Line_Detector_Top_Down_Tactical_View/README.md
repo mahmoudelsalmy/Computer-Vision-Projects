@@ -218,6 +218,11 @@ run of the benchmark script. No external image files are used.
 
 ## Limitations
 
+- On real broadcast frames the dominant failure is selecting the singles court
+  rather than the doubles boundary: most failing detections have side ratios of
+  0.67-0.80 on the width pair, which is 8.23 / 10.97 m. `docs/methodology.md`
+  records the measurement, and two scoring fixes that were tried and measured
+  without a held-out improvement.
 - The court must be a doubles tennis court; the model is not configurable for
   other sports or for a singles-only layout.
 - The camera is assumed to be a pinhole with no lens distortion. A fisheye or a

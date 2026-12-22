@@ -81,6 +81,65 @@ Fixed seed, 100 cases, command and per-case records in `docs/results/`.
 
 ## Failure analysis
 
+### Measured failure analysis on the real frames (22 December 2026)
+
+The mechanism above was confirmed quantitatively on the 60-frame real evaluation
+(30 clips, two frames each, the committed protocol). For every frame the four side
+lengths of the detected quadrilateral were divided by the four side lengths of the
+annotated one, after the corner correspondence that minimises total distance:
+
+- the 12 successful frames have side ratios of 0.99-1.03, i.e. the doubles court;
+- most failing frames have ratios such as [1.18, 0.68, 1.00, 0.68], [1.08, 0.73,
+  0.88, 0.67] and [1.15, 0.78, 1.01, 0.80]. The 0.67-0.80 pair is the singles
+  width (8.23 / 10.97 = 0.75) and the 1.0-1.2 pair is the length, so the detector
+  has selected the **singles court**: the same baselines, the singles sidelines as
+  the width edges;
+- a few frames show 0.33-0.43 on the short pair, which is a service box.
+
+So the boundary lines are being found; what fails is choosing which painted
+rectangle they bound. A second pass over ten of those frames, recording every
+candidate the detector scores, splits the failures in two:
+
+- in 2 of 10 the annotated boundary is **not in the shortlist at all** (best IoU
+  of any shortlisted candidate 0.00-0.13), so the four doubles boundary lines did
+  not survive `MAX_LINES = 16` merging or did not pass the edge-support and area
+  filters. This is a candidate-generation failure and no re-ranking can fix it;
+- in 3 of 10 the best shortlisted candidate reaches IoU 0.72-0.89 but no candidate
+  reaches the 0.85 threshold, so the quad is partly wrong (usually one edge on the
+  net cord or a shadow);
+- in 5 of 10 the correct quad is present and already ranks first, which is why
+  those frames succeed.
+
+Two scoring changes were implemented and measured against the reproduced baseline
+(44/60 detected, 12 successes, mean corner error 120.0 px, median 68.3 px, quad
+IoU 0.706, line F1 top-down 0.515). Neither is merged:
+
+1. **Outside-band paint penalty.** Sample 0.5 / 1.0 / 1.5 m outward from each edge
+   using the candidate's implied scale and penalise the fraction that lands on
+   paint, on the reasoning that the doubles court is the outermost painted
+   rectangle. Result: mean error 120.0 -> 88.8 px and line F1 0.515 -> 0.557, but
+   median error 68.3 -> 78.0 px, successes 12 -> 11, detections 44 -> 42. It trades
+   one failure mode for another: where the court is cropped or advertising paint
+   sits near the boundary, the band fires on the correct quad.
+2. **"The model must explain the paint" penalty.** Warp the nine model lines
+   through each candidate homography and penalise paint in the outward band that
+   the warped model does not already explain, so a line the candidate explains
+   cannot be counted twice. Tuned on the first 15 clips (30 frames: baseline 24
+   detected, 6 successes, mean 95.3 px, median 74.3 px): with weight 0.6 the
+   penalty rejected good candidates (9 detected, 5 successes); with the band
+   restricted to unexplained paint at weight 0.8 it was neutral (23 detected, 6
+   successes, mean 83.1 px, median 67.0 px).
+
+Both attempts attacked the ranking, and the candidate-level analysis shows ranking
+is not the dominant problem: the doubles boundary is often missing from the
+candidate set. The next step is therefore candidate generation, not scoring:
+raise `MAX_LINES` so a partly occluded doubles sideline survives merging (the cost
+is combinatorial, C(24, 4) = 10 626 line subsets against C(16, 4) = 1 820, so the
+search has to be pruned at the same time, for example by grouping lines into two
+families before enumerating quads), and add the service-line positions of the
+rectified image as a hard constraint rather than a soft score term.
+
+
 The failures share one mechanism: a quad whose edges are all on paint but which
 is not the court, typically bounded by the net cord or a service line instead of
 a baseline. Because the singles sidelines sit at a fixed fraction of the doubles
