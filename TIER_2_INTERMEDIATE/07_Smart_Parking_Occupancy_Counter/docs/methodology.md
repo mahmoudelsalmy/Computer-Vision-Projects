@@ -10,9 +10,11 @@ bay, whether the bay is occupied, and to keep that report stable over time.
 A bay is a closed polygon with a stable id. On the PKLot evaluation the polygons
 come from the dataset's per-frame space boxes: because each camera is static,
 the same space lands on almost the same pixels in every frame, so boxes are
-clustered by centre distance (10 px tolerance) across all downloaded frames of a
-camera, and each cluster becomes one quadrilateral from its median box. Bays are
-ordered top to bottom and left to right and named `bay_001`, `bay_002`, ...
+clustered by centre distance (10 px tolerance) using only camera-days whose
+role is `calibration` or `geometry`; each cluster becomes one quadrilateral
+from its median box. Evaluation camera-days are excluded from ROI construction
+to prevent geometry leakage. Bays are ordered top to bottom and left to right
+and named `bay_001`, `bay_002`, ...
 
 Bay polygons come only from camera-days whose role is `calibration` or `geometry`,
 i.e. frames that are not part of any reported evaluation; clustering the boxes
