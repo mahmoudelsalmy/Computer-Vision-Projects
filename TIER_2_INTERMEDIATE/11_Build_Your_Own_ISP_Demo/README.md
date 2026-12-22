@@ -215,12 +215,12 @@ differently; this demo does not measure perception.
 | Stage | Time (ms) |
 |---|---|
 | black level | 0.04 |
-| demosaic (malvar) | 1.03 |
-| white balance (shades of gray) | 1.53 |
-| colour correction (identity) | 0.19 |
-| gamma | 0.29 |
-| sharpen (unsharp mask) | 0.32 |
-| full pipeline, default config | 3.17 |
+| demosaic (malvar) | 1.09 |
+| white balance (shades of gray) | 1.65 |
+| colour correction (identity) | 0.20 |
+| gamma | 0.31 |
+| sharpen (unsharp mask) | 0.34 |
+| full pipeline, default config | 3.00 |
 
 ## Real RAW data
 
