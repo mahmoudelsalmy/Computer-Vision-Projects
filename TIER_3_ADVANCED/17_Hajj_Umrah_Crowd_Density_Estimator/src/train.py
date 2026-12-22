@@ -202,6 +202,8 @@ def main(argv=None) -> int:
                         help="write a resumable snapshot every N steps")
     parser.add_argument("--resume", default=None,
                         help="snapshot to continue from (same seed and crop settings)")
+    parser.add_argument("--density-aware-crops", action="store_true",
+                        help="choose randomly among dense candidate crops in each training image")
     args = parser.parse_args(argv)
     if args.stride is None:
         args.stride = 8 if args.arch == "mobilenet" else 4
@@ -235,6 +237,7 @@ def main(argv=None) -> int:
         num_crops=args.steps * args.batch_size,
         seed=args.seed,
         augment=True,
+        density_aware=args.density_aware_crops,
     )
     loader = torch.utils.data.DataLoader(
         dataset, batch_size=args.batch_size, shuffle=False, num_workers=0
