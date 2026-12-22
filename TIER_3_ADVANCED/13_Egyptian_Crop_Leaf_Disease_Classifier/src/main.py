@@ -176,6 +176,27 @@ def stage_probes(args, records, classes, class_to_index, feature_paths) -> Dict[
 
 
 def stage_cnn(args, records, classes, class_to_index) -> Dict[str, object]:
+    train_records = by_split(records, "train")
+    if args.background_augment_fraction < 0.0 or args.background_augment_fraction > 1.0:
+        raise ValueError("--background-augment-fraction must be between 0 and 1")
+    if args.background_augment_fraction > 0.0:
+        import random
+        images_root = os.path.join(args.raw, "images")
+        per_class = max(1, int(round(100 * args.background_augment_fraction)))
+        selected = _subset_per_class(train_records, per_class, seed=args.seed + 31)
+        patch_bank = stress.collect_background_patches(
+            _subset_per_class(train_records, min(6, len(train_records)), seed=args.seed + 32),
+            images_root, random.Random(args.seed + 33), max_sources=40,
+        )
+        augmented = stress.build_variant_set(
+            selected, images_root, os.path.join(args.work, "background_augment"),
+            "background", seed=args.seed + 34, patches=patch_bank,
+        )
+        generated_root = os.path.join(args.work, "background_augment", "color")
+        for row in augmented:
+            row["root_override"] = generated_root
+        train_records = train_records + augmented
+        _log(f"cnn background augmentation: added {len(augmented)} training-only samples")
     config = cnn.TrainConfig(
         epochs=args.epochs,
         batch_size=args.batch_size,
@@ -183,11 +204,11 @@ def stage_cnn(args, records, classes, class_to_index) -> Dict[str, object]:
         max_seconds=args.max_seconds,
     )
     _log(
-        f"cnn: {len(by_split(records, 'train'))} train / {len(by_split(records, 'val'))} val images, "
-        f"{config.epochs} epochs, batch {config.batch_size}"
+        f"cnn: {len(train_records)} train (including optional augmentation) / "
+        f"{len(by_split(records, 'val'))} val images, {config.epochs} epochs, batch {config.batch_size}"
     )
     return cnn.train(
-        by_split(records, "train"),
+        train_records,
         by_split(records, "val"),
         os.path.join(args.raw, "images"),
         class_to_index,
@@ -495,6 +516,8 @@ def main(argv: List[str] | None = None) -> int:
     run.add_argument("--probe-train-per-class", type=int, default=40)
     run.add_argument("--tta", action="store_true",
                      help="average the logits of the image and its horizontal flip at inference")
+    run.add_argument("--background-augment-fraction", type=float, default=0.0,
+                     help="add this fraction of a 100-per-class training subset as background-swapped samples; validation/test remain untouched")
     run.add_argument("--max-seconds", type=float, default=None,
                      help="stop after this many seconds and keep a resumable checkpoint")
     run.add_argument("--stages", default="features,classical,probes,cnn,evaluate,figures,report")
