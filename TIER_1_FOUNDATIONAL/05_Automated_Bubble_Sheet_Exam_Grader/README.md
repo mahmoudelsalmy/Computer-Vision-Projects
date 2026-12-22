@@ -133,7 +133,7 @@ community-contributed scans of real answer sheets. That repository licence is th
 photographs carry. They are used only for detection and rectification, because no answer key
 exists for them. All 30 were located and rectified; inspecting each rectified image against its
 original, 26 of 30 are correctly rectified (whole sheet, upright in frame, no skew) and 25 of 30
-also have the text the right way up. The seven failures are recorded per image in
+also have the text the right way up. Five images have at least one failure: four have incorrect page geometry, and one additional image is geometrically correct but rotated sideways. The per-image verdicts are recorded in
 `evaluation/real_photo_labels.json`. The method that succeeded is reported per image: markers on
 5, page outline on 15, bright-page region on 10.
 
