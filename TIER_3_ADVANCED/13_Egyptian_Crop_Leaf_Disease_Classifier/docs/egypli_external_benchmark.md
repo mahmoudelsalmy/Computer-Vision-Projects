@@ -158,15 +158,21 @@ distance <= 4). The full report is committed at `docs/results/egypli_intake_repo
 Trained with the repository's MobileNetV3-Small baseline, ImageNet-initialised, 224 px,
 six epochs, seed 42, on the group-aware split above. Held-out test, 581 images:
 
-| Metric | Value |
-| --- | --- |
-| Accuracy | 0.9208 |
-| Macro F1 | 0.9125 |
-| Macro precision | 0.9155 |
-| Macro recall | 0.9247 |
+Two seeds, same split and same configuration, six epochs each:
 
-This is a repository measurement on a single seed with derived groups. It is not the
-paper's published score and is not directly comparable to it: the paper's split is not
-published at image level. The metrics file is committed at
-`docs/results/egypli_species_metrics.json`, and the PlantVillage 38-class results remain
-separate and unchanged.
+| Metric | Seed 42 | Seed 7 |
+| --- | --- | --- |
+| Accuracy | 0.9208 | 0.9518 |
+| Macro F1 | 0.9125 | 0.9445 |
+| Macro precision | 0.9155 | 0.9396 |
+| Macro recall | 0.9247 | 0.9567 |
+
+Mean accuracy across the two seeds is 0.9363 with a 3.1-point spread, which is the honest
+uncertainty on a 581-image test set at this sample size. Model cost, measured on CPU at
+224 px: 1,526,056 parameters, 6.24 MB checkpoint, 2.4 ms per image at batch size 8.
+
+These are repository measurements with derived capture groups. They are not the paper's
+published score and are not directly comparable to it: the paper's split is not published
+at image level. The metrics files are committed at `docs/results/egypli_species_metrics.json`
+and `docs/results/egypli_species_metrics_seed7.json`. The PlantVillage 38-class results
+remain separate and unchanged.
