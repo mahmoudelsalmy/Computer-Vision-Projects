@@ -145,7 +145,7 @@ reference.
   1.5 to 3 stops apart.
 - Camera model: sRGB response, Poisson-Gaussian sensor noise, 8-bit quantisation,
   JPEG quality 94, exposure times written to EXIF and read back by the pipeline.
-- Runtime: about 13 s on one core (Python 3.10.12, NumPy 2.2.6, OpenCV 4.10.0).
+- Runtime: about 13 s on one core (Python 3.10.12, NumPy 2.2.6, OpenCV 5.1.0).
 - Full per-scene records: `docs/results/benchmark.json`. Table:
   `docs/results/benchmark.md`.
 
@@ -282,8 +282,7 @@ No test needs an external file: every image is generated inside the test.
 - **Ghosting on moving subjects is not handled.** The merge assumes the frames are
   aligned and the scene is static, so a moving subject is averaged into a ghost at
   each of its positions. There is no alignment, deghosting or motion rejection.
-  This is the largest gap between this tool and a production HDR merge, and it is
-  it is measured above on the Cambridge scenes: 0.8 to 1.1 stops of radiance error against the motion-free reference wherever the scene moves.
+  This is the largest gap between this tool and a production HDR merge, and this is measured above on the Cambridge scenes: 0.8 to 1.1 stops of radiance error against the motion-free reference wherever the scene moves.
 - The camera response is assumed to be sRGB. A camera that deviates adds error in
   the darkest codes, measured above at about 0.4 stops.
 - Inputs are 8-bit. The quantisation floor limits how deep the shadows can go;
