@@ -85,6 +85,18 @@ def match_events(
     return true_positives, false_positives, missed
 
 
+def require_clips(clips) -> None:
+    """Fail with the command that fetches the clips, not a bare path error."""
+    missing = [str(CLIP_DIR / str(clip["file"])) for clip in clips
+               if not (CLIP_DIR / str(clip["file"])).is_file()]
+    if missing:
+        raise SystemExit(
+            "the BMD-45 clips are not present; fetch them first:\n"
+            "  python scripts/fetch_bmd45.py --frames 48\n"
+            f"missing: {missing[0]}"
+        )
+
+
 def run_clip(clip: Dict[str, object], config: Dict[str, object], tolerance: int) -> Dict[str, object]:
     pipeline_config = PipelineConfig(
         draw=False,
@@ -178,6 +190,7 @@ def main() -> int:
         raise SystemExit(f"ground truth missing: {GT_PATH} (run scripts/build_clips.py)")
     ground_truth = json.loads(GT_PATH.read_text(encoding="utf-8"))
     clips = ground_truth["clips"]
+    require_clips(clips)
 
     payload: Dict[str, object] = {
         "benchmark": ground_truth["benchmark"],
