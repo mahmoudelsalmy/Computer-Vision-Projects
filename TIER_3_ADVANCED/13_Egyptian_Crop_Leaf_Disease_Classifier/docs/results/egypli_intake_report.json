@@ -1,0 +1,80 @@
+{
+  "images": 3588,
+  "species": [
+    "Apple",
+    "Berry",
+    "Fig",
+    "Guava",
+    "Orange",
+    "Palm",
+    "Persimmon",
+    "Tomato"
+  ],
+  "species_counts": {
+    "Apple": 519,
+    "Berry": 340,
+    "Fig": 508,
+    "Guava": 520,
+    "Orange": 547,
+    "Palm": 468,
+    "Persimmon": 527,
+    "Tomato": 159
+  },
+  "image_size": {
+    "256x256": 3588
+  },
+  "capture_days": [
+    "20240702",
+    "20240710",
+    "20240812",
+    "20240813"
+  ],
+  "groups_total": 126,
+  "groups_per_split": {
+    "test": 17,
+    "train": 85,
+    "val": 24
+  },
+  "images_per_split": {
+    "train": 2376,
+    "test": 581,
+    "val": 631
+  },
+  "split_by_species": {
+    "test|Apple": 63,
+    "test|Berry": 79,
+    "test|Fig": 69,
+    "test|Guava": 91,
+    "test|Orange": 66,
+    "test|Palm": 71,
+    "test|Persimmon": 110,
+    "test|Tomato": 32,
+    "train|Apple": 387,
+    "train|Berry": 172,
+    "train|Fig": 340,
+    "train|Guava": 346,
+    "train|Orange": 405,
+    "train|Palm": 296,
+    "train|Persimmon": 328,
+    "train|Tomato": 102,
+    "val|Apple": 69,
+    "val|Berry": 89,
+    "val|Fig": 99,
+    "val|Guava": 83,
+    "val|Orange": 76,
+    "val|Palm": 101,
+    "val|Persimmon": 89,
+    "val|Tomato": 25
+  },
+  "duplicates": {
+    "exact_duplicate_groups": 0,
+    "exact_duplicate_images": 0,
+    "near_duplicate_cross_split_pairs": 0,
+    "near_duplicate_examples": []
+  },
+  "notes": [
+    "species label comes from the release's species folder",
+    "health labels are not shipped in the release, so no health task is prepared",
+    "group_id is derived from the filename capture timestamp at one-minute resolution"
+  ]
+}

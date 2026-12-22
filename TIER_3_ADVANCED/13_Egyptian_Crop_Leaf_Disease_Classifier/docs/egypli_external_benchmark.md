@@ -5,8 +5,10 @@
 EgyPLI is a real Egyptian field dataset collected in Abu-Mustafa Village,
 Kafr El-Sheikh, Egypt, during July–August 2024. The published release contains
 3,588 RGB images at 256×256 across eight species: Apple, Berry, Fig, Guava,
-Orange, Plum, Persimmon and Tomato. Its annotations include species and
-healthy/diseased status, but no bounding boxes or segmentation masks.
+Orange, Plum, Persimmon and Tomato. The species label is the folder name. No per-image
+health label, capture identifier, bounding box or segmentation mask is shipped in the
+release; see "What the release actually contains" below, which was checked against the
+downloaded archive rather than taken from the paper.
 
 **It is not a replacement for PlantVillage's 38 fine-grained crop-condition
 classes.** The project therefore retains the original PlantVillage results and
@@ -30,9 +32,11 @@ sign-in. Keep the archive and extracted images outside Git history.
 
 ## Annotation CSV
 
-The published data card describes species and health labels. The downloaded
-archive layout shown in the paper groups files by species. Do not infer health
-status or capture groups from image appearance or folder names. The CSV must
+The published paper describes a collection of healthy and diseased leaves, but the
+downloaded archive carries no health label and no capture identifier. Do not infer either
+from image appearance or folder names. If the authors publish per-image annotations, the
+CSV below is the intake format for them; until then the species-only path in
+`src/intake_egypli_archive.py` is what runs, and the health task stays unrun. The CSV must
 contain these columns:
 
 ```csv
@@ -91,3 +95,78 @@ No EgyPLI accuracy is published by this repository until the official archive
 and its authoritative per-image annotations and group IDs are available locally
 and the two held-out evaluations have actually run. Keep the existing
 PlantVillage 38-class metrics in their own table.
+
+## What the release actually contains (verified 23 Dec 2026)
+
+Downloaded from the Kaggle API for the dataset behind the DOI, without credentials:
+
+```
+curl -sL -o egypli.zip \
+  https://www.kaggle.com/api/v1/datasets/download/mahmoudshaheen1134/plant-leaf-image-dataset
+```
+
+The endpoint answers 302 and serves 62,689,778 bytes once redirects are followed. The
+archive holds 3,588 JPGs, all 256x256 RGB, under `New_data/<Species>/` with filenames of
+the form `IMG_YYYYMMDD_HHMMSS[_n].jpg`. Per-species counts, verified by walking the
+extracted tree:
+
+| Folder | Images |
+| --- | --- |
+| Apple | 519 |
+| Berry | 340 |
+| Fig | 508 |
+| Guava | 520 |
+| Orange | 547 |
+| Palm | 468 |
+| Persimmon | 527 |
+| Tomato | 159 |
+
+Three things the release does **not** contain, checked rather than assumed:
+
+1. **No per-image health label.** The archive is 3,588 `.jpg` entries and nothing else:
+   no CSV, no JSON, no annotation file. The paper says the collection covers healthy and
+   diseased leaves, but the release does not say which image is which, so this repository
+   does not run the healthy-vs-diseased task and does not invent labels for it.
+2. **No plant or capture identifier.** The only capture information is the timestamp in
+   the filename.
+3. **The eighth folder is `Palm`, while the paper lists `Plum`.** The folder name is used
+   as the class label exactly as shipped; it is not silently renamed.
+
+## Derived capture groups
+
+Because the release ships no group identifier, one group is defined per species and
+capture minute from the filename timestamp. Images shot in the same minute are treated as
+one session and never straddle train, validation and test. This is a derivation, not an
+author-provided annotation, and the documentation says so.
+
+- Capture days in the release: 4 (2024-07-02, 2024-07-10, 2024-08-12, 2024-08-13).
+- Species-day groups: 9, too few for a three-way split.
+- Species-minute groups: 126, between 7 and 21 per species. This is the grouping used.
+
+`src/intake_egypli_archive.py` builds the manifest and the report:
+
+```
+python -m src.intake_egypli_archive --root data/egypli/New_data --out data/output/egypli
+```
+
+Result on this release: 2,376 train / 631 validation / 581 test images, 85 / 24 / 17
+groups, zero exact duplicate images and zero near-duplicate pairs crossing splits (dHash
+distance <= 4). The full report is committed at `docs/results/egypli_intake_report.json`.
+
+## Measured species result
+
+Trained with the repository's MobileNetV3-Small baseline, ImageNet-initialised, 224 px,
+six epochs, seed 42, on the group-aware split above. Held-out test, 581 images:
+
+| Metric | Value |
+| --- | --- |
+| Accuracy | 0.9208 |
+| Macro F1 | 0.9125 |
+| Macro precision | 0.9155 |
+| Macro recall | 0.9247 |
+
+This is a repository measurement on a single seed with derived groups. It is not the
+paper's published score and is not directly comparable to it: the paper's split is not
+published at image level. The metrics file is committed at
+`docs/results/egypli_species_metrics.json`, and the PlantVillage 38-class results remain
+separate and unchanged.

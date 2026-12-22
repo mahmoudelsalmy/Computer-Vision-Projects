@@ -11,7 +11,20 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
+
 from . import cnn, metrics
+
+
+def _json_default(value):
+    """Metrics summaries carry numpy arrays; JSON needs plain Python."""
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, np.integer):
+        return int(value)
+    if isinstance(value, np.floating):
+        return float(value)
+    raise TypeError(f"not JSON serializable: {type(value).__name__}")
 
 
 def read_manifest(path: Path):
@@ -100,8 +113,8 @@ def main(argv=None):
     }
     out.mkdir(parents=True, exist_ok=True)
     result_path = out / "test_metrics.json"
-    result_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
-    print(json.dumps(result, indent=2))
+    result_path.write_text(json.dumps(result, indent=2, default=_json_default), encoding="utf-8")
+    print(json.dumps(result, indent=2, default=_json_default))
     print(f"Saved held-out metrics: {result_path}")
     return 0
 
