@@ -48,13 +48,23 @@ def _set_backbone_trainable(model: nn.Module, trainable: bool) -> None:
         parameter.requires_grad = trainable
 
 
-def _predictions(model: nn.Module, loader: DataLoader) -> tuple[np.ndarray, np.ndarray]:
+def _predictions(model: nn.Module, loader: DataLoader,
+                 tta: bool = False) -> tuple[np.ndarray, np.ndarray]:
+    """Return (labels, predictions), optionally averaging a horizontal-flip TTA.
+
+    A leaf is not left-right oriented, so the flipped view is a valid second
+    observation of the same class. Averaging the two logits reduces the variance
+    that a cluttered background or an uneven illumination gradient introduces
+    into a single forward pass.
+    """
     model.eval()
     all_true: List[int] = []
     all_pred: List[int] = []
     with torch.no_grad():
         for images, labels in loader:
             logits = model(images)
+            if tta:
+                logits = 0.5 * (logits + model(torch.flip(images, dims=[3])))
             all_pred.extend(logits.argmax(dim=1).tolist())
             all_true.extend(labels.tolist())
     return np.asarray(all_true), np.asarray(all_pred)
@@ -286,9 +296,10 @@ def predict_records(
     size: int = 224,
     variant: str = "color",
     batch_size: int = 8,
+    tta: bool = False,
 ) -> tuple[np.ndarray, np.ndarray]:
     dataset = image_data.ManifestDataset(
         records, images_root, variant, class_to_index, image_data.build_transforms(False, size)
     )
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, num_workers=0)
-    return _predictions(model, loader)
+    return _predictions(model, loader, tta=tta)

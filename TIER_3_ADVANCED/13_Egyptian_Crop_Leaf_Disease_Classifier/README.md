@@ -126,6 +126,24 @@ Total CNN training time: **337.6 seconds** for four epochs on 3,800 images. Per-
 | logistic regression | background stress | 0.1461 | 0.1150 | 0.2362 | 0.1341 | 2,758 |
 | kNN | background stress | 0.1084 | 0.0818 | 0.1176 | 0.0995 | 2,758 |
 
+### Inference-time flip averaging (opt-in)
+
+`--tta` averages the logits of the image and its horizontal flip, which is a valid
+second view of a leaf and costs one extra forward pass. Same model, same split, same
+stress sets, measured on this machine:
+
+| condition | accuracy | macro F1 | accuracy with `--tta` | macro F1 with `--tta` |
+| --- | --- | --- | --- | --- |
+| clean test | 0.9225 | 0.9206 | **0.9278** | **0.9264** |
+| lighting stress | 0.8908 | 0.8892 | **0.8985** | **0.8968** |
+| background stress | 0.7582 | 0.7283 | 0.7574 | 0.7290 |
+
+So it buys about half a point on the clean split and about three quarters of a
+point under lighting stress, and nothing on the background stress set: flipping a
+leaf does not change the background it was pasted on, which is what that set
+varies. It is left off by default and is not presented as a fix for the background
+gap, which remains the project's real limitation.
+
 Transfer learning beats the best classical model by **11.8 accuracy points** and **12.0 macro-F1 points** on the clean test split.
 
 Validation scores during training (macro F1): 0.7946 (head only), 0.8909, 0.9013, 0.9167. The best epoch was the last one, so the model had not yet saturated at the four-epoch budget.

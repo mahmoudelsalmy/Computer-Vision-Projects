@@ -258,7 +258,8 @@ def stage_evaluate(args, records, classes, class_to_index, feature_paths) -> Dic
     results: Dict[str, object] = {}
     started = time.time()
     y_true, y_pred = cnn.predict_records(
-        model, test_records, images_root, class_to_index, size=payload["size"]
+        model, test_records, images_root, class_to_index, size=payload["size"],
+        tta=getattr(args, "tta", False),
     )
     results["cnn"] = {"clean": metrics.summarise(y_true, y_pred, classes)}
     _log(
@@ -284,7 +285,8 @@ def stage_evaluate(args, records, classes, class_to_index, feature_paths) -> Dic
             rows = json.load(handle)
         started = time.time()
         stress_true, stress_pred = cnn.predict_records(
-            model, rows, os.path.join(work, f"stress_{kind}"), class_to_index, size=payload["size"]
+            model, rows, os.path.join(work, f"stress_{kind}"), class_to_index,
+            size=payload["size"], tta=getattr(args, "tta", False),
         )
         results["cnn"][kind] = metrics.summarise(stress_true, stress_pred, classes)
         _log(
@@ -484,6 +486,8 @@ def main(argv: List[str] | None = None) -> int:
     run.add_argument("--batch-size", type=int, default=8)
     run.add_argument("--seed", type=int, default=42)
     run.add_argument("--probe-train-per-class", type=int, default=40)
+    run.add_argument("--tta", action="store_true",
+                     help="average the logits of the image and its horizontal flip at inference")
     run.add_argument("--max-seconds", type=float, default=None,
                      help="stop after this many seconds and keep a resumable checkpoint")
     run.add_argument("--stages", default="features,classical,probes,cnn,evaluate,figures,report")
