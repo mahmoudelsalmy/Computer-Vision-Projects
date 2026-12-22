@@ -20,7 +20,6 @@ def _fixture_dataset(tmp_path: Path):
         folder.mkdir()
         for sample in range(10):
             name = f"img_{sample}.jpg"
-            # Distinct pixel content prevents accidental duplicate-hash rejection.
             image = Image.new("RGB", (16, 16), (class_index * 20, sample * 10, class_index + sample))
             image.save(folder / name)
             rows.append({
@@ -40,7 +39,7 @@ def test_read_annotations_and_make_both_task_splits(tmp_path):
     root, csv_path = _fixture_dataset(tmp_path)
     rows = read_annotations(csv_path, root)
     assert len(rows) == 80
-    for task, expected_classes in (("species", 8), ("health", 2)):
+    for task in ("species", "health"):
         manifest = make_grouped_splits(rows, task, seed=42)
         assert {row["class_name"] for row in manifest} == (
             {row["species"] for row in rows} if task == "species" else {"healthy", "diseased"}
@@ -66,4 +65,29 @@ def test_rejects_path_traversal(tmp_path):
     text = csv_path.read_text(encoding="utf-8")
     csv_path.write_text(text.replace("Apple/img_0.jpg", "../outside.jpg", 1), encoding="utf-8")
     with pytest.raises(ValueError, match="unsafe"):
+        read_annotations(csv_path, root)
+
+
+def test_requires_authoritative_group_id(tmp_path):
+    root, csv_path = _fixture_dataset(tmp_path)
+    rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
+    for row in rows:
+        row.pop("group_id")
+    with csv_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["relative_path", "species", "health"])
+        writer.writeheader()
+        writer.writerows(rows)
+    with pytest.raises(ValueError, match="group_id"):
+        read_annotations(csv_path, root)
+
+
+def test_rejects_blank_group_id(tmp_path):
+    root, csv_path = _fixture_dataset(tmp_path)
+    rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
+    rows[0]["group_id"] = " "
+    with csv_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["relative_path", "species", "health", "group_id"])
+        writer.writeheader()
+        writer.writerows(rows)
+    with pytest.raises(ValueError, match="group_id"):
         read_annotations(csv_path, root)
