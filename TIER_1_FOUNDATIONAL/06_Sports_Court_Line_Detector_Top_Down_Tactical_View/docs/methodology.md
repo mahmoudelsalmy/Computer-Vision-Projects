@@ -160,3 +160,34 @@ service lines and centre line contradict it. Per-line scoring narrows the gap bu
 does not always close it. Requiring the boundary lines to be the four longest
 supported lines, or checking the rectified image for the expected service-line
 positions, would be the next step.
+
+### Attempt 4: widen a singles candidate to the doubles court (23 December 2026)
+
+**Hypothesis.** The measured failure is selecting the singles court, whose width is 0.75 of the
+doubles width at the same length. So for every shortlisted quadrilateral whose aspect ratio is
+closer to singles than to doubles, generate a second candidate widened along its narrow
+principal axis by 10.97 / 8.23 = 1.333, and let the existing scorer choose between them. This
+changes candidate generation rather than ranking, which is what the three earlier attempts
+changed.
+
+**Measurement.** Same script, same dataset, 10 clips and 2 frames per clip (20 frames), before
+and after, on the same machine:
+
+| Metric | Before | After |
+|---|---|---|
+| Frames detected | 15 | 15 |
+| Successes within 8 px | 4 | 4 |
+| Mean corner error | 84.37 px | 84.37 px |
+| Median corner error | 63.55 px | 63.55 px |
+| Mean quad IoU | 0.7491 | 0.7491 |
+| Runtime per frame | 1.076 s | 1.329 s |
+
+Every quality metric is identical and the runtime rose by 24 %. The widened candidates never
+won: the template score of the singles quadrilateral stays higher than the score of the doubles
+extension it produces, so offering the extra candidate changes nothing.
+
+**Outcome: reverted.** The cause is in scoring, not in candidate generation: the scorer prefers a
+court whose interior line pattern matches the singles template. Making the widening win would
+mean changing what the score rewards, which is a redesign rather than a fix, and the three
+earlier ranking attempts already failed for the same reason. The honest next step is a scorer
+that rewards the doubles sidelines specifically, not another candidate filter.
