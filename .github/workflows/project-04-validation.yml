@@ -37,3 +37,23 @@ jobs:
         run: python -m compileall -q src scripts tests
       - name: Run Project 04 test suite
         run: python -m pytest -q tests
+      - name: Run oblique coin geometry benchmark
+        run: python scripts/benchmark_oblique.py --angles 0 15 30 45 60 --output docs/results/oblique_geometry_ci.json
+      - name: Validate oblique benchmark report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('docs/results/oblique_geometry_ci.json').read_text())
+          assert report['benchmark'] == 'controlled_orthographic_oblique_coin_geometry'
+          assert len(report['records']) == 25
+          assert set(report['summary']) == {'0', '15', '30', '45', '60'}
+          for angle, methods in report['summary'].items():
+              print(f"{angle} deg: Hough={methods['hough']}, ellipse-major={methods['ellipse_major']}")
+          PY
+      - name: Upload oblique benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-04-oblique-geometry-report
+          path: TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter/docs/results/oblique_geometry_ci.json
+          if-no-files-found: error
