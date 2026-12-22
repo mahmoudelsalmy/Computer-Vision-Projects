@@ -1,0 +1,81 @@
+{
+  "protocol": "threshold selected on dev-seed frames, reported on disjoint test-seed frames",
+  "frames_per_run": 100,
+  "runs": [
+    "mixed",
+    "empty",
+    "near",
+    "two",
+    "clutter"
+  ],
+  "dev_seed": 7,
+  "test_seed": 20261220,
+  "module_default_threshold": 0.45,
+  "dev_sweep": [
+    {
+      "threshold": 0.25,
+      "true_positives": 234,
+      "predictions": 437,
+      "ground_truth": 443,
+      "precision": 0.5355,
+      "recall": 0.5282,
+      "f1": 0.5318
+    },
+    {
+      "threshold": 0.35,
+      "true_positives": 233,
+      "predictions": 423,
+      "ground_truth": 443,
+      "precision": 0.5508,
+      "recall": 0.526,
+      "f1": 0.5381
+    },
+    {
+      "threshold": 0.45,
+      "true_positives": 213,
+      "predictions": 351,
+      "ground_truth": 443,
+      "precision": 0.6068,
+      "recall": 0.4808,
+      "f1": 0.5365
+    },
+    {
+      "threshold": 0.55,
+      "true_positives": 174,
+      "predictions": 248,
+      "ground_truth": 443,
+      "precision": 0.7016,
+      "recall": 0.3928,
+      "f1": 0.5036
+    },
+    {
+      "threshold": 0.65,
+      "true_positives": 76,
+      "predictions": 117,
+      "ground_truth": 443,
+      "precision": 0.6496,
+      "recall": 0.1716,
+      "f1": 0.2714
+    }
+  ],
+  "selected_threshold": 0.35,
+  "test_at_selected": {
+    "threshold": 0.35,
+    "true_positives": 256,
+    "predictions": 453,
+    "ground_truth": 452,
+    "precision": 0.5651,
+    "recall": 0.5664,
+    "f1": 0.5657
+  },
+  "test_at_default": {
+    "threshold": 0.45,
+    "true_positives": 240,
+    "predictions": 377,
+    "ground_truth": 452,
+    "precision": 0.6366,
+    "recall": 0.531,
+    "f1": 0.579
+  },
+  "note": "Synthetic scenes only; no real-road measurement."
+}
