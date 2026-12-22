@@ -49,6 +49,11 @@ dictionary from the one requested. In those cases pass the marker corners
 directly:
 
 ```bash
+# a synthetic sample ships with the project: four items at a known scale
+python -m src.cli data/input/sample.jpg --marker scalar \
+  --reference-width-mm 50 --reference-pixels 200 --out-dir data/output
+
+# your own photo, with the marker corners given by hand
 python -m src.cli photo.jpg --marker manual --marker-side-mm 50 \
   --reference-corners "412,318;655,326;648,571;405,563"
 ```

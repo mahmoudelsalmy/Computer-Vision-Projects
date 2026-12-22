@@ -44,7 +44,11 @@ pip install -r requirements-dev.txt
 ## Usage
 
 ```bash
-# Exposure times come from the files
+# No camera needed: render a synthetic bracket, then fuse it
+python scripts/make_examples.py
+python src/main.py docs/results/scene1_inputs/*.jpg -o data/output/fused.jpg
+
+# Or point it at your own bracket; exposure times come from the files
 python src/main.py shots/*.jpg -o data/output/fused.jpg
 
 # No usable EXIF: give the times in the same order as the files
