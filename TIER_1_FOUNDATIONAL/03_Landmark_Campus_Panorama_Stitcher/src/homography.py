@@ -115,7 +115,7 @@ def estimate_homography(
     matrix, mask = cv2.findHomography(
         correspondence.source.astype(np.float64),
         correspondence.target.astype(np.float64),
-        method=cv2.RANSAC,
+        method=getattr(cv2, "USAC_MAGSAC", cv2.RANSAC),
         ransacReprojThreshold=float(ransac_threshold),
         maxIters=int(max_iterations),
         confidence=float(confidence),
