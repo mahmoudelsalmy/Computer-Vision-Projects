@@ -68,9 +68,63 @@ class CourtDetection:
     line_mask: np.ndarray | None = None
 
 
+def balanced_line_subset(lines: list[line_utils.Line], max_lines: int = MAX_LINES) -> list[line_utils.Line]:
+    """Reserve line-search capacity for both dominant court directions.
+
+    A global support cutoff can spend the entire line budget on one family and
+    discard weaker lines from the perpendicular family. This deterministic
+    two-cluster strategy is experimental; the default remains global support
+    until a real-frame evaluation confirms the change.
+    """
+    if max_lines <= 0:
+        raise ValueError("max_lines must be positive")
+    if len(lines) <= max_lines:
+        return list(lines)
+    first = lines[0]
+    second = max(lines[1:], key=lambda line: _line_angle_difference(first.theta, line.theta))
+    if _line_angle_difference(first.theta, second.theta) < np.deg2rad(15.0):
+        return list(lines[:max_lines])
+    centres = [first.theta, second.theta]
+    assignments = np.zeros(len(lines), dtype=np.int64)
+    for _ in range(8):
+        for index, line in enumerate(lines):
+            distances = [_line_angle_difference(line.theta, centre) for centre in centres]
+            assignments[index] = int(np.argmin(distances))
+        updated = []
+        for family in (0, 1):
+            members = [lines[i] for i in range(len(lines)) if assignments[i] == family]
+            if not members:
+                updated.append(centres[family])
+                continue
+            weights = np.asarray([max(line.support, 1.0) for line in members])
+            angles = np.asarray([line.theta for line in members])
+            x = float(np.sum(weights * np.cos(2.0 * angles)))
+            y = float(np.sum(weights * np.sin(2.0 * angles)))
+            updated.append((0.5 * np.arctan2(y, x)) % np.pi)
+        centres = updated
+    quota = max_lines // 2
+    selected, selected_ids = [], set()
+    for family in (0, 1):
+        members = [(i, line) for i, line in enumerate(lines) if assignments[i] == family]
+        members.sort(key=lambda pair: -pair[1].support)
+        for index, line in members[:quota]:
+            selected.append(line)
+            selected_ids.add(index)
+    remaining = [(i, line) for i, line in enumerate(lines) if i not in selected_ids]
+    remaining.sort(key=lambda pair: -pair[1].support)
+    selected.extend(line for _, line in remaining[:max_lines - len(selected)])
+    return sorted(selected, key=lambda line: -line.support)
+
+
+def _line_angle_difference(first: float, second: float) -> float:
+    delta = (first - second) % np.pi
+    return min(delta, np.pi - delta)
+
+
 def detect_court(image: np.ndarray,
                  pixels_per_metre: float = court.DEFAULT_PIXELS_PER_METRE,
-                 min_score: float = MIN_SCORE) -> CourtDetection | None:
+                 min_score: float = MIN_SCORE,
+                 line_selection: str = "support") -> CourtDetection | None:
     """Find the doubles court in ``image``.
 
     Returns ``None`` when no quadrilateral scores above ``min_score``; the
@@ -81,7 +135,13 @@ def detect_court(image: np.ndarray,
 
     height, width = image.shape[:2]
     mask = line_utils.build_line_mask(image)
-    merged = line_utils.merge_segments(line_utils.extract_segments(mask))[:MAX_LINES]
+    all_lines = line_utils.merge_segments(line_utils.extract_segments(mask))
+    if line_selection == "support":
+        merged = all_lines[:MAX_LINES]
+    elif line_selection == "balanced":
+        merged = balanced_line_subset(all_lines, MAX_LINES)
+    else:
+        raise ValueError("line_selection must be 'support' or 'balanced'")
     if len(merged) < 4:
         return None
 
