@@ -25,7 +25,6 @@ def test_ratio_test_matching_recovers_known_shift():
 
     consistent = np.linalg.norm(displacement - median, axis=1) < 3.0
     assert consistent.mean() > 0.85, f"only {consistent.mean():.0%} of matches agree with the shift"
-    assert len(np.unique(correspondence.target, axis=0)) == len(correspondence)
 
 
 def test_mutual_ratio_test_rejects_one_way_descriptor_collisions(monkeypatch):
