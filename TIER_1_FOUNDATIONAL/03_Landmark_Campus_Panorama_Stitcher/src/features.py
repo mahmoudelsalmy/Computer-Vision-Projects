@@ -1,4 +1,4 @@
-"""ORB feature detection and ratio-test descriptor matching."""
+"""ORB feature detection and reciprocal ratio-test descriptor matching."""
 
 from __future__ import annotations
 
@@ -17,9 +17,9 @@ DEFAULT_RATIO = 0.75
 class FeatureSet:
     """Keypoints and descriptors extracted from a single image."""
 
-    points: np.ndarray  # (N, 2) float32, pixel coordinates
-    descriptors: np.ndarray | None  # (N, 32) uint8 ORB descriptors
-    keypoints: tuple = ()  # cv2.KeyPoint objects, kept for visualisation
+    points: np.ndarray
+    descriptors: np.ndarray | None
+    keypoints: tuple = ()
 
     def __len__(self) -> int:
         return int(self.points.shape[0])
@@ -29,9 +29,9 @@ class FeatureSet:
 class Correspondence:
     """Matched point pairs between a source and a target image."""
 
-    source: np.ndarray  # (M, 2) float32, points in the source image
-    target: np.ndarray  # (M, 2) float32, points in the target image
-    distances: np.ndarray  # (M,) float32, descriptor distances
+    source: np.ndarray
+    target: np.ndarray
+    distances: np.ndarray
 
     def __len__(self) -> int:
         return int(self.source.shape[0])
@@ -71,12 +71,31 @@ def detect_features(image: np.ndarray, n_features: int = DEFAULT_N_FEATURES) -> 
     return FeatureSet(points=points, descriptors=descriptors, keypoints=tuple(keypoints))
 
 
-def match_features(source: FeatureSet, target: FeatureSet, ratio: float = DEFAULT_RATIO) -> Correspondence:
-    """Match two feature sets with a brute-force Hamming knn match and Lowe's ratio test.
+def _ratio_matches(candidates, ratio: float) -> dict[int, object]:
+    """Return query-index -> best match for pairs that pass Lowe's ratio test."""
+    accepted = {}
+    for pair in candidates:
+        if len(pair) < 2:
+            continue
+        best, second = pair
+        if best.distance < ratio * second.distance:
+            accepted[best.queryIdx] = best
+    return accepted
 
-    Only the nearest neighbour of each descriptor is kept, and only when it is
-    clearly closer than the second nearest neighbour, which removes most
-    ambiguous matches before the geometric check.
+
+def match_features(
+    source: FeatureSet,
+    target: FeatureSet,
+    ratio: float = DEFAULT_RATIO,
+    mutual: bool = True,
+) -> Correspondence:
+    """Match ORB descriptors with Lowe's ratio test and reciprocal consistency.
+
+    A match is retained only when it passes the ratio test in both directions
+    and the reverse nearest neighbour points back to the original descriptor.
+    This mutual check removes one-way descriptor collisions common around
+    repeated windows, bricks and other periodic textures.
+    Set mutual=False only for controlled comparisons with the old matcher.
     """
     if not 0.0 < ratio < 1.0:
         raise ValueError("ratio must be between 0 and 1 (exclusive)")
@@ -86,24 +105,31 @@ def match_features(source: FeatureSet, target: FeatureSet, ratio: float = DEFAUL
         return empty_correspondence()
 
     matcher = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=False)
-    candidates = matcher.knnMatch(source.descriptors, target.descriptors, k=2)
-
-    source_points = []
-    target_points = []
-    distances = []
-    for pair in candidates:
-        if len(pair) < 2:
-            continue
-        best, second = pair
-        if best.distance < ratio * second.distance:
-            source_points.append(source.points[best.queryIdx])
-            target_points.append(target.points[best.trainIdx])
-            distances.append(best.distance)
-
-    if not source_points:
+    forward = _ratio_matches(
+        matcher.knnMatch(source.descriptors, target.descriptors, k=2), ratio
+    )
+    if not forward:
         return empty_correspondence()
+
+    if mutual:
+        reverse = _ratio_matches(
+            matcher.knnMatch(target.descriptors, source.descriptors, k=2), ratio
+        )
+        forward = {
+            source_index: match
+            for source_index, match in forward.items()
+            if reverse.get(match.trainIdx) is not None
+            and reverse[match.trainIdx].trainIdx == source_index
+        }
+
+    if not forward:
+        return empty_correspondence()
+
+    ordered = [forward[index] for index in sorted(forward)]
+    source_indices = [match.queryIdx for match in ordered]
+    target_indices = [match.trainIdx for match in ordered]
     return Correspondence(
-        source=np.asarray(source_points, dtype=np.float32),
-        target=np.asarray(target_points, dtype=np.float32),
-        distances=np.asarray(distances, dtype=np.float32),
+        source=source.points[source_indices].astype(np.float32, copy=False),
+        target=target.points[target_indices].astype(np.float32, copy=False),
+        distances=np.asarray([match.distance for match in ordered], dtype=np.float32),
     )
