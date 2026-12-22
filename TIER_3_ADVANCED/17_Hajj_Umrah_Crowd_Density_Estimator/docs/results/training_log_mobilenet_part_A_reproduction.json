@@ -1,0 +1,186 @@
+{
+  "config": {
+    "part": "part_A",
+    "crop": 512,
+    "stride": 8,
+    "sigma": 12.0,
+    "width": 16,
+    "batch_size": 4,
+    "steps_completed": 1500,
+    "lr": 0.001,
+    "seed": 0,
+    "val_images": 40,
+    "train_images": 260,
+    "train_seconds": 23.0,
+    "parameters": 3117105,
+    "trainable_parameters": 145153,
+    "arch": "mobilenet",
+    "backbone": "mobilenet_v3_large",
+    "decoder_channels": 64,
+    "train_backbone": false,
+    "weights_uri": "https://download.pytorch.org/models/mobilenet_v3_large-5c1a4163.pth",
+    "weights_file": "/home/sandbox/.cache/torch/hub/checkpoints/mobilenet_v3_large-5c1a4163.pth",
+    "weights_sha256": "5c1a416349c4cf298f2a6a5e2600ed0ee55e604713578f5e74e6bc8bcaef7997",
+    "weights_bytes": 22132113,
+    "val_crop_mae": 87.859,
+    "best_val_crop_mae": 87.859,
+    "best_step": 1500,
+    "holdout_every": 250,
+    "selected_step": 1500,
+    "selected_holdout_mae": 150.601,
+    "weight_decay": 0.0001,
+    "hardware": {
+      "cpu_count": 1,
+      "torch_threads": 1,
+      "cpu_model": "x86_64",
+      "mem_total_gb": 1.95,
+      "torch_version": "2.14.1+cu130",
+      "platform": "Linux-7.3.4-x86_64-with-glibc2.35"
+    }
+  },
+  "history": [
+    {
+      "step": 0,
+      "loss": 1.4911530017852783,
+      "map_term": 0.9941020011901855,
+      "count_term": 0.9941020011901855,
+      "lr": 0.0009999989033776897,
+      "elapsed_s": 0.4
+    },
+    {
+      "step": 100,
+      "loss": 1.3972058296203613,
+      "map_term": 0.9710315465927124,
+      "count_term": 0.8523486852645874,
+      "lr": 0.0009888550032541063,
+      "elapsed_s": 31.6
+    },
+    {
+      "step": 200,
+      "loss": 0.7911896109580994,
+      "map_term": 0.6640037298202515,
+      "count_term": 0.2543717920780182,
+      "lr": 0.000915005574736798,
+      "elapsed_s": 0.3
+    },
+    {
+      "step": 250,
+      "holdout": {
+        "mae": 313.57263760712686,
+        "bias": -313.57263760712686,
+        "pearson_r": 0.9026903143899854,
+        "mean_pred": 334.52736239287316,
+        "mean_true": 648.1,
+        "n_images": 40
+      },
+      "elapsed_s": 20.3
+    },
+    {
+      "step": 300,
+      "loss": 0.6815063953399658,
+      "map_term": 0.5391400456428528,
+      "count_term": 0.2847326993942261,
+      "lr": 0.0008648192949788928,
+      "elapsed_s": 34.8
+    },
+    {
+      "step": 400,
+      "loss": 0.5644951462745667,
+      "map_term": 0.5003722310066223,
+      "count_term": 0.1282457858324051,
+      "lr": 0.0006657694981413052,
+      "elapsed_s": 0.3
+    },
+    {
+      "step": 500,
+      "holdout": {
+        "mae": 146.4543587137095,
+        "bias": -59.777643983784664,
+        "pearson_r": 0.9106625214235124,
+        "mean_pred": 588.3223560162154,
+        "mean_true": 648.1,
+        "n_images": 40
+      },
+      "elapsed_s": 37.2
+    },
+    {
+      "step": 500,
+      "val_crop_mae": 87.76203002929688,
+      "elapsed_s": 39.9
+    },
+    {
+      "step": 750,
+      "holdout": {
+        "mae": 154.43407298184945,
+        "bias": -131.2699839511049,
+        "pearson_r": 0.9212786334625437,
+        "mean_pred": 516.830016048895,
+        "mean_true": 648.1,
+        "n_images": 40
+      },
+      "elapsed_s": 21.2
+    },
+    {
+      "step": 1000,
+      "holdout": {
+        "mae": 152.94804537549803,
+        "bias": -128.85486821535633,
+        "pearson_r": 0.9152605980366033,
+        "mean_pred": 519.2451317846437,
+        "mean_true": 648.1,
+        "n_images": 40
+      },
+      "elapsed_s": 36.8
+    },
+    {
+      "step": 1000,
+      "val_crop_mae": 89.12362999916077,
+      "elapsed_s": 39.5
+    },
+    {
+      "step": 1000,
+      "loss": 0.5657748579978943,
+      "map_term": 0.5091593265533447,
+      "count_term": 0.11323105543851852,
+      "lr": 2.7803094982841713e-06,
+      "elapsed_s": 0.3
+    },
+    {
+      "step": 1250,
+      "holdout": {
+        "mae": 150.59942359723928,
+        "bias": -124.43534553484446,
+        "pearson_r": 0.9154602698294336,
+        "mean_pred": 523.6646544651555,
+        "mean_true": 648.1,
+        "n_images": 40
+      },
+      "elapsed_s": 20.3
+    },
+    {
+      "step": 1499,
+      "loss": 0.5682611465454102,
+      "map_term": 0.5282891392707825,
+      "count_term": 0.07994405180215836,
+      "lr": 0.0,
+      "elapsed_s": 14.7
+    },
+    {
+      "step": 1500,
+      "holdout": {
+        "mae": 150.60114572435813,
+        "bias": -124.43823948084969,
+        "pearson_r": 0.9154593709370662,
+        "mean_pred": 523.6617605191503,
+        "mean_true": 648.1,
+        "n_images": 40
+      },
+      "elapsed_s": 20.3
+    },
+    {
+      "step": 1500,
+      "val_crop_mae": 87.85885591506958,
+      "elapsed_s": 23.0
+    }
+  ]
+}

@@ -36,7 +36,7 @@ result, and what it cannot do. It does not treat existing code as evidence of co
 | 14 | Arabic OCR | COMPLETE AND VERIFIED | AHCD, 13,440 train and 3,360 test | Ten-epoch run reproduced from a clean environment: test accuracy 0.9473, macro F1 0.9472 against the original 0.9345; synthetic line accuracy 0.7300 | 42 passed |
 | 15 | Deepfake Frame Detector | BLOCKED BY EXTERNAL DATA OR HARDWARE | UTKFace is research-only, no open licence | None claimed | 35 passed |
 | 16 | Cairo Junction Vehicle Counter | COMPLETE AND VERIFIED | BMD-45, 48 frames, 75 crossings | Baseline precision 0.952 / recall 0.787; improved 0.925 / 0.827 | 54 passed |
-| 17 | Crowd Density Estimator | IMPLEMENTED BUT NOT FULLY VALIDATED | ShanghaiTech mirror, part A and part B | 20-step smoke run only; documented run is 1,500 steps | 63 passed, 1 skipped |
+| 17 | Crowd Density Estimator | COMPLETE AND VERIFIED | ShanghaiTech part A, 182 test images | Documented 1,500-step run reproduced: MAE 82.8, r 0.918 against the committed 76.2 and 0.936; baseline reproduces at 302.35 against 302.3 | 63 passed, 1 skipped |
 | 18 | Medical Imaging Screening | IMPLEMENTED BUT NOT FULLY VALIDATED | Kermany chest X-ray set | Fetch and splits verified; the four-epoch training run was not completed in the verification pass | 53 passed |
 
 ## Datasets integrated
@@ -75,7 +75,7 @@ fetch command and limitations.
 - Project 16: BMD-45 clip reconstruction and counting evaluation, 75 annotated crossings.
 - Project 02: threshold sweep on a dev seed, reported on a disjoint test seed.
 - Project 14: the full ten-epoch training and the official test evaluation, reproduced from a clean environment with a different PyTorch build (test accuracy 0.9473 against the original 0.9345).
-- Project 17: 20 steps on ShanghaiTech part A as a pipeline check.
+- Project 17: the documented 1,500-step part A training, reproduced on a single CPU core and evaluated on the same 182 test images (MAE 82.8 against the committed 76.2).
 
 Published literature numbers are kept separate from these measurements everywhere.
 

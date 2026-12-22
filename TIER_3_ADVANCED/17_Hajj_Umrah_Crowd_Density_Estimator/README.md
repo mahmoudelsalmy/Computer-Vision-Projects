@@ -31,6 +31,22 @@ decision should rest on its output. See [Limitations](#limitations).
 
 ## Results
 
+**Reproduction run (23 December 2026).** The documented 1,500-step part A training was run
+again from a clean virtual environment on a single CPU core, resumed across several
+foreground bursts, then evaluated with the same script on the same 182 test images:
+
+| Estimator | MAE | RMSE | Pearson r | Mean bias | Relative MAE |
+|---|---|---|---|---|---|
+| MobileNetV3 estimator, reproduction | 82.8 | 149.3 | 0.918 | -39.4 | 0.19 |
+| Edge-density baseline, reproduction | 302.3 | 366.2 | 0.207 | +117.7 | 0.70 |
+
+The estimator lands within about 9 % of the committed 76.2 MAE, and the deterministic
+baseline reproduces to within 0.05 (302.35 against 302.3). Records:
+`docs/results/metrics_part_A_test_data_reproduction.json` and
+`docs/results/training_log_mobilenet_part_A_reproduction.json`, with the original run's
+records left untouched. The training run took about ten minutes
+of wall clock across the resumed bursts, not the 23 s the final resumed segment reports.
+
 Measured on the official ShanghaiTech part A test split: 182 images that the
 model never saw during training or model selection, mean ground-truth count
 433.3. Every estimator below was scored in the same run, on the same images, by
