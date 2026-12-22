@@ -43,7 +43,7 @@ Test counts are from `python -m pytest -q tests` in each project directory at th
 |---|---|
 | Projects on `main` | 18 of 18 |
 | Original project pull requests merged | 18 |
-| Follow-up project pull requests merged | 29 (#33–#63, excluding tracker-only #47 and #50) |
+| Follow-up pull requests merged | 29 (#33–#63, excluding tracker-refresh PRs #47 and #50) |
 | Suites with a measured benchmark | 18 |
 | Suites with real (non-synthetic) data behind the headline number | 12 (02, 04, 05, 06, 07, 09, 10, 12, 13, 14, 17, 18); 16 is measured on clips rebuilt from real crops with synthetic motion |
 | Datasets present in the current `main` tree | 0 (the accidental PlantVillage archive from #54 remains in Git history; see #55) |
