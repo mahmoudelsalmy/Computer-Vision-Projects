@@ -95,6 +95,15 @@ Inference on a single video:
 python -m src.main predict path/to/video.mp4 --checkpoint models/face_classifier.pt
 ```
 
+## Training augmentation experiment
+
+The training command accepts `--robust-augment` to apply random down/up-sampling,
+mild blur, quantisation and low-level sensor noise to face crops. These
+degradations are intended to reduce dependence on one exact rendering pipeline.
+The option is off by default and is not a claimed metric improvement; re-run the
+held-out cross-generator, cross-tampering and control evaluations before
+updating the published results.
+
 ## Results
 
 Hardware: one vCPU (Intel Xeon Platinum 8375C @ 2.90 GHz), 1.9 GB RAM, no GPU.
