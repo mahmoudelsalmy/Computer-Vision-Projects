@@ -4,9 +4,9 @@
 Combine overlapping photos of a wide scene into a single panorama.
 
 ## Pipeline
-1. **Features** - ORB keypoints and descriptors per view (`src/features.py`).
-2. **Matching** - brute-force Hamming k-nearest-neighbour matching with Lowe's 0.75 ratio test.
-3. **Geometry** - RANSAC homography per consecutive pair, then re-solved by least squares on the inliers (`src/homography.py`).
+1. **Features** - SIFT keypoints and 128-value float descriptors per view (`src/features.py`).
+2. **Matching** - brute-force L2 k-nearest-neighbour matching with Lowe's 0.72 ratio test in both directions; only reciprocal matches are kept.
+3. **Geometry** - RANSAC homography per consecutive pair, then re-solved by least squares on the inliers; models with fewer than 30% inliers are rejected (`src/homography.py`).
 4. **Chaining** - pairwise homographies are composed into the first view's frame.
 5. **Compositing** - all views are warped onto one canvas sized from the projected corners, then blended either with distance-transform feathering or with multi-band (Laplacian pyramid) blending (`src/warp.py`).
 6. **N images** - any number of views is accepted and matched in the order given (`src/stitch.py`).
@@ -19,25 +19,25 @@ Suite: 24 scenes, 2-4 views each (9 two-view, 10 three-view, 5 four-view), overl
 
 | Blend | Scenes | Stitched | Within 5 px | Mean reprojection (px) | Median (px) | Max (px) | PSNR overlap (dB) | SSIM overlap | Coverage |
 |---|---|---|---|---|---|---|---|---|---|
-| feather | 24 | 24/24 | 24/24 | 1.36 | 0.99 | 23.12 | 27.00 +/- 5.80 | 0.898 +/- 0.088 | 96.4% |
-| multiband | 24 | 24/24 | 24/24 | 1.36 | 0.99 | 23.12 | 26.95 +/- 5.76 | 0.894 +/- 0.088 | 96.4% |
+| feather | 24 | 24/24 | 24/24 | 0.13 | 0.05 | 2.83 | 31.88 +/- 2.37 | 0.969 +/- 0.018 | 96.5% |
+| multiband | not re-run | - | - | - | - | - | - | - | - |
 
 - **Stitched** counts scenes where the pipeline returned a panorama without an error.
 - **Within 5 px** counts scenes whose mean view displacement against the ground truth is at most 5 px; beyond that the misalignment is visible.
 - **Mean reprojection** is the distance between each view's estimated and true position, sampled on a 25x25 grid per view, in panorama pixels.
 - **PSNR / SSIM** compare the panorama with the ground-truth scene inside the overlap region, where two or more views contribute.
 - **Coverage** is the fraction of ground-truth panorama pixels the result actually fills.
-- Mean runtime per scene: 0.32 s (feather), 0.36 s (multiband), Python 3.10.12, OpenCV 5.1.0, numpy 2.2.6.
+- Mean runtime per scene: 0.77 s (feather), Python 3.10.22, OpenCV 5.1.0, NumPy 2.2.6. The previous multi-band figures were measured with the ORB baseline and have not been re-run with SIFT.
 
 ### Stress suite
 The same code with much weaker conditions: 12 scenes, overlap 12-25%, rotation up to +/-12 degrees.
 
 | Blend | Scenes | Stitched | Within 5 px | Mean reprojection (px) | Median (px) | Max (px) | PSNR overlap (dB) | SSIM overlap | Coverage |
 |---|---|---|---|---|---|---|---|---|---|
-| feather | 12 | 11/12 | 5/12 | 48.03 | 21.51 | 875.86 | 21.61 +/- 8.72 | 0.748 +/- 0.186 | 86.3% |
-| multiband | 12 | 11/12 | 5/12 | 48.03 | 21.51 | 875.86 | 21.48 +/- 8.56 | 0.740 +/- 0.184 | 86.3% |
+| feather | 12 | 12/12 | 11/12 | 1.18 | 0.65 | 25.79 | 28.39 +/- 6.55 | 0.904 +/- 0.100 | 91.7% |
+| multiband | not re-run | - | - | - | - | - | - | - | - |
 
-This post-gate rerun is the important failure result: at 12-25% overlap, 11 of 12 scenes return a panorama and one is rejected by the spatial-support gate because its inliers cover too little of the matched image area. Only 5 of 12 scenes are within 5 px; six returned panoramas are still geometrically wrong, with up to 876 px of view displacement. The gate prevents one locally supported transform, but repeated facade patterns can still produce wrong correspondences that are internally RANSAC-consistent. Low-overlap input is therefore not yet reliable, and successful stitching must not be treated as geometric correctness.
+Switching from ORB to reciprocal SIFT matching is a substantial improvement on this controlled stress suite: the baseline achieved 5/12 scenes within 5 px, while SIFT achieves 11/12. All 12 scenes return a panorama, and the mean reprojection error falls from 48.03 px to 1.18 px. One difficult four-view scene still has a 7.03 px mean and 25.79 px maximum displacement. The low-overlap case is therefore much more reliable but not solved completely; a successful stitch must still not be treated as proof of geometric correctness. Pair diagnostics now include overlap NCC and projected horizontal positions to help investigate future failures.
 
 ### Reproduce
 From this directory:
@@ -95,7 +95,7 @@ Records are in `docs/results/hpatches.json`; the example panoramas are in `docs/
 ### Limitations
 - **Near-planar scenes only.** The synthetic scenes are crops of one plane, and HPatches viewpoint sequences are real photographs of surfaces that a single homography describes well. Neither exercises parallax: a foreground object closer than the plane it is stitched against will ghost or tear, and nothing here measures that.
 - **Error accumulates along the chain.** Each pairwise homography carries a small error and composing them multiplies it. There is no global refinement or bundle adjustment, so the last view of a four-view panorama is the least accurate: the worst standard scene reaches 23 px at its far edge while the median scene stays at 0.99 px.
-- **Low overlap fails silently** (see the stress suite). Overlap below roughly 30% is not rejected and can produce a confidently wrong panorama.
+- **One low-overlap stress case remains above the 5 px correctness threshold** (see the stress suite). SIFT improves the 12-scene synthetic stress result to 11/12 within 5 px, but this is not a real-world reliability guarantee. HPatches has not yet been re-evaluated with SIFT.
 - **Blending choice barely matters here.** Feather and multi-band differ by 0.05 dB in this suite because the views have nearly identical exposure; multi-band costs about 12% more time.
 - **Black corners.** Rotated views do not fill the canvas rectangle, and the output is only trimmed to the covered bounding box, not to the largest inner rectangle.
 - **Fixed parameters.** ORB feature count (4000), ratio threshold (0.75) and RANSAC threshold (4 px) are not tuned per scene, and rotations beyond +/-12 degrees were not tested.
@@ -129,7 +129,7 @@ python -m pytest -q
 The suite needs no external image files: every test image is generated in-process. It covers ratio-test matching against a known shift, homography recovery against a known rotation and translation, canvas sizing and translation offsets, both blend modes, graceful failure on flat or unrelated input, input validation for unreadable, too small and wrongly typed images, and the CLI.
 
 ## Layout
-- `src/features.py` - ORB detection and ratio-test matching.
+- `src/features.py` - SIFT detection and reciprocal ratio-test matching.
 - `src/homography.py` - RANSAC estimation, inlier refit, transform chaining.
 - `src/warp.py` - canvas geometry, warping, feather and multi-band blending.
 - `src/stitch.py` - the N-image pipeline and image loading.
