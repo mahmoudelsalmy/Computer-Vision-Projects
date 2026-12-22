@@ -2,7 +2,7 @@
 
 Repository: https://github.com/mahmoudelsalmy/Computer-Vision-Projects
 Tracker date: 22 December 2026.
-State reflected: `main` at `f85e98f119ae74a867f6e1e9ee58d3ea3fa8b00c` after PR #67 was merged on 22 December 2026. Tracker-refresh PRs #47, #50, #64 and #67, and the results-gallery PR #65, are excluded from the follow-up project count. The table records original project merge commits and subsequent follow-ups where relevant.
+State reflected: `main` at `24e4250fdfd5298470bd37e759e5a1b82f2c6624` after PR #69 was merged on 22 December 2026. PR #69 adds the real-dataset source, licence and suitability audit; it does not count as a project implementation follow-up. Tracker-refresh PRs #47, #50, #64 and #67, and the results-gallery PR #65, are excluded from the follow-up project count. The table records original project merge commits and subsequent follow-ups where relevant.
 
 This tracker records what is actually in the repository, not what is planned. A row is `Merged` only when the project is implemented, its test suite runs, its results are measured on stated data, its README states its limitations, and its work is on `main`.
 
