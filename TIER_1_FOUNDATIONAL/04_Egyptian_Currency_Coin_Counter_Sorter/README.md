@@ -209,6 +209,27 @@ accuracy 86.7%, diameter MAE 0.426 mm, value MAE 0.222 EGP per scene. The method
 tolerates a few percent of scale error because the tolerance band is wider than
 that.
 
+### Oblique-view geometry diagnostic
+
+A separate controlled benchmark compares the current Hough-circle diameter estimate
+with the major axis of a fitted ellipse when an isolated synthetic coin is viewed
+at an oblique angle:
+
+```bash
+python scripts/benchmark_oblique.py --angles 0 15 30 45 60 \
+    --output docs/results/oblique_geometry.json
+```
+
+The benchmark covers five requested diameters (90, 95, 105, 115 and 125 px) at
+each angle, for 25 cases. It records the actual rasterized diameter, projected
+minor axis, both measurements and their absolute errors. Odd requested diameters
+are rasterized to the next lower even pixel diameter.
+
+This is a geometry diagnostic using isolated coins and orthographic foreshortening.
+It is not a real-photo evaluation, does not model perspective, occlusion or
+touching coins, and does not replace the production detector. The CI run stores
+the JSON report as the `project-04-oblique-geometry-report` artifact.
+
 ### Why the two differ
 
 The same code reaches 87.5% denomination accuracy on controlled geometry and
