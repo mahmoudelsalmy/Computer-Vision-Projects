@@ -1,6 +1,7 @@
 # Computer Vision Projects Portfolio
 
 > **[Browse the complete visual results gallery for all 18 projects →](RESULTS.md)**
+> **[Read the real-dataset source, licence and suitability audit →](DATASET_SOURCE_AUDIT.md)**
 
 Eighteen standalone computer vision projects, each with its own code, tests, measured results and README. The projects are the briefs from the CSE381/CSE5635 Computer Vision Capstone & Portfolio Project Catalog, implemented and evaluated one at a time.
 
