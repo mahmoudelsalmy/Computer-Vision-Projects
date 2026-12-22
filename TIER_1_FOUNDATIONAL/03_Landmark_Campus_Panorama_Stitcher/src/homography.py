@@ -11,7 +11,7 @@ from src.errors import StitchingError
 from src.features import Correspondence
 
 MIN_MATCHES = 8
-DEFAULT_RANSAC_THRESHOLD = 2.0
+DEFAULT_RANSAC_THRESHOLD = 4.0
 MAX_SCALE = 5.0
 MIN_SCALE = 1.0 / MAX_SCALE
 MIN_INLIER_SPATIAL_COVERAGE = 0.015
@@ -115,7 +115,7 @@ def estimate_homography(
     matrix, mask = cv2.findHomography(
         correspondence.source.astype(np.float64),
         correspondence.target.astype(np.float64),
-        method=getattr(cv2, "USAC_MAGSAC", cv2.RANSAC),
+        method=cv2.RANSAC,
         ransacReprojThreshold=float(ransac_threshold),
         maxIters=int(max_iterations),
         confidence=float(confidence),
