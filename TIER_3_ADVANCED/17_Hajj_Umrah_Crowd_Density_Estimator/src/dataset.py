@@ -95,6 +95,34 @@ def load_image_rgb(path) -> np.ndarray:
         return np.asarray(image.convert("RGB"))
 
 
+def choose_crop_origin(
+    width: int, height: int, crop: int, points: np.ndarray,
+    rng: np.random.Generator, density_aware: bool = False, candidates: int = 12,
+) -> tuple[int, int]:
+    """Choose a random crop, optionally preferring dense annotated regions."""
+    max_x = max(0, int(width) - int(crop))
+    max_y = max(0, int(height) - int(crop))
+
+    def random_origin():
+        x0 = int(rng.integers(0, max_x + 1)) if max_x else 0
+        y0 = int(rng.integers(0, max_y + 1)) if max_y else 0
+        return x0, y0
+
+    pts = np.asarray(points, dtype=np.float64).reshape(-1, 2)
+    if not density_aware or pts.size == 0 or candidates <= 1:
+        return random_origin()
+    options = [random_origin() for _ in range(int(candidates))]
+    counts = [
+        int(((pts[:, 0] >= x0) & (pts[:, 0] < x0 + crop)
+             & (pts[:, 1] >= y0) & (pts[:, 1] < y0 + crop)).sum())
+        for x0, y0 in options
+    ]
+    top_count = max(1, int(np.ceil(len(options) * 0.25)))
+    preferred = np.argsort(np.asarray(counts))[::-1][:top_count]
+    chosen = int(preferred[int(rng.integers(0, len(preferred)))])
+    return options[chosen]
+
+
 class CrowdCropDataset(torch.utils.data.Dataset):
     """Deterministic random crops with density targets.
 
@@ -113,6 +141,8 @@ class CrowdCropDataset(torch.utils.data.Dataset):
         num_crops: int = 600,
         seed: int = 0,
         augment: bool = True,
+        density_aware: bool = False,
+        density_candidates: int = 12,
     ):
         from density import points_to_density_map
 
@@ -123,6 +153,8 @@ class CrowdCropDataset(torch.utils.data.Dataset):
         self.stride = int(stride)
         self.sigma = float(sigma)
         self.augment = bool(augment)
+        self.density_aware = bool(density_aware)
+        self.density_candidates = int(density_candidates)
         self._points_to_density_map = points_to_density_map
         self._points = {s.name: load_points(s.gt_path) for s in self.samples}
         self._sizes = {s.name: image_size(s.image_path) for s in self.samples}
@@ -134,10 +166,11 @@ class CrowdCropDataset(torch.utils.data.Dataset):
         self.specs = []
         for index in order[:num_crops]:
             width, height = self._sizes[self.samples[index].name]
-            max_x = max(0, width - self.crop)
-            max_y = max(0, height - self.crop)
-            x0 = int(rng.integers(0, max_x + 1)) if max_x else 0
-            y0 = int(rng.integers(0, max_y + 1)) if max_y else 0
+            x0, y0 = choose_crop_origin(
+                width, height, self.crop, self._points[self.samples[index].name],
+                rng, density_aware=self.density_aware,
+                candidates=self.density_candidates,
+            )
             flip = bool(self.augment and rng.random() < 0.5)
             self.specs.append((index, x0, y0, flip))
 
