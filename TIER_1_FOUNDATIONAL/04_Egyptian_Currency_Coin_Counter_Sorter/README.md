@@ -156,13 +156,13 @@ Size and denomination, under two scale protocols:
 
 | Metric | Box scale | Fitted scale |
 |---|---|---|
-| Diameter mean absolute error | 5.30 mm | 2.92 mm |
-| Diameter median absolute error | 5.33 mm | 1.84 mm |
-| Diameter 90th percentile absolute error | 7.98 mm | 8.41 mm |
-| Diameter bias | +3.04 mm | -0.70 mm |
-| Denomination accuracy | 1.2% | 20.5% |
-| Coins left unassigned | 69.9% | 44.6% |
-| Total-value mean absolute error per image | 2.60 EGP | 2.07 EGP |
+| Diameter mean absolute error | 5.15 mm | 2.86 mm |
+| Diameter median absolute error | 5.27 mm | 1.73 mm |
+| Diameter 90th percentile absolute error | 8.28 mm | 7.99 mm |
+| Diameter bias | +2.95 mm | -0.68 mm |
+| Denomination accuracy | 1.2% | 19.3% |
+| Coins left unassigned | 68.7% | 44.6% |
+| Total-value mean absolute error per image | 2.61 EGP | 2.13 EGP |
 
 The two protocols differ only in where the millimetres-per-pixel factor comes
 from, because no image in this dataset carries a scale reference:
@@ -196,16 +196,16 @@ Coins are 0.05 to 1.00 EGP, 6 per scene, diameters jittered by up to 0.25 mm.
 |---|---|
 | True positives / false positives / false negatives | 120 / 0 / 0 |
 | Precision / recall / F1 | 1.000 / 1.000 / 1.000 |
-| Diameter mean absolute error | 0.405 mm |
-| Diameter median / 90th percentile absolute error | 0.20 mm / 0.80 mm |
-| Diameter bias | -0.32 mm |
-| Denomination accuracy | 87.5% |
-| Coins left unassigned | 5.8% |
-| Total-value mean absolute error per scene | 0.25 EGP |
-| Total-value mean absolute relative error | 10.1% |
+| Diameter mean absolute error | 0.304 mm |
+| Diameter median / 90th percentile absolute error | 0.27 mm / 0.51 mm |
+| Diameter bias | -0.25 mm |
+| Denomination accuracy | 98.3% |
+| Coins left unassigned | 0.8% |
+| Total-value mean absolute error per scene | 0.005 EGP |
+| Total-value mean absolute relative error | 0.4% |
 
 With the scale deliberately 2% wrong, as a calibration-error probe: denomination
-accuracy 86.7%, diameter MAE 0.426 mm, value MAE 0.222 EGP per scene. The method
+accuracy 94.2%, diameter MAE 0.313 mm, value MAE 0.017 EGP per scene. The method
 tolerates a few percent of scale error because the tolerance band is wider than
 that.
 
@@ -225,6 +225,23 @@ each angle, for 25 cases. It records the actual rasterized diameter, projected
 minor axis, both measurements and their absolute errors. Odd requested diameters
 are rasterized to the next lower even pixel diameter.
 
+The benchmark now also reports a `pipeline` column: the diameter the package itself
+returns for the same rendered coin, which uses the sub-pixel circle fit and falls
+back to the ellipse major axis when the outline is clearly foreshortened.
+
+| Tilt | Hough circle | Ellipse major axis | Pipeline |
+|---|---|---|---|
+| 0° | 2.80 px | 2.95 px | 2.39 px |
+| 15° | 2.40 px | 2.93 px | 0.94 px |
+| 30° | 7.20 px | 2.92 px | 3.31 px |
+| 45° | not detected | 2.98 px | not detected |
+| 60° | not detected | 3.04 px | not detected |
+
+The pipeline beats the raw Hough radius at 0°, 15° and 30°; at 45° and 60° the
+circle Hough stage does not detect the coin at all, so no measurement stage runs.
+The ellipse-only column bypasses detection entirely and is therefore not
+comparable at those angles.
+
 This is a geometry diagnostic using isolated coins and orthographic foreshortening.
 It is not a real-photo evaluation, does not model perspective, occlusion or
 touching coins, and does not replace the production detector. The CI run stores
@@ -232,8 +249,12 @@ the JSON report as the `project-04-oblique-geometry-report` artifact.
 
 ### Why the two differ
 
-The same code reaches 87.5% denomination accuracy on controlled geometry and
-20.5% on the public photos. The measured reasons:
+The same code reaches 98.3% denomination accuracy on controlled geometry and
+19.3% on the public photos. The sub-pixel measurement added in this revision moved
+the controlled number from 87.5% to 98.3% (unassigned 5.8% to 0.8%) and the public
+number from 20.5% to 19.3%, which is one coin out of 83 and inside the noise of a
+13-image set. That null result is the useful finding: on real photos the radius is
+not the limiting factor, the scale is. The measured reasons:
 
 - **The coins are seen at an angle.** The median aspect ratio of the annotated
   boxes, after undoing the flip augmentation, is 0.76: one axis of each coin is

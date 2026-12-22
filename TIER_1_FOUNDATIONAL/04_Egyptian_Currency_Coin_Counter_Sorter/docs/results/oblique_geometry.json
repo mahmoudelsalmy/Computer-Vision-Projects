@@ -1,0 +1,415 @@
+{
+  "benchmark": "controlled_orthographic_oblique_coin_geometry",
+  "seed": 2026,
+  "angles_deg": [
+    0.0,
+    15.0,
+    30.0,
+    45.0,
+    60.0
+  ],
+  "diameters_px": [
+    90,
+    95,
+    105,
+    115,
+    125
+  ],
+  "rendered_diameters_px": [
+    90,
+    94,
+    104,
+    114,
+    124
+  ],
+  "note": "Synthetic isolated coins; the pipeline column is the diameter the package reports (sub-pixel circle fit, major axis when the outline is clearly foreshortened); odd requested diameters are rasterized to the nearest lower even pixel diameter (see rendered_diameters_px and per-record ground_truth_diameter_px). Ellipse major axis is expected to preserve diameter under orthographic tilt. Not a real-photo accuracy claim.",
+  "summary": {
+    "0": {
+      "hough": {
+        "measured": 5,
+        "total": 5,
+        "mae_px": 2.8
+      },
+      "ellipse_major": {
+        "measured": 5,
+        "total": 5,
+        "mae_px": 2.951
+      },
+      "pipeline": {
+        "measured": 5,
+        "total": 5,
+        "mae_px": 2.392
+      }
+    },
+    "15": {
+      "hough": {
+        "measured": 5,
+        "total": 5,
+        "mae_px": 2.4
+      },
+      "ellipse_major": {
+        "measured": 5,
+        "total": 5,
+        "mae_px": 2.93
+      },
+      "pipeline": {
+        "measured": 5,
+        "total": 5,
+        "mae_px": 0.944
+      }
+    },
+    "30": {
+      "hough": {
+        "measured": 5,
+        "total": 5,
+        "mae_px": 7.2
+      },
+      "ellipse_major": {
+        "measured": 5,
+        "total": 5,
+        "mae_px": 2.915
+      },
+      "pipeline": {
+        "measured": 5,
+        "total": 5,
+        "mae_px": 3.314
+      }
+    },
+    "45": {
+      "hough": {
+        "measured": 0,
+        "total": 5,
+        "mae_px": null
+      },
+      "ellipse_major": {
+        "measured": 5,
+        "total": 5,
+        "mae_px": 2.98
+      },
+      "pipeline": {
+        "measured": 0,
+        "total": 5,
+        "mae_px": null
+      }
+    },
+    "60": {
+      "hough": {
+        "measured": 0,
+        "total": 5,
+        "mae_px": null
+      },
+      "ellipse_major": {
+        "measured": 5,
+        "total": 5,
+        "mae_px": 3.041
+      },
+      "pipeline": {
+        "measured": 0,
+        "total": 5,
+        "mae_px": null
+      }
+    }
+  },
+  "records": [
+    {
+      "angle_deg": 0.0,
+      "ground_truth_diameter_px": 90.0,
+      "projected_minor_axis_px": 90.0,
+      "hough_diameter_px": 94.0,
+      "pipeline_diameter_px": 92.663,
+      "pipeline_abs_error_px": 2.663,
+      "ellipse_major_diameter_px": 92.966,
+      "ellipse_minor_diameter_px": 92.821,
+      "hough_abs_error_px": 4.0,
+      "ellipse_major_abs_error_px": 2.966
+    },
+    {
+      "angle_deg": 0.0,
+      "ground_truth_diameter_px": 94.0,
+      "projected_minor_axis_px": 94.0,
+      "hough_diameter_px": 96.0,
+      "pipeline_diameter_px": 97.506,
+      "pipeline_abs_error_px": 3.506,
+      "ellipse_major_diameter_px": 96.92,
+      "ellipse_minor_diameter_px": 96.865,
+      "hough_abs_error_px": 2.0,
+      "ellipse_major_abs_error_px": 2.92
+    },
+    {
+      "angle_deg": 0.0,
+      "ground_truth_diameter_px": 104.0,
+      "projected_minor_axis_px": 104.0,
+      "hough_diameter_px": 106.0,
+      "pipeline_diameter_px": 106.483,
+      "pipeline_abs_error_px": 2.483,
+      "ellipse_major_diameter_px": 106.929,
+      "ellipse_minor_diameter_px": 106.884,
+      "hough_abs_error_px": 2.0,
+      "ellipse_major_abs_error_px": 2.929
+    },
+    {
+      "angle_deg": 0.0,
+      "ground_truth_diameter_px": 114.0,
+      "projected_minor_axis_px": 114.0,
+      "hough_diameter_px": 116.0,
+      "pipeline_diameter_px": 114.692,
+      "pipeline_abs_error_px": 0.692,
+      "ellipse_major_diameter_px": 116.994,
+      "ellipse_minor_diameter_px": 116.852,
+      "hough_abs_error_px": 2.0,
+      "ellipse_major_abs_error_px": 2.994
+    },
+    {
+      "angle_deg": 0.0,
+      "ground_truth_diameter_px": 124.0,
+      "projected_minor_axis_px": 124.0,
+      "hough_diameter_px": 128.0,
+      "pipeline_diameter_px": 126.618,
+      "pipeline_abs_error_px": 2.618,
+      "ellipse_major_diameter_px": 126.944,
+      "ellipse_minor_diameter_px": 126.83,
+      "hough_abs_error_px": 4.0,
+      "ellipse_major_abs_error_px": 2.944
+    },
+    {
+      "angle_deg": 15.0,
+      "ground_truth_diameter_px": 90.0,
+      "projected_minor_axis_px": 86.933,
+      "hough_diameter_px": 90.0,
+      "pipeline_diameter_px": 90.221,
+      "pipeline_abs_error_px": 0.221,
+      "ellipse_major_diameter_px": 92.989,
+      "ellipse_minor_diameter_px": 90.094,
+      "hough_abs_error_px": 0.0,
+      "ellipse_major_abs_error_px": 2.989
+    },
+    {
+      "angle_deg": 15.0,
+      "ground_truth_diameter_px": 94.0,
+      "projected_minor_axis_px": 90.797,
+      "hough_diameter_px": 88.0,
+      "pipeline_diameter_px": 94.409,
+      "pipeline_abs_error_px": 0.409,
+      "ellipse_major_diameter_px": 96.878,
+      "ellipse_minor_diameter_px": 93.875,
+      "hough_abs_error_px": 6.0,
+      "ellipse_major_abs_error_px": 2.878
+    },
+    {
+      "angle_deg": 15.0,
+      "ground_truth_diameter_px": 104.0,
+      "projected_minor_axis_px": 100.456,
+      "hough_diameter_px": 104.0,
+      "pipeline_diameter_px": 105.771,
+      "pipeline_abs_error_px": 1.771,
+      "ellipse_major_diameter_px": 106.922,
+      "ellipse_minor_diameter_px": 103.335,
+      "hough_abs_error_px": 0.0,
+      "ellipse_major_abs_error_px": 2.922
+    },
+    {
+      "angle_deg": 15.0,
+      "ground_truth_diameter_px": 114.0,
+      "projected_minor_axis_px": 110.116,
+      "hough_diameter_px": 112.0,
+      "pipeline_diameter_px": 115.859,
+      "pipeline_abs_error_px": 1.859,
+      "ellipse_major_diameter_px": 116.921,
+      "ellipse_minor_diameter_px": 112.805,
+      "hough_abs_error_px": 2.0,
+      "ellipse_major_abs_error_px": 2.921
+    },
+    {
+      "angle_deg": 15.0,
+      "ground_truth_diameter_px": 124.0,
+      "projected_minor_axis_px": 119.775,
+      "hough_diameter_px": 120.0,
+      "pipeline_diameter_px": 124.459,
+      "pipeline_abs_error_px": 0.459,
+      "ellipse_major_diameter_px": 126.939,
+      "ellipse_minor_diameter_px": 122.478,
+      "hough_abs_error_px": 4.0,
+      "ellipse_major_abs_error_px": 2.939
+    },
+    {
+      "angle_deg": 30.0,
+      "ground_truth_diameter_px": 90.0,
+      "projected_minor_axis_px": 77.942,
+      "hough_diameter_px": 92.0,
+      "pipeline_diameter_px": 93.502,
+      "pipeline_abs_error_px": 3.502,
+      "ellipse_major_diameter_px": 92.958,
+      "ellipse_minor_diameter_px": 80.432,
+      "hough_abs_error_px": 2.0,
+      "ellipse_major_abs_error_px": 2.958
+    },
+    {
+      "angle_deg": 30.0,
+      "ground_truth_diameter_px": 94.0,
+      "projected_minor_axis_px": 81.406,
+      "hough_diameter_px": 94.0,
+      "pipeline_diameter_px": 97.234,
+      "pipeline_abs_error_px": 3.234,
+      "ellipse_major_diameter_px": 96.842,
+      "ellipse_minor_diameter_px": 84.097,
+      "hough_abs_error_px": 0.0,
+      "ellipse_major_abs_error_px": 2.842
+    },
+    {
+      "angle_deg": 30.0,
+      "ground_truth_diameter_px": 104.0,
+      "projected_minor_axis_px": 90.067,
+      "hough_diameter_px": 106.0,
+      "pipeline_diameter_px": 107.406,
+      "pipeline_abs_error_px": 3.406,
+      "ellipse_major_diameter_px": 106.923,
+      "ellipse_minor_diameter_px": 92.549,
+      "hough_abs_error_px": 2.0,
+      "ellipse_major_abs_error_px": 2.923
+    },
+    {
+      "angle_deg": 30.0,
+      "ground_truth_diameter_px": 114.0,
+      "projected_minor_axis_px": 98.727,
+      "hough_diameter_px": 102.0,
+      "pipeline_diameter_px": 117.142,
+      "pipeline_abs_error_px": 3.142,
+      "ellipse_major_diameter_px": 116.965,
+      "ellipse_minor_diameter_px": 100.993,
+      "hough_abs_error_px": 12.0,
+      "ellipse_major_abs_error_px": 2.965
+    },
+    {
+      "angle_deg": 30.0,
+      "ground_truth_diameter_px": 124.0,
+      "projected_minor_axis_px": 107.387,
+      "hough_diameter_px": 104.0,
+      "pipeline_diameter_px": 127.286,
+      "pipeline_abs_error_px": 3.286,
+      "ellipse_major_diameter_px": 126.886,
+      "ellipse_minor_diameter_px": 109.925,
+      "hough_abs_error_px": 20.0,
+      "ellipse_major_abs_error_px": 2.886
+    },
+    {
+      "angle_deg": 45.0,
+      "ground_truth_diameter_px": 90.0,
+      "projected_minor_axis_px": 63.64,
+      "hough_diameter_px": null,
+      "pipeline_diameter_px": null,
+      "pipeline_abs_error_px": null,
+      "ellipse_major_diameter_px": 92.901,
+      "ellipse_minor_diameter_px": 65.621,
+      "hough_abs_error_px": null,
+      "ellipse_major_abs_error_px": 2.901
+    },
+    {
+      "angle_deg": 45.0,
+      "ground_truth_diameter_px": 94.0,
+      "projected_minor_axis_px": 66.468,
+      "hough_diameter_px": null,
+      "pipeline_diameter_px": null,
+      "pipeline_abs_error_px": null,
+      "ellipse_major_diameter_px": 96.866,
+      "ellipse_minor_diameter_px": 68.273,
+      "hough_abs_error_px": null,
+      "ellipse_major_abs_error_px": 2.866
+    },
+    {
+      "angle_deg": 45.0,
+      "ground_truth_diameter_px": 104.0,
+      "projected_minor_axis_px": 73.539,
+      "hough_diameter_px": null,
+      "pipeline_diameter_px": null,
+      "pipeline_abs_error_px": null,
+      "ellipse_major_diameter_px": 107.024,
+      "ellipse_minor_diameter_px": 75.457,
+      "hough_abs_error_px": null,
+      "ellipse_major_abs_error_px": 3.024
+    },
+    {
+      "angle_deg": 45.0,
+      "ground_truth_diameter_px": 114.0,
+      "projected_minor_axis_px": 80.61,
+      "hough_diameter_px": null,
+      "pipeline_diameter_px": null,
+      "pipeline_abs_error_px": null,
+      "ellipse_major_diameter_px": 117.006,
+      "ellipse_minor_diameter_px": 82.505,
+      "hough_abs_error_px": null,
+      "ellipse_major_abs_error_px": 3.006
+    },
+    {
+      "angle_deg": 45.0,
+      "ground_truth_diameter_px": 124.0,
+      "projected_minor_axis_px": 87.681,
+      "hough_diameter_px": null,
+      "pipeline_diameter_px": null,
+      "pipeline_abs_error_px": null,
+      "ellipse_major_diameter_px": 127.102,
+      "ellipse_minor_diameter_px": 89.558,
+      "hough_abs_error_px": null,
+      "ellipse_major_abs_error_px": 3.102
+    },
+    {
+      "angle_deg": 60.0,
+      "ground_truth_diameter_px": 90.0,
+      "projected_minor_axis_px": 45.0,
+      "hough_diameter_px": null,
+      "pipeline_diameter_px": null,
+      "pipeline_abs_error_px": null,
+      "ellipse_major_diameter_px": 93.026,
+      "ellipse_minor_diameter_px": 46.06,
+      "hough_abs_error_px": null,
+      "ellipse_major_abs_error_px": 3.026
+    },
+    {
+      "angle_deg": 60.0,
+      "ground_truth_diameter_px": 94.0,
+      "projected_minor_axis_px": 47.0,
+      "hough_diameter_px": null,
+      "pipeline_diameter_px": null,
+      "pipeline_abs_error_px": null,
+      "ellipse_major_diameter_px": 96.85,
+      "ellipse_minor_diameter_px": 48.058,
+      "hough_abs_error_px": null,
+      "ellipse_major_abs_error_px": 2.85
+    },
+    {
+      "angle_deg": 60.0,
+      "ground_truth_diameter_px": 104.0,
+      "projected_minor_axis_px": 52.0,
+      "hough_diameter_px": null,
+      "pipeline_diameter_px": null,
+      "pipeline_abs_error_px": null,
+      "ellipse_major_diameter_px": 107.248,
+      "ellipse_minor_diameter_px": 52.699,
+      "hough_abs_error_px": null,
+      "ellipse_major_abs_error_px": 3.248
+    },
+    {
+      "angle_deg": 60.0,
+      "ground_truth_diameter_px": 114.0,
+      "projected_minor_axis_px": 57.0,
+      "hough_diameter_px": null,
+      "pipeline_diameter_px": null,
+      "pipeline_abs_error_px": null,
+      "ellipse_major_diameter_px": 116.957,
+      "ellipse_minor_diameter_px": 58.038,
+      "hough_abs_error_px": null,
+      "ellipse_major_abs_error_px": 2.957
+    },
+    {
+      "angle_deg": 60.0,
+      "ground_truth_diameter_px": 124.0,
+      "projected_minor_axis_px": 62.0,
+      "hough_diameter_px": null,
+      "pipeline_diameter_px": null,
+      "pipeline_abs_error_px": null,
+      "ellipse_major_diameter_px": 127.124,
+      "ellipse_minor_diameter_px": 62.807,
+      "hough_abs_error_px": null,
+      "ellipse_major_abs_error_px": 3.124
+    }
+  ]
+}

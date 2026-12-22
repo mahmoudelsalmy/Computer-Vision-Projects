@@ -44,8 +44,16 @@ def scene_record(
     mm_per_px: float,
 ) -> Tuple[Dict, Dict]:
     result = count_coins(image, mm_per_px, denominations, params)
+    # The scored diameter is the one the pipeline reports (``DetectedCoin.diameter_mm``),
+    # which uses the sub-pixel radius when the edge fit succeeded. The integer
+    # radius is kept only for the centre-in-box matching below.
     predictions = [
-        {"x": coin.circle.x, "y": coin.circle.y, "radius_px": coin.circle.radius}
+        {
+            "x": coin.circle.x,
+            "y": coin.circle.y,
+            "radius_px": coin.circle.radius,
+            "diameter_mm": coin.diameter_mm,
+        }
         for coin in result.coins
     ]
     boxes = [
@@ -67,7 +75,7 @@ def scene_record(
 
     errors, correct, unassigned, predicted = [], 0, 0, 0.0
     for index, truth_index in pairs:
-        measured = 2.0 * predictions[index]["radius_px"] * mm_per_px
+        measured = predictions[index]["diameter_mm"]
         nominal = denominations[boxes[truth_index]["label"]].diameter_mm
         assignment = assign_denomination(measured, denominations)
         errors.append(measured - nominal)

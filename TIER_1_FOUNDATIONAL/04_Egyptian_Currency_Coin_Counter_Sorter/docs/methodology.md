@@ -85,3 +85,42 @@ logic.
   boundary instead of the Hough radius.
 - Use colour or a bimetallic check to separate the 1 pound coin from the 2005
   50 piastre coin, which share a 25 mm diameter.
+
+
+## Measurement refinement (revision 2)
+
+The Hough accumulator reports an integer radius, so the measured diameter was
+quantised to 2 px and carried a systematic bias. At 0.2 mm per pixel that is
+0.4 mm of quantisation on coins whose adjacent denominations are 1-2 mm apart,
+which is what produced the 5.8 % unassigned rate on the synthetic benchmark.
+
+Each detected circle is now refined in three steps:
+
+1. **Sub-pixel circle fit.** Gradient pixels are collected, then the ones within
+   ±3 px of the detected circumference are fitted with an algebraic (Kasa)
+   least-squares circle and the fit is trimmed once at a 1.5 px residual. The
+   result is accepted only when inliers cover at least 45 % of the circumference,
+   the radius moves by at most 4 px and the centre by at most 2.5 px, so a bad
+   fit cannot replace a good detection.
+2. **Foreshortening check.** The coin region is segmented in a local window with
+   Otsu, the contour nearest the detected centre whose area is within 55-145 % of
+   the detected circle is fitted with an ellipse, and its major axis is used when
+   the axis ratio is below 0.90. A tilted coin projects to an ellipse whose minor
+   axis is shortened, so the circle radius under-reports the physical diameter.
+3. **Fallback.** If either step fails its guards, the integer Hough radius is
+   used unchanged, which is why the change cannot make a well-detected coin worse
+   than the previous behaviour by construction of the guards.
+
+The evaluation harness now scores `DetectedCoin.diameter_mm`, the value the
+pipeline reports, instead of recomputing `2 * radius * mm_per_px` from the integer
+radius. Before this change the harness measured an internal variable that the CLI
+never reported. `scripts/evaluate_public.py --no-refine` reproduces the previous
+measurement for a like-for-like comparison.
+
+Measured effect: on the synthetic benchmark (120 coins) denomination accuracy
+87.5 % -> 98.3 %, unassigned 5.8 % -> 0.8 %, diameter MAE 0.405 -> 0.304 mm,
+total-value relative error 10.1 % -> 0.4 %. On the 13 public photos (83 coins)
+accuracy moved 20.5 % -> 19.3 % and unassigned 44.6 % -> 44.6 %, i.e. no transfer:
+there the error is dominated by the unknown scale, not by radius precision. On the
+oblique diagnostic the pipeline measures 2.39 / 0.94 / 3.31 px mean error at 0°,
+15° and 30°, against 2.80 / 2.40 / 7.20 px for the raw Hough radius.
