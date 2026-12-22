@@ -1,0 +1,109 @@
+# Project Completion Report
+
+Repository: https://github.com/mahmoudelsalmy/Computer-Vision-Projects
+Report date: 23 December 2026. Main at the time of writing: `2993820` plus this branch.
+
+This report states what each project actually does, on what data, with what measured
+result, and what it cannot do. It does not treat existing code as evidence of completion.
+
+## How to read the status column
+
+| Status | Meaning |
+| --- | --- |
+| COMPLETE AND VERIFIED | Real data, a measured result on a held-out split, tests that pass on a fresh clone. |
+| IMPLEMENTED BUT NOT FULLY VALIDATED | The pipeline runs end to end, but the real-data evaluation is thin, partial or smoke-tested only. |
+| PARTIALLY COMPLETE | A core part of the stated task does not work or has no real-data evidence. |
+| BLOCKED BY EXTERNAL DATA OR HARDWARE | Cannot run end to end without data or hardware this environment cannot obtain. |
+| NEEDS RESEARCH OR REDESIGN | The approach itself does not meet the stated goal and needs rethinking. |
+
+## Status table
+
+| # | Project | Status | Real data | Measured result | Tests |
+| --- | --- | --- | --- | --- | --- |
+| 01 | Document ID Scanner | COMPLETE AND VERIFIED | SmartDoc 2015, 150 real frames | Detection 80.0 %, success at IoU 0.50 70.7 %; cluttered desk still 0/30 | 51 passed |
+| 02 | Lane and Vehicle Edge Detector | IMPLEMENTED BUT NOT FULLY VALIDATED | KITTI (account required), 120 train frames | Synthetic F1 0.579; real-road recall 0.076 | 115 passed |
+| 03 | Panorama Stitcher | COMPLETE AND VERIFIED | HPatches, 8 sequences, 48 photographs | Synthetic and real benchmarks with recorded homography ground truth | 50 passed |
+| 04 | Egyptian Coin Counter | IMPLEMENTED BUT NOT FULLY VALIDATED | Two Kaggle coin sets, 99+ photographs | Synthetic denomination 98.3 %; public photographs 19.3 % | 75 passed |
+| 05 | Bubble Sheet Grader | IMPLEMENTED BUT NOT FULLY VALIDATED | OMRChecker community scans | Recorded per-photo verdicts; synthetic grading benchmark | 53 passed |
+| 06 | Sports Court Line Detector | PARTIALLY COMPLETE | 60 real court frames | 12 usable homographies, mean corner error 120.0 px; three fixes measured and reverted | 53 passed |
+| 07 | Smart Parking Occupancy | COMPLETE AND VERIFIED | PKLot UFPR05, 12 frames, 40 bays | Accuracy 0.9699 raw, 0.9671 smoothed, balanced 0.7756 | 46 passed |
+| 08 | Produce Sizer | PARTIALLY COMPLETE | None licensed for use | Synthetic only: 55.33 / 52.33 / 50.20 / 45.25 mm against 55 / 52 / 50 / 45 | 58 passed |
+| 09 | ID and Luggage Tag Rectifier | IMPLEMENTED BUT NOT FULLY VALIDATED | CORD v2, 40 receipts, 370 lines | Real rectification measured; receipts are a proxy for tags | 65 passed, 3 skipped |
+| 10 | Multi-Exposure HDR Fusion | IMPLEMENTED BUT NOT FULLY VALIDATED | None; synthetic by design | Synthetic radiance error with exact ground truth | exit 0, 87 test functions |
+| 11 | Build Your Own ISP | IMPLEMENTED BUT NOT FULLY VALIDATED | None; synthetic by design | Per-stage comparison against the ideal image | 145 passed |
+| 12 | AR Exhibit Guide | IMPLEMENTED BUT NOT FULLY VALIDATED | 5 real photographs | 3 of 5 carry markers, 36 markers detected; calibration checked against known intrinsics | 108 passed |
+| 13 | Crop Leaf Disease Classifier | COMPLETE AND VERIFIED (species task) | PlantVillage 8,141 images; EgyPLI 3,588 images | PlantVillage clean 0.9278 with flip TTA; EgyPLI species accuracy 0.9208, macro F1 0.9125 | 59 passed |
+| 14 | Arabic OCR | IMPLEMENTED BUT NOT FULLY VALIDATED | AHCD, 13,440 train and 3,360 test | One epoch smoke run: validation accuracy 0.6674 in 25.5 s; documented run is ten epochs | 42 passed |
+| 15 | Deepfake Frame Detector | BLOCKED BY EXTERNAL DATA OR HARDWARE | UTKFace is research-only, no open licence | None claimed | 35 passed |
+| 16 | Cairo Junction Vehicle Counter | COMPLETE AND VERIFIED | BMD-45, 48 frames, 75 crossings | Baseline precision 0.952 / recall 0.787; improved 0.925 / 0.827 | 54 passed |
+| 17 | Crowd Density Estimator | IMPLEMENTED BUT NOT FULLY VALIDATED | ShanghaiTech mirror, part A and part B | 20-step smoke run only; documented run is 1,500 steps | 63 passed, 1 skipped |
+| 18 | Medical Imaging Screening | IMPLEMENTED BUT NOT FULLY VALIDATED | Kermany chest X-ray set | Fetch and splits verified; the four-epoch training run was not completed in the verification pass | 53 passed |
+
+## Datasets integrated
+
+| Project | Dataset | Licence | How it arrives |
+| --- | --- | --- | --- |
+| 01 | SmartDoc 2015 Challenge 1 | CC BY 4.0 | `scripts/fetch_data.py`, 1.0 GB archive, SHA-256 verified |
+| 02 | KITTI | KITTI terms, account required | Manual, not automated |
+| 03 | HPatches | MIT | Manual download |
+| 04 | Egyptian coins (two Kaggle sets) | as listed on Kaggle | `scripts/fetch_data.py`, no credentials |
+| 05 | OMRChecker sample scans | MIT (repository-wide) | Manual, recorded in `evaluation/real_photo_sources.json` |
+| 06 | Tennis court keypoints (Kaggle) | CDLA-Permissive-1.0 | `scripts/fetch_real_frames.py` |
+| 07 | PKLot | as stated by the dataset page | `scripts/fetch_pklot.py` |
+| 08 | none licensed | n/a | n/a |
+| 09 | CORD v2 | as stated by the dataset card | `scripts/fetch_cord.py` |
+| 10, 11 | none; synthetic | n/a | generated |
+| 12 | AprilTag images | BSD-2 | `AprilRobotics/apriltag-imgs` |
+| 13 | PlantVillage | CC BY-SA 3.0 | `python -m src.fetch_data` |
+| 13 | EgyPLI | CC BY 4.0 | Kaggle API endpoint behind the DOI, `curl -sL`, no credentials |
+| 14 | AHCD | ODbL 1.0 + DbCL 1.0 | `scripts/fetch_ahcd.py` |
+| 15 | UTKFace | research-only, no open licence | not obtainable here |
+| 16 | BMD-45 | CC BY 4.0 | `scripts/fetch_bmd45.py --frames 48` |
+| 17 | ShanghaiTech (Kaggle mirror) | academic use, mirror licence unknown | `scripts/fetch_dataset.py` |
+| 18 | Chest X-Ray (Kermany) | not claimed by this repository | `src/fetch_data.py` |
+
+Every project has a `docs/dataset_sources.md` recording the source, licence, size, classes,
+fetch command and limitations.
+
+## Experiments actually run
+
+- Project 01: 150 real SmartDoc frames before and after the detector rebuild, plus the synthetic corner benchmark.
+- Project 04: 120-coin synthetic benchmark and the public-photograph benchmark, before and after the sub-pixel fit.
+- Project 06: 60 real court frames with three attempted fixes, all measured and reverted.
+- Project 07: PKLot UFPR05 preparation and evaluation, 40 bays over 12 frames.
+- Project 13: PlantVillage clean, lighting and background evaluations with and without flip TTA; EgyPLI species classification on a group-aware split, six epochs, seed 42.
+- Project 16: BMD-45 clip reconstruction and counting evaluation, 75 annotated crossings.
+- Project 02: threshold sweep on a dev seed, reported on a disjoint test seed.
+- Project 14: one epoch on AHCD as a pipeline check.
+- Project 17: 20 steps on ShanghaiTech part A as a pipeline check.
+
+Published literature numbers are kept separate from these measurements everywhere.
+
+## Tests executed
+
+Fresh clone, clean virtual environment per project, that project's own requirements, its
+documented command, then its suite. 1,110 tests reported as passing across the seventeen
+suites that print a count, plus project 10's suite at exit 0 with 87 test functions. Full
+log: `verify.log` attached to the audit report of 22 December 2026.
+
+## Missing external dependencies and blockers
+
+- **Project 02:** KITTI requires an account and licence acceptance. Everything else is automated.
+- **Project 15:** UTKFace is research-only with no open licence. The build step needs those chips; no unlicensed re-upload is used. This is the one project that cannot run end to end.
+- **Project 08:** no licensed real photograph dataset with a printed scale reference was found.
+- **Project 06:** the failure mode is understood (singles-court selection) but no fix survived measurement.
+- **Project 13:** the EgyPLI release ships no per-image health label and no plant or capture identifier, so the healthy-vs-diseased task stays unrun and capture groups are derived from filename timestamps.
+
+## What a reader still cannot get from this repository
+
+- A real-road lane or vehicle number for project 02 beyond the documented KITTI recall of 0.076.
+- A real-data result for project 08.
+- A working end-to-end run for project 15.
+- A healthy-versus-diseased result on EgyPLI.
+
+## GitHub state
+
+- Merged in this round: #71 (EgyPLI intake and measured species result, plus the `train_egypli.py` JSON fix) and #72 (dataset sources for nine projects).
+- Open: this branch and #73 (dataset sources for the remaining nine projects).
+- No history rewrite, no force-push, no branch deleted except merged feature branches, no secret committed.
+- Commits are authored as the repository owner with no co-author trailer.
