@@ -32,20 +32,22 @@ sign-in. Keep the archive and extracted images outside Git history.
 
 The published data card describes species and health labels. The downloaded
 archive layout shown in the paper groups files by species. Do not infer health
-status from image appearance or invent disease subtype labels. Export/prepare
-the annotations as a CSV with these columns:
+status or capture groups from image appearance or folder names. The CSV must
+contain these columns:
 
 ```csv
 relative_path,species,health,group_id
 Apple/img1.jpg,apple,healthy,apple-plant-001
-Apple/img2.jpg,apple,diseased,apple-plant-002
+Apple/img2.jpg,apple,diseased,apple-plant-001
 ```
 
 The rows above are schema examples only, not actual EgyPLI labels. Use the
-author-provided labels for every real row. `group_id` should identify the same
-plant/leaf/capture session where multiple images are related. If the archive
-does not provide enough information to populate health labels or group IDs,
-pause and request the official annotation table rather than guessing.
+author-provided labels for every real row. **group_id is required** and must
+identify the same plant/leaf/capture session where images are related. If the
+release does not provide enough information to assign authoritative group IDs,
+pause and request clarification from the dataset authors. Do not default to
+one group per file: that would permit related images to cross splits and would
+invalidate the leakage-aware benchmark claim.
 
 ## Validate and build leakage-aware manifests
 
@@ -67,12 +69,12 @@ It never copies the images into Git and never modifies PlantVillage manifests.
 After the official images and authoritative annotation CSV have been downloaded/extracted and the manifests have been generated, run the two independent tasks:
 
 ```bash
-python -m src.train_egypli --task species \\
-  --manifest data/external/egypli/species_manifest.csv \\
+python -m src.train_egypli --task species \
+  --manifest data/external/egypli/species_manifest.csv \
   --images /path/to/EgyPLIDataset --out data/output/egypli
 
-python -m src.train_egypli --task health \\
-  --manifest data/external/egypli/health_manifest.csv \\
+python -m src.train_egypli --task health \
+  --manifest data/external/egypli/health_manifest.csv \
   --images /path/to/EgyPLIDataset --out data/output/egypli
 ```
 
@@ -86,6 +88,6 @@ obtained, and record that choice when comparing results.
 ## Evaluation status
 
 No EgyPLI accuracy is published by this repository until the official archive
-and its authoritative per-image annotations are available locally and the
-two held-out evaluations have actually run. Keep the existing PlantVillage
-38-class metrics in their own table.
+and its authoritative per-image annotations and group IDs are available locally
+and the two held-out evaluations have actually run. Keep the existing
+PlantVillage 38-class metrics in their own table.
