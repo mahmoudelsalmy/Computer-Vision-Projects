@@ -1,17 +1,11 @@
 """Validate and prepare the official EgyPLI archive for an external benchmark.
 
 The dataset is downloaded from the DOI/Kaggle page by the user (Kaggle may
-require an authenticated session). This script never guesses health labels:
-the annotation CSV must explicitly provide them.
+require an authenticated session). This script never guesses health labels
+or capture groups: both must be explicitly provided by the data source.
 
 Required CSV columns:
-    relative_path,species,health
-Optional:
-    group_id
-
-If group_id is omitted, each image is treated as its own independent group.
-That is only valid if each file is a distinct capture; provide group_id when
-multiple images come from the same leaf/plant/session to prevent leakage.
+    relative_path,species,health,group_id
 """
 from __future__ import annotations
 
@@ -29,7 +23,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 SPECIES = {"apple", "berry", "fig", "guava", "orange", "plum", "persimmon", "tomato"}
 HEALTH = {"healthy", "diseased"}
-REQUIRED = {"relative_path", "species", "health"}
+REQUIRED = {"relative_path", "species", "health", "group_id"}
 
 
 def sha256(path: Path) -> str:
@@ -59,10 +53,13 @@ def read_annotations(csv_path: Path, image_root: Path) -> List[Dict[str, str]]:
             seen_paths.add(rel)
             species = (raw.get("species") or "").strip().lower()
             health = (raw.get("health") or "").strip().lower()
+            group = (raw.get("group_id") or "").strip()
             if species not in SPECIES:
                 raise ValueError(f"unknown species at CSV line {line}: {species!r}")
             if health not in HEALTH:
                 raise ValueError(f"health must be healthy/diseased at CSV line {line}: {health!r}")
+            if not group:
+                raise ValueError(f"group_id is required at CSV line {line}; do not assume each image is independent")
             image_path = (image_root / rel).resolve()
             root = image_root.resolve()
             if os.path.commonpath((str(root), str(image_path))) != str(root):
@@ -74,7 +71,6 @@ def read_annotations(csv_path: Path, image_root: Path) -> List[Dict[str, str]]:
                     image.verify()
             except Exception as exc:
                 raise ValueError(f"invalid image at CSV line {line}: {image_path}: {exc}") from exc
-            group = (raw.get("group_id") or "").strip() or rel
             rows.append({
                 "relative_path": rel,
                 "species": species,
@@ -111,11 +107,7 @@ def make_grouped_splits(rows: List[Dict[str, str]], task: str, seed: int = 42):
     if train_groups & val_groups or train_groups & test_groups or val_groups & test_groups:
         raise AssertionError("group leakage across train/validation/test")
     output = []
-    for split, indexes in (
-        ("train", train_idx),
-        ("val", val_idx),
-        ("test", None),
-    ):
+    for split, indexes in (("train", train_idx), ("val", val_idx), ("test", None)):
         selected = [trainval[i] for i in indexes] if indexes is not None else [rows[i] for i in test_idx]
         for row in selected:
             output.append({
@@ -140,7 +132,7 @@ def write_manifest(rows, path: Path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", required=True, help="root containing the extracted EgyPLI species folders")
-    parser.add_argument("--annotations", required=True, help="CSV with relative_path,species,health[,group_id]")
+    parser.add_argument("--annotations", required=True, help="CSV with relative_path,species,health,group_id")
     parser.add_argument("--out", default="data/external/egypli")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args(argv)
