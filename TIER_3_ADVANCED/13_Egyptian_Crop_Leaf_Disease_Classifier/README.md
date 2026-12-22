@@ -13,6 +13,10 @@ Compare hand-crafted colour/texture features with transfer learning for crop lea
 * Two stress evaluations and two region probes that quantify the background-bias weakness of PlantVillage.
 * A pytest suite that runs without the dataset.
 
+## Real Egyptian field-data benchmark (EgyPLI)
+
+See [EgyPLI external benchmark intake](docs/egypli_external_benchmark.md) for the official source, task definitions, annotation requirements, and leakage-aware manifest preparation. EgyPLI is a separate 8-species and healthy/diseased benchmark; it does not replace the existing 38-class PlantVillage experiment. No EgyPLI score is claimed until the official per-image annotations have been obtained and the held-out benchmark has run.
+
 ## Data
 
 PlantVillage, obtained from the public Kaggle mirror `abdallahalidev/plantvillage-dataset` over the plain HTTP API (no credentials). `src/fetch_data.py` downloads the archive and extracts only the files named in the split manifest.

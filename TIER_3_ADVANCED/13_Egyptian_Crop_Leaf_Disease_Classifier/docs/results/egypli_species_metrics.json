@@ -1,0 +1,204 @@
+{
+  "dataset": "EgyPLI",
+  "source_doi": "10.34740/kaggle/dsv/9782525",
+  "task": "species",
+  "classes": [
+    "Apple",
+    "Berry",
+    "Fig",
+    "Guava",
+    "Orange",
+    "Palm",
+    "Persimmon",
+    "Tomato"
+  ],
+  "split_counts": {
+    "train": 2376,
+    "val": 631,
+    "test": 581
+  },
+  "class_counts": {
+    "train": {
+      "Apple": 387,
+      "Berry": 172,
+      "Fig": 340,
+      "Guava": 346,
+      "Orange": 405,
+      "Palm": 296,
+      "Persimmon": 328,
+      "Tomato": 102
+    },
+    "val": {
+      "Apple": 69,
+      "Berry": 89,
+      "Fig": 99,
+      "Guava": 83,
+      "Orange": 76,
+      "Palm": 101,
+      "Persimmon": 89,
+      "Tomato": 25
+    },
+    "test": {
+      "Apple": 63,
+      "Berry": 79,
+      "Fig": 69,
+      "Guava": 91,
+      "Orange": 66,
+      "Palm": 71,
+      "Persimmon": 110,
+      "Tomato": 32
+    }
+  },
+  "model": "MobileNetV3-Small",
+  "pretrained": true,
+  "seed": 42,
+  "test_metrics": {
+    "n_samples": 581,
+    "accuracy": 0.9208261617900172,
+    "macro_f1": 0.9125168854913221,
+    "macro_precision": 0.9154515157650432,
+    "macro_recall": 0.9246663977821977,
+    "weighted_f1": 0.9208262198947427,
+    "per_class": [
+      {
+        "label": "Apple",
+        "precision": 0.7241379310344828,
+        "recall": 1.0,
+        "f1": 0.8400000000000001,
+        "support": 63
+      },
+      {
+        "label": "Berry",
+        "precision": 0.9743589743589743,
+        "recall": 0.9620253164556962,
+        "f1": 0.9681528662420382,
+        "support": 79
+      },
+      {
+        "label": "Fig",
+        "precision": 0.9850746268656716,
+        "recall": 0.9565217391304348,
+        "f1": 0.9705882352941176,
+        "support": 69
+      },
+      {
+        "label": "Guava",
+        "precision": 0.9620253164556962,
+        "recall": 0.8351648351648352,
+        "f1": 0.8941176470588236,
+        "support": 91
+      },
+      {
+        "label": "Orange",
+        "precision": 0.9538461538461539,
+        "recall": 0.9393939393939394,
+        "f1": 0.9465648854961831,
+        "support": 66
+      },
+      {
+        "label": "Palm",
+        "precision": 0.9615384615384616,
+        "recall": 0.704225352112676,
+        "f1": 0.8130081300813008,
+        "support": 71
+      },
+      {
+        "label": "Persimmon",
+        "precision": 0.9821428571428571,
+        "recall": 1.0,
+        "f1": 0.9909909909909909,
+        "support": 110
+      },
+      {
+        "label": "Tomato",
+        "precision": 0.7804878048780488,
+        "recall": 1.0,
+        "f1": 0.8767123287671234,
+        "support": 32
+      }
+    ],
+    "confusion": [
+      [
+        63,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        76,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        66,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        76,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        62,
+        0,
+        0,
+        1
+      ],
+      [
+        19,
+        1,
+        1,
+        0,
+        0,
+        50,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        110,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        32
+      ]
+    ]
+  },
+  "note": "Repository-measured result on the held-out EgyPLI split; not the paper's published score."
+}
