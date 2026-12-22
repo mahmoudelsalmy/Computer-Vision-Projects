@@ -185,7 +185,7 @@ exponent.
 |---|---|---|
 | before correction, full frame | 9.35 | 9.84 |
 | fitted on the same pixels | 6.53 | 6.30 |
-| before correction, bottom half only | 7.99 | 8.35 |
+| before correction, bottom half only | 10.13 | 10.52 |
 | fitted on the top half, evaluated on the bottom half | 7.28 | 7.04 |
 
 The held-out rows are the honest ones: fitting a 3x3 matrix on the top half of
@@ -215,12 +215,12 @@ differently; this demo does not measure perception.
 | Stage | Time (ms) |
 |---|---|
 | black level | 0.04 |
-| demosaic (malvar) | 1.03 |
-| white balance (shades of gray) | 1.53 |
-| colour correction (identity) | 0.19 |
-| gamma | 0.29 |
-| sharpen (unsharp mask) | 0.32 |
-| full pipeline, default config | 3.17 |
+| demosaic (malvar) | 1.09 |
+| white balance (shades of gray) | 1.65 |
+| colour correction (identity) | 0.20 |
+| gamma | 0.31 |
+| sharpen (unsharp mask) | 0.34 |
+| full pipeline, default config | 3.00 |
 
 ## Real RAW data
 
