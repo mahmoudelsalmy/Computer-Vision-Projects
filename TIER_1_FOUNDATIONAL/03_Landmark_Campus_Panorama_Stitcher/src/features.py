@@ -10,7 +10,7 @@ import numpy as np
 from src.errors import StitchingError
 
 DEFAULT_N_FEATURES = 4000
-DEFAULT_RATIO = 0.72
+DEFAULT_RATIO = 0.65
 
 
 @dataclass
