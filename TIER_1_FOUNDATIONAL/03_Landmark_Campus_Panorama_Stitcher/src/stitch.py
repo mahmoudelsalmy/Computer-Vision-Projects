@@ -33,6 +33,9 @@ class PairReport:
     inliers: int
     inlier_ratio: float
     overlap_ncc: float
+    projected_left_center_x: float
+    projected_center_x: float
+    projected_right_center_x: float
 
 
 @dataclass
@@ -148,6 +151,14 @@ def _pairwise_homography(
         min_inliers=min_inliers,
     )
     similarity = overlap_ncc(source_image, target_image, estimated.matrix)
+    source_height, source_width = source_image.shape[:2]
+    horizontal_centres = np.asarray(
+        [[0.0, source_height / 2.0], [source_width / 2.0, source_height / 2.0],
+         [source_width - 1.0, source_height / 2.0]], dtype=np.float32
+    )
+    projected_x = cv2.perspectiveTransform(
+        horizontal_centres.reshape(-1, 1, 2), estimated.matrix
+    ).reshape(-1, 2)[:, 0]
     report = PairReport(
         left=index - 1,
         right=index,
@@ -155,6 +166,9 @@ def _pairwise_homography(
         inliers=estimated.inliers,
         inlier_ratio=estimated.inlier_ratio,
         overlap_ncc=similarity,
+        projected_left_center_x=float(projected_x[0]),
+        projected_center_x=float(projected_x[1]),
+        projected_right_center_x=float(projected_x[2]),
     )
     return estimated.matrix, report, correspondence
 
