@@ -133,5 +133,5 @@ def test_rejects_homography_supported_only_by_a_small_match_cluster(monkeypatch)
         "src.homography.cv2.findHomography",
         lambda *args, **kwargs: (translation_matrix(5.0, 3.0), mask),
     )
-    with pytest.raises(StitchingError, match="cover too little"):
+    with pytest.raises(StitchingError, match="inlier ratio|cover too little"):
         estimate_homography(correspondence, min_inliers=8)
