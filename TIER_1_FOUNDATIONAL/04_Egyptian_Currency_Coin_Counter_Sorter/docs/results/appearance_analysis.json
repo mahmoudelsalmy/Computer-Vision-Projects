@@ -1,0 +1,33 @@
+{
+  "dataset": "osamaomargaweesh/egyptian-coins (public photographs)",
+  "matched_coins": {
+    "valid": 58,
+    "test": 25,
+    "all": 83
+  },
+  "classes": [
+    "1pound",
+    "25piastres",
+    "50piastres"
+  ],
+  "nominal_diameters_mm": {
+    "1pound": 25.0,
+    "25piastres": 21.0,
+    "50piastres": 23.0
+  },
+  "test_split": {
+    "diameter_only_nearest_nominal": 0.44,
+    "diameter_and_saturation_nearest_centroid": 0.68,
+    "saturation_only_nearest_centroid": 0.64
+  },
+  "leave_one_out_all_coins": {
+    "diameter_only": 0.494,
+    "diameter_and_saturation": 0.6145
+  },
+  "interpretation": [
+    "the shipped diameter-only assignment is the first row of each comparison",
+    "saturation is a cheap feature that separates brass, nickel and bimetallic coins",
+    "the set is 42 source photographs and 83 matched coins, so the test split is 25 coins and every difference here is a handful of coins",
+    "no change to the shipped pipeline is justified by this sample; the analysis is committed so the next step is measurable"
+  ]
+}
