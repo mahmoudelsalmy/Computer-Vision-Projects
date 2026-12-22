@@ -168,40 +168,6 @@ def stage_probes(args, records, classes, class_to_index, feature_paths) -> Dict[
     return probes
 
 
-def stage_stress(args, records, classes, class_to_index, feature_paths) -> Dict[str, object]:
-    """Build the two stress renderings of the test split and score every model on them."""
-    work = args.work
-    images_root = os.path.join(args.raw, "images")
-    test_records = by_split(records, "test")
-    manifest: Dict[str, object] = {}
-
-    import random
-
-    rng = random.Random(args.seed + 11)
-    patch_bank = stress.collect_background_patches(
-        _subset_per_class(by_split(records, "train"), 6), images_root, rng, max_sources=40
-    )
-    _log(f"stress: collected {len(patch_bank)} background patches")
-
-    for kind in stress.VARIANT_KINDS:
-        out_root = os.path.join(work, f"stress_{kind}")
-        rows_path = os.path.join(work, f"stress_{kind}_manifest.json")
-        if os.path.isfile(rows_path) and not args.force:
-            with open(rows_path, encoding="utf-8") as handle:
-                rows = json.load(handle)
-            _log(f"stress {kind}: {len(rows)} images cached")
-        else:
-            started = time.time()
-            rows = stress.build_variant_set(
-                test_records, images_root, out_root, kind, seed=args.seed, patches=patch_bank
-            )
-            with open(rows_path, "w", encoding="utf-8") as handle:
-                json.dump(rows, handle)
-            _log(f"stress {kind}: wrote {len(rows)} images in {time.time() - started:.1f}s")
-        manifest[kind] = rows
-    return {"manifest": manifest}
-
-
 def stage_cnn(args, records, classes, class_to_index) -> Dict[str, object]:
     config = cnn.TrainConfig(
         epochs=args.epochs,

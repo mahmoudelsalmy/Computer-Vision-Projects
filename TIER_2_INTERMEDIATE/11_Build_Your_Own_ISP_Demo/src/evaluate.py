@@ -160,7 +160,6 @@ def evaluate_white_balance(scene: np.ndarray) -> tuple[dict, dict[str, np.ndarra
 
 def evaluate_gamma(scene: np.ndarray) -> tuple[list[dict], np.ndarray]:
     """Contrast and mean luminance against the gamma exponent."""
-    reference = scene.astype(np.float32)
     mosaic = cfa.mosaic(scene, "RGGB").astype(np.float32) / 255.0
     linear = stages.white_balance(stages.demosaic(mosaic, "RGGB", "malvar"), "shades_of_gray")
 

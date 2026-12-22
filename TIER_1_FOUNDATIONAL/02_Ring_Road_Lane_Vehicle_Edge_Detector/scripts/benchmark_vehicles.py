@@ -456,7 +456,6 @@ def run_benchmark(
 
             ground_truth = scene.boxes
             matches = match_detections(ground_truth, detection.boxes, detection.scores)
-            matched_predictions = {prediction for _, prediction, _ in matches}
             matched_ground_truth = {gt for gt, _, _ in matches}
 
             row = {

@@ -427,7 +427,6 @@ def scalar_calibration(
     homography = np.array(
         [[scale, 0.0, 0.0], [0.0, scale, 0.0], [0.0, 0.0, 1.0]], dtype=np.float64
     )
-    height, width = int(image_shape[0]), int(image_shape[1])
     return Calibration(
         marker_type="scalar",
         marker_id=None,
