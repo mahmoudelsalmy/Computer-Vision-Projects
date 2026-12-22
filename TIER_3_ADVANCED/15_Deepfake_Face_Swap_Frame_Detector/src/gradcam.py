@@ -8,7 +8,7 @@ the detector looks at, not as evidence that the detector reasons about faces.
 
 from __future__ import annotations
 
-from typing import Tuple
+from typing import Optional, Tuple
 
 import cv2
 import numpy as np
