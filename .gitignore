@@ -23,3 +23,8 @@ annotation_cards/
 *.onnx
 *.mp4
 *.avi
+
+# Committed samples so each project's documented command runs on a fresh clone.
+!**/data/input/sample.jpg
+!**/data/input/sample_truth.json
+!**/data/input/clip.mp4
