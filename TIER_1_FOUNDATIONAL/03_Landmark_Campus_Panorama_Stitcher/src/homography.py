@@ -11,7 +11,7 @@ from src.errors import StitchingError
 from src.features import Correspondence
 
 MIN_MATCHES = 8
-DEFAULT_RANSAC_THRESHOLD = 4.0
+DEFAULT_RANSAC_THRESHOLD = 2.0
 MAX_SCALE = 5.0
 MIN_SCALE = 1.0 / MAX_SCALE
 MIN_INLIER_SPATIAL_COVERAGE = 0.015
