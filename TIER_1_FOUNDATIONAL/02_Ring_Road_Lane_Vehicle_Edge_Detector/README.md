@@ -108,6 +108,7 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
+# a synthetic clip ships with the project: 60 frames of a lane scene, 640x360
 python src/main.py data/input/clip.mp4
 ```
 
