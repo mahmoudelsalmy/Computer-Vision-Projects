@@ -94,11 +94,11 @@ Records are in `docs/results/hpatches.json`; the example panoramas are in `docs/
 
 ### Limitations
 - **Near-planar scenes only.** The synthetic scenes are crops of one plane, and HPatches viewpoint sequences are real photographs of surfaces that a single homography describes well. Neither exercises parallax: a foreground object closer than the plane it is stitched against will ghost or tear, and nothing here measures that.
-- **Error accumulates along the chain.** Each pairwise homography carries a small error and composing them multiplies it. There is no global refinement or bundle adjustment, so the last view of a four-view panorama is the least accurate: the worst standard scene reaches 23 px at its far edge while the median scene stays at 0.99 px.
+- **Error can accumulate along the chain.** Each pairwise homography carries a small error and composing them multiplies it. There is no global refinement or bundle adjustment. The standard SIFT suite's maximum sampled displacement is 2.83 px, but the hardest four-view low-overlap stress scene still reaches 25.79 px.
 - **One low-overlap stress case remains above the 5 px correctness threshold** (see the stress suite). SIFT improves the 12-scene synthetic stress result to 11/12 within 5 px, but this is not a real-world reliability guarantee. HPatches has not yet been re-evaluated with SIFT.
-- **Blending choice barely matters here.** Feather and multi-band differ by 0.05 dB in this suite because the views have nearly identical exposure; multi-band costs about 12% more time.
+- **Multi-band has not been re-evaluated with SIFT.** The previous ORB benchmark showed only a 0.05 dB difference between feather and multi-band because the views had nearly identical exposure; multi-band cost about 12% more time in that earlier run.
 - **Black corners.** Rotated views do not fill the canvas rectangle, and the output is only trimmed to the covered bounding box, not to the largest inner rectangle.
-- **Fixed parameters.** ORB feature count (4000), ratio threshold (0.75) and RANSAC threshold (4 px) are not tuned per scene, and rotations beyond +/-12 degrees were not tested.
+- **Fixed parameters.** SIFT feature count (4000), reciprocal ratio threshold (0.72) and RANSAC threshold (4 px) are fixed across scenes. Rotations beyond +/-12 degrees per view were not tested.
 
 ## Setup
 Python 3.10+. From this directory:
