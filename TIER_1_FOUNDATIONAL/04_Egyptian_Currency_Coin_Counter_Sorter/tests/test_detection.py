@@ -74,6 +74,12 @@ def test_empty_array_is_rejected():
         detect_circles(np.zeros((0, 0, 3), dtype=np.uint8))
 
 
+def test_default_parameters_match_training_selected_public_operating_point():
+    params = DetectionParams()
+    assert (params.blur_ksize, params.dp, params.min_dist) == (5, 1.5, 110.0)
+    assert (params.param2, params.min_radius, params.max_radius) == (35.0, 35, 110)
+
+
 def test_invalid_parameters_are_rejected():
     with pytest.raises(ValueError):
         DetectionParams(blur_ksize=4)
