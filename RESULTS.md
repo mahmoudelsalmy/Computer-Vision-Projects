@@ -109,6 +109,21 @@ Each image below is a committed output under that project's `docs/results/` fold
 
 ![Medical imaging classifier ROC curve](TIER_3_ADVANCED/18_Medical_Imaging_Screening_Classifier/docs/results/roc_curve.png)
 
+## Status of the latest improvement experiments
+
+PR #66 added six evidence-driven changes. Their code paths and unit tests are merged, and the full portfolio test matrix passed **18/18 projects**. That test result verifies software behaviour; it is not a new model-quality benchmark.
+
+| Project | What is now implemented | What is still needed before publishing a new score |
+|---|---|---|
+| 02 — KITTI vehicle detection | Selects the handcrafted detector threshold on the separate KITTI dev frames, then evaluates with the frozen threshold. | Re-run the KITTI evaluator with the local KITTI images and labels. The dataset is not committed. |
+| 04 — Egyptian coin sorter | CLI defaults now match the Hough operating point selected on the training split. | No new score is claimed; the published validation/test measurements already use that selected operating point. |
+| 06 — Court-line detector | Adds an opt-in balanced line-family candidate strategy; the historical default is unchanged. | Compare both strategies on the held-out Tennis Court Keypoints frames. The dataset is not committed. |
+| 13 — Crop disease classifier | Adds opt-in background-swap augmentation using training images and masks only. | Retrain and re-score clean, lighting-stress and background-stress splits. PlantVillage is a 2.18 GB download and is not committed. |
+| 15 — Deepfake detector | Adds opt-in image-degradation augmentation during training. | Retrain and re-score in-domain, cross-generator, cross-tampering and control sets. UTKFace source images are not committed and remain non-commercial research material. |
+| 17 — Crowd-density estimator | Adds opt-in density-aware crop sampling from training annotations only. | Retrain and re-score the untouched Part A test split and the Part B transfer check. ShanghaiTech is not committed and is research-only. |
+
+**Do not interpret an experiment being implemented as proof that it improved accuracy.** The existing published metrics remain unchanged until the relevant dataset-backed evaluation is rerun. Large or restricted datasets stay outside Git history; only derived metrics and permitted visualisations should be published.
+
 ## Reproduce the results
 
 The project READMEs contain the exact benchmark/evaluation commands. Some evaluations require downloading their source datasets; these are not silently substituted with synthetic data. The full portfolio CI runs the test suite for all 18 projects, while dataset-dependent benchmark regeneration is documented separately by each project.
