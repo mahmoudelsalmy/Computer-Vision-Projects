@@ -1,0 +1,43 @@
+{
+  "note": "Synthetic produce, rendered at a known scale; not a real measurement.",
+  "px_per_mm": 4.0,
+  "image_mm": [
+    200.0,
+    150.0
+  ],
+  "reference_width_mm": 50.0,
+  "items": [
+    {
+      "name": "tomato",
+      "diameter_mm": 50.0,
+      "centre_mm": [
+        45.0,
+        40.0
+      ]
+    },
+    {
+      "name": "lime",
+      "diameter_mm": 45.0,
+      "centre_mm": [
+        120.0,
+        40.0
+      ]
+    },
+    {
+      "name": "orange",
+      "diameter_mm": 55.0,
+      "centre_mm": [
+        45.0,
+        110.0
+      ]
+    },
+    {
+      "name": "kiwi",
+      "diameter_mm": 52.0,
+      "centre_mm": [
+        125.0,
+        110.0
+      ]
+    }
+  ]
+}
