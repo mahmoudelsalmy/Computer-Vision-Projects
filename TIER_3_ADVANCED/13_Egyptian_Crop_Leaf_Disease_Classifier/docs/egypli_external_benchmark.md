@@ -62,6 +62,27 @@ content and group isolation. It writes separate species and health manifests
 with deterministic grouped train/validation/test splits, plus a dataset summary.
 It never copies the images into Git and never modifies PlantVillage manifests.
 
+## Train and score both tasks
+
+After the official images and authoritative annotation CSV have been downloaded/extracted and the manifests have been generated, run the two independent tasks:
+
+```bash
+python -m src.train_egypli --task species \\
+  --manifest data/external/egypli/species_manifest.csv \\
+  --images /path/to/EgyPLIDataset --out data/output/egypli
+
+python -m src.train_egypli --task health \\
+  --manifest data/external/egypli/health_manifest.csv \\
+  --images /path/to/EgyPLIDataset --out data/output/egypli
+```
+
+The runner reuses this repository's MobileNetV3-Small training implementation,
+selects checkpoints on validation macro-F1, and scores the held-out test split
+once. It saves a task-specific checkpoint and `test_metrics.json`. Use
+`--max-seconds` to make CPU runs resumable; rerun the exact same command to
+continue. Use `--no-pretrained` only when pretrained ImageNet weights cannot be
+obtained, and record that choice when comparing results.
+
 ## Evaluation status
 
 No EgyPLI accuracy is published by this repository until the official archive
