@@ -3,8 +3,8 @@
 Repository: https://github.com/mahmoudelsalmy/Computer-Vision-Projects
 Tracker date: 22 December 2026.
 State reflected: `main` after all 18 project branches were merged on 21 December 2026 and follow-ups #33,
-#34 and #35 were merged on 22 December 2026. The table records original project merge commits and
-subsequent follow-ups where relevant.
+#34, #35, #36 and #37 were merged on 22 December 2026. The table records original project merge
+commits and subsequent follow-ups where relevant.
 
 This tracker records what is actually in the repository, not what is planned. A row is `Merged` only when the project is implemented, its test suite runs, its results are measured on stated data, its README states its limitations, and its work is on `main`.
 
@@ -45,7 +45,7 @@ Test counts are from `python -m pytest -q tests` in each project directory at th
 |---|---|
 | Projects on `main` | 18 of 18 |
 | Original project pull requests merged | 18 |
-| Follow-up pull requests merged | 3 (#33, #34, #35) |
+| Follow-up pull requests merged | 5 (#33, #34, #35, #36, #37) |
 | Suites with a measured benchmark | 18 |
 | Suites with real (non-synthetic) data behind the headline number | 12 (02, 04, 05, 06, 07, 09, 10, 12, 13, 14, 17, 18); 16 is measured on clips rebuilt from real crops with synthetic motion |
 | Datasets committed to the repository | 0 |
