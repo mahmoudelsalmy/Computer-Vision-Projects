@@ -124,7 +124,7 @@ manipulated): `[[540, 180], [97, 623]]`.
 
 ### Video level
 
-96 evaluation videos, 16 frames each, 8 sampled frames per video, 24 base
+144 evaluation videos (48 per family), 16 frames each, 8 sampled frames per video, 24 base
 identities per family, mean-probability aggregation at threshold 0.5. Video
 level accuracy counts videos whose aggregated decision is correct.
 
