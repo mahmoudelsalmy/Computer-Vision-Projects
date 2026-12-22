@@ -32,6 +32,10 @@ class PairReport:
     matches: int
     inliers: int
     inlier_ratio: float
+    overlap_ncc: float
+    projected_left_center_x: float
+    projected_center_x: float
+    projected_right_center_x: float
 
 
 @dataclass
@@ -101,12 +105,43 @@ def load_images(paths: list[str], max_dim: int | None = None) -> list[np.ndarray
     return images
 
 
+
+def overlap_ncc(source: np.ndarray, target: np.ndarray, matrix: np.ndarray) -> float:
+    """Measure brightness-invariant correlation in the geometrically overlapping region."""
+    source_gray = cv2.cvtColor(source, cv2.COLOR_BGR2GRAY)
+    target_gray = cv2.cvtColor(target, cv2.COLOR_BGR2GRAY)
+    height, width = target_gray.shape
+    warped = cv2.warpPerspective(
+        source_gray, matrix, (width, height), flags=cv2.INTER_LINEAR,
+        borderMode=cv2.BORDER_CONSTANT, borderValue=0,
+    )
+    source_mask = np.full(source_gray.shape, 255, dtype=np.uint8)
+    mask = cv2.warpPerspective(
+        source_mask, matrix, (width, height), flags=cv2.INTER_NEAREST,
+        borderMode=cv2.BORDER_CONSTANT, borderValue=0,
+    )
+    mask = cv2.erode(mask, np.ones((5, 5), dtype=np.uint8))
+    valid = mask > 0
+    if int(valid.sum()) < 256:
+        return -1.0
+    first = target_gray[valid].astype(np.float64)
+    second = warped[valid].astype(np.float64)
+    first -= first.mean()
+    second -= second.mean()
+    denominator = float(np.linalg.norm(first) * np.linalg.norm(second))
+    if denominator <= 1e-12:
+        return 0.0
+    return float(np.dot(first, second) / denominator)
+
+
 def _pairwise_homography(
     features: list,
     index: int,
     ratio: float,
     ransac_threshold: float,
     min_inliers: int,
+    source_image: np.ndarray,
+    target_image: np.ndarray,
 ) -> tuple[np.ndarray, PairReport, Correspondence]:
     """Estimate the transform that maps image ``index`` into image ``index - 1``."""
     correspondence = match_features(features[index], features[index - 1], ratio=ratio)
@@ -115,12 +150,25 @@ def _pairwise_homography(
         ransac_threshold=ransac_threshold,
         min_inliers=min_inliers,
     )
+    similarity = overlap_ncc(source_image, target_image, estimated.matrix)
+    source_height, source_width = source_image.shape[:2]
+    horizontal_centres = np.asarray(
+        [[0.0, source_height / 2.0], [source_width / 2.0, source_height / 2.0],
+         [source_width - 1.0, source_height / 2.0]], dtype=np.float32
+    )
+    projected_x = cv2.perspectiveTransform(
+        horizontal_centres.reshape(-1, 1, 2), estimated.matrix
+    ).reshape(-1, 2)[:, 0]
     report = PairReport(
         left=index - 1,
         right=index,
         matches=estimated.matches,
         inliers=estimated.inliers,
         inlier_ratio=estimated.inlier_ratio,
+        overlap_ncc=similarity,
+        projected_left_center_x=float(projected_x[0]),
+        projected_center_x=float(projected_x[1]),
+        projected_right_center_x=float(projected_x[2]),
     )
     return estimated.matrix, report, correspondence
 
@@ -157,7 +205,8 @@ def stitch_images(
     correspondences = []
     for index in range(1, len(views)):
         matrix, report, correspondence = _pairwise_homography(
-            features, index, ratio, ransac_threshold, min_inliers
+            features, index, ratio, ransac_threshold, min_inliers,
+            views[index], views[index - 1],
         )
         pairwise.append(matrix)
         reports.append(report)

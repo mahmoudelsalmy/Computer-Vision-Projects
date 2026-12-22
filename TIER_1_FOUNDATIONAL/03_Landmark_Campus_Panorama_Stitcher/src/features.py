@@ -1,4 +1,4 @@
-"""ORB feature detection and ratio-test descriptor matching."""
+"""SIFT feature detection and reciprocal ratio-test descriptor matching."""
 
 from __future__ import annotations
 
@@ -10,16 +10,16 @@ import numpy as np
 from src.errors import StitchingError
 
 DEFAULT_N_FEATURES = 4000
-DEFAULT_RATIO = 0.75
+DEFAULT_RATIO = 0.72
 
 
 @dataclass
 class FeatureSet:
     """Keypoints and descriptors extracted from a single image."""
 
-    points: np.ndarray  # (N, 2) float32, pixel coordinates
-    descriptors: np.ndarray | None  # (N, 32) uint8 ORB descriptors
-    keypoints: tuple = ()  # cv2.KeyPoint objects, kept for visualisation
+    points: np.ndarray
+    descriptors: np.ndarray | None
+    keypoints: tuple = ()
 
     def __len__(self) -> int:
         return int(self.points.shape[0])
@@ -29,9 +29,9 @@ class FeatureSet:
 class Correspondence:
     """Matched point pairs between a source and a target image."""
 
-    source: np.ndarray  # (M, 2) float32, points in the source image
-    target: np.ndarray  # (M, 2) float32, points in the target image
-    distances: np.ndarray  # (M,) float32, descriptor distances
+    source: np.ndarray
+    target: np.ndarray
+    distances: np.ndarray
 
     def __len__(self) -> int:
         return int(self.source.shape[0])
@@ -59,24 +59,47 @@ def to_gray(image: np.ndarray) -> np.ndarray:
 
 
 def detect_features(image: np.ndarray, n_features: int = DEFAULT_N_FEATURES) -> FeatureSet:
-    """Detect ORB keypoints and compute their descriptors."""
+    """Detect scale- and rotation-invariant SIFT keypoints and descriptors."""
     if n_features < 1:
         raise ValueError("n_features must be positive")
     gray = to_gray(image)
-    orb = cv2.ORB_create(nfeatures=int(n_features), scaleFactor=1.2, nlevels=8, fastThreshold=12)
-    keypoints, descriptors = orb.detectAndCompute(gray, None)
+    sift = cv2.SIFT_create(
+        nfeatures=int(n_features),
+        nOctaveLayers=3,
+        contrastThreshold=0.025,
+        edgeThreshold=10,
+        sigma=1.6,
+    )
+    keypoints, descriptors = sift.detectAndCompute(gray, None)
     if descriptors is None or len(keypoints) == 0:
         return FeatureSet(points=np.empty((0, 2), dtype=np.float32), descriptors=None, keypoints=())
     points = np.asarray([kp.pt for kp in keypoints], dtype=np.float32)
-    return FeatureSet(points=points, descriptors=descriptors, keypoints=tuple(keypoints))
+    return FeatureSet(points=points, descriptors=descriptors.astype(np.float32, copy=False), keypoints=tuple(keypoints))
 
 
-def match_features(source: FeatureSet, target: FeatureSet, ratio: float = DEFAULT_RATIO) -> Correspondence:
-    """Match two feature sets with a brute-force Hamming knn match and Lowe's ratio test.
+def _ratio_matches(candidates, ratio: float) -> dict[int, object]:
+    """Return query-index -> best match for pairs that pass Lowe's ratio test."""
+    accepted = {}
+    for pair in candidates:
+        if len(pair) < 2:
+            continue
+        best, second = pair
+        if best.distance < ratio * second.distance:
+            accepted[best.queryIdx] = best
+    return accepted
 
-    Only the nearest neighbour of each descriptor is kept, and only when it is
-    clearly closer than the second nearest neighbour, which removes most
-    ambiguous matches before the geometric check.
+
+def match_features(
+    source: FeatureSet,
+    target: FeatureSet,
+    ratio: float = DEFAULT_RATIO,
+    mutual: bool = True,
+) -> Correspondence:
+    """Match SIFT descriptors with Lowe's ratio test and reciprocal consistency.
+
+    A match is retained only when it passes the ratio test in both directions
+    and the reverse nearest neighbour points back to the original descriptor.
+    This suppresses one-way descriptor collisions before geometric estimation.
     """
     if not 0.0 < ratio < 1.0:
         raise ValueError("ratio must be between 0 and 1 (exclusive)")
@@ -85,25 +108,33 @@ def match_features(source: FeatureSet, target: FeatureSet, ratio: float = DEFAUL
     if len(source) < 2 or len(target) < 2:
         return empty_correspondence()
 
-    matcher = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=False)
-    candidates = matcher.knnMatch(source.descriptors, target.descriptors, k=2)
-
-    source_points = []
-    target_points = []
-    distances = []
-    for pair in candidates:
-        if len(pair) < 2:
-            continue
-        best, second = pair
-        if best.distance < ratio * second.distance:
-            source_points.append(source.points[best.queryIdx])
-            target_points.append(target.points[best.trainIdx])
-            distances.append(best.distance)
-
-    if not source_points:
+    norm = cv2.NORM_L2 if source.descriptors.dtype.kind == "f" else cv2.NORM_HAMMING
+    matcher = cv2.BFMatcher(norm, crossCheck=False)
+    forward = _ratio_matches(
+        matcher.knnMatch(source.descriptors, target.descriptors, k=2), ratio
+    )
+    if not forward:
         return empty_correspondence()
+
+    if mutual:
+        reverse = _ratio_matches(
+            matcher.knnMatch(target.descriptors, source.descriptors, k=2), ratio
+        )
+        forward = {
+            source_index: match
+            for source_index, match in forward.items()
+            if reverse.get(match.trainIdx) is not None
+            and reverse[match.trainIdx].trainIdx == source_index
+        }
+
+    if not forward:
+        return empty_correspondence()
+
+    ordered = [forward[index] for index in sorted(forward)]
+    source_indices = [match.queryIdx for match in ordered]
+    target_indices = [match.trainIdx for match in ordered]
     return Correspondence(
-        source=np.asarray(source_points, dtype=np.float32),
-        target=np.asarray(target_points, dtype=np.float32),
-        distances=np.asarray(distances, dtype=np.float32),
+        source=source.points[source_indices].astype(np.float32, copy=False),
+        target=target.points[target_indices].astype(np.float32, copy=False),
+        distances=np.asarray([match.distance for match in ordered], dtype=np.float32),
     )

@@ -34,6 +34,7 @@ def test_three_views_stitch_into_one_panorama(three_views):
     assert result.coverage.max() == 2
     assert len(result.pairs) == 2
     assert all(report.inliers > 40 for report in result.pairs)
+    assert all(report.overlap_ncc > 0.5 for report in result.pairs)
 
 
 def test_stitched_panorama_matches_the_source_scene(three_views):

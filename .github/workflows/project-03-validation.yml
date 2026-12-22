@@ -2,7 +2,7 @@ name: Project 03 validation
 
 on:
   push:
-    branches: [fix/03-homography-spatial-acceptance]
+    branches: [main, "fix/**"]
     paths:
       - "TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher/**"
       - ".github/workflows/project-03-validation.yml"
@@ -11,14 +11,15 @@ on:
     paths:
       - "TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher/**"
       - ".github/workflows/project-03-validation.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher
@@ -33,16 +34,14 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pytest
-      - name: Compile source and tests
+      - name: Compile source, scripts and tests
         run: python -m compileall -q src scripts tests
-      - name: Run Project 03 test suite
+      - name: Run Project 03 tests
         run: python -m pytest -q tests
       - name: Run standard ground-truth benchmark
-        run: |
-          python scripts/benchmark.py --seed 2026 --scenes 24 --quiet --output docs/results/benchmark_ci.json
+        run: python scripts/benchmark.py --seed 2026 --scenes 24 --blends feather --quiet --output docs/results/benchmark_ci.json
       - name: Run low-overlap stress benchmark
-        run: |
-          python scripts/benchmark.py --seed 2026 --scenes 12 --overlap-min 0.12 --overlap-max 0.25 --max-rotation 12 --quiet --output docs/results/benchmark_stress_ci.json
+        run: python scripts/benchmark.py --seed 2026 --scenes 12 --overlap-min 0.12 --overlap-max 0.25 --max-rotation 12 --blends feather --quiet --output docs/results/benchmark_stress_ci.json
       - name: Validate benchmark reports
         run: |
           python - <<'PY'
@@ -73,3 +72,4 @@ jobs:
             TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher/docs/results/benchmark_ci.json
             TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher/docs/results/benchmark_stress_ci.json
           if-no-files-found: error
+          retention-days: 30

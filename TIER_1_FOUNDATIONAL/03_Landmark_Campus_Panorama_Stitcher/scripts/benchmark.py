@@ -111,6 +111,10 @@ def evaluate_scene(case, blend_method: str, stitch_options: dict) -> dict:
                     "matches": report.matches,
                     "inliers": report.inliers,
                     "inlier_ratio": round(report.inlier_ratio, 4),
+                    "overlap_ncc": round(report.overlap_ncc, 4),
+                    "projected_left_center_x": round(report.projected_left_center_x, 2),
+                    "projected_center_x": round(report.projected_center_x, 2),
+                    "projected_right_center_x": round(report.projected_right_center_x, 2),
                 }
                 for report in result.pairs
             ],

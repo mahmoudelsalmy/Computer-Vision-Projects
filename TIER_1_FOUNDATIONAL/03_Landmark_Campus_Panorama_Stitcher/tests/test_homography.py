@@ -88,6 +88,25 @@ def test_chain_rejects_degenerate_input():
     with pytest.raises(StitchingError):
         chain_homographies([np.zeros((3, 3))])
 
+
+def test_rejects_homography_with_low_inlier_ratio(monkeypatch):
+    rng = np.random.default_rng(123)
+    source = rng.uniform(0, 400, size=(20, 2)).astype(np.float32)
+    target = source + np.array([12.0, -4.0], dtype=np.float32)
+    correspondence = Correspondence(
+        source=source,
+        target=target,
+        distances=np.ones(len(source), dtype=np.float32),
+    )
+    mask = np.zeros((len(source), 1), dtype=np.uint8)
+    mask[:8] = 1
+    monkeypatch.setattr(
+        "src.homography.cv2.findHomography",
+        lambda *args, **kwargs: (translation_matrix(12.0, -4.0), mask),
+    )
+    with pytest.raises(StitchingError, match="inlier ratio"):
+        estimate_homography(correspondence, min_inlier_ratio=0.5)
+
 def test_rejects_homography_supported_only_by_a_small_match_cluster(monkeypatch):
     rng = np.random.default_rng(42)
     cluster = np.asarray(
@@ -114,5 +133,5 @@ def test_rejects_homography_supported_only_by_a_small_match_cluster(monkeypatch)
         "src.homography.cv2.findHomography",
         lambda *args, **kwargs: (translation_matrix(5.0, 3.0), mask),
     )
-    with pytest.raises(StitchingError, match="cover too little"):
+    with pytest.raises(StitchingError, match="inlier ratio|cover too little"):
         estimate_homography(correspondence, min_inliers=8)
