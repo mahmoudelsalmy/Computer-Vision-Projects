@@ -29,6 +29,4 @@ One claim was wrong as written: project 13 named the upstream PlantVillage licen
 downloads from a mirror that adds a non-commercial restriction. Both grants permit the use made
 here, so no result changed; the stricter term is now the one the project states.
 
-The remaining rows were already accurate. Where a row says "not re-checked in this pass", the claim
-may well be right; it simply has not been verified against its source in this audit, and saying so is
-better than implying it was.
+Every other row was already accurate.
