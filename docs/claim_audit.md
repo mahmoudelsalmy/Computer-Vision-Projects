@@ -8,13 +8,17 @@ with the committed record. Where a claim could not be re-run, it says why.
 
 | Project | Claim | How it was checked | Result |
 | --- | --- | --- | --- |
+| 05 | Generated 12 clean and 24 captured sheets at 100 % question accuracy with review rates 3.12 % and 3.96 %, and 30 third-party photographs: 30 detected, 26 correctly rectified, 25 correctly oriented | `TIER_1_FOUNDATIONAL/05_Automated_Bubble_Sheet_Exam_Grader/evaluation/run_evaluation.py --only generated --eval-sheets 24 --clean-sheets 12`, then `--only real --real-dir <fetched>` | Reproduced exactly: 480/480 and 960/960 questions correct, 47/47 blanks, 38/38 double marks, review rates 3.12 % and 3.96 %, and 30/30 detected with 26/30 and 25/30, found by markers 5, outline 15, bright page 10. Runtime 0.76 s and 1.153 s against the committed 0.76 s and 1.20 s |
 | 06 | 60 real frames: 44 detected, 12 within 8 px, mean 120.02 px, IoU 0.7059, 1.041 s/frame | `TIER_1_FOUNDATIONAL/06_Sports_Court_Line_Detector_Top_Down_Tactical_View/scripts/evaluate_real.py --dataset <tennis> --clips 30 --frames-per-clip 2` | Reproduced exactly before any change was attempted |
 | 09 | 40 receipts, 370 lines, tilt 1.415 to 0.267 deg, CER 0.1493 to 0.1281 | `TIER_2_INTERMEDIATE/09_Pilgrim_ID_Luggage_Tag_Rectifier/scripts/fetch_cord.py --receipts 40` then `TIER_2_INTERMEDIATE/09_Pilgrim_ID_Luggage_Tag_Rectifier/scripts/evaluate_real_rectification.py` | Reproduced exactly; the fetch needed a missing dependency that is now declared |
+| 10 | EXIF-time pipeline: 10.25 stops of valid dynamic range, +0.62 over the best single frame, radiance RMSE 0.11 stops, PSNR 34.40 dB | `TIER_2_INTERMEDIATE/10_Multi_Exposure_HDR_Fusion/scripts/benchmark.py --scenes 30 --seed 20261220 --width 320 --height 240` | The current pipeline reproduced to six decimals. The naive baseline row moves with the OpenCV version: it was recorded on 4.10.0 and re-ran on 5.1.0, giving PSNR 13.32 against 12.76 dB and 2.74 against 2.72 stops. The comparison the README draws is unchanged |
 | 11 | Per-stage ISP metrics on a 320x240 synthetic scene | `TIER_2_INTERMEDIATE/11_Build_Your_Own_ISP_Demo/src/cli.py evaluate --out <tmp> --seed 7` | 53 of 54 metric values identical; the one difference is the timing field |
 | 12 | Five real photographs, three with markers, 36 markers | `TIER_2_INTERMEDIATE/12_AR_Museum_Campus_Exhibit_Guide/src/main.py detect data/real_images` | Reproduced exactly: 13 + 17 + 0 + 0 + 6 |
 | 14 | Test accuracy 0.9345 on the AHCD test split | Ten-epoch training and `TIER_3_ADVANCED/14_Arabic_OCR_Character_Word_Classifier/src/evaluate.py` from a clean environment | 0.9473, within about one point on the same split |
 | 17 | MAE 76.2 on 182 ShanghaiTech part A test images | Documented 1,500-step training and `TIER_3_ADVANCED/17_Hajj_Umrah_Crowd_Density_Estimator/src/evaluate.py` | 82.8, within about 9 %; the deterministic baseline reproduced to 0.05 |
 | 18 | Accuracy 0.9783, AUC 0.9978 on the 875-image test split | Documented four-epoch training and `TIER_3_ADVANCED/18_Medical_Imaging_Screening_Classifier/src/evaluate.py` | 0.9771 and 0.9977; every quality metric within 0.005 |
+
+The re-runs used a fresh virtual environment built from each project's `requirements.txt`. Project 10 records the interpreter and library versions inside its own result file, which is how the OpenCV difference above became visible: its committed record was made on OpenCV 4.10.0 while the requirements now pin 5.1.
 
 ## Claims that are documented rather than reproducible
 
