@@ -4,7 +4,14 @@
 
 - **Name:** PlantVillage dataset.
 - **Official sources:** https://github.com/spMohanty/PlantVillage-Dataset and https://huggingface.co/datasets/mohanty/PlantVillage.
-- **Licence:** CC BY-SA 3.0, the licence the dataset's authors declare; the repository repeats it from the dataset card.
+- **Licence:** CC BY-SA 3.0, the licence the dataset's authors declare on the card shipped with it
+  (`README_HF.md` in `spMohanty/PlantVillage-Dataset`, and the same card on the Hugging Face Hub).
+  The Kaggle mirror this project downloads from, `abdallahalidev/plantvillage-dataset`, states
+  **CC BY-NC-SA 4.0** in its own metadata. The two are not the same grant: the mirror adds a
+  non-commercial restriction and moves to the 4.0 text. Both permit the use made here, which is
+  non-commercial research and a portfolio, so this project takes the stricter of the two: attribution,
+  share-alike and no commercial use. Anyone reusing these figures commercially must go to the
+  authors' own distribution rather than the mirror.
 - **Size:** 8,141 images in the colour subset used here, 38 crop-disease classes.
 - **Why it fits:** expert-labelled leaf images with a controlled background, which makes it a clean classification benchmark.
 - **Fetch:** `python -m src.fetch_data`.

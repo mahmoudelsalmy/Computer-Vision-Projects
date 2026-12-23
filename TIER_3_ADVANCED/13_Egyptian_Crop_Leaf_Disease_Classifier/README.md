@@ -52,14 +52,18 @@ See [EgyPLI external benchmark intake](docs/egypli_external_benchmark.md) for th
 
 PlantVillage, obtained from the public Kaggle mirror `abdallahalidev/plantvillage-dataset` over the plain HTTP API (no credentials). `src/fetch_data.py` downloads the archive and extracts only the files named in the split manifest.
 
-**Licence: CC BY-SA 3.0.** That is the licence the dataset's authors declare on the
+**Licence: CC BY-SA 3.0 upstream, CC BY-NC-SA 4.0 as mirrored.** That is the licence the dataset's authors declare on the
 dataset card they ship with it: `README_HF.md` in
 [`spMohanty/PlantVillage-Dataset`](https://github.com/spMohanty/PlantVillage-Dataset)
 carries `license: cc-by-sa-3.0` in its front matter, and the same card is published
 on the Hugging Face Hub at
 <https://huggingface.co/datasets/mohanty/PlantVillage>, where the dataset is tagged
 `license: cc-by-sa-3.0`. The GitHub repository has no separate `LICENSE` file, so
-the card is the authoritative statement of terms. The dataset was introduced by
+the card is the authoritative statement of terms. The Kaggle mirror this project
+actually downloads from, `abdallahalidev/plantvillage-dataset`, states
+**CC BY-NC-SA 4.0** in its own metadata instead; both grants cover the non-commercial
+research and portfolio use made here, and the stricter one, with its non-commercial
+restriction, is the one this project honours. The dataset was introduced by
 Mohanty, Hughes and Salathé (2016), doi:10.3389/fpls.2016.01419. CC BY-SA 3.0
 permits redistribution with attribution and share-alike, so the one committed
 figure derived from a PlantVillage photograph is kept and labelled in
