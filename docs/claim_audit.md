@@ -33,11 +33,20 @@ The re-runs used a fresh virtual environment built from each project's `requirem
 - **Project 16, vehicle classification.** The numbers are real but the labelling and training
   scripts behind them are not in the repository. `TIER_3_ADVANCED/16_Cairo_Junction_Vehicle_Counter_Classifier/docs/methodology.md` and the README say so.
 - **Project 08.** Every size number is synthetic; no licensed real photograph set was found.
-- **Project 15.** Nothing downstream of the dataset build can be claimed while UTKFace's terms
-  block the run.
+- **Project 15, at full scale.** The pipeline runs end to end from the public UTKFace mirror and the
+  reduced-build reproduction is in the table. The committed figures come from a 900-base build, which
+  this machine cannot train in one go; the direction reproduces, the magnitude does not.
 
 ## What this audit changed
 
-Three claims turned out to point at files that do not exist: project 06's fetch script, project
-16's classification scripts and project 05's provenance file. The numbers were unaffected; the
-references were wrong, and are corrected.
+Three claims pointed at files that do not exist: project 06's fetch script, project 16's
+classification scripts and project 05's provenance file. The numbers were unaffected; the references
+were wrong, and are corrected.
+
+Two committed result files were older than the code that produced them. Project 03's held the
+ORB-era run under a SIFT-era table, and project 10's held an OpenCV 4.10.0 run under a table that
+said 5.1.0. Both were re-measured and replaced.
+
+One licence statement did not match the source the project actually downloads from: project 13 named
+the upstream PlantVillage licence while fetching from a mirror that adds a non-commercial
+restriction. See `docs/licence_verification.md`.
