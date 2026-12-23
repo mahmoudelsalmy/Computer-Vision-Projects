@@ -42,13 +42,16 @@ Neither file exists yet, and the README does not claim a real-data figure.
 
 Follow it in order. Steps 1 to 3 take five minutes and are done once; steps 4 to 8 take about a minute per item.
 
-1. **Print the marker at its true size.** With OpenCV installed, generate the default marker:
+1. **Print the marker at its true size.** Generate it with the script, which writes a PNG sized for
+   the print resolution and adds the white quiet zone ArUco detection needs:
 
-   ```python
-   import cv2
-   dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
-   cv2.imwrite("marker_50mm.png", cv2.aruco.generateImageMarker(dictionary, 0, 1000))
+   ```bash
+   python scripts/make_marker.py --side-mm 50 --out marker_50mm.png
    ```
+
+   A plain black square, for `--marker square`, comes from the same script with
+   `--shape square`. Both write a PNG at 300 dpi whose black square is the requested side length,
+   so printing at 100 % gives that size; `--border-mm` sets the quiet zone.
 
    Print it on A4 at 100 % scale, never "fit to page", and cut it out. Measure the printed black square with a ruler: it must be 50 mm on a side. If it is not, pass the measured side to `--marker-side-mm` instead of reprinting. A plain black square of the same size also works (`--marker square`), and a coin or rule cannot be used with the homography path.
 
