@@ -579,8 +579,8 @@ footage to this repository.
 - Real-road recall is 0.076 on KITTI frames. That is the honest state: the synthetic operating
   point does not transfer, and fixing it needs either a learned detector or a KITTI-specific
   calibration.
-- KITTI access is the blocker for any further real-road work; the account and licence
-  acceptance are the user's to make.
+- KITTI needs no account for the archives themselves, so further real-road work is a matter of
+  downloading more frames, not of access. What limits this measurement is the detector, not the data.
 - Temporal smoothing across frames, which a single-frame detector cannot provide.
 
 ## References
