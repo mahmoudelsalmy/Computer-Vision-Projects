@@ -19,8 +19,8 @@ Checked on 23 December 2026.
 | ShanghaiTech | 17 | released for academic research; mirror declares unknown | Kaggle dataset metadata for `tthien/shanghaitech` | `licenseName`: "Unknown". Confirmed |
 | BMD-45 | 16 | CC BY 4.0 | Hugging Face dataset metadata for `weizhiweide1/BMD-45` | `cardData.license`: `cc-by-4.0`. Confirmed |
 | HPatches | 03 | MIT | `github.com/hpatches/hpatches-dataset` repository metadata | "License: MIT License". Confirmed |
-| SmartDoc 2015 | 01 | CC BY 4.0 | not re-checked in this pass | - |
-| OMRChecker sample scans | 05 | MIT, repository-wide, no separate licence for the photographs | not re-checked in this pass | - |
+| SmartDoc 2015 | 01 | CC BY 4.0 | `README.md` in `github.com/jchazalon/smartdoc15-ch1-dataset` | "licensed under a Creative Commons Attribution 4.0 International License". Confirmed. The repository itself has no `LICENSE` file at its root, so the README sentence is the statement of terms |
+| OMRChecker sample scans | 05 | MIT, repository-wide, no separate licence for the photographs | GitHub repository metadata for `Udayraj123/OMRChecker` | "License: MIT License" for the whole repository, with no separate file for the sample photographs. Confirmed as the project describes it |
 | PMDS-YOLO citrus (ScienceDB) | 08 candidate | CC BY 4.0 | ScienceDB record page, `doi:10.57760/sciencedb.010ur` | CC BY 4.0 stated on the record. Confirmed, but the files need a signed-in session and are not used |
 
 ## What this changed
