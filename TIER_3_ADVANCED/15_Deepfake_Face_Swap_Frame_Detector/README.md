@@ -267,8 +267,11 @@ images of people without their consent.
 
 ## Future improvements
 
-- The build step needs UTKFace chips, which are research-only with no open licence, so the
-  project cannot run end to end here. That is a data blocker, not a code one.
+- The build step needs UTKFace chips. They are research-only with no open licence, and the
+  mirror is public, so the pipeline does run end to end on a machine that downloads them; what
+  it may not do is redistribute them. The fetch is one unauthenticated request, recorded in
+  `docs/dataset_sources.md`, and nothing it produces is committed. See `docs/claim_audit.md`
+  for the reduced-set reproduction.
 - Frequency-domain and compression-artefact detectors would generalise differently and are not
   implemented.
 - Video-level aggregation is out of scope for a frame classifier.
