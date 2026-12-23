@@ -15,26 +15,26 @@ TIER_2_INTERMEDIATE/   calibration, tracking, ISP, HDR, marker-based AR (07-12)
 TIER_3_ADVANCED/       machine learning and deep learning                (13-18)
 ```
 
-| # | Project | What it does |
-|---|---|---|
-| 01 | Automatic Document and ID Scanner | Finds a photographed page, rectifies its perspective, writes enhanced colour and black-and-white scans |
-| 02 | Ring-Road Lane and Vehicle-Edge Detector | Lane markings and vehicle boxes from classical edge geometry, plus a HOG + SVM baseline on the same frames |
-| 03 | Landmark and Campus Panorama Stitcher | ORB + RANSAC homographies chained across N views, with feathering and multi-band blending |
-| 04 | Egyptian Currency Coin Counter and Sorter | Detects coins, measures diameter against a calibrated scale, assigns a denomination and totals the value |
-| 05 | Automated Bubble-Sheet Exam Grader | Rectifies an answer sheet, locates the bubble grid from the same description that renders the sheet, and grades it |
-| 06 | Sports Court Line Detector and Top-Down View | Finds the court from the painted lines and warps the frame to the court's true proportions |
-| 07 | Smart Parking Occupancy Counter | Per-bay handcrafted features, a fitted linear score and temporal smoothing, evaluated on PKLot |
-| 08 | Photogrammetric Fruit and Produce Sizer | Plane-homography calibration from a printed marker, so item size is measured on the ground plane |
-| 09 | Pilgrim ID and Luggage Tag Rectifier | Four-corner rectification and illumination correction for tag images |
-| 10 | Multi-Exposure HDR Fusion | Fuses a bracket using real exposure times and measures the result against a known radiance map |
-| 11 | Build Your Own ISP Demo | An inspectable ISP: black level, demosaic, white balance, colour correction, gamma, each measured |
-| 12 | AR Museum and Campus Exhibit Guide | Marker calibration, plane pose estimation and an overlay anchored to that pose |
-| 13 | Egyptian Crop Leaf Disease Classifier | Classical features against transfer learning on PlantVillage, with lighting and background stress sets |
-| 14 | Arabic OCR Character and Word Classifier | A character CNN on AHCD plus an end-to-end segmentation-and-recognition check |
-| 15 | Deepfake Face-Swap Frame Detector | A frame classifier trained on one manipulation family and tested on the families it never saw |
-| 16 | Cairo Junction Vehicle Counter and Classifier | Background subtraction, tracking, projected line crossings and vehicle classification |
-| 17 | Hajj and Umrah Crowd Density Estimator | A density-map regressor benchmarked against a from-scratch model, an edge baseline and a constant |
-| 18 | Medical Imaging Screening Classifier | A pneumonia classifier on a patient-grouped split, with calibration and an explicit non-diagnostic warning |
+| # | Project | What it does | Main technology | Dataset | Implementation status | Docs |
+|---|---|---|---|---|---|---|
+| 01 | Automatic Document and ID Scanner | Finds a photographed page, rectifies it and writes enhanced scans | Classical geometry: Canny, contours, quad ranking, homography | SmartDoc 2015 Challenge 1 (CC BY 4.0) | COMPLETE AND VERIFIED | [README](TIER_1_FOUNDATIONAL/01_Automatic_Document_ID_Scanner/README.md) |
+| 02 | Ring-Road Lane and Vehicle-Edge Detector | Lane markings and vehicle edges, plus a HOG + SVM baseline | Classical edge geometry; HOG + linear SVM | KITTI (account required) and synthetic frames | IMPLEMENTED, REAL-DATA EVALUATION THIN | [README](TIER_1_FOUNDATIONAL/02_Ring_Road_Lane_Vehicle_Edge_Detector/README.md) |
+| 03 | Landmark and Campus Panorama Stitcher | Chains homographies across N views with feather and multi-band blending | ORB/SIFT matching, RANSAC, homography chaining | HPatches (MIT) and rendered scenes | COMPLETE AND VERIFIED | [README](TIER_1_FOUNDATIONAL/03_Landmark_Campus_Panorama_Stitcher/README.md) |
+| 04 | Egyptian Currency Coin Counter and Sorter | Detects coins, measures diameter against a scale and totals the value | Hough circles, sub-pixel circle fit, diameter assignment | Two Kaggle Egyptian coin sets | IMPLEMENTED, PUBLIC-PHOTO ACCURACY WEAK | [README](TIER_1_FOUNDATIONAL/04_Egyptian_Currency_Coin_Counter_Sorter/README.md) |
+| 05 | Automated Bubble-Sheet Exam Grader | Rectifies a sheet and grades it from the same description that renders it | Perspective rectification, bubble detection, template rendering | OMRChecker sample scans and rendered sheets | IMPLEMENTED, REAL-PHOTO COVERAGE PARTIAL | [README](TIER_1_FOUNDATIONAL/05_Automated_Bubble_Sheet_Exam_Grader/README.md) |
+| 06 | Sports Court Line Detector and Top-Down View | Finds the court from painted lines and warps to true proportions | Line extraction, court-model scoring, homography | Kaggle tennis keypoint frames (CDLA-Permissive-1.0) | PARTIALLY COMPLETE | [README](TIER_1_FOUNDATIONAL/06_Sports_Court_Line_Detector_Top_Down_Tactical_View/README.md) |
+| 07 | Smart Parking Occupancy Counter | Per-bay occupancy with temporal smoothing | Handcrafted features, fitted linear score, smoothing | PKLot | COMPLETE AND VERIFIED | [README](TIER_2_INTERMEDIATE/07_Smart_Parking_Occupancy_Counter/README.md) |
+| 08 | Photogrammetric Fruit and Produce Sizer | Measures item size on the ground plane from a printed marker | Plane homography from a marker, scale recovery | Synthetic sample only; no licensed real set | PARTIALLY COMPLETE | [README](TIER_2_INTERMEDIATE/08_Photogrammetric_Fruit_Produce_Sizer/README.md) |
+| 09 | Pilgrim ID and Luggage Tag Rectifier | Four-corner rectification and illumination correction for tag images | Corner detection, homography, illumination normalisation | CORD v2 receipts (proxy) and rendered scenes | IMPLEMENTED, PROXY REAL DATA | [README](TIER_2_INTERMEDIATE/09_Pilgrim_ID_Luggage_Tag_Rectifier/README.md) |
+| 10 | Multi-Exposure HDR Fusion | Fuses a bracket from real exposure times and measures against known radiance | Exposure fusion, radiance recovery, tone mapping | Synthetic brackets with a camera model | IMPLEMENTED, SYNTHETIC BY DESIGN | [README](TIER_2_INTERMEDIATE/10_Multi_Exposure_HDR_Fusion/README.md) |
+| 11 | Build Your Own ISP Demo | An inspectable ISP with every stage measured | Black level, demosaic, white balance, colour correction, gamma | Synthetic scene with known ground truth | IMPLEMENTED, SYNTHETIC BY DESIGN | [README](TIER_2_INTERMEDIATE/11_Build_Your_Own_ISP_Demo/README.md) |
+| 12 | AR Museum and Campus Exhibit Guide | Marker calibration and an overlay anchored to the plane pose | AprilTag detection, PnP pose, plane homography | AprilTag images (BSD-2) and five real photographs | IMPLEMENTED, SMALL REAL SAMPLE | [README](TIER_2_INTERMEDIATE/12_AR_Museum_Campus_Exhibit_Guide/README.md) |
+| 13 | Egyptian Crop Leaf Disease Classifier | 38-class PlantVillage benchmark plus a real Egyptian field benchmark | Transfer learning (MobileNetV3), classical baselines, flip TTA | PlantVillage (CC BY-SA 3.0) and EgyPLI (CC BY 4.0) | COMPLETE AND VERIFIED (species task) | [README](TIER_3_ADVANCED/13_Egyptian_Crop_Leaf_Disease_Classifier/README.md) |
+| 14 | Arabic OCR Character and Word Classifier | Character CNN on AHCD plus an end-to-end line check | CNN classifier, segmentation, line recognition | AHCD (ODbL 1.0 + DbCL 1.0) | COMPLETE AND VERIFIED | [README](TIER_3_ADVANCED/14_Arabic_OCR_Character_Word_Classifier/README.md) |
+| 15 | Deepfake Face-Swap Frame Detector | Frame classifier trained on one manipulation family, tested on unseen families | CNN frame classifier, synthetic manipulation generation | UTKFace (research-only, no open licence) | BLOCKED BY EXTERNAL DATA | [README](TIER_3_ADVANCED/15_Deepfake_Face_Swap_Frame_Detector/README.md) |
+| 16 | Cairo Junction Vehicle Counter and Classifier | Counts vehicles across a junction camera with classification | Background subtraction, tracking, line crossings, classification | BMD-45 (CC BY 4.0) | COMPLETE AND VERIFIED | [README](TIER_3_ADVANCED/16_Cairo_Junction_Vehicle_Counter_Classifier/README.md) |
+| 17 | Hajj and Umrah Crowd Density Estimator | Density-map regression benchmarked against three baselines | MobileNetV3 density regressor, density maps, tiling | ShanghaiTech part A (academic use) | COMPLETE AND VERIFIED | [README](TIER_3_ADVANCED/17_Hajj_Umrah_Crowd_Density_Estimator/README.md) |
+| 18 | Medical Imaging Screening Classifier | Pneumonia screening with calibration and an explicit non-diagnostic warning | ResNet18 transfer learning, threshold selection, calibration | Kermany chest X-ray set | COMPLETE AND VERIFIED | [README](TIER_3_ADVANCED/18_Medical_Imaging_Screening_Classifier/README.md) |
 
 ## Setup
 
@@ -103,4 +103,13 @@ The code and documentation in this repository are MIT licensed; see `LICENSE`. D
 
 ## Status
 
-`PROJECT_TRACKER.md` records the state of every project: merge commit, test count, what backs each benchmark, dataset and licence status, and the limitation that matters.
+`PROJECT_COMPLETION_REPORT.md` is the current state of every project: what runs on what data, the measured result, the tests, and what is blocked. `PROJECT_TRACKER.md` keeps the per-merge record behind it.
+
+Statuses in the table above mean:
+
+- **COMPLETE AND VERIFIED** - real data, a measured result on a held-out split, tests that pass on a fresh clone.
+- **IMPLEMENTED** - the pipeline runs end to end, but the real-data evaluation is thin, partial or a documented proxy.
+- **PARTIALLY COMPLETE** - a core part of the stated task does not work, or there is no real-data evidence.
+- **BLOCKED BY EXTERNAL DATA** - cannot run end to end without data this repository cannot obtain under its licence.
+
+Every project also carries `docs/dataset_sources.md` with its dataset source, licence, size, fetch command and limitations.
