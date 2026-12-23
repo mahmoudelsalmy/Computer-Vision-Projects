@@ -179,7 +179,12 @@ reference.
   1.5 to 3 stops apart.
 - Camera model: sRGB response, Poisson-Gaussian sensor noise, 8-bit quantisation,
   JPEG quality 94, exposure times written to EXIF and read back by the pipeline.
-- Runtime: about 13 s on one core (Python 3.10.12, NumPy 2.2.6, OpenCV 5.1.0).
+- Runtime: 6.5 s on one core (Python 3.10.12, NumPy 2.2.6, OpenCV 5.1.0), which is the version
+  `requirements.txt` pins and the one these numbers were measured on. The naive baseline is the
+  only row that moves with the OpenCV version, because it calls OpenCV's Debevec merge: on 4.10.0
+  the same scenes give 12.76 dB and 2.72 stops, on 5.1.0 they give 13.32 dB and 2.74 stops. The
+  two current pipelines reproduce to six decimals on either version, and the comparison the table
+  draws is unaffected.
 - Full per-scene records: `docs/results/benchmark.json`. Table:
   `docs/results/benchmark.md`.
 
@@ -202,7 +207,7 @@ exposure metadata alone is worth. `fixed_exif_times` reads the real times.
 
 | Pipeline | Highlights clipped | Shadows clipped | Valid DR (stops) | DR gain vs best single frame (stops) | Radiance RMSE (stops) | PSNR (dB) |
 |---|---|---|---|---|---|---|
-| Naive baseline (invented times) | 0.01 ± 0.01 % | 0.00 ± 0.00 % | 2.72 ± 0.84 | -6.92 ± 0.99 | 0.92 ± 0.26 | 12.76 ± 0.73 |
+| Naive baseline (invented times) | 0.01 ± 0.00 % | 0.01 ± 0.01 % | 2.74 ± 0.86 | -6.89 ± 1.00 | 0.92 ± 0.27 | 13.32 ± 0.91 |
 | Pipeline, invented times | 0.47 ± 0.84 % | 0.02 ± 0.05 % | 5.05 ± 3.52 | -4.59 ± 3.41 | 0.58 ± 0.35 | 27.32 ± 4.17 |
 | Pipeline, EXIF times | 0.55 ± 1.00 % | 0.09 ± 0.18 % | 10.25 ± 1.05 | +0.62 ± 0.38 | 0.11 ± 0.02 | 34.40 ± 1.13 |
 
@@ -243,7 +248,7 @@ pipeline still assumes sRGB:
 
 | Pipeline | Valid DR (stops) | Radiance RMSE (stops) | PSNR (dB) |
 |---|---|---|---|
-| Naive baseline | 2.46 ± 0.70 | 1.18 ± 0.24 | 12.00 ± 0.57 |
+| Naive baseline | 2.49 ± 0.71 | 1.18 ± 0.24 | 12.48 ± 0.62 |
 | Pipeline, invented times | 3.41 ± 1.46 | 0.80 ± 0.26 | 26.92 ± 3.44 |
 | Pipeline, EXIF times | 5.99 ± 0.55 | 0.50 ± 0.15 | 32.37 ± 1.22 |
 
