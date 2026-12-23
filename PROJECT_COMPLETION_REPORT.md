@@ -140,7 +140,7 @@ Two things are open, and neither is a defect this environment can close.
 
 ## GitHub state
 
-- Merged in this round: 34 pull requests, #71 through #104, each on green CI.
+- Merged in this round: 36 pull requests, #71 through #106, each on green CI.
 - Open: none.
 - No history rewrite, no force-push, no branch deleted except merged feature branches, no secret
   committed.
