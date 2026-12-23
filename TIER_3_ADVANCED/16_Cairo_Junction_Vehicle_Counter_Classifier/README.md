@@ -251,6 +251,27 @@ Run the tests:
 python -m pytest tests -q
 ```
 
+## How to run
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# 1. fetch frames and annotations (about 15 s, CC BY 4.0)
+python scripts/fetch_bmd45.py --frames 48
+
+# 2. rebuild clips and their crossing ground truth
+python scripts/build_clips.py
+
+# 3. count and classify, writing docs/results/counting_metrics.md
+python scripts/evaluate_counting.py
+
+# single image or clip through the CLI
+python src/main.py path/to/frame.jpg -o data/output/annotated.jpg
+```
+
+The fetch step prints the licence note and refuses to run without the annotations it needs.
+
 ## Tests
 
 The suite runs on synthetic frames: it needs neither the dataset nor a network

@@ -6,6 +6,20 @@ court's true proportions. The rectified view is the coordinate frame a tactical
 analysis needs: positions can be reported in metres on the court instead of
 pixels in a skewed frame.
 
+## Dataset
+
+Two sources, kept apart:
+
+- **Real frames.** The Kaggle tennis court keypoint dataset
+  (`zakariaelghazi/tennis-court-keypoint-detection`, CDLA-Permissive-1.0), 2,211 valid annotated
+  frames with 14 court keypoints each, mapped to this project's doubles-court model.
+  `scripts/fetch_real_frames.py` downloads it; `docs/real-data.md` records the licence and the
+  keypoint mapping.
+- **Synthetic scenes.** The project's own renderer with exact ground truth, used by
+  `scripts/benchmark.py`. Synthetic and real numbers are never mixed.
+
+No dataset image is committed.
+
 ## Pipeline
 
 ```
