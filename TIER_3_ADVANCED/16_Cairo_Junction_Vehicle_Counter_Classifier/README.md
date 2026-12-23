@@ -291,6 +291,13 @@ pipeline's live tracks, counting line and running count.
 
 ## Limitations
 
+- The vehicle-classification numbers in `docs/methodology.md` come from a labelling and training
+  workflow that is not committed: 113 training crops from 19 clips and 40 test crops from 10
+  clips were labelled and fitted in the working copy that produced them. The counting pipeline
+  that is committed does not depend on those scripts, but the classification result is documented
+  rather than reproducible.
+
+
 - **The benchmark's motion is synthetic.** Straight paths, constant speed, no
   real occlusion dynamics, no real shadows moving with the vehicles. Numbers
   here measure detection and counting on real appearance, not real junction
