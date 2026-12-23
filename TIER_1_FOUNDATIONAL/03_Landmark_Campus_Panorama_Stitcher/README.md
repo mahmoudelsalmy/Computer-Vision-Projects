@@ -52,14 +52,14 @@ Suite: 24 scenes, 2-4 views each (9 two-view, 10 three-view, 5 four-view), overl
 | Blend | Scenes | Stitched | Within 5 px | Mean reprojection (px) | Median (px) | Max (px) | PSNR overlap (dB) | SSIM overlap | Coverage |
 |---|---|---|---|---|---|---|---|---|---|
 | feather | 24 | 24/24 | 24/24 | 0.13 | 0.05 | 2.83 | 31.88 +/- 2.37 | 0.969 +/- 0.018 | 96.5% |
-| multiband | not re-run | - | - | - | - | - | - | - | - |
+| multiband | 24 | 24/24 | 24/24 | 0.13 | 0.05 | 2.83 | 31.66 +/- 2.25 | 0.964 +/- 0.018 | 96.5% |
 
 - **Stitched** counts scenes where the pipeline returned a panorama without an error.
 - **Within 5 px** counts scenes whose mean view displacement against the ground truth is at most 5 px; beyond that the misalignment is visible.
 - **Mean reprojection** is the distance between each view's estimated and true position, sampled on a 25x25 grid per view, in panorama pixels.
 - **PSNR / SSIM** compare the panorama with the ground-truth scene inside the overlap region, where two or more views contribute.
 - **Coverage** is the fraction of ground-truth panorama pixels the result actually fills.
-- Mean runtime per scene: 0.77 s (feather), Python 3.10.22, OpenCV 5.1.0, NumPy 2.2.6. The previous multi-band figures were measured with the ORB baseline and have not been re-run with SIFT.
+- Mean runtime per scene: 0.87 s (feather) and 0.91 s (multi-band), Python 3.10.12, OpenCV 5.1.0, NumPy 2.2.6. Both blends were re-measured on the current reciprocal-SIFT code on 23 Dec 2026; the committed `docs/results/benchmark.json` and `benchmark_stress.json` are those runs. Multi-band costs about 4 % more time and loses 0.2 dB of overlap PSNR for the same geometry, since blending cannot change where a view lands.
 
 ### Stress suite
 The same code with much weaker conditions: 12 scenes, overlap 12-25%, rotation up to +/-12 degrees.
@@ -67,7 +67,7 @@ The same code with much weaker conditions: 12 scenes, overlap 12-25%, rotation u
 | Blend | Scenes | Stitched | Within 5 px | Mean reprojection (px) | Median (px) | Max (px) | PSNR overlap (dB) | SSIM overlap | Coverage |
 |---|---|---|---|---|---|---|---|---|---|
 | feather | 12 | 12/12 | 11/12 | 1.18 | 0.65 | 25.79 | 28.39 +/- 6.55 | 0.904 +/- 0.100 | 91.7% |
-| multiband | not re-run | - | - | - | - | - | - | - | - |
+| multiband | 12 | 12/12 | 11/12 | 1.18 | 0.65 | 25.79 | 27.85 +/- 6.12 | 0.892 +/- 0.100 | 91.7% |
 
 Switching from ORB to reciprocal SIFT matching is a substantial improvement on this controlled stress suite: the baseline achieved 5/12 scenes within 5 px, while SIFT achieves 11/12. All 12 scenes return a panorama, and the mean reprojection error falls from 48.03 px to 1.18 px. One difficult four-view scene still has a 7.03 px mean and 25.79 px maximum displacement. The low-overlap case is therefore much more reliable but not solved completely; a successful stitch must still not be treated as proof of geometric correctness. Pair diagnostics now include overlap NCC and projected horizontal positions to help investigate future failures.
 
