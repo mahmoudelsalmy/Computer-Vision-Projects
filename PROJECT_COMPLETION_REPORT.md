@@ -47,8 +47,8 @@ result, and what it cannot do. It does not treat existing code as evidence of co
 | 02 | KITTI | KITTI terms, account required | Manual, not automated |
 | 03 | HPatches | MIT | Manual download |
 | 04 | Egyptian coins (two Kaggle sets) | as listed on Kaggle | `scripts/fetch_data.py`, no credentials |
-| 05 | OMRChecker sample scans | MIT (repository-wide) | Manual, recorded in `evaluation/real_photo_sources.json` |
-| 06 | Tennis court keypoints (Kaggle) | CDLA-Permissive-1.0 | `scripts/fetch_real_frames.py` |
+| 05 | OMRChecker sample scans | MIT (repository-wide) | Manual, recorded in `evaluation/fetch_real_photos.py` |
+| 06 | Tennis court keypoints (Kaggle) | CDLA-Permissive-1.0 | manual download, then `scripts/evaluate_real.py` |
 | 07 | PKLot | as stated by the dataset page | `scripts/fetch_pklot.py` |
 | 08 | none licensed | n/a | n/a |
 | 09 | CORD v2 | as stated by the dataset card | `scripts/fetch_cord.py` |

@@ -114,7 +114,7 @@ at which the vehicle left the band around the line.
 
 Protocol:
 
-1. `scripts/make_line_strip.py` renders every frame of the clip as a strip
+1. `scripts/make_figures.py` renders every frame of the clip as a strip
    showing only the 40 px band around the counting line (y = 148 to 188 at the
    default 0.70 line), with the frame number and the line drawn on it. At 10 fps
    a vehicle stays inside that band for roughly 10 frames, so a strip sampled at
@@ -150,18 +150,21 @@ counts 29 (-28).
 
 No vehicle-type labels exist for this footage, so crops were labelled here:
 
-1. `scripts/extract_crops.py` writes one crop per tracked vehicle, taken from the
+1. `scripts/build_clips.py` writes one crop per tracked vehicle, taken from the
    frame in which the track was largest, i.e. closest to the camera.
-2. `scripts/make_contact_sheet.py` lays the crops out as numbered sheets with a
-   `label_key.csv` mapping index to crop id, clip and box.
+2. A contact-sheet step lays the crops out as numbered sheets with a `label_key.csv` mapping
+   index to crop id, clip and box. That step and the two below ran in the working copy that
+   produced the numbers and are **not committed**, so this classification result is documented
+   but not reproducible from the repository alone; the counting pipeline that is committed does
+   not depend on them.
 3. Each crop was labelled by inspection as `car`, `bus_truck` or `unclear`. The
    264 labels are 135 car, 25 bus_truck and 104 unclear; unclear crops are used
    in neither training nor evaluation, which is why the labelled set is small.
 4. `data/annotations/split.json` splits by clip, not by crop, so no crop from a
    test clip can appear in training.
-5. `scripts/train_classifier.py` fits the model; `scripts/evaluate_classification.py`
-   reports accuracy, per-class precision/recall/F1, the confusion matrix and the
-   majority-class baseline.
+5. A training script fits the model and an evaluation script reports accuracy, per-class
+   precision/recall/F1, the confusion matrix and the majority-class baseline. Neither is
+   committed, for the reason given above.
 
 Measured: 113 training crops from 19 clips, 40 test crops from 10 clips. Test
 accuracy 0.825 (33/40); majority baseline 0.825. Car precision 0.933 / recall
@@ -183,7 +186,7 @@ what it is actually doing:
 
 - Balanced accuracy: 0.781 for the model against 0.500 for the majority
   baseline, driven by truck recall 0.714 (5 of 7) where the baseline scores 0.
-- A one-feature control (`scripts/classification_ceiling.py`): predicting
+- A one-feature control (a script that is not committed, like the two above): predicting
   bus/truck from the perspective-normalised box height alone, threshold fitted
   on the training split and applied to the held-out split, scores 0.500. Box
   size alone is not enough.

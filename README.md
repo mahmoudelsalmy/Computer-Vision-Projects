@@ -90,7 +90,7 @@ The suites build their own synthetic inputs, so they run without any downloaded 
 
 ## Data
 
-No dataset is committed to this repository. Each project that needs one downloads it through a script in that project (`scripts/fetch_*.py`, `src/fetch_data.py` or `evaluation/fetch_real_photos.py`) and states the source, the licence and what is not redistributed. `data/input/` and `data/output/` are ignored.
+No dataset is committed to this repository. Each project that needs one downloads it through a script in that project (`scripts/fetch_*.py`, `src/fetch_data.py` or `evaluation/fetch_*.py`) and states the source, the licence and what is not redistributed. `data/input/` and `data/output/` are ignored.
 
 Where a source restricts use, the project says so and follows the stricter term: the ShanghaiTech crowd data and the chest X-ray data are research-only, UTKFace has no open licence, and the HPatches source photographs are not redistributed here (only the derived panoramas are). Two projects deliberately ship no third-party imagery of people: 05 keeps community answer-sheet scans behind an explicit opt-in download because the scans can carry student identifiers, and 16 pixelates its example frame because it is operational CCTV.
 

@@ -13,8 +13,10 @@ Two sources, kept apart:
 - **Real frames.** The Kaggle tennis court keypoint dataset
   (`zakariaelghazi/tennis-court-keypoint-detection`, CDLA-Permissive-1.0), 2,211 valid annotated
   frames with 14 court keypoints each, mapped to this project's doubles-court model.
-  `scripts/fetch_real_frames.py` downloads it; `docs/real-data.md` records the licence and the
-  keypoint mapping.
+  It is downloaded by hand from the dataset page and unpacked so that it holds
+  `images/valid/*.jpg` and `labels/valid/*.txt`; `scripts/evaluate_real.py --dataset <root>`
+  scores it, and `docs/real-data.md` records the licence, the keypoint mapping and the exact
+  command.
 - **Synthetic scenes.** The project's own renderer with exact ground truth, used by
   `scripts/benchmark.py`. Synthetic and real numbers are never mixed.
 
