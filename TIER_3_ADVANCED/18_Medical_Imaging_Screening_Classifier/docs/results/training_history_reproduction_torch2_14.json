@@ -1,0 +1,80 @@
+{
+  "num_classes": 2,
+  "class_names": [
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "image_size": 160,
+  "epochs": 4,
+  "batch_size": 16,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "class_weights": [
+    1.4602632522583008,
+    0.5397366881370544
+  ],
+  "train_counts": [
+    1107,
+    2995
+  ],
+  "val_counts": [
+    240,
+    639
+  ],
+  "seed": 42,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.16495601474263957,
+      "val_loss": null,
+      "val_accuracy": 0.9397042093287827,
+      "val_auc": 0.9934663536776213,
+      "val_sensitivity": 0.9248826291079812,
+      "val_specificity": 0.9791666666666666,
+      "lr": 0.0002619967008608265
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.09131325794167924,
+      "val_loss": null,
+      "val_accuracy": 0.9613196814562003,
+      "val_auc": 0.9922209181011998,
+      "val_sensitivity": 0.9937402190923318,
+      "val_specificity": 0.875,
+      "lr": 0.000158038651057202
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.050809223374182526,
+      "val_loss": null,
+      "val_accuracy": 0.9749715585893061,
+      "val_auc": 0.9957159624413146,
+      "val_sensitivity": 0.974960876369327,
+      "val_specificity": 0.975,
+      "lr": 5.1017124763804366e-05
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.03345919692311698,
+      "val_loss": null,
+      "val_accuracy": 0.9772468714448237,
+      "val_auc": 0.995142149191445,
+      "val_sensitivity": 0.9812206572769953,
+      "val_specificity": 0.9666666666666667,
+      "lr": 6.000713946499711e-06
+    }
+  ],
+  "training_seconds": 732.7989494800568,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  }
+}
