@@ -156,7 +156,7 @@ Third-party photographs are the public sample images from the
 [OMRChecker project](https://github.com/Udayraj123/OMRChecker), which use other
 answer-sheet layouts. They are not committed here: `evaluation/fetch_real_photos.py` downloads
 them from the OMRChecker repository at run time, and the per-image source URL is recorded in
-`evaluation/real_photo_sources.json`. OMRChecker publishes one licence for the whole repository,
+`evaluation/fetch_real_photos.py`. OMRChecker publishes one licence for the whole repository,
 the MIT licence (Copyright (c) 2024-present Udayraj Deshmukh and other contributors, see
 `LICENSE` in that repository); it has no separate licence for the sample photographs, which are
 community-contributed scans of real answer sheets. That repository licence is the only grant the
@@ -248,5 +248,6 @@ authoritative result: reviewed questions and borderline scores should be confirm
 ## References
 
 - OMRChecker sample sheets, MIT repository licence: https://github.com/Udayraj123/OMRChecker
-- Provenance of each real photograph: `evaluation/real_photo_sources.json`
+- Download list and base URL for each real photograph: `evaluation/fetch_real_photos.py`
+- Per-photograph verdicts and notes: `evaluation/real_photo_labels.json`
 - Dataset sources: `docs/dataset_sources.md`

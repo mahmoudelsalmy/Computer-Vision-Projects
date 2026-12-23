@@ -4,7 +4,7 @@
 
 - **Name:** sample answer-sheet scans published in the OMRChecker project.
 - **Official source:** https://github.com/Udayraj123/OMRChecker.
-- **Licence:** the repository publishes one MIT licence for the whole project; it has no separate licence for the sample photographs, which are community-contributed scans of real answer sheets. That repository licence is the only grant the project relies on, and `evaluation/real_photo_sources.json` records each file's origin.
+- **Licence:** the repository publishes one MIT licence for the whole project; it has no separate licence for the sample photographs, which are community-contributed scans of real answer sheets. That repository licence is the only grant the project relies on, and `evaluation/fetch_real_photos.py` records each file's origin and the base URL it is fetched from, and `evaluation/real_photo_labels.json` records the per-photograph verdicts.
 - **Use here:** the real-photo verdicts are recorded per file in `evaluation/`.
 - **Limitations:** answer sheets carry student names and identifiers, so nothing from them is committed. The README states the consent and privacy position.
 
