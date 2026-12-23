@@ -3,7 +3,7 @@
 - Command: `python scripts/benchmark.py --scenes 30 --seed 20261220 --width 320 --height 240`
 - Seed: 20261220, scenes: 30, frame size: 320x240
 - Tolerance for a recovered pixel: 0.5 stops
-- Runtime: 13.1 s on Linux-7.3.4-x86_64-with-glibc2.35
+- Runtime: 6.5 s on Linux-7.3.4-x86_64-with-glibc2.35
 
 ## Brackets rendered
 
@@ -20,7 +20,7 @@
 
 | Pipeline | Highlights clipped | Shadows clipped | Valid DR (stops) | DR gain vs best single frame (stops) | Radiance RMSE (stops) | PSNR vs reference (dB) |
 |---|---|---|---|---|---|---|
-| Naive baseline (invented times) | 0.01 ± 0.01 | 0.00 ± 0.00 | 2.72 ± 0.84 | -6.92 ± 0.99 | 0.92 ± 0.26 | 12.76 ± 0.73 |
+| Naive baseline (invented times) | 0.01 ± 0.00 | 0.01 ± 0.01 | 2.74 ± 0.86 | -6.89 ± 1.00 | 0.92 ± 0.27 | 13.32 ± 0.91 |
 | Pipeline, invented times | 0.47 ± 0.84 | 0.02 ± 0.05 | 5.05 ± 3.52 | -4.59 ± 3.41 | 0.58 ± 0.35 | 27.32 ± 4.17 |
 | Pipeline, EXIF times | 0.55 ± 1.00 | 0.09 ± 0.18 | 10.25 ± 1.05 | 0.62 ± 0.38 | 0.11 ± 0.02 | 34.40 ± 1.13 |
 
@@ -30,7 +30,7 @@ Same scenes rendered through gamma 2.4 with a 1% black level while the pipeline 
 
 | Pipeline | Highlights clipped | Shadows clipped | Valid DR (stops) | DR gain vs best single frame (stops) | Radiance RMSE (stops) | PSNR vs reference (dB) |
 |---|---|---|---|---|---|---|
-| Naive baseline (invented times) | 0.01 ± 0.01 | 0.00 ± 0.00 | 2.46 ± 0.70 | -2.76 ± 0.72 | 1.18 ± 0.24 | 12.00 ± 0.57 |
+| Naive baseline (invented times) | 0.01 ± 0.00 | 0.00 ± 0.00 | 2.49 ± 0.71 | -2.73 ± 0.73 | 1.18 ± 0.24 | 12.48 ± 0.62 |
 | Pipeline, invented times | 0.37 ± 0.66 | 0.00 ± 0.00 | 3.41 ± 1.46 | -1.80 ± 1.43 | 0.80 ± 0.26 | 26.92 ± 3.44 |
 | Pipeline, EXIF times | 0.39 ± 0.58 | 0.00 ± 0.00 | 5.99 ± 0.55 | 0.77 ± 0.35 | 0.50 ± 0.15 | 32.37 ± 1.22 |
 
