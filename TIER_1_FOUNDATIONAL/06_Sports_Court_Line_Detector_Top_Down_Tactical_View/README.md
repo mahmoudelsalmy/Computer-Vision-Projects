@@ -37,6 +37,38 @@ frame -> line mask -> Hough segments -> merged lines -> candidate quads
 
 ## Court model
 
+## Overview
+
+Finds a tennis court in a broadcast frame from its painted lines and warps the frame to the
+court's true proportions, so a tactical view can be drawn on top.
+
+## Problem statement
+
+The court is a known metric object: its lines have fixed lengths and angles. That makes the
+problem a model-fitting one rather than a segmentation one, but it also creates a specific
+failure: the singles court is a valid court whose width is 0.75 of the doubles width, so a
+detector can lock onto the wrong one and still be geometrically consistent.
+
+## Objectives
+
+- Detect the court from painted lines and fit the doubles court model.
+- Warp to a top-down view with correct proportions.
+- Measure on real broadcast frames, not only on synthetic ones.
+- Understand and document the failure mode instead of tuning until a number improves.
+
+## Algorithms
+
+Line segment extraction and merging, quadrilateral shortlisting by edge support, and scoring
+each candidate against a labelled court-model mask under four canvas assignments. Corner
+refinement follows the winning candidate, and the best score above a threshold becomes the
+detection.
+
+## System architecture
+
+`src/` holds line extraction, the court model, geometry, scoring and rendering. `scripts/`
+holds the synthetic benchmark and the real-frame evaluation. `docs/methodology.md` records every
+attempt and its measurement, including the ones that failed.
+
 The court is a regulation doubles tennis court. Dimensions follow the ITF Rules
 of Tennis 2023, Rule 1 ("The Court"):
 
@@ -242,3 +274,17 @@ run of the benchmark script. No external image files are used.
 Use photographs you have the right to use. Do not publish images of identifiable
 people without consent. This is an educational computer-vision project, not a
 certified measurement or officiating system.
+
+## Future improvements
+
+- The measured failure is selecting the singles court, and four candidate-generation and ranking
+  attempts have been measured and reverted. The next attempt has to change what the score
+  rewards, which is a redesign rather than a filter.
+- Real-frame success is 12 of 60 frames within 8 px; that is the number to move.
+- Temporal consistency across a rally, which a single-frame detector cannot use.
+
+## References
+
+- Kaggle tennis court keypoint dataset, CDLA-Permissive-1.0: `docs/dataset_sources.md`
+- Failure analysis and the four negative results: `docs/methodology.md`
+- Measured results: `docs/results/`

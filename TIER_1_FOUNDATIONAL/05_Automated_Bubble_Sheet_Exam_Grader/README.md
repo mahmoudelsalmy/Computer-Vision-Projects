@@ -9,6 +9,36 @@ coordinates. The sheet and the code cannot drift apart.
 
 ## Pipeline
 
+## Overview
+
+Grades a photographed multiple-choice answer sheet: it rectifies the sheet, locates the bubble
+grid from the same description that renders the sheet, and reports the marked answers.
+
+## Problem statement
+
+A bubble sheet is a rigid grid under perspective, and the same sheet printed at a different
+size or photographed at an angle must grade identically. Detecting the grid by eye-tuned
+coordinates breaks as soon as the layout changes, so the grid description is shared between the
+renderer and the detector.
+
+## Objectives
+
+- Rectify the sheet from its four corners.
+- Locate the bubble grid from a layout description rather than hardcoded coordinates.
+- Grade against a key and report per-question outcomes.
+- Keep the synthetic benchmark exact and state how far the real-photo evidence goes.
+
+## Algorithms
+
+Corner detection and four-point rectification, adaptive thresholding for filled bubbles, and
+grid location driven by the layout description. Grading compares per-bubble fill fractions
+against a key, with the threshold chosen on the synthetic set where the truth is exact.
+
+## System architecture
+
+`src/` holds rectification, grid location and grading behind one CLI. `evaluation/` holds the
+dataset fetch, the real-photo verdicts and their recorded sources.
+
 1. **Sheet detection.** The four corner markers are found as dark solid blobs; the four that
    enclose every other blob are the sheet corners. The largest-area quadrilateral over the
    convex hull of all dark blobs is rotation invariant and ignores stray marks.
@@ -207,3 +237,16 @@ grid, the command-line interface, and a check that the committed template is the
 Use consented or appropriately licensed data. Answer sheets carry student names and identifiers,
 so keep scans local and delete them when they are no longer needed. This is a grading aid, not an
 authoritative result: reviewed questions and borderline scores should be confirmed by a person.
+
+## Future improvements
+
+- Real-photo coverage is partial: the OMRChecker scans are community-contributed and only some
+  layouts are represented.
+- Multi-column and non-rectangular layouts are not supported by the current description format.
+- Faint pencil marks under uneven lighting remain the weakest case.
+
+## References
+
+- OMRChecker sample sheets, MIT repository licence: https://github.com/Udayraj123/OMRChecker
+- Provenance of each real photograph: `evaluation/real_photo_sources.json`
+- Dataset sources: `docs/dataset_sources.md`

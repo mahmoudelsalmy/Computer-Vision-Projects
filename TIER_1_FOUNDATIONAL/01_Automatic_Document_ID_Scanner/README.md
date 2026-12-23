@@ -4,6 +4,44 @@ A classical computer vision scanner that detects a photographed page, rectifies 
 
 ## Features
 
+## Overview
+
+A photographed page is a quadrilateral in a scene that also contains desks, hands, glare and
+other paper. This project finds that quadrilateral, orders its corners, warps it flat and
+enhances the result for reading, with a manual four-corner fallback when detection is not
+trustworthy.
+
+## Problem statement
+
+Detecting a page in a real photograph is hard for three reasons: the border is often broken by
+blur, glare or an object lying on the page; a large background rectangle can look like a page
+to a contour-based detector; and a plausible-looking but wrong quadrilateral silently produces
+a bad scan. The last one is the failure that matters, because nothing downstream can tell.
+
+## Objectives
+
+- Detect the page in real photographs across different backgrounds, including cluttered ones.
+- Reject candidates that do not follow real image edges instead of returning a wrong page.
+- Produce readable enhanced outputs and a machine-readable summary for batch use.
+- State where it still fails rather than smoothing that over.
+
+## Algorithms
+
+Seven edge and region maps feed a candidate search. Each convex four-corner candidate is
+ranked by edge support, the fraction of its perimeter lying on a real image edge, weighted by
+area; implausible corner angles are rejected. The winning quadrilateral's sides are then
+refitted to the edge pixels along them and neighbouring lines intersected, which removes the
+outward bias of a dilated edge band. Perspective correction is a four-point homography, and
+enhancement is LAB luminance equalisation with CLAHE plus adaptive thresholding for the
+black-and-white output.
+
+## System architecture
+
+`src/` holds detection, geometry, enhancement and the CLI. Detection returns a quadrilateral
+and its confidence; the CLI either warps with it or falls back to the corners the user passes.
+Every failure mode has its own exception type, so a batch job can distinguish "no page found"
+from "the file could not be read".
+
 - Page detection from seven edge and region maps: luminance and CLAHE Canny maps with fixed and image-adaptive thresholds, a per-channel colour edge map, and Otsu region masks on blurred luminance and saturation. The region masks recover pages whose border is broken by blur, glare or an object lying on the page.
 - Candidate ranking by edge support: each convex four-corner candidate is scored by the fraction of its perimeter that lies on a real image edge, weighted by its area, so a large background rectangle no longer outranks the page. Candidates whose corner angles are implausible for a page are rejected, and a candidate whose perimeter does not follow image edges is reported as no detection instead of as a page.
 - Corner refinement: each side of the winning quadrilateral is refitted to the edge pixels along it, and neighbouring lines are intersected, which removes the outward bias of the dilated edge band.
@@ -230,3 +268,18 @@ The only external data used here is the SmartDoc 2015 Challenge 1 subset, which 
 ## Limitations
 
 The detector is a contour-and-region heuristic. It still fails when the page outline is genuinely broken, which is the cluttered-desk case in [Evaluation](#evaluation): 0 of 30 frames succeeded there, against 20 of 30 on the plain light table it used to miss entirely. It can also follow a strong shadow instead of the paper edge on a low-contrast surface, which is where the real-frame error tail comes from (worst successful frame 55.00 px). A page smaller than 4 % of the frame area is not considered at all. Manual corners are available as a fallback. CLAHE and adaptive thresholding can amplify paper texture, shadows, and noise. This educational scanner does not verify identity documents.
+
+## Future improvements
+
+- The cluttered-desk class still fails on all 30 frames of the SmartDoc subset, and the
+  failure is understood rather than fixed: the page edge is occluded on more than one side.
+- A learned edge detector in place of the hand-tuned maps is the obvious next step, at the
+  cost of a model dependency this project currently does not have.
+- Per-frame temporal tracking for video capture, which the current single-image API does not
+  use.
+
+## References
+
+- SmartDoc 2015 Challenge 1 dataset, CC BY 4.0: https://github.com/jchazalon/smartdoc15-ch1-dataset
+- Dataset details and licence: `docs/dataset_sources.md`
+- Measured results and the failure analysis: `docs/results/`

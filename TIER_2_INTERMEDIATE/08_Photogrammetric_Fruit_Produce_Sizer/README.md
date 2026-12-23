@@ -13,6 +13,37 @@ benchmark as the baseline that the homography is compared against.
 Estimate produce dimensions from a calibrated image and reference object.
 
 ## Required pipeline
+
+## Overview
+
+Measures the size of fruit or produce lying on a surface, using a printed marker in the same
+photograph as the scale reference, so the measurement is on the ground plane rather than in the
+image plane.
+
+## Problem statement
+
+A camera at an angle turns a circle into an ellipse and compresses distance non-uniformly. A
+size measured in pixels is therefore meaningless without the plane's homography, and the scale
+reference has to be in the same plane as the object.
+
+## Objectives
+
+- Recover the ground-plane homography from a printed marker.
+- Measure item size in millimetres rather than pixels.
+- Report error against known sizes on a benchmark with exact truth.
+- Be explicit that every reported number is synthetic.
+
+## Algorithms
+
+Marker detection and corner ordering, a four-point homography to the plane, and size
+measurement of the segmented item outline in plane coordinates. The marker's known size supplies
+the metric scale.
+
+## System architecture
+
+`src/` holds marker detection, plane geometry, segmentation and the CLI. `scripts/` holds the
+synthetic renderer and the benchmark; `data/input/sample.jpg` with `sample_truth.json` is the
+committed sample the documented command runs on.
 Camera/plane calibration → segmentation → reference scale → real-world size estimate.
 
 ## How it works
@@ -342,3 +373,16 @@ Colour-based ripeness/grade classification. Not implemented.
 Use consented or appropriately licensed data. The measurements are a
 photogrammetric estimate on a plane, not a certified metrology result; do not use
 them for trade, billing or regulatory grading.
+
+## Future improvements
+
+- No licensed real photograph dataset with a printed scale reference was found; that is the
+  single biggest gap and it needs a data source, not code.
+- Non-planar items (a pile of fruit) break the plane assumption.
+- Marker detection at oblique angles is the fragile step.
+
+## References
+
+- Search notes for real datasets: `docs/real-data.md`
+- Dataset sources and licence position: `docs/dataset_sources.md`
+- Synthetic benchmark records: `docs/results/`

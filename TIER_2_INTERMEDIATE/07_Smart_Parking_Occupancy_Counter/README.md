@@ -33,6 +33,35 @@ synthetic data.
 
 ## Temporal smoothing
 
+## Overview
+
+Counts occupied bays in a fixed-camera car park. Per-bay handcrafted features are combined by
+a fitted linear score and smoothed over time, then evaluated against the PKLot ground truth.
+
+## Problem statement
+
+Occupancy changes slowly compared with frame rate, and a single frame is easily fooled by a
+shadow, a wet patch or a passing car. The problem is therefore as much temporal as spatial, and
+the evaluation has to be per bay rather than per frame.
+
+## Objectives
+
+- Derive per-bay regions of interest from the sequence itself.
+- Classify each bay per frame with handcrafted features and a fitted score.
+- Smooth decisions over time to remove flicker.
+- Report per-bay accuracy, balanced accuracy and flip rate, not just a frame average.
+
+## Algorithms
+
+Per-bay appearance features, a linear score fitted on labelled bay-frames, and temporal
+smoothing over a short window. The balanced accuracy and the flip rate are reported separately
+because the class balance is uneven and a raw accuracy hides that.
+
+## System architecture
+
+`src/` holds ROI derivation, features, scoring and smoothing. `scripts/` fetches PKLot,
+prepares the sequence and runs the evaluation.
+
 The README of this project always required temporal smoothing; the baseline had
 none. The smoother keeps a per-bay window of the last `window` raw decisions and
 changes a bay's state under three rules, using the score margin (distance from
@@ -264,3 +293,15 @@ docs/results/                   measured results and example outputs
 Use footage you are entitled to use, and check local rules before pointing a
 camera at a parking area. Occupancy counts are estimates: do not use them for
 enforcement, billing or safety decisions without independent verification.
+
+## Future improvements
+
+- One sequence and 40 bays: a second car park would test whether the fitted score transfers.
+- Balanced accuracy of 0.7756 shows the class imbalance is not fully handled.
+- Night-time and heavy-rain frames are not represented in the evaluated subset.
+
+## References
+
+- PKLot parking-lot database: https://web.inf.ufpr.br/vri/databases/parking-lot-database/
+- Dataset sources and licence position: `docs/dataset_sources.md`
+- Measured results: `docs/results/metrics.json`

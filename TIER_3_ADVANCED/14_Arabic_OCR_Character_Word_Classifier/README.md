@@ -33,6 +33,35 @@ recognition is out of scope; see [Limitations](#limitations).
 
 ## Dataset
 
+## Overview
+
+Recognises Arabic handwritten characters, and checks the same model inside an end-to-end
+segmentation-and-recognition path on synthetic lines.
+
+## Problem statement
+
+Arabic script is cursive, so characters change shape with their neighbours. Isolated-character
+accuracy is therefore an upper bound on what a line recogniser can do, and the project reports
+both numbers rather than only the flattering one.
+
+## Objectives
+
+- Classify 28 Arabic letters from 32x32 images.
+- Report per-class recall and the most confused pairs, not just an aggregate.
+- Check the same model inside a line segmentation pipeline.
+- Keep the official test split out of training and model selection.
+
+## Algorithms
+
+A small convolutional network trained on AHCD, with a stratified split of the official training
+set for validation and the official test split held out. The line check segments a synthetic
+line into characters, classifies each and compares the string with the rendered text.
+
+## System architecture
+
+`src/` holds the dataset, the model, training, evaluation and the line pipeline. `docs/results/`
+holds the metrics, the confusion matrix and the per-class table.
+
 AHCD, fetched by `scripts/fetch_ahcd.py` from the credential-free Kaggle mirror
 `https://www.kaggle.com/api/v1/datasets/download/mloey1/ahcd1` (24 MB zip).
 
@@ -237,3 +266,16 @@ attribution and share-alike apply to any redistributed copy or derivative. It is
 dataset of handwritten characters and contains no identity documents or faces. Do not
 deploy this model on private documents, and do not treat its output as a
 transcription without human review.
+
+## Future improvements
+
+- Isolated characters only: no diacritics, no ligatures, no real document layouts.
+- Line-level accuracy of 0.73 is the number to move, and it needs a real handwritten-line
+  dataset rather than synthetic lines.
+- A sequence model over the whole line would replace the segment-then-classify approach.
+
+## References
+
+- AHCD, ODbL 1.0 + DbCL 1.0: https://www.kaggle.com/datasets/mloey1/ahcd1
+- Dataset sources: `docs/dataset_sources.md`
+- Metrics and confusion matrix: `docs/results/`
