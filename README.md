@@ -38,6 +38,10 @@ TIER_3_ADVANCED/       machine learning and deep learning                (13-18)
 
 ## Setup
 
+Verified on Python 3.10.12. Each project keeps its own `requirements.txt`, so you install
+only what the project you want needs; `docs/dependencies.md` records the dependency families,
+the pinning conventions and the clean-install results for all 18 projects.
+
 Python 3.10 or newer. Each project is self-contained: install its own requirements.
 
 ```bash
