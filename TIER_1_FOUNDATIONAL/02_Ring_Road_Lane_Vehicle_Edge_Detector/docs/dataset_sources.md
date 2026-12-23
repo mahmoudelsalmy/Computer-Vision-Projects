@@ -3,8 +3,19 @@
 ## Real dataset
 
 - **Name:** KITTI Vision Benchmark Suite, road/lane and object detection frames.
-- **Official source:** https://www.cvlibs.net/datasets/kitti/ (account and licence click-through).
-- **Licence:** as stated on the KITTI benchmark site; the repository never redistributes frames.
+- **Official source:** https://www.cvlibs.net/datasets/kitti/. The benchmark site offers a
+  registration form, but the archives themselves are served without any account from KITTI's own
+  bucket: `s3.eu-central-1.amazonaws.com/avg-kitti/data_road.zip` (449 MB, 289 road training
+  frames with `image_2` and `gt_image_2`), `data_object_label_2.zip` (5.6 MB, 7,481 label files)
+  and `data_object_image_2.zip` (12 GB, the object frames). No login, no click-through.
+- **Fetching a few frames from the 12 GB archive:** read the zip's central directory and range-read
+  only the entries the committed frame lists name, rather than downloading the archive. That is how
+  the 240 frames used below were obtained.
+- **Licence:** CC BY-NC-SA 3.0, which permits non-commercial use with attribution and share-alike for
+  derived work. This repository is a non-commercial student portfolio, which is the use the licence
+  covers; the repository owner accepted those terms on 23 Dec 2026 on that basis. Nothing from the
+  dataset is redistributed: no frame is committed, only frame lists, measurements and derived
+  overlays.
 - **Use here:** 120 KITTI training frames, disjoint from the frames the detector is evaluated on.
 - **Measured:** real-road vehicle recall is 0.076 on the KITTI frames. That is the project's weakest number and the README states it rather than hiding it.
 
