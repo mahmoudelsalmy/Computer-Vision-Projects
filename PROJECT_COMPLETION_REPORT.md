@@ -37,7 +37,7 @@ result, and what it cannot do. It does not treat existing code as evidence of co
 | 15 | Deepfake Frame Detector | BLOCKED BY EXTERNAL DATA OR HARDWARE | UTKFace is research-only, no open licence | None claimed | 35 passed |
 | 16 | Cairo Junction Vehicle Counter | COMPLETE AND VERIFIED | BMD-45, 48 frames, 75 crossings | Baseline precision 0.952 / recall 0.787; improved 0.925 / 0.827 | 54 passed |
 | 17 | Crowd Density Estimator | COMPLETE AND VERIFIED | ShanghaiTech part A, 182 test images | Documented 1,500-step run reproduced: MAE 82.8, r 0.918 against the committed 76.2 and 0.936; baseline reproduces at 302.35 against 302.3 | 63 passed, 1 skipped |
-| 18 | Medical Imaging Screening | IMPLEMENTED BUT NOT FULLY VALIDATED | Kermany chest X-ray set | Fetch and splits verified; the four-epoch training run was not completed in the verification pass | 53 passed |
+| 18 | Medical Imaging Screening | COMPLETE AND VERIFIED | Kermany chest X-ray set, 875-image test split | Four-epoch training reproduced: accuracy 0.9771, sensitivity 0.9750, specificity 0.9831, F1 0.9842, AUC 0.9977, ECE 0.0165 against the committed 0.9783 / 0.9797 / 0.9746 / 0.9851 / 0.9978 | 53 passed |
 
 ## Datasets integrated
 
@@ -76,6 +76,7 @@ fetch command and limitations.
 - Project 02: threshold sweep on a dev seed, reported on a disjoint test seed.
 - Project 14: the full ten-epoch training and the official test evaluation, reproduced from a clean environment with a different PyTorch build (test accuracy 0.9473 against the original 0.9345).
 - Project 17: the documented 1,500-step part A training, reproduced on a single CPU core and evaluated on the same 182 test images (MAE 82.8 against the committed 76.2).
+- Project 18: the documented four-epoch training, reproduced on one CPU core in twelve minutes and evaluated on the same 875-image test split (accuracy 0.9771 against the committed 0.9783).
 
 Published literature numbers are kept separate from these measurements everywhere.
 

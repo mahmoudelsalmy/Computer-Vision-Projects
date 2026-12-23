@@ -1,0 +1,193 @@
+{
+  "generated_at": "2026-12-23T02:12:22+0200",
+  "dataset": {
+    "name": "Chest X-Ray Images (Pneumonia)",
+    "data_root": "/tmp/cxr/chest_xray",
+    "split_summary": {
+      "train": {
+        "images": 4102,
+        "groups": 1932,
+        "per_class": {
+          "NORMAL": 1107,
+          "PNEUMONIA": 2995
+        }
+      },
+      "val": {
+        "images": 879,
+        "groups": 412,
+        "per_class": {
+          "NORMAL": 240,
+          "PNEUMONIA": 639
+        }
+      },
+      "test": {
+        "images": 875,
+        "groups": 446,
+        "per_class": {
+          "NORMAL": 236,
+          "PNEUMONIA": 639
+        }
+      }
+    },
+    "split_seed": 42,
+    "split_ratios": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "model": {
+    "arch": "resnet18",
+    "image_size": 160,
+    "epochs": 4,
+    "batch_size": 16,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "class_weights": [
+      1.4602632522583008,
+      0.5397366881370544
+    ],
+    "training_seconds": 732.7989494800568,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.16495601474263957,
+        "val_loss": null,
+        "val_accuracy": 0.9397042093287827,
+        "val_auc": 0.9934663536776213,
+        "val_sensitivity": 0.9248826291079812,
+        "val_specificity": 0.9791666666666666,
+        "lr": 0.0002619967008608265
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.09131325794167924,
+        "val_loss": null,
+        "val_accuracy": 0.9613196814562003,
+        "val_auc": 0.9922209181011998,
+        "val_sensitivity": 0.9937402190923318,
+        "val_specificity": 0.875,
+        "lr": 0.000158038651057202
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.050809223374182526,
+        "val_loss": null,
+        "val_accuracy": 0.9749715585893061,
+        "val_auc": 0.9957159624413146,
+        "val_sensitivity": 0.974960876369327,
+        "val_specificity": 0.975,
+        "lr": 5.1017124763804366e-05
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.03345919692311698,
+        "val_loss": null,
+        "val_accuracy": 0.9772468714448237,
+        "val_auc": 0.995142149191445,
+        "val_sensitivity": 0.9812206572769953,
+        "val_specificity": 0.9666666666666667,
+        "lr": 6.000713946499711e-06
+      }
+    ]
+  },
+  "threshold_selection": {
+    "criterion": "Youden's J on the validation split",
+    "validation": {
+      "threshold": 0.62767,
+      "youden_j": 0.9515258215962441,
+      "sensitivity": 0.9765258215962441,
+      "specificity": 0.975,
+      "accuracy": 0.9761092150170648
+    }
+  },
+  "validation_metrics_at_chosen_threshold": {
+    "threshold": 0.62767,
+    "n": 879,
+    "positives": 639,
+    "negatives": 240,
+    "prevalence": 0.726962457337884,
+    "tp": 624,
+    "fp": 6,
+    "tn": 234,
+    "fn": 15,
+    "accuracy": 0.9761092150170648,
+    "sensitivity": 0.9765258215962441,
+    "specificity": 0.975,
+    "precision": 0.9904761904761905,
+    "f1": 0.9834515366430261,
+    "roc_auc": 0.995142149191445
+  },
+  "test_metrics_at_chosen_threshold": {
+    "threshold": 0.62767,
+    "n": 875,
+    "positives": 639,
+    "negatives": 236,
+    "prevalence": 0.7302857142857143,
+    "tp": 623,
+    "fp": 4,
+    "tn": 232,
+    "fn": 16,
+    "accuracy": 0.9771428571428571,
+    "sensitivity": 0.974960876369327,
+    "specificity": 0.9830508474576272,
+    "precision": 0.9936204146730463,
+    "f1": 0.9842022116903634,
+    "roc_auc": 0.9976990000265245
+  },
+  "test_metrics_at_0_5": {
+    "threshold": 0.5,
+    "n": 875,
+    "positives": 639,
+    "negatives": 236,
+    "prevalence": 0.7302857142857143,
+    "tp": 627,
+    "fp": 6,
+    "tn": 230,
+    "fn": 12,
+    "accuracy": 0.9794285714285714,
+    "sensitivity": 0.9812206572769953,
+    "specificity": 0.9745762711864406,
+    "precision": 0.990521327014218,
+    "f1": 0.9858490566037736,
+    "roc_auc": 0.9976990000265245
+  },
+  "test_calibration": {
+    "expected_calibration_error": 0.016492893212999044,
+    "n_bins": 15,
+    "brier_score": 0.01617212179620062,
+    "validation_expected_calibration_error": 0.01703698588754409
+  },
+  "sensitivity_operating_point": {
+    "threshold": 0.967891,
+    "test": {
+      "threshold": 0.967891,
+      "n": 875,
+      "positives": 639,
+      "negatives": 236,
+      "prevalence": 0.7302857142857143,
+      "tp": 564,
+      "fp": 1,
+      "tn": 235,
+      "fn": 75,
+      "accuracy": 0.9131428571428571,
+      "sensitivity": 0.8826291079812206,
+      "specificity": 0.9957627118644068,
+      "precision": 0.9982300884955753,
+      "f1": 0.9368770764119602,
+      "roc_auc": 0.9976990000265245
+    }
+  },
+  "skipped_unreadable": {
+    "val": 0,
+    "test": 0
+  },
+  "inference_seconds": 31.544955015182495,
+  "environment": {
+    "python": "3.10.12",
+    "torch": "2.14.1+cu130",
+    "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+    "cpu_count": 1,
+    "torch_threads": 1
+  }
+}

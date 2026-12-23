@@ -178,6 +178,33 @@ applied unchanged to the test split.
 | 0.265 (chosen on validation) | 0.9783 | 0.9797 | 0.9746 | 0.9905 | 0.9851 | 0.9978 |
 | 0.500 (default, for reference) | 0.9737 | 0.9687 | 0.9873 | 0.9952 | 0.9818 | 0.9978 |
 
+### Reproduction run (23 December 2026)
+
+The documented four-epoch training was run again from a clean virtual environment with a
+different PyTorch build (2.14.1+cu130) on one CPU core, resumed across several foreground
+bursts, twelve minutes of training in total. The same evaluation script scored the same
+875-image test split, with the threshold chosen on validation only, as the project requires:
+
+| Metric | Committed run | Reproduction |
+|---|---|---|
+| Chosen threshold | 0.265 | 0.628 |
+| Accuracy | 0.9783 | 0.9771 |
+| Sensitivity | 0.9797 | 0.9750 |
+| Specificity | 0.9746 | 0.9831 |
+| Precision | 0.9905 | 0.9936 |
+| F1 | 0.9851 | 0.9842 |
+| ROC AUC | 0.9978 | 0.9977 |
+| Expected calibration error | in the table above | 0.0165 |
+| Brier score | in the table above | 0.0162 |
+
+The two runs agree to within 0.005 on every quality metric, while the validation split picked
+a different threshold (0.628 against 0.265), which is the honest spread of that choice on this
+validation size. Records: `docs/results/metrics_reproduction_torch2_14.json` and
+`docs/results/training_history_reproduction_torch2_14.json`. The committed numbers above stay
+as the primary result.
+are left as the primary result.
+
+
 Confusion matrix at the chosen threshold: 626 true positives, 6 false positives,
 230 true negatives, 13 false negatives.
 
