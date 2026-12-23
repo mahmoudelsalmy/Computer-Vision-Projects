@@ -1,7 +1,7 @@
 # Project Completion Report
 
 Repository: https://github.com/mahmoudelsalmy/Computer-Vision-Projects
-Report date: 23 December 2026. It describes main at `f783555` and was merged in #105 (`e6d55dd`).
+Report date: 23 December 2026. It describes main at `de84dcf` and was regenerated for the Word and PDF copy in #108.
 
 This report states what each project actually does, on what data, with what measured result, and
 what it cannot do. It does not treat existing code as evidence of completion, and it does not treat a
@@ -140,7 +140,7 @@ Two things are open, and neither is a defect this environment can close.
 
 ## GitHub state
 
-- Merged in this round: 36 pull requests, #71 through #106, each on green CI.
+- Merged in this round: 38 pull requests, #71 through #108, each on green CI. This report is #108.
 - Open: none.
 - No history rewrite, no force-push, no branch deleted except merged feature branches, no secret
   committed.
