@@ -16,12 +16,20 @@ result, and what it cannot do. It does not treat existing code as evidence of co
 | BLOCKED BY EXTERNAL DATA OR HARDWARE | Cannot run end to end without data or hardware this environment cannot obtain. |
 | NEEDS RESEARCH OR REDESIGN | The approach itself does not meet the stated goal and needs rethinking. |
 
+> **Amended 23 Dec 2026.** Two rows above changed after this report was first written. Project 15 was
+> recorded as blocked by external data; the UTKFace mirror turns out to download without an account and
+> the pipeline runs end to end, so it is now implemented but not fully validated, with the reduced-build
+> numbers shown. Project 02 was recorded as needing a KITTI account; the archives are served without one,
+> so the access note is corrected. No other status changed, and the four remaining gaps are unchanged:
+> project 08 has no real-photograph measurement, project 06 needs a scoring redesign, and projects 13 and
+> 15 carry results this machine cannot fully re-measure.
+
 ## Status table
 
 | # | Project | Status | Real data | Measured result | Tests |
 | --- | --- | --- | --- | --- | --- |
 | 01 | Document ID Scanner | COMPLETE AND VERIFIED | SmartDoc 2015, 150 real frames | Detection 80.0 %, success at IoU 0.50 70.7 %; cluttered desk still 0/30 | 51 passed |
-| 02 | Lane and Vehicle Edge Detector | IMPLEMENTED BUT NOT FULLY VALIDATED | KITTI (account required), 120 train frames | Synthetic F1 0.579; real-road recall 0.076 | 115 passed |
+| 02 | Lane and Vehicle Edge Detector | IMPLEMENTED BUT NOT FULLY VALIDATED | KITTI (no account needed for the archives), 120 train frames | Synthetic F1 0.579; real-road recall 0.076 | 115 passed |
 | 03 | Panorama Stitcher | COMPLETE AND VERIFIED | HPatches, 8 sequences, 48 photographs | Synthetic and real benchmarks with recorded homography ground truth | 50 passed |
 | 04 | Egyptian Coin Counter | IMPLEMENTED BUT NOT FULLY VALIDATED | Two Kaggle coin sets, 99+ photographs | Synthetic denomination 98.3 %; public photographs 19.3 % | 75 passed |
 | 05 | Bubble Sheet Grader | IMPLEMENTED BUT NOT FULLY VALIDATED | OMRChecker community scans | Recorded per-photo verdicts; synthetic grading benchmark | 53 passed |
@@ -34,7 +42,7 @@ result, and what it cannot do. It does not treat existing code as evidence of co
 | 12 | AR Exhibit Guide | IMPLEMENTED BUT NOT FULLY VALIDATED | 5 real photographs | 3 of 5 carry markers, 36 markers detected; calibration checked against known intrinsics | 108 passed |
 | 13 | Crop Leaf Disease Classifier | COMPLETE AND VERIFIED (species task) | PlantVillage 8,141 images; EgyPLI 3,588 images | PlantVillage clean 0.9278 with flip TTA; EgyPLI species accuracy 0.9208, macro F1 0.9125 | 59 passed |
 | 14 | Arabic OCR | COMPLETE AND VERIFIED | AHCD, 13,440 train and 3,360 test | Ten-epoch run reproduced from a clean environment: test accuracy 0.9473, macro F1 0.9472 against the original 0.9345; synthetic line accuracy 0.7300 | 42 passed |
-| 15 | Deepfake Frame Detector | BLOCKED BY EXTERNAL DATA OR HARDWARE | UTKFace is research-only, no open licence | None claimed | 35 passed |
+| 15 | Deepfake Frame Detector | IMPLEMENTED BUT NOT FULLY VALIDATED | UTKFace is research-only, no open licence; the mirror downloads without an account | Measured on a reduced 300-base build: 0.796 in-domain, 0.735 cross-generator | 35 passed |
 | 16 | Cairo Junction Vehicle Counter | COMPLETE AND VERIFIED | BMD-45, 48 frames, 75 crossings | Baseline precision 0.952 / recall 0.787; improved 0.925 / 0.827 | 54 passed |
 | 17 | Crowd Density Estimator | COMPLETE AND VERIFIED | ShanghaiTech part A, 182 test images | Documented 1,500-step run reproduced: MAE 82.8, r 0.918 against the committed 76.2 and 0.936; baseline reproduces at 302.35 against 302.3 | 63 passed, 1 skipped |
 | 18 | Medical Imaging Screening | COMPLETE AND VERIFIED | Kermany chest X-ray set, 875-image test split | Four-epoch training reproduced: accuracy 0.9771, sensitivity 0.9750, specificity 0.9831, F1 0.9842, AUC 0.9977, ECE 0.0165 against the committed 0.9783 / 0.9797 / 0.9746 / 0.9851 / 0.9978 | 53 passed |
@@ -44,7 +52,7 @@ result, and what it cannot do. It does not treat existing code as evidence of co
 | Project | Dataset | Licence | How it arrives |
 | --- | --- | --- | --- |
 | 01 | SmartDoc 2015 Challenge 1 | CC BY 4.0 | `scripts/fetch_data.py`, 1.0 GB archive, SHA-256 verified |
-| 02 | KITTI | KITTI terms, account required | Manual, not automated |
+| 02 | KITTI | CC BY-NC-SA 3.0 | Direct from KITTI's bucket, no account; frames fetched by range reads |
 | 03 | HPatches | MIT | Manual download |
 | 04 | Egyptian coins (two Kaggle sets) | as listed on Kaggle | `scripts/fetch_data.py`, no credentials |
 | 05 | OMRChecker sample scans | MIT (repository-wide) | Manual, recorded in `evaluation/fetch_real_photos.py` |
@@ -131,7 +139,7 @@ the project's test count, its CI state and its README coverage from `docs/readme
 | 12 | AR Exhibit Guide | IMPLEMENTED, SMALL REAL SAMPLE | AprilTag images and five real photographs | High: 108 tests, CI green, docs 15/18 | Passes on a fresh clone | 3 of 5 photos carry markers, 36 detected | More real photographs | None found | Larger real sample |
 | 13 | Crop Leaf Classifier | COMPLETE AND VERIFIED (species) | PlantVillage and EgyPLI, both automated | High: 59 tests, CI green, docs 20/18 | Passes on a fresh clone | PlantVillage 0.9278 with flip TTA; EgyPLI 0.9208 and 0.9518 on two seeds | Healthy-versus-diseased task (no labels in the release) | Data accidentally committed (fixed in #55); missing-data error unnamed (fixed in #58) | Author-provided health labels for EgyPLI |
 | 14 | Arabic OCR | COMPLETE AND VERIFIED | AHCD, automated | High: 42 tests, CI green, docs 16/18 | Passes on a fresh clone | Test accuracy 0.9473, macro F1 0.9472 | Real handwritten lines | None found in the character path | Line-level accuracy of 0.73 needs real line data |
-| 15 | Deepfake Detector | BLOCKED BY EXTERNAL DATA | UTKFace is research-only | Medium: 35 tests, CI green, docs 17/18 | Passes on a fresh clone | None claimed | Everything downstream of the dataset build | Evaluation video count misstated (fixed in #46) | UTKFace access under acceptable terms |
+| 15 | Deepfake Detector | IMPLEMENTED BUT NOT FULLY VALIDATED | UTKFace is research-only; the mirror downloads without an account | Medium: 35 tests, CI green, docs 17/18 | Passes on a fresh clone | In-domain 0.808 committed, 0.796 reproduced on a reduced build | Video-level accuracy at the majority rate in every family | Evaluation video count misstated (fixed in #46) | Full 900-base build on a machine that can train it |
 | 16 | Junction Vehicle Counter | COMPLETE AND VERIFIED | BMD-45, automated | High: 54 tests, CI green, docs 15/18 | Passes on a fresh clone | Precision 0.952 / recall 0.787, improved 0.925 / 0.827 | Longer sequences | Missing pytest (fixed in #63); missing-data error unnamed (fixed in #58) | Night and rain frames |
 | 17 | Crowd Density Estimator | COMPLETE AND VERIFIED | ShanghaiTech mirror, automated | High: 63 tests, CI green, docs 18/18 | Passes on a fresh clone | MAE 82.8 reproduced against the committed 76.2 | Multi-scale context | None found | Part B transfer |
 | 18 | Medical Screening | COMPLETE AND VERIFIED | Kermany chest X-ray, automated | High: 53 tests, CI green, docs 17/18 | Passes on a fresh clone | Accuracy 0.9771, AUC 0.9977, ECE 0.0165 reproduced | Adult radiographs | None found | External validation, which is out of scope here |
