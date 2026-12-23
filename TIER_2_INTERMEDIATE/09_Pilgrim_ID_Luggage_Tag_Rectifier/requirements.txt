@@ -4,5 +4,8 @@ matplotlib
 Pillow>=10.0
 pytest>=7.0
 
+# Needed by scripts/fetch_cord.py: CORD v2 ships as parquet, which pyarrow reads.
+pyarrow>=14.0
+
 # Optional OCR: install pytesseract and the Tesseract system binary to enable OCR.
 # pytesseract>=0.3.10
