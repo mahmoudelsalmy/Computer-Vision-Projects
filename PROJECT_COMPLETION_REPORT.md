@@ -1,7 +1,7 @@
 # Project Completion Report
 
 Repository: https://github.com/mahmoudelsalmy/Computer-Vision-Projects
-Report date: 23 December 2026. Main at the time of writing: `f783555`.
+Report date: 23 December 2026. It describes main at `f783555` and was merged in #105 (`e6d55dd`).
 
 This report states what each project actually does, on what data, with what measured result, and
 what it cannot do. It does not treat existing code as evidence of completion, and it does not treat a
