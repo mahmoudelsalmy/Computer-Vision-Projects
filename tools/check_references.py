@@ -24,7 +24,9 @@ from typing import Dict, List
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
-CODE_PATH = re.compile(r"`((?:docs|src|scripts|tests|data|evaluation|models|tools)/[^`\s]+)`")
+CODE_PATH = re.compile(
+    r"`((?:TIER_[^/`\s]+/[^/`\s]+/)?(?:docs|src|scripts|tests|data|evaluation|models|tools)/[^`\s]+)`"
+)
 SKIP_PREFIXES = ("http://", "https://", "mailto:", "#")
 # Paths a documented command produces rather than ships. Their absence from a fresh clone is
 # expected, so they are reported apart from genuinely broken references.
