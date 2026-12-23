@@ -1,6 +1,38 @@
 # 03. Landmark & Campus Panorama Stitcher
 
 ## Objective
+
+## Overview
+
+Stitching several overlapping photographs into one panorama. The project chains homographies
+across N views, blends the overlap and reports the result against known geometry, both on
+rendered scenes with exact ground truth and on real photographs with recorded homographies.
+
+## Problem statement
+
+A stitcher can fail in two ways: visibly, with a torn or doubled seam, or silently, with a
+geometrically wrong panorama that still looks plausible. The second is what this project is
+built to catch, by measuring against ground truth instead of judging by eye.
+
+## Objectives
+
+- Estimate the geometry between overlapping views and chain it across the set.
+- Blend the overlaps without visible seams, with feathering and multi-band options.
+- Measure the result against exact geometry, on synthetic scenes and on real photographs.
+- Report the failure mode, which is silent geometric error rather than a clean rejection.
+
+## Algorithms
+
+Feature detection and matching (ORB or SIFT) with reciprocal Lowe-ratio matching, RANSAC
+homography estimation per pair, and chaining of the pairwise homographies onto a common canvas.
+Blending is feathering or a multi-band Laplacian pyramid. Evaluation compares the warped views
+against the ground-truth homography and against the exact scene content.
+
+## System architecture
+
+`src/` holds matching, geometry, blending and the CLI; `scripts/` holds the synthetic scene
+renderer, the benchmark and the HPatches evaluation. The three committed sample views are
+produced by the same renderer the benchmark uses.
 Combine overlapping photos of a wide scene into a single panorama.
 
 ## Pipeline
@@ -149,3 +181,16 @@ The suite needs no external image files: every test image is generated in-proces
 
 ## Responsible use and limitations
 Use consented or appropriately licensed photographs. Do not publish panoramas of private locations or identifiable people without permission. The pipeline assumes a static scene and a rotating camera; moving objects, large parallax or strongly changing exposure between views are not handled.
+
+## Future improvements
+
+- Parallax is not handled: a foreground object closer than the plane being stitched will ghost
+  or tear, and nothing here measures that.
+- Cylindrical or spherical projection for wide captures, which a planar homography cannot cover.
+- Exposure compensation across views, which currently relies on the blending weights alone.
+
+## References
+
+- HPatches, Balntas et al., CVPR 2017, MIT licence: `docs/dataset_sources.md`
+- Dataset sources and licences: `docs/dataset_sources.md`
+- Benchmark records: `docs/results/benchmark.json`, `docs/results/hpatches.json`

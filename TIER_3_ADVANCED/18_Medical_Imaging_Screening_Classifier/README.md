@@ -18,6 +18,33 @@ threshold chosen before the test set was touched?
 
 ## Dataset
 
+## Overview
+
+Screens chest radiographs for pneumonia with a calibrated classifier, and states plainly that it
+is a demonstration rather than a diagnostic tool.
+
+## Problem statement
+
+Medical screening models fail quietly: a high AUC can hide poor calibration, and a random split
+can leak the same patient into training and test. Both problems are addressed explicitly here.
+
+## Objectives
+
+- Classify NORMAL against PNEUMONIA on a patient-grouped split.
+- Choose the decision threshold on validation only.
+- Report calibration (expected calibration error and Brier score), not only AUC.
+- State the limits of the data and refuse any clinical claim.
+
+## Algorithms
+
+ResNet18 transfer learning at 160 px with class weighting, a threshold chosen by Youden's J on
+validation, and a calibration analysis with a reliability diagram and Brier score.
+
+## System architecture
+
+`src/` holds the fetch, the splits, the model, training and evaluation. `docs/results/` holds the
+metrics, the confusion matrix, the ROC curve and the reliability diagram.
+
 Chest X-Ray Images (Pneumonia), Kermany et al., *Cell* 2018/2020. The dataset's
 own release is on Mendeley Data (doi:10.17632/rscbjbr9sj, version 3). The
 Mendeley page states the terms plainly: "This repository of images is made
@@ -352,3 +379,16 @@ Read this before quoting any number above.
 
 Kermany DS, Goldbaum M, Cai W, et al. Identifying Medical Diagnoses and Treatable
 Diseases by Image-Based Deep Learning. *Cell*. 2018;172(5):1122-1131.
+
+## Future improvements
+
+- The dataset is paediatric and single-source; adult radiographs are out of distribution.
+- Patient-level grouping depends on the identifiers the release provides, which are limited.
+- Any deployment would need external validation and regulatory review, neither of which is
+  claimed here.
+
+## References
+
+- Chest X-Ray Images (Pneumonia), Kermany et al.: https://data.mendeley.com/datasets/rscbjbr9sj/3
+- Dataset sources and licence position: `docs/dataset_sources.md`
+- Metrics and calibration: `docs/results/metrics.json`

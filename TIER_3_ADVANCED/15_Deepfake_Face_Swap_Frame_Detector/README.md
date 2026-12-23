@@ -19,6 +19,34 @@ video frame -> Haar face detection -> face crop -> resize to 64x64
 
 ## Data
 
+## Overview
+
+Detects face-swap manipulated frames with a classifier trained on manipulations generated
+locally from face chips, and tested on manipulation families it never saw.
+
+## Problem statement
+
+A detector that memorises one manipulation family looks excellent on a random split and fails
+on the next family. The project therefore separates the families it trains on from the ones it
+tests on, and it refuses to use datasets whose terms do not allow it.
+
+## Objectives
+
+- Generate manipulations locally from a face dataset.
+- Train a frame classifier on one family and test on unseen families.
+- Report the drop across families rather than a single accuracy.
+- Respect the source dataset's licence even when that blocks the run.
+
+## Algorithms
+
+Local face-swap generation from aligned face chips, a CNN frame classifier, and a
+family-held-out evaluation protocol. Training augmentation is measured rather than assumed.
+
+## System architecture
+
+`src/` holds dataset building, the model, training and evaluation. `docs/dataset_card.md`
+records the licence position of the face source and the exact wording it relies on.
+
 FaceForensics++ and Celeb-DF require a signed request and manual approval, so
 neither is used. Unlicensed re-uploads of them are not used either. The
 manipulation set in this repository is generated locally from UTKFace face
@@ -236,3 +264,17 @@ the confusion matrices, the ROC curves and the training curve, which contain
 no faces. Generated frames and crops are not committed either;
 `data/generated/` and `models/` are ignored. Do not use this project on
 images of people without their consent.
+
+## Future improvements
+
+- The build step needs UTKFace chips, which are research-only with no open licence, so the
+  project cannot run end to end here. That is a data blocker, not a code one.
+- Frequency-domain and compression-artefact detectors would generalise differently and are not
+  implemented.
+- Video-level aggregation is out of scope for a frame classifier.
+
+## References
+
+- UTKFace licence position: `docs/dataset_card.md`
+- Dataset sources and the substitution refusal: `docs/dataset_sources.md`
+- Results and the augmentation experiment: the Results section above

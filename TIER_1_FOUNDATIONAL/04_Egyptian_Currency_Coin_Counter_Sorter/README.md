@@ -11,6 +11,41 @@ explains why.
 
 ## Pipeline
 
+## Overview
+
+Counts Egyptian coins in a photograph and totals their value. The pipeline detects coin
+circles, measures their diameter against a calibrated scale, assigns each one a denomination
+from its size, and reports the total with an annotated image.
+
+## Problem statement
+
+Diameter is the only physical quantity the pipeline uses, and adjacent denominations are 1 to
+2 mm apart, so a small measurement error turns into a wrong denomination rather than a slightly
+wrong size. On real photographs the diameter error is about 3 mm, which is why public-photograph
+accuracy is low and is reported as low.
+
+## Objectives
+
+- Detect every coin in the frame and measure its diameter precisely.
+- Assign a denomination only when the measurement supports it, and say "unassigned" otherwise.
+- Report accuracy on a synthetic benchmark with exact sizes and on real photographs separately.
+- Measure what would be needed to close the real-photograph gap rather than guessing.
+
+## Algorithms
+
+Hough circle detection for candidates, then an algebraic least-squares circle fit on the
+gradient pixels within 3 px of the circumference, trimmed once at a 1.5 px residual and accepted
+only when inliers cover 45 % of the circumference. Foreshortened coins are measured on the major
+axis. Assignment compares the measured diameter with the nominal diameters in
+`data/coin_sizes.json` and accepts the nearest within tolerance. `scripts/analyse_appearance.py`
+measures whether face saturation adds the signal diameter lacks.
+
+## System architecture
+
+`src/coin_counter/` holds detection, measurement, assignment and counting as separate modules,
+with the denomination table as data rather than code. `scripts/` holds the synthetic and public
+evaluations, the oblique benchmark and the appearance analysis.
+
 1. Convert to grey and apply a median blur.
 2. Detect circles with the gradient Hough transform (`cv2.HoughCircles`).
 3. Convert each radius to a diameter in millimetres using a scale factor.
@@ -380,3 +415,16 @@ Coin photographs are not personal data, but use images you have the right to use
 Do not use this project for banknote counting, vending machines, or any purpose
 where a wrong total matters: the measured accuracy above is not sufficient for
 that. It is an educational classical-vision project, not a counting instrument.
+
+## Future improvements
+
+- The appearance analysis shows saturation carries signal (leave-one-out 0.494 to 0.615) but the
+  public set is too small to justify shipping it; a larger photographed set is the next step.
+- Scale recovery without a reference object, which the public photographs do not provide.
+- Overlapping-coin separation, which the current circle fit handles poorly.
+
+## References
+
+- Egyptian coin specifications: Numista catalogue entries recorded in `data/coin_sizes.json`
+- Dataset sources and licences: `docs/dataset_sources.md`
+- Synthetic and public benchmark records: `docs/results/`

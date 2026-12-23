@@ -98,6 +98,35 @@ retraining it on real crops is a well-defined next step, not a rewrite.
 
 ## Data
 
+## Overview
+
+Counts and classifies vehicles crossing a line in a junction camera, so a road can be measured
+over time from a fixed viewpoint.
+
+## Problem statement
+
+A junction camera sees occlusion, shadows and scale changes as vehicles approach. Counting is
+only useful if the same vehicle is not counted twice, so tracking and crossing geometry matter as
+much as detection.
+
+## Objectives
+
+- Detect and track vehicles through the junction.
+- Count crossings of a projected line without double counting.
+- Classify vehicles into the categories the dataset provides.
+- Measure precision and recall on annotated crossings, not on frames.
+
+## Algorithms
+
+Background subtraction for foreground masks, connected-component association into tracks, a
+projected crossing line for counting, and a classifier over track crops. Ground truth is
+reconstructed from per-frame annotations into clip-level crossings.
+
+## System architecture
+
+`src/` holds detection, tracking, counting and classification. `scripts/` fetches BMD-45,
+rebuilds clips from frames and annotations, and runs the counting evaluation.
+
 ### BMD-45 (Bengaluru Mobility Dataset)
 
 - **Source:** https://huggingface.co/datasets/weizhiweide1/BMD-45
@@ -275,3 +304,15 @@ pipeline's live tracks, counting line and running count.
 - `docs/results/` - measured metrics, the dataset summary and the figures.
 - `docs/methodology.md` - experiment log, tuning protocol, decisions.
 - `tests/` - pytest suite on synthetic frames.
+
+## Future improvements
+
+- 48 frames is a subset; more of BMD-45 would test whether the tracker survives longer occlusions.
+- Night-time and rain are not represented in the evaluated subset.
+- Re-identification across occlusion is the main source of missed crossings.
+
+## References
+
+- BMD-45, CC BY 4.0: https://huggingface.co/datasets/weizhiweide1/BMD-45
+- Dataset sources: `docs/dataset_sources.md`
+- Counting metrics: `docs/results/counting_metrics.md`

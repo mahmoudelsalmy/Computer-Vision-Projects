@@ -186,6 +186,35 @@ not a download, so evaluation runs offline.
 
 ## Method
 
+## Overview
+
+Estimates crowd density and count from a single image, aimed at the dense-crowd conditions of
+Hajj and Umrah.
+
+## Problem statement
+
+Counting people in a dense crowd by detection fails: individuals overlap and are often only a
+few pixels tall. Density-map regression avoids per-person detection, but it is easy to produce a
+model that is accurate on average and useless per image, so the evaluation reports both.
+
+## Objectives
+
+- Regress a density map whose integral is the count.
+- Benchmark against a from-scratch model, an edge baseline and a constant.
+- Report MAE, correlation and bias on a held-out split.
+- Keep the documented training run reproducible.
+
+## Algorithms
+
+A MobileNetV3 frontend with a density regression head, trained on cropped patches with
+Gaussian targets, evaluated full-image with tiling. Baselines are a from-scratch density network,
+an edge-density estimator and a constant predictor.
+
+## System architecture
+
+`src/` holds the model, dataset, training and evaluation; `scripts/` fetches and verifies the
+dataset. `docs/results/` holds the metrics, the training log and the comparison figures.
+
 Detailed reasoning is in [`docs/methodology.md`](docs/methodology.md); the short
 version:
 
@@ -399,3 +428,16 @@ tests/             pytest suite
 Use consented or appropriately licensed footage. Do not upload private identity
 documents or identifiable faces. Do not present the output of this code as a
 crowd-safety measurement.
+
+## Future improvements
+
+- The dataset's mirror declares an unknown licence, so no image is redistributed and the
+  recorded numbers stay academic-use only.
+- Single-column crops lose global context; a multi-scale head is the obvious next step.
+- A second scene (part B) would test transfer, which the current results do not claim.
+
+## References
+
+- ShanghaiTech crowd counting dataset (academic use): `docs/dataset_sources.md`
+- Metrics and baselines: `docs/results/metrics_part_A_test_data.json`
+- Reproduction record: `docs/results/metrics_part_A_test_data_reproduction.json`

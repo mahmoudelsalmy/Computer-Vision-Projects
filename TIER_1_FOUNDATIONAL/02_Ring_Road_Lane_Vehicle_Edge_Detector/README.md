@@ -20,6 +20,42 @@ worse than the synthetic ones and are reported as they are.
 
 ## Scope
 
+## Overview
+
+The project reads a road scene and reports two things a driving-assistance demo needs: where
+the lane boundaries are, and where other vehicles are. Both come from classical edge geometry,
+with a HOG + linear SVM baseline on the same frames for comparison.
+
+## Problem statement
+
+Lane markings and vehicle edges are thin, low-contrast features that break under occlusion and
+dashed paint. A pipeline that only works on clean synthetic frames is not evidence of anything,
+so every stage is measured twice: once on synthetic scenes with exact ground truth and once on
+real KITTI footage, where the numbers are much worse and are reported as they are.
+
+## Objectives
+
+- Detect lane boundaries and vehicle edges with classical geometry, no learned detector required.
+- Measure on synthetic ground truth and on real footage separately, never mixing the two.
+- Choose the operating point on frames the evaluation does not use.
+- Ship a small sample so the documented command runs without a KITTI account.
+
+## Algorithms
+
+Lane extraction uses gradient orientation filtering, thresholding and a Hough transform with
+angular constraints. Vehicle edges use a vertical-edge response followed by morphological
+grouping. The baseline is HOG features with a linear SVM, trained on KITTI training frames that
+are disjoint from the evaluation frames. The vehicle-score threshold is selected on a dev seed
+and reported on a disjoint test seed, so the published operating point is checked rather than
+assumed.
+
+## System architecture
+
+`src/` holds lane detection, vehicle detection and the CLI. `scripts/` holds the synthetic
+benchmarks, the KITTI evaluation and the threshold protocol. The synthetic renderer that
+produces the committed sample clip is the same one the benchmark uses, so the sample exercises
+the real code path.
+
 The output is two lane-boundary estimates and zero or more vehicle boxes, per
 frame. Not implemented: vehicle classification, tracking, distance estimation,
 lane-departure warnings, curved-lane models, and anything that would justify a
@@ -537,3 +573,18 @@ This detector is an educational classical-vision pipeline, not a driver-assistan
 or safety system, and it must not be used to control a vehicle. Dashcam footage can
 contain identifiable people, number plates and locations, so do not commit private
 footage to this repository.
+
+## Future improvements
+
+- Real-road recall is 0.076 on KITTI frames. That is the honest state: the synthetic operating
+  point does not transfer, and fixing it needs either a learned detector or a KITTI-specific
+  calibration.
+- KITTI access is the blocker for any further real-road work; the account and licence
+  acceptance are the user's to make.
+- Temporal smoothing across frames, which a single-frame detector cannot provide.
+
+## References
+
+- KITTI Vision Benchmark Suite: https://www.cvlibs.net/datasets/kitti/
+- Dataset details and licence: `docs/dataset_sources.md`
+- Threshold protocol measurements: `docs/results/vehicle_threshold_protocol.json`

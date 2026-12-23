@@ -5,6 +5,35 @@ aspect ratio, corrects uneven outdoor lighting, and optionally reads its text.
 
 ## Pipeline
 
+## Overview
+
+Rectifies a photographed ID card or luggage tag into a flat, evenly lit image, so that the
+text on it can be read or matched.
+
+## Problem statement
+
+Tags are photographed at an angle, in poor light and often on a curved surface. The
+rectification step has to find four corners that are not always visible as lines, and the
+illumination correction has to remove a gradient without erasing print.
+
+## Objectives
+
+- Rectify the tag from its four corners.
+- Correct illumination without destroying text contrast.
+- Measure corner accuracy on synthetic scenes and rectification quality on real photographs.
+- Be explicit that the real photographs are receipts, an openly licensed proxy.
+
+## Algorithms
+
+Corner detection and ordering, four-point perspective correction, and illumination correction
+by background estimation and division. Evaluation compares rectified geometry against synthetic
+ground truth and measures text-line alignment on real receipts.
+
+## System architecture
+
+`src/` holds corner detection, rectification, illumination correction and the CLI. `scripts/`
+holds the synthetic benchmark, the CORD fetch and the real rectification evaluation.
+
 1. **Four-corner detection** — candidate quadrilaterals from luminance edges,
    per-channel colour edges, Otsu regions and the complement of the
    border-connected surface; filtered on area, convexity, aspect, fill ratio,
@@ -291,3 +320,16 @@ both are reported.
 Use consented, appropriately licensed data. Do not upload private identity
 documents, and do not treat this tool as an identity-verification system: it
 rectifies geometry and light, it does not authenticate anything.
+
+## Future improvements
+
+- The real benchmark uses CORD v2 receipts because no openly licensed ID or luggage tag
+  dataset was found; that proxy should be stated wherever the numbers are quoted.
+- Curved surfaces (a tag on a bag) are not modelled by a single homography.
+- Low-light photographs with motion blur remain the weakest case.
+
+## References
+
+- CORD v2: https://huggingface.co/datasets/naver-clova-ix/cord-v2
+- Dataset sources and licence position: `docs/dataset_sources.md`
+- Benchmark records: `docs/results/benchmark.md`

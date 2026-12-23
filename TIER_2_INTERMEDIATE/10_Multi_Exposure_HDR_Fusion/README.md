@@ -13,6 +13,36 @@ that range, and a radiometric merge recombines them.
 
 ## What it does
 
+## Overview
+
+Fuses a bracket of differently exposed photographs into one image that keeps detail in both the
+shadows and the highlights, using the recorded exposure times rather than assuming them.
+
+## Problem statement
+
+A single 8-bit frame cannot hold the radiance range of a real scene. Fusing without knowing the
+exposure ratios produces a plausible-looking image with the wrong radiance, which is why the
+project renders brackets from a known radiance map and measures against it.
+
+## Objectives
+
+- Recover radiance from a bracket using the real exposure times.
+- Tone map the result so it is viewable without clipping.
+- Measure the error against known radiance, not by eye.
+- Degrade honestly when exposure metadata is missing.
+
+## Algorithms
+
+Radiance recovery from the exposure stack, weighted merging by per-pixel reliability (clipping
+and noise), and tone mapping (Reinhard with gamma). The synthetic renderer supplies a camera
+model with a known response, so the recovered radiance can be compared with the truth.
+
+## System architecture
+
+`src/hdr_fusion/` holds the camera model, the merge and the tone mapping; `scripts/` renders
+the example scenes; `docs/results/scene*_inputs/` holds the committed inputs so the documented
+command runs on a fresh clone.
+
 1. **Reads the exposure times** from EXIF (`ExposureTime`, or `ShutterSpeedValue`
    as a fallback), or takes them explicitly. If any frame has no time, the run
    stops and says which files need one.
@@ -301,3 +331,16 @@ No test needs an external file: every image is generated inside the test.
 Use images you have the right to use. The tool reads exposure metadata and pixel
 data only; it does not upload anything. Do not publish other people's photographs
 without permission.
+
+## Future improvements
+
+- Real camera brackets, which would test the noise model rather than only the geometry of the
+  exposure stack.
+- Alignment between frames, which handheld brackets need and a tripod render does not.
+- Local tone mapping operators, which global Reinhard cannot match for high dynamic range.
+
+## References
+
+- Benchmark records: `docs/results/benchmark.json`
+- What is synthetic and what is not: the Results section above
+- Dataset position: `docs/dataset_sources.md`

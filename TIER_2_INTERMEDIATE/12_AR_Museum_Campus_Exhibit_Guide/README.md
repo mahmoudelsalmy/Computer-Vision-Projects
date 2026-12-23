@@ -24,6 +24,36 @@ The panel follows each one.
 
 ## Pipeline
 
+## Overview
+
+An augmented-reality guide for a museum or campus: printed markers give the camera pose, and
+an overlay is anchored to the plane those markers define.
+
+## Problem statement
+
+Marker-based AR fails in two ways: the pose is noisy when the marker is small or oblique, and
+the overlay drifts when the plane is misestimated. Both have to be measured against known
+geometry rather than judged from a video.
+
+## Objectives
+
+- Detect AprilTag markers and estimate the camera pose from them.
+- Anchor an overlay to the plane the markers define.
+- Check calibration against a camera with known intrinsics.
+- Report how the detector behaves on real photographs.
+
+## Algorithms
+
+AprilTag detection in the 36h11 family, corner refinement, PnP pose estimation and a plane
+homography for the overlay. Calibration is checked by recovering the intrinsics of a rendered
+camera and comparing them with the truth.
+
+## System architecture
+
+`src/` holds detection, calibration, pose and rendering; `scripts/` renders the calibration
+views and runs the benchmarks; `data/real_images/` holds five real photographs with their
+provenance in `NOTICE.md`.
+
 | Stage | Module | What it does |
 |---|---|---|
 | Calibration | `src/ar_exhibit/calibration.py` | Estimates intrinsics and distortion from chessboard views, validates and stores them as JSON. |
@@ -387,3 +417,16 @@ Use consented or appropriately licensed content for exhibits. Markers and
 overlays are not a safety or navigation aid: pose accuracy degrades sharply
 with distance and viewing angle, and a wrong pose is not always visible from
 the reprojection error.
+
+## Future improvements
+
+- Five real photographs is a small sample; 3 of 5 carry detectable markers, which says more
+  about print quality and lighting than about the detector.
+- Rolling-shutter and motion blur are not modelled.
+- Larger marker families and multi-marker boards would improve pose stability.
+
+## References
+
+- AprilTag images, BSD-2: https://github.com/AprilRobotics/apriltag-imgs
+- Provenance of the real photographs: `data/real_images/NOTICE.md`
+- Dataset position: `docs/dataset_sources.md`

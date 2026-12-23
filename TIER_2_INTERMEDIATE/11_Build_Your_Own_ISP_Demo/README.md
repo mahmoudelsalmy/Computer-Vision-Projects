@@ -12,6 +12,35 @@ and a terminal walkthrough shows what each step does to the image.
 
 ## Pipeline
 
+## Overview
+
+A small, inspectable image signal processor: black-level correction, demosaic, white balance,
+colour correction, gamma and sharpening, each stage recording what it did.
+
+## Problem statement
+
+An ISP is a chain of stages whose interactions decide image quality, and most implementations
+hide that chain behind a single call. The point of this project is to make every stage visible
+and measurable against an ideal image.
+
+## Objectives
+
+- Implement each ISP stage separately and record its input and output.
+- Run the pipeline on a synthetic scene whose ideal image is known.
+- Measure each stage's contribution to the final error.
+- Support a real RAW file as an optional input.
+
+## Algorithms
+
+Bilinear demosaic on a Bayer mosaic, grey-world and white-patch white balance, a colour
+correction matrix, gamma encoding and unsharp masking. The synthetic generator produces a scene
+and its mosaic with a known illuminant, so each stage can be scored against the ideal image.
+
+## System architecture
+
+`src/pipeline.py` holds the configuration and stage runner, `src/synth.py` the scene and
+illuminant model, `src/cli.py` the entry point that writes every intermediate array.
+
 | Stage | Function | What it does |
 |---|---|---|
 | Bayer synthesis | `cfa.mosaic` | Samples an RGB scene through a 2x2 CFA (`RGGB`, `BGGR`, `GRBG`, `GBRG`). |
@@ -442,3 +471,16 @@ documents or identifiable faces.
   Journal of the Franklin Institute, 1980.
 - G. D. Finlayson, E. Trezzi, "Shades of gray and colour constancy", IS&T/SID
   Color Imaging Conference, 2004.
+
+## Future improvements
+
+- Real sensor noise, lens shading and demosaic artefacts are not modelled, so the synthetic
+  scene is optimistic about the stages that fight them.
+- A learned demosaic or denoise stage would need a dataset this project does not carry.
+- The optional real-RAW path is documented but not part of the measured results.
+
+## References
+
+- RAW sample library: https://raw.pixls.us/
+- What is synthetic: the Results section above
+- Dataset position: `docs/dataset_sources.md`

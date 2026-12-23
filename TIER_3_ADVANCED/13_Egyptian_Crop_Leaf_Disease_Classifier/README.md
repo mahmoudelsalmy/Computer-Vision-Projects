@@ -6,6 +6,37 @@ Compare hand-crafted colour/texture features with transfer learning for crop lea
 
 ## What this project contains
 
+## Overview
+
+Classifies crop leaf images by condition on PlantVillage's 38 classes, and by species on
+EgyPLI, a real Egyptian field dataset, with the two benchmarks kept strictly separate.
+
+## Problem statement
+
+PlantVillage is controlled studio imagery, so a high score there says little about a farmer's
+photograph. EgyPLI is real field data, and it is the benchmark that matters for deployment,
+which is why it gets its own intake, its own splits and its own results.
+
+## Objectives
+
+- Reproduce a strong PlantVillage baseline with classical features and transfer learning.
+- Measure how much accuracy survives lighting and background shift.
+- Intake a real field dataset without inventing labels or groups.
+- Report species accuracy on a leakage-aware split, and say what cannot be done.
+
+## Algorithms
+
+Classical colour and texture features with a linear model as the baseline, and MobileNetV3
+transfer learning as the main classifier, with optional horizontal-flip averaging at inference.
+EgyPLI species classification uses the same backbone on a group-aware split where groups are
+capture minutes derived from the filename timestamps.
+
+## System architecture
+
+`src/` holds data access, the CNN, metrics, stress sets and the EgyPLI intake and training.
+`docs/results/` holds every metrics file, and `docs/egypli_external_benchmark.md` explains the
+external benchmark and what the release does and does not contain.
+
 * A reproducible, stratified train / validation / test split written to disk.
 * A classical baseline: HSV colour histograms plus local-binary-pattern texture, classified with k-nearest neighbours and with multinomial logistic regression.
 * A MobileNetV3-Small fine-tune trained on CPU.
@@ -256,3 +287,18 @@ the only committed image derived from PlantVillage.
 ## Responsible use and limitations
 
 Use consented or appropriately licensed data. PlantVillage is licensed CC BY-SA 3.0 by its authors, so attribution and share-alike apply to any redistributed copy or derivative of it (see [Licences and figure credits](#licences-and-figure-credits)). The images are leaves, not people, so no personal data is involved. A leaf-disease classifier is an advisory tool: it should not be used as the sole basis for a pesticide or fungicide decision, and a wrong prediction carries a cost to a farmer's crop and money.
+
+## Future improvements
+
+- EgyPLI ships no per-image health label and no plant or capture identifier, so the
+  healthy-versus-diseased task stays unrun and groups are derived rather than provided.
+- The species result is two seeds on a 581-image test set; more seeds and more field data would
+  tighten it.
+- Background shift remains the hardest stress set for PlantVillage.
+
+## References
+
+- PlantVillage, CC BY-SA 3.0: https://github.com/spMohanty/PlantVillage-Dataset
+- EgyPLI, CC BY 4.0: https://doi.org/10.34740/kaggle/dsv/9782525 and the data descriptor
+  https://doi.org/10.1038/s41597-025-06539-8
+- Dataset sources: `docs/dataset_sources.md`
