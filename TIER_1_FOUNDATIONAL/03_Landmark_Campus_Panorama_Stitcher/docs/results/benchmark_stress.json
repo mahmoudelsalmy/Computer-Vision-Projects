@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T21:30:35+0200",
+  "generated_at": "2026-12-23T03:27:53+0200",
   "command": "scripts/benchmark.py --seed 2026 --scenes 12 --overlap-min 0.12 --overlap-max 0.25 --max-rotation 12 --output docs/results/benchmark_stress.json --quiet",
   "seed": 2026,
   "scene_count": 12,
@@ -27,17 +27,17 @@
         "successful": 12,
         "failed": 0,
         "success_rate": 1.0,
-        "reprojection_mean_px": 49.383,
-        "reprojection_median_px": 25.327,
-        "correct": 5,
-        "incorrect": 7,
-        "reprojection_max_px": 875.863,
-        "psnr_overlap_db_mean": 21.238,
-        "psnr_overlap_db_std": 8.436,
-        "ssim_overlap_mean": 0.7462,
-        "ssim_overlap_std": 0.1782,
-        "coverage_completeness_mean": 0.8581,
-        "seconds_mean": 0.386,
+        "reprojection_mean_px": 1.18,
+        "reprojection_median_px": 0.65,
+        "correct": 11,
+        "incorrect": 1,
+        "reprojection_max_px": 25.786,
+        "psnr_overlap_db_mean": 28.39,
+        "psnr_overlap_db_std": 6.546,
+        "ssim_overlap_mean": 0.9037,
+        "ssim_overlap_std": 0.1001,
+        "coverage_completeness_mean": 0.9174,
+        "seconds_mean": 0.927,
         "failures": []
       },
       "scenes": [
@@ -56,43 +56,55 @@
             540
           ],
           "success": true,
-          "seconds": 0.549,
+          "seconds": 1.365,
           "panorama_size": [
-            2430,
-            638
+            2452,
+            639
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 249,
-              "inliers": 113,
-              "inlier_ratio": 0.4538
+              "matches": 482,
+              "inliers": 429,
+              "inlier_ratio": 0.89,
+              "overlap_ncc": 0.9887,
+              "projected_left_center_x": 573.86,
+              "projected_center_x": 933.5,
+              "projected_right_center_x": 1291.57
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 187,
-              "inliers": 105,
-              "inlier_ratio": 0.5615
+              "matches": 276,
+              "inliers": 220,
+              "inlier_ratio": 0.7971,
+              "overlap_ncc": 0.9953,
+              "projected_left_center_x": 576.15,
+              "projected_center_x": 933.9,
+              "projected_right_center_x": 1291.43
             },
             {
               "left": 2,
               "right": 3,
-              "matches": 250,
-              "inliers": 135,
-              "inlier_ratio": 0.54
+              "matches": 376,
+              "inliers": 331,
+              "inlier_ratio": 0.8803,
+              "overlap_ncc": 0.9951,
+              "projected_left_center_x": 573.86,
+              "projected_center_x": 926.91,
+              "projected_right_center_x": 1278.98
             }
           ],
-          "reprojection_mean_px": 4.357,
-          "reprojection_max_px": 25.991,
+          "reprojection_mean_px": 1.544,
+          "reprojection_max_px": 3.907,
           "correct": true,
-          "psnr_overlap_db": 19.373,
-          "ssim_overlap": 0.7621,
-          "psnr_full_db": 17.729,
-          "ssim_full": 0.7487,
-          "coverage_completeness": 0.8749,
-          "overlap_pixels": 173368
+          "psnr_overlap_db": 20.913,
+          "ssim_overlap": 0.7999,
+          "psnr_full_db": 20.564,
+          "ssim_full": 0.7976,
+          "coverage_completeness": 0.8794,
+          "overlap_pixels": 173239
         },
         {
           "scene": 1,
@@ -107,29 +119,33 @@
             540
           ],
           "success": true,
-          "seconds": 0.191,
+          "seconds": 0.512,
           "panorama_size": [
-            1331,
-            603
+            1332,
+            599
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 230,
-              "inliers": 91,
-              "inlier_ratio": 0.3957
+              "matches": 297,
+              "inliers": 243,
+              "inlier_ratio": 0.8182,
+              "overlap_ncc": 0.9939,
+              "projected_left_center_x": 591.2,
+              "projected_center_x": 949.8,
+              "projected_right_center_x": 1307.88
             }
           ],
-          "reprojection_mean_px": 2.13,
-          "reprojection_max_px": 4.629,
+          "reprojection_mean_px": 0.148,
+          "reprojection_max_px": 0.683,
           "correct": true,
-          "psnr_overlap_db": 34.295,
-          "ssim_overlap": 0.9756,
-          "psnr_full_db": 21.359,
-          "ssim_full": 0.8404,
-          "coverage_completeness": 0.9354,
-          "overlap_pixels": 60460
+          "psnr_overlap_db": 36.893,
+          "ssim_overlap": 0.9825,
+          "psnr_full_db": 33.86,
+          "ssim_full": 0.9768,
+          "coverage_completeness": 0.9399,
+          "overlap_pixels": 60665
         },
         {
           "scene": 2,
@@ -144,29 +160,33 @@
             540
           ],
           "success": true,
-          "seconds": 0.234,
+          "seconds": 0.534,
           "panorama_size": [
-            1581,
-            721
+            1326,
+            555
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 148,
-              "inliers": 38,
-              "inlier_ratio": 0.2568
+              "matches": 281,
+              "inliers": 226,
+              "inlier_ratio": 0.8043,
+              "overlap_ncc": 0.9941,
+              "projected_left_center_x": 600.52,
+              "projected_center_x": 960.32,
+              "projected_right_center_x": 1319.39
             }
           ],
-          "reprojection_mean_px": 64.285,
-          "reprojection_max_px": 278.118,
-          "correct": false,
-          "psnr_overlap_db": 17.13,
-          "ssim_overlap": 0.7266,
-          "psnr_full_db": 13.337,
-          "ssim_full": 0.5879,
-          "coverage_completeness": 0.8008,
-          "overlap_pixels": 37968
+          "reprojection_mean_px": 0.087,
+          "reprojection_max_px": 0.315,
+          "correct": true,
+          "psnr_overlap_db": 34.495,
+          "ssim_overlap": 0.984,
+          "psnr_full_db": 33.573,
+          "ssim_full": 0.9754,
+          "coverage_completeness": 0.9797,
+          "overlap_pixels": 58811
         },
         {
           "scene": 3,
@@ -182,36 +202,44 @@
             540
           ],
           "success": true,
-          "seconds": 0.372,
+          "seconds": 0.95,
           "panorama_size": [
-            1948,
-            652
+            1866,
+            622
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 339,
-              "inliers": 235,
-              "inlier_ratio": 0.6932
+              "matches": 383,
+              "inliers": 340,
+              "inlier_ratio": 0.8877,
+              "overlap_ncc": 0.9902,
+              "projected_left_center_x": 560.67,
+              "projected_center_x": 919.4,
+              "projected_right_center_x": 1276.71
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 243,
-              "inliers": 116,
-              "inlier_ratio": 0.4774
+              "matches": 344,
+              "inliers": 302,
+              "inlier_ratio": 0.8779,
+              "overlap_ncc": 0.9945,
+              "projected_left_center_x": 559.15,
+              "projected_center_x": 918.86,
+              "projected_right_center_x": 1277.67
             }
           ],
-          "reprojection_mean_px": 21.513,
-          "reprojection_max_px": 80.671,
-          "correct": false,
-          "psnr_overlap_db": 15.4,
-          "ssim_overlap": 0.6574,
-          "psnr_full_db": 14.244,
-          "ssim_full": 0.6132,
-          "coverage_completeness": 0.8691,
-          "overlap_pixels": 122034
+          "reprojection_mean_px": 0.872,
+          "reprojection_max_px": 2.763,
+          "correct": true,
+          "psnr_overlap_db": 26.459,
+          "ssim_overlap": 0.9209,
+          "psnr_full_db": 23.616,
+          "ssim_full": 0.8851,
+          "coverage_completeness": 0.9061,
+          "overlap_pixels": 136299
         },
         {
           "scene": 4,
@@ -228,43 +256,55 @@
             540
           ],
           "success": true,
-          "seconds": 0.81,
+          "seconds": 1.435,
           "panorama_size": [
-            3452,
-            895
+            2575,
+            664
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 171,
-              "inliers": 35,
-              "inlier_ratio": 0.2047
+              "matches": 313,
+              "inliers": 261,
+              "inlier_ratio": 0.8339,
+              "overlap_ncc": 0.99,
+              "projected_left_center_x": 617.13,
+              "projected_center_x": 976.8,
+              "projected_right_center_x": 1335.22
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 112,
-              "inliers": 31,
-              "inlier_ratio": 0.2768
+              "matches": 170,
+              "inliers": 129,
+              "inlier_ratio": 0.7588,
+              "overlap_ncc": 0.9946,
+              "projected_left_center_x": 622.0,
+              "projected_center_x": 977.12,
+              "projected_right_center_x": 1331.47
             },
             {
               "left": 2,
               "right": 3,
-              "matches": 182,
-              "inliers": 50,
-              "inlier_ratio": 0.2747
+              "matches": 245,
+              "inliers": 200,
+              "inlier_ratio": 0.8163,
+              "overlap_ncc": 0.9947,
+              "projected_left_center_x": 613.85,
+              "projected_center_x": 965.72,
+              "projected_right_center_x": 1316.54
             }
           ],
-          "reprojection_mean_px": 186.71,
-          "reprojection_max_px": 875.863,
-          "correct": false,
-          "psnr_overlap_db": 13.553,
-          "ssim_overlap": 0.4803,
-          "psnr_full_db": 11.362,
-          "ssim_full": 0.392,
-          "coverage_completeness": 0.4549,
-          "overlap_pixels": 31906
+          "reprojection_mean_px": 1.467,
+          "reprojection_max_px": 4.002,
+          "correct": true,
+          "psnr_overlap_db": 21.44,
+          "ssim_overlap": 0.8214,
+          "psnr_full_db": 19.727,
+          "ssim_full": 0.7906,
+          "coverage_completeness": 0.8961,
+          "overlap_pixels": 130857
         },
         {
           "scene": 5,
@@ -281,43 +321,55 @@
             540
           ],
           "success": true,
-          "seconds": 0.547,
+          "seconds": 1.407,
           "panorama_size": [
-            2190,
-            609
+            2474,
+            634
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 166,
-              "inliers": 99,
-              "inlier_ratio": 0.5964
+              "matches": 563,
+              "inliers": 523,
+              "inlier_ratio": 0.929,
+              "overlap_ncc": 0.982,
+              "projected_left_center_x": 574.79,
+              "projected_center_x": 932.6,
+              "projected_right_center_x": 1289.72
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 244,
-              "inliers": 165,
-              "inlier_ratio": 0.6762
+              "matches": 274,
+              "inliers": 231,
+              "inlier_ratio": 0.8431,
+              "overlap_ncc": 0.9943,
+              "projected_left_center_x": 576.6,
+              "projected_center_x": 928.39,
+              "projected_right_center_x": 1279.25
             },
             {
               "left": 2,
               "right": 3,
-              "matches": 244,
-              "inliers": 76,
-              "inlier_ratio": 0.3115
+              "matches": 302,
+              "inliers": 245,
+              "inlier_ratio": 0.8113,
+              "overlap_ncc": 0.9951,
+              "projected_left_center_x": 569.59,
+              "projected_center_x": 929.15,
+              "projected_right_center_x": 1286.98
             }
           ],
-          "reprojection_mean_px": 65.165,
-          "reprojection_max_px": 292.182,
-          "correct": false,
-          "psnr_overlap_db": 14.391,
-          "ssim_overlap": 0.5979,
-          "psnr_full_db": 13.8,
-          "ssim_full": 0.581,
-          "coverage_completeness": 0.9056,
-          "overlap_pixels": 200426
+          "reprojection_mean_px": 0.87,
+          "reprojection_max_px": 2.249,
+          "correct": true,
+          "psnr_overlap_db": 25.515,
+          "ssim_overlap": 0.8876,
+          "psnr_full_db": 23.549,
+          "ssim_full": 0.8599,
+          "coverage_completeness": 0.9232,
+          "overlap_pixels": 200739
         },
         {
           "scene": 6,
@@ -332,29 +384,33 @@
             540
           ],
           "success": true,
-          "seconds": 0.198,
+          "seconds": 0.525,
           "panorama_size": [
-            1292,
+            1299,
             639
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 266,
-              "inliers": 163,
-              "inlier_ratio": 0.6128
+              "matches": 374,
+              "inliers": 324,
+              "inlier_ratio": 0.8663,
+              "overlap_ncc": 0.9917,
+              "projected_left_center_x": 547.02,
+              "projected_center_x": 903.0,
+              "projected_right_center_x": 1258.01
             }
           ],
-          "reprojection_mean_px": 2.073,
-          "reprojection_max_px": 6.895,
+          "reprojection_mean_px": 0.147,
+          "reprojection_max_px": 0.48,
           "correct": true,
-          "psnr_overlap_db": 31.621,
-          "ssim_overlap": 0.9682,
-          "psnr_full_db": 19.913,
-          "ssim_full": 0.817,
-          "coverage_completeness": 0.9066,
-          "overlap_pixels": 79987
+          "psnr_overlap_db": 33.728,
+          "ssim_overlap": 0.9783,
+          "psnr_full_db": 31.708,
+          "ssim_full": 0.9732,
+          "coverage_completeness": 0.908,
+          "overlap_pixels": 80103
         },
         {
           "scene": 7,
@@ -369,29 +425,33 @@
             540
           ],
           "success": true,
-          "seconds": 0.197,
+          "seconds": 0.532,
           "panorama_size": [
-            1322,
-            652
+            1304,
+            643
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 242,
-              "inliers": 168,
-              "inlier_ratio": 0.6942
+              "matches": 410,
+              "inliers": 352,
+              "inlier_ratio": 0.8585,
+              "overlap_ncc": 0.9898,
+              "projected_left_center_x": 551.65,
+              "projected_center_x": 907.55,
+              "projected_right_center_x": 1262.24
             }
           ],
-          "reprojection_mean_px": 4.889,
-          "reprojection_max_px": 17.615,
+          "reprojection_mean_px": 0.08,
+          "reprojection_max_px": 0.221,
           "correct": true,
-          "psnr_overlap_db": 32.396,
-          "ssim_overlap": 0.9719,
-          "psnr_full_db": 18.828,
-          "ssim_full": 0.7892,
-          "coverage_completeness": 0.8975,
-          "overlap_pixels": 75700
+          "psnr_overlap_db": 33.931,
+          "ssim_overlap": 0.9785,
+          "psnr_full_db": 33.116,
+          "ssim_full": 0.9734,
+          "coverage_completeness": 0.8942,
+          "overlap_pixels": 75710
         },
         {
           "scene": 8,
@@ -406,28 +466,32 @@
             540
           ],
           "success": true,
-          "seconds": 0.192,
+          "seconds": 0.551,
           "panorama_size": [
-            1288,
-            573
+            1298,
+            578
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 231,
-              "inliers": 127,
-              "inlier_ratio": 0.5498
+              "matches": 301,
+              "inliers": 240,
+              "inlier_ratio": 0.7973,
+              "overlap_ncc": 0.9925,
+              "projected_left_center_x": 563.6,
+              "projected_center_x": 923.27,
+              "projected_right_center_x": 1282.49
             }
           ],
-          "reprojection_mean_px": 2.944,
-          "reprojection_max_px": 9.479,
+          "reprojection_mean_px": 0.277,
+          "reprojection_max_px": 1.015,
           "correct": true,
-          "psnr_overlap_db": 33.217,
-          "ssim_overlap": 0.982,
-          "psnr_full_db": 20.75,
-          "ssim_full": 0.8295,
-          "coverage_completeness": 0.9879,
+          "psnr_overlap_db": 35.53,
+          "ssim_overlap": 0.9881,
+          "psnr_full_db": 31.087,
+          "ssim_full": 0.9639,
+          "coverage_completeness": 0.984,
           "overlap_pixels": 78003
         },
         {
@@ -444,36 +508,44 @@
             540
           ],
           "success": true,
-          "seconds": 0.415,
+          "seconds": 0.993,
           "panorama_size": [
-            2027,
-            645
+            1916,
+            620
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 274,
-              "inliers": 135,
-              "inlier_ratio": 0.4927
+              "matches": 384,
+              "inliers": 342,
+              "inlier_ratio": 0.8906,
+              "overlap_ncc": 0.9876,
+              "projected_left_center_x": 586.78,
+              "projected_center_x": 945.59,
+              "projected_right_center_x": 1303.88
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 193,
-              "inliers": 44,
-              "inlier_ratio": 0.228
+              "matches": 217,
+              "inliers": 173,
+              "inlier_ratio": 0.7972,
+              "overlap_ncc": 0.9957,
+              "projected_left_center_x": 581.41,
+              "projected_center_x": 941.64,
+              "projected_right_center_x": 1301.79
             }
           ],
-          "reprojection_mean_px": 31.739,
-          "reprojection_max_px": 117.361,
-          "correct": false,
-          "psnr_overlap_db": 15.217,
-          "ssim_overlap": 0.6142,
-          "psnr_full_db": 14.036,
-          "ssim_full": 0.5864,
-          "coverage_completeness": 0.9205,
-          "overlap_pixels": 118048
+          "reprojection_mean_px": 1.212,
+          "reprojection_max_px": 4.765,
+          "correct": true,
+          "psnr_overlap_db": 26.591,
+          "ssim_overlap": 0.9134,
+          "psnr_full_db": 21.292,
+          "ssim_full": 0.8452,
+          "coverage_completeness": 0.9285,
+          "overlap_pixels": 122890
         },
         {
           "scene": 10,
@@ -489,36 +561,44 @@
             540
           ],
           "success": true,
-          "seconds": 0.383,
+          "seconds": 0.941,
           "panorama_size": [
-            2046,
-            711
+            1948,
+            668
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 204,
-              "inliers": 89,
-              "inlier_ratio": 0.4363
+              "matches": 274,
+              "inliers": 209,
+              "inlier_ratio": 0.7628,
+              "overlap_ncc": 0.9879,
+              "projected_left_center_x": 591.59,
+              "projected_center_x": 951.73,
+              "projected_right_center_x": 1310.35
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 263,
-              "inliers": 131,
-              "inlier_ratio": 0.4981
+              "matches": 214,
+              "inliers": 150,
+              "inlier_ratio": 0.7009,
+              "overlap_ncc": 0.9957,
+              "projected_left_center_x": 597.42,
+              "projected_center_x": 951.8,
+              "projected_right_center_x": 1305.3
             }
           ],
-          "reprojection_mean_px": 29.141,
-          "reprojection_max_px": 97.645,
-          "correct": false,
-          "psnr_overlap_db": 16.366,
-          "ssim_overlap": 0.6997,
-          "psnr_full_db": 14.384,
-          "ssim_full": 0.6219,
-          "coverage_completeness": 0.8458,
-          "overlap_pixels": 93951
+          "reprojection_mean_px": 0.43,
+          "reprojection_max_px": 2.472,
+          "correct": true,
+          "psnr_overlap_db": 29.932,
+          "ssim_overlap": 0.9489,
+          "psnr_full_db": 25.512,
+          "ssim_full": 0.9106,
+          "coverage_completeness": 0.8713,
+          "overlap_pixels": 103288
         },
         {
           "scene": 11,
@@ -535,43 +615,55 @@
             540
           ],
           "success": true,
-          "seconds": 0.538,
+          "seconds": 1.381,
           "panorama_size": [
-            1988,
-            582
+            2581,
+            659
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 203,
-              "inliers": 61,
-              "inlier_ratio": 0.3005
+              "matches": 251,
+              "inliers": 198,
+              "inlier_ratio": 0.7888,
+              "overlap_ncc": 0.9842,
+              "projected_left_center_x": 601.93,
+              "projected_center_x": 962.31,
+              "projected_right_center_x": 1323.03
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 212,
-              "inliers": 63,
-              "inlier_ratio": 0.2972
+              "matches": 315,
+              "inliers": 241,
+              "inlier_ratio": 0.7651,
+              "overlap_ncc": 0.9954,
+              "projected_left_center_x": 606.73,
+              "projected_center_x": 962.23,
+              "projected_right_center_x": 1317.48
             },
             {
               "left": 2,
               "right": 3,
-              "matches": 132,
-              "inliers": 47,
-              "inlier_ratio": 0.3561
+              "matches": 213,
+              "inliers": 150,
+              "inlier_ratio": 0.7042,
+              "overlap_ncc": 0.995,
+              "projected_left_center_x": 608.36,
+              "projected_center_x": 953.61,
+              "projected_right_center_x": 1298.64
             }
           ],
-          "reprojection_mean_px": 177.656,
-          "reprojection_max_px": 567.075,
+          "reprojection_mean_px": 7.026,
+          "reprojection_max_px": 25.786,
           "correct": false,
-          "psnr_overlap_db": 11.891,
-          "ssim_overlap": 0.5182,
-          "psnr_full_db": 12.842,
-          "ssim_full": 0.5533,
-          "coverage_completeness": 0.8986,
-          "overlap_pixels": 155246
+          "psnr_overlap_db": 15.249,
+          "ssim_overlap": 0.6411,
+          "psnr_full_db": 15.391,
+          "ssim_full": 0.6369,
+          "coverage_completeness": 0.8983,
+          "overlap_pixels": 146270
         }
       ]
     },
@@ -581,17 +673,17 @@
         "successful": 12,
         "failed": 0,
         "success_rate": 1.0,
-        "reprojection_mean_px": 49.383,
-        "reprojection_median_px": 25.327,
-        "correct": 5,
-        "incorrect": 7,
-        "reprojection_max_px": 875.863,
-        "psnr_overlap_db_mean": 21.257,
-        "psnr_overlap_db_std": 8.229,
-        "ssim_overlap_mean": 0.7421,
-        "ssim_overlap_std": 0.176,
-        "coverage_completeness_mean": 0.8581,
-        "seconds_mean": 0.447,
+        "reprojection_mean_px": 1.18,
+        "reprojection_median_px": 0.65,
+        "correct": 11,
+        "incorrect": 1,
+        "reprojection_max_px": 25.786,
+        "psnr_overlap_db_mean": 27.851,
+        "psnr_overlap_db_std": 6.124,
+        "ssim_overlap_mean": 0.8925,
+        "ssim_overlap_std": 0.0997,
+        "coverage_completeness_mean": 0.9174,
+        "seconds_mean": 0.941,
         "failures": []
       },
       "scenes": [
@@ -610,43 +702,55 @@
             540
           ],
           "success": true,
-          "seconds": 0.642,
+          "seconds": 1.399,
           "panorama_size": [
-            2430,
-            638
+            2452,
+            639
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 249,
-              "inliers": 113,
-              "inlier_ratio": 0.4538
+              "matches": 482,
+              "inliers": 429,
+              "inlier_ratio": 0.89,
+              "overlap_ncc": 0.9887,
+              "projected_left_center_x": 573.86,
+              "projected_center_x": 933.5,
+              "projected_right_center_x": 1291.57
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 187,
-              "inliers": 105,
-              "inlier_ratio": 0.5615
+              "matches": 276,
+              "inliers": 220,
+              "inlier_ratio": 0.7971,
+              "overlap_ncc": 0.9953,
+              "projected_left_center_x": 576.15,
+              "projected_center_x": 933.9,
+              "projected_right_center_x": 1291.43
             },
             {
               "left": 2,
               "right": 3,
-              "matches": 250,
-              "inliers": 135,
-              "inlier_ratio": 0.54
+              "matches": 376,
+              "inliers": 331,
+              "inlier_ratio": 0.8803,
+              "overlap_ncc": 0.9951,
+              "projected_left_center_x": 573.86,
+              "projected_center_x": 926.91,
+              "projected_right_center_x": 1278.98
             }
           ],
-          "reprojection_mean_px": 4.357,
-          "reprojection_max_px": 25.991,
+          "reprojection_mean_px": 1.544,
+          "reprojection_max_px": 3.907,
           "correct": true,
-          "psnr_overlap_db": 19.272,
-          "ssim_overlap": 0.7486,
-          "psnr_full_db": 17.7,
-          "ssim_full": 0.7443,
-          "coverage_completeness": 0.8749,
-          "overlap_pixels": 173368
+          "psnr_overlap_db": 20.811,
+          "ssim_overlap": 0.7873,
+          "psnr_full_db": 20.516,
+          "ssim_full": 0.7934,
+          "coverage_completeness": 0.8794,
+          "overlap_pixels": 173239
         },
         {
           "scene": 1,
@@ -661,29 +765,33 @@
             540
           ],
           "success": true,
-          "seconds": 0.218,
+          "seconds": 0.531,
           "panorama_size": [
-            1331,
-            603
+            1332,
+            599
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 230,
-              "inliers": 91,
-              "inlier_ratio": 0.3957
+              "matches": 297,
+              "inliers": 243,
+              "inlier_ratio": 0.8182,
+              "overlap_ncc": 0.9939,
+              "projected_left_center_x": 591.2,
+              "projected_center_x": 949.8,
+              "projected_right_center_x": 1307.88
             }
           ],
-          "reprojection_mean_px": 2.13,
-          "reprojection_max_px": 4.629,
+          "reprojection_mean_px": 0.148,
+          "reprojection_max_px": 0.683,
           "correct": true,
-          "psnr_overlap_db": 33.228,
-          "ssim_overlap": 0.9559,
-          "psnr_full_db": 21.331,
-          "ssim_full": 0.8366,
-          "coverage_completeness": 0.9354,
-          "overlap_pixels": 60460
+          "psnr_overlap_db": 34.201,
+          "ssim_overlap": 0.959,
+          "psnr_full_db": 33.322,
+          "ssim_full": 0.9727,
+          "coverage_completeness": 0.9399,
+          "overlap_pixels": 60665
         },
         {
           "scene": 2,
@@ -698,29 +806,33 @@
             540
           ],
           "success": true,
-          "seconds": 0.273,
+          "seconds": 0.525,
           "panorama_size": [
-            1581,
-            721
+            1326,
+            555
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 148,
-              "inliers": 38,
-              "inlier_ratio": 0.2568
+              "matches": 281,
+              "inliers": 226,
+              "inlier_ratio": 0.8043,
+              "overlap_ncc": 0.9941,
+              "projected_left_center_x": 600.52,
+              "projected_center_x": 960.32,
+              "projected_right_center_x": 1319.39
             }
           ],
-          "reprojection_mean_px": 64.285,
-          "reprojection_max_px": 278.118,
-          "correct": false,
-          "psnr_overlap_db": 18.839,
-          "ssim_overlap": 0.7668,
-          "psnr_full_db": 13.392,
-          "ssim_full": 0.5915,
-          "coverage_completeness": 0.8008,
-          "overlap_pixels": 37968
+          "reprojection_mean_px": 0.087,
+          "reprojection_max_px": 0.315,
+          "correct": true,
+          "psnr_overlap_db": 34.46,
+          "ssim_overlap": 0.9762,
+          "psnr_full_db": 32.994,
+          "ssim_full": 0.9725,
+          "coverage_completeness": 0.9797,
+          "overlap_pixels": 58811
         },
         {
           "scene": 3,
@@ -736,36 +848,44 @@
             540
           ],
           "success": true,
-          "seconds": 0.43,
+          "seconds": 0.991,
           "panorama_size": [
-            1948,
-            652
+            1866,
+            622
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 339,
-              "inliers": 235,
-              "inlier_ratio": 0.6932
+              "matches": 383,
+              "inliers": 340,
+              "inlier_ratio": 0.8877,
+              "overlap_ncc": 0.9902,
+              "projected_left_center_x": 560.67,
+              "projected_center_x": 919.4,
+              "projected_right_center_x": 1276.71
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 243,
-              "inliers": 116,
-              "inlier_ratio": 0.4774
+              "matches": 344,
+              "inliers": 302,
+              "inlier_ratio": 0.8779,
+              "overlap_ncc": 0.9945,
+              "projected_left_center_x": 559.15,
+              "projected_center_x": 918.86,
+              "projected_right_center_x": 1277.67
             }
           ],
-          "reprojection_mean_px": 21.513,
-          "reprojection_max_px": 80.671,
-          "correct": false,
-          "psnr_overlap_db": 15.412,
-          "ssim_overlap": 0.6558,
-          "psnr_full_db": 14.243,
-          "ssim_full": 0.6109,
-          "coverage_completeness": 0.8691,
-          "overlap_pixels": 122034
+          "reprojection_mean_px": 0.872,
+          "reprojection_max_px": 2.763,
+          "correct": true,
+          "psnr_overlap_db": 26.3,
+          "ssim_overlap": 0.912,
+          "psnr_full_db": 23.544,
+          "ssim_full": 0.8819,
+          "coverage_completeness": 0.9061,
+          "overlap_pixels": 136299
         },
         {
           "scene": 4,
@@ -782,43 +902,55 @@
             540
           ],
           "success": true,
-          "seconds": 1.023,
+          "seconds": 1.438,
           "panorama_size": [
-            3452,
-            895
+            2575,
+            664
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 171,
-              "inliers": 35,
-              "inlier_ratio": 0.2047
+              "matches": 313,
+              "inliers": 261,
+              "inlier_ratio": 0.8339,
+              "overlap_ncc": 0.99,
+              "projected_left_center_x": 617.13,
+              "projected_center_x": 976.8,
+              "projected_right_center_x": 1335.22
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 112,
-              "inliers": 31,
-              "inlier_ratio": 0.2768
+              "matches": 170,
+              "inliers": 129,
+              "inlier_ratio": 0.7588,
+              "overlap_ncc": 0.9946,
+              "projected_left_center_x": 622.0,
+              "projected_center_x": 977.12,
+              "projected_right_center_x": 1331.47
             },
             {
               "left": 2,
               "right": 3,
-              "matches": 182,
-              "inliers": 50,
-              "inlier_ratio": 0.2747
+              "matches": 245,
+              "inliers": 200,
+              "inlier_ratio": 0.8163,
+              "overlap_ncc": 0.9947,
+              "projected_left_center_x": 613.85,
+              "projected_center_x": 965.72,
+              "projected_right_center_x": 1316.54
             }
           ],
-          "reprojection_mean_px": 186.71,
-          "reprojection_max_px": 875.863,
-          "correct": false,
-          "psnr_overlap_db": 13.566,
-          "ssim_overlap": 0.4752,
-          "psnr_full_db": 11.369,
-          "ssim_full": 0.3914,
-          "coverage_completeness": 0.4549,
-          "overlap_pixels": 31906
+          "reprojection_mean_px": 1.467,
+          "reprojection_max_px": 4.002,
+          "correct": true,
+          "psnr_overlap_db": 21.376,
+          "ssim_overlap": 0.8114,
+          "psnr_full_db": 19.705,
+          "ssim_full": 0.7868,
+          "coverage_completeness": 0.8961,
+          "overlap_pixels": 130857
         },
         {
           "scene": 5,
@@ -835,43 +967,55 @@
             540
           ],
           "success": true,
-          "seconds": 0.608,
+          "seconds": 1.404,
           "panorama_size": [
-            2190,
-            609
+            2474,
+            634
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 166,
-              "inliers": 99,
-              "inlier_ratio": 0.5964
+              "matches": 563,
+              "inliers": 523,
+              "inlier_ratio": 0.929,
+              "overlap_ncc": 0.982,
+              "projected_left_center_x": 574.79,
+              "projected_center_x": 932.6,
+              "projected_right_center_x": 1289.72
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 244,
-              "inliers": 165,
-              "inlier_ratio": 0.6762
+              "matches": 274,
+              "inliers": 231,
+              "inlier_ratio": 0.8431,
+              "overlap_ncc": 0.9943,
+              "projected_left_center_x": 576.6,
+              "projected_center_x": 928.39,
+              "projected_right_center_x": 1279.25
             },
             {
               "left": 2,
               "right": 3,
-              "matches": 244,
-              "inliers": 76,
-              "inlier_ratio": 0.3115
+              "matches": 302,
+              "inliers": 245,
+              "inlier_ratio": 0.8113,
+              "overlap_ncc": 0.9951,
+              "projected_left_center_x": 569.59,
+              "projected_center_x": 929.15,
+              "projected_right_center_x": 1286.98
             }
           ],
-          "reprojection_mean_px": 65.165,
-          "reprojection_max_px": 292.182,
-          "correct": false,
-          "psnr_overlap_db": 14.396,
-          "ssim_overlap": 0.5859,
-          "psnr_full_db": 13.8,
-          "ssim_full": 0.5771,
-          "coverage_completeness": 0.9056,
-          "overlap_pixels": 200426
+          "reprojection_mean_px": 0.87,
+          "reprojection_max_px": 2.249,
+          "correct": true,
+          "psnr_overlap_db": 25.306,
+          "ssim_overlap": 0.8772,
+          "psnr_full_db": 23.455,
+          "ssim_full": 0.8543,
+          "coverage_completeness": 0.9232,
+          "overlap_pixels": 200739
         },
         {
           "scene": 6,
@@ -886,29 +1030,33 @@
             540
           ],
           "success": true,
-          "seconds": 0.222,
+          "seconds": 0.541,
           "panorama_size": [
-            1292,
+            1299,
             639
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 266,
-              "inliers": 163,
-              "inlier_ratio": 0.6128
+              "matches": 374,
+              "inliers": 324,
+              "inlier_ratio": 0.8663,
+              "overlap_ncc": 0.9917,
+              "projected_left_center_x": 547.02,
+              "projected_center_x": 903.0,
+              "projected_right_center_x": 1258.01
             }
           ],
-          "reprojection_mean_px": 2.073,
-          "reprojection_max_px": 6.895,
+          "reprojection_mean_px": 0.147,
+          "reprojection_max_px": 0.48,
           "correct": true,
-          "psnr_overlap_db": 30.98,
-          "ssim_overlap": 0.9578,
-          "psnr_full_db": 19.891,
-          "ssim_full": 0.8144,
-          "coverage_completeness": 0.9066,
-          "overlap_pixels": 79987
+          "psnr_overlap_db": 32.19,
+          "ssim_overlap": 0.9655,
+          "psnr_full_db": 31.347,
+          "ssim_full": 0.9703,
+          "coverage_completeness": 0.908,
+          "overlap_pixels": 80103
         },
         {
           "scene": 7,
@@ -923,29 +1071,33 @@
             540
           ],
           "success": true,
-          "seconds": 0.218,
+          "seconds": 0.532,
           "panorama_size": [
-            1322,
-            652
+            1304,
+            643
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 242,
-              "inliers": 168,
-              "inlier_ratio": 0.6942
+              "matches": 410,
+              "inliers": 352,
+              "inlier_ratio": 0.8585,
+              "overlap_ncc": 0.9898,
+              "projected_left_center_x": 551.65,
+              "projected_center_x": 907.55,
+              "projected_right_center_x": 1262.24
             }
           ],
-          "reprojection_mean_px": 4.889,
-          "reprojection_max_px": 17.615,
+          "reprojection_mean_px": 0.08,
+          "reprojection_max_px": 0.221,
           "correct": true,
-          "psnr_overlap_db": 31.44,
-          "ssim_overlap": 0.964,
-          "psnr_full_db": 18.813,
-          "ssim_full": 0.7873,
-          "coverage_completeness": 0.8975,
-          "overlap_pixels": 75700
+          "psnr_overlap_db": 32.568,
+          "ssim_overlap": 0.9692,
+          "psnr_full_db": 32.694,
+          "ssim_full": 0.9714,
+          "coverage_completeness": 0.8942,
+          "overlap_pixels": 75710
         },
         {
           "scene": 8,
@@ -960,28 +1112,32 @@
             540
           ],
           "success": true,
-          "seconds": 0.215,
+          "seconds": 0.531,
           "panorama_size": [
-            1288,
-            573
+            1298,
+            578
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 231,
-              "inliers": 127,
-              "inlier_ratio": 0.5498
+              "matches": 301,
+              "inliers": 240,
+              "inlier_ratio": 0.7973,
+              "overlap_ncc": 0.9925,
+              "projected_left_center_x": 563.6,
+              "projected_center_x": 923.27,
+              "projected_right_center_x": 1282.49
             }
           ],
-          "reprojection_mean_px": 2.944,
-          "reprojection_max_px": 9.479,
+          "reprojection_mean_px": 0.277,
+          "reprojection_max_px": 1.015,
           "correct": true,
-          "psnr_overlap_db": 34.428,
-          "ssim_overlap": 0.9763,
-          "psnr_full_db": 20.727,
-          "ssim_full": 0.8272,
-          "coverage_completeness": 0.9879,
+          "psnr_overlap_db": 35.541,
+          "ssim_overlap": 0.9801,
+          "psnr_full_db": 30.806,
+          "ssim_full": 0.9614,
+          "coverage_completeness": 0.984,
           "overlap_pixels": 78003
         },
         {
@@ -998,36 +1154,44 @@
             540
           ],
           "success": true,
-          "seconds": 0.464,
+          "seconds": 0.977,
           "panorama_size": [
-            2027,
-            645
+            1916,
+            620
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 274,
-              "inliers": 135,
-              "inlier_ratio": 0.4927
+              "matches": 384,
+              "inliers": 342,
+              "inlier_ratio": 0.8906,
+              "overlap_ncc": 0.9876,
+              "projected_left_center_x": 586.78,
+              "projected_center_x": 945.59,
+              "projected_right_center_x": 1303.88
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 193,
-              "inliers": 44,
-              "inlier_ratio": 0.228
+              "matches": 217,
+              "inliers": 173,
+              "inlier_ratio": 0.7972,
+              "overlap_ncc": 0.9957,
+              "projected_left_center_x": 581.41,
+              "projected_center_x": 941.64,
+              "projected_right_center_x": 1301.79
             }
           ],
-          "reprojection_mean_px": 31.739,
-          "reprojection_max_px": 117.361,
-          "correct": false,
-          "psnr_overlap_db": 15.213,
-          "ssim_overlap": 0.6044,
-          "psnr_full_db": 14.035,
-          "ssim_full": 0.584,
-          "coverage_completeness": 0.9205,
-          "overlap_pixels": 118048
+          "reprojection_mean_px": 1.212,
+          "reprojection_max_px": 4.765,
+          "correct": true,
+          "psnr_overlap_db": 26.388,
+          "ssim_overlap": 0.9,
+          "psnr_full_db": 21.255,
+          "ssim_full": 0.8415,
+          "coverage_completeness": 0.9285,
+          "overlap_pixels": 122890
         },
         {
           "scene": 10,
@@ -1043,36 +1207,44 @@
             540
           ],
           "success": true,
-          "seconds": 0.447,
+          "seconds": 0.98,
           "panorama_size": [
-            2046,
-            711
+            1948,
+            668
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 204,
-              "inliers": 89,
-              "inlier_ratio": 0.4363
+              "matches": 274,
+              "inliers": 209,
+              "inlier_ratio": 0.7628,
+              "overlap_ncc": 0.9879,
+              "projected_left_center_x": 591.59,
+              "projected_center_x": 951.73,
+              "projected_right_center_x": 1310.35
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 263,
-              "inliers": 131,
-              "inlier_ratio": 0.4981
+              "matches": 214,
+              "inliers": 150,
+              "inlier_ratio": 0.7009,
+              "overlap_ncc": 0.9957,
+              "projected_left_center_x": 597.42,
+              "projected_center_x": 951.8,
+              "projected_right_center_x": 1305.3
             }
           ],
-          "reprojection_mean_px": 29.141,
-          "reprojection_max_px": 97.645,
-          "correct": false,
-          "psnr_overlap_db": 16.394,
-          "ssim_overlap": 0.6972,
-          "psnr_full_db": 14.379,
-          "ssim_full": 0.6185,
-          "coverage_completeness": 0.8458,
-          "overlap_pixels": 93951
+          "reprojection_mean_px": 0.43,
+          "reprojection_max_px": 2.472,
+          "correct": true,
+          "psnr_overlap_db": 29.842,
+          "ssim_overlap": 0.9416,
+          "psnr_full_db": 25.402,
+          "ssim_full": 0.9059,
+          "coverage_completeness": 0.8713,
+          "overlap_pixels": 103288
         },
         {
           "scene": 11,
@@ -1089,43 +1261,55 @@
             540
           ],
           "success": true,
-          "seconds": 0.6,
+          "seconds": 1.444,
           "panorama_size": [
-            1988,
-            582
+            2581,
+            659
           ],
           "pairs": [
             {
               "left": 0,
               "right": 1,
-              "matches": 203,
-              "inliers": 61,
-              "inlier_ratio": 0.3005
+              "matches": 251,
+              "inliers": 198,
+              "inlier_ratio": 0.7888,
+              "overlap_ncc": 0.9842,
+              "projected_left_center_x": 601.93,
+              "projected_center_x": 962.31,
+              "projected_right_center_x": 1323.03
             },
             {
               "left": 1,
               "right": 2,
-              "matches": 212,
-              "inliers": 63,
-              "inlier_ratio": 0.2972
+              "matches": 315,
+              "inliers": 241,
+              "inlier_ratio": 0.7651,
+              "overlap_ncc": 0.9954,
+              "projected_left_center_x": 606.73,
+              "projected_center_x": 962.23,
+              "projected_right_center_x": 1317.48
             },
             {
               "left": 2,
               "right": 3,
-              "matches": 132,
-              "inliers": 47,
-              "inlier_ratio": 0.3561
+              "matches": 213,
+              "inliers": 150,
+              "inlier_ratio": 0.7042,
+              "overlap_ncc": 0.995,
+              "projected_left_center_x": 608.36,
+              "projected_center_x": 953.61,
+              "projected_right_center_x": 1298.64
             }
           ],
-          "reprojection_mean_px": 177.656,
-          "reprojection_max_px": 567.075,
+          "reprojection_mean_px": 7.026,
+          "reprojection_max_px": 25.786,
           "correct": false,
-          "psnr_overlap_db": 11.921,
-          "ssim_overlap": 0.5174,
-          "psnr_full_db": 12.841,
-          "ssim_full": 0.5498,
-          "coverage_completeness": 0.8986,
-          "overlap_pixels": 155246
+          "psnr_overlap_db": 15.228,
+          "ssim_overlap": 0.6311,
+          "psnr_full_db": 15.389,
+          "ssim_full": 0.6333,
+          "coverage_completeness": 0.8983,
+          "overlap_pixels": 146270
         }
       ]
     }
